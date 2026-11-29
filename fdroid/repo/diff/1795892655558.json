@@ -1,0 +1,65 @@
+{
+  "repo": {
+    "timestamp": 1795953836880
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1795953789439
+      },
+      "versions": {
+        "f324de95d0ea85780011e709dd187348a495d5f2d273a1881e1819a4bb564af7": null,
+        "eced1fded358dcb477a41f4c7e8468e45b6b5f13019b7e7a61bdd20ff6d9f626": {
+          "added": 1795953789439,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_211000.apk",
+            "sha256": "eced1fded358dcb477a41f4c7e8468e45b6b5f13019b7e7a61bdd20ff6d9f626",
+            "size": 12452639
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.1.1",
+            "versionCode": 211000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Bones buried in Prayer sessions now count toward the Ossuary achievement, not just bones buried at the Bone Altar\n• A running Pet Arena battle is no longer lost when you switch to another character and back\n• Added a Pet Arena queue: line up fights and they run one after another, with one combined results screen\n• Added Auto-feed to the Pet Arena: before each battle, hurt pets eat your best treats until they're full\n• Added Battle again to the Pet Arena results screen\n• Pet treats no longer sh"
+          }
+        }
+      }
+    }
+  }
+}
