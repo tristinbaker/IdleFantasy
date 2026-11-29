@@ -25,6 +25,7 @@ class SessionAlarmReceiver : BroadcastReceiver() {
     @Inject lateinit var notificationManager: SessionNotificationManager
     @Inject lateinit var queuedSessionStarter: QueuedSessionStarter
     @Inject lateinit var workerQueuedSessionStarter: WorkerQueuedSessionStarter
+    @Inject lateinit var petArenaRepository: PetArenaRepository
 
     override fun onReceive(context: Context, intent: Intent) {
         // Acquire a partial wake lock so the CPU stays awake after onReceive() returns.
@@ -62,8 +63,8 @@ class SessionAlarmReceiver : BroadcastReceiver() {
         val now = System.currentTimeMillis()
         val backdateMs = maxOf(0L, now - session.endsAt)
         if (session.workerSlot == PetArenaRepository.PET_ARENA_SLOT) {
-            // Arena battles have no queue: just tell the player their pets are done.
-            notificationManager.showSessionComplete(notifName)
+            val arenaStarted = try { petArenaRepository.advanceQueue() } catch (_: Exception) { false }
+            if (!arenaStarted) notificationManager.showSessionComplete(notifName)
         } else if (session.isWorkerSession) {
             val slot = session.workerSlot.coerceAtLeast(1)
             val workerStarted = workerQueuedSessionStarter.startNextQueued(slot)

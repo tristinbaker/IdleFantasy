@@ -30,6 +30,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -41,6 +42,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
@@ -58,6 +60,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -66,6 +69,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
+import com.fantasyidler.repository.PetArenaRepository
 import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
 import com.fantasyidler.ui.viewmodel.ArenaActiveUi
@@ -88,7 +92,15 @@ fun PetArenaScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     AppBannerEffect(state.snackbarMessage, viewModel::snackbarConsumed)
-    state.result?.let { PetArenaResultDialog(it, viewModel.petEmoji, viewModel.petData, viewModel::resultConsumed) }
+    state.result?.let {
+        PetArenaResultDialog(
+            result        = it,
+            petEmoji      = viewModel.petEmoji,
+            petData       = viewModel.petData,
+            onBattleAgain = if (state.active == null || state.active?.banked == true) viewModel::battleAgain else null,
+            onDismiss     = viewModel::resultConsumed,
+        )
+    }
 
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top),
@@ -154,7 +166,7 @@ private fun StarterPicker(pets: List<ArenaPetUi>, onChoose: (String) -> Unit) {
 
 @Composable
 private fun ArenaTabs(state: PetArenaUiState, viewModel: PetArenaViewModel, onWatch: () -> Unit) {
-    val pagerState = rememberPagerState(pageCount = { 2 })
+    val pagerState = rememberPagerState(pageCount = { 3 })
     val scope = rememberCoroutineScope()
     Column {
         TabRow(selectedTabIndex = pagerState.currentPage) {
@@ -162,11 +174,14 @@ private fun ArenaTabs(state: PetArenaUiState, viewModel: PetArenaViewModel, onWa
                 text = { Text(stringResource(R.string.pet_arena_tab_battle)) })
             Tab(selected = pagerState.currentPage == 1, onClick = { scope.launch { pagerState.animateScrollToPage(1) } },
                 text = { Text(stringResource(R.string.pet_arena_tab_pets)) })
+            Tab(selected = pagerState.currentPage == 2, onClick = { scope.launch { pagerState.animateScrollToPage(2) } },
+                text = { Text(stringResource(R.string.pet_arena_tab_treats)) })
         }
         HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize(), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
             when (page) {
                 0    -> BattleTab(state, viewModel, onWatch)
-                else -> PetsTab(state, viewModel)
+                1    -> PetsTab(state, viewModel)
+                else -> TreatsTab(state.treats)
             }
         }
     }
@@ -175,9 +190,14 @@ private fun ArenaTabs(state: PetArenaUiState, viewModel: PetArenaViewModel, onWa
 @Composable
 private fun BattleTab(state: PetArenaUiState, viewModel: PetArenaViewModel, onWatch: () -> Unit) {
     val context = LocalContext.current
-    val idle = state.active == null && state.team.isNotEmpty()
+    val slotFree = state.active == null || state.active.banked
+    val idle = slotFree && state.team.isNotEmpty()
+    val queueing = state.active?.running == true
+    val queueFull = state.queue.size >= state.queueMax
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         state.active?.let { active -> item(key = "active") { ActiveBattleCard(active, viewModel, onWatch) } }
+        if (state.queue.isNotEmpty()) item(key = "queue") { QueueCard(state, paused = slotFree, onRemove = viewModel::removeQueued) }
+        item(key = "autofeed") { AutoFeedRow(state.autoFeed, viewModel::setAutoFeed) }
         if (state.team.isEmpty()) item(key = "noteam") {
             Text(stringResource(R.string.pet_arena_no_team), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
         }
@@ -188,15 +208,49 @@ private fun BattleTab(state: PetArenaUiState, viewModel: PetArenaViewModel, onWa
         }
         item(key = "zones_hdr") { SectionTitle(stringResource(R.string.pet_arena_zones)) }
         items(state.zones, key = { "zone_${it.zone.id}" }) { z ->
-            ZoneCard(z, canStart = idle) { viewModel.startZone(z.zone.id) }
+            ZoneCard(z, canStart = idle, queueing = queueing, queueFull = queueFull, onQueue = { viewModel.queue(PetArenaRepository.zoneKey(z.zone.id)) }) { viewModel.startZone(z.zone.id) }
         }
         item(key = "trainers_hdr") { SectionTitle(stringResource(R.string.pet_arena_trainers)) }
         items(state.trainers, key = { "trainer_${it.trainer.id}" }) { t ->
-            TrainerCard(t, canStart = idle) { viewModel.startTrainer(t.trainer.id) }
+            TrainerCard(t, canStart = idle, queueing = queueing, queueFull = queueFull, onQueue = { viewModel.queue(PetArenaRepository.trainerKey(t.trainer.id)) }) { viewModel.startTrainer(t.trainer.id) }
         }
         state.ultimate?.let { u ->
             item(key = "ultimate_hdr") { SectionTitle(stringResource(R.string.pet_arena_ultimate)) }
-            item(key = "ultimate") { UltimateCard(u, canStart = state.active == null, onStart = viewModel::startUltimate) }
+            item(key = "ultimate") {
+                UltimateCard(u, canStart = slotFree, queueing = queueing, queueFull = queueFull, onQueue = { viewModel.queue(PetArenaRepository.ultimateKey(u.ultimate.id)) },
+                    onStart = viewModel::startUltimate)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AutoFeedRow(on: Boolean, onChange: (Boolean) -> Unit) {
+    ElevatedCard(Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                Text(stringResource(R.string.pet_arena_auto_feed), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                Text(stringResource(R.string.pet_arena_auto_feed_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Switch(checked = on, onCheckedChange = onChange)
+        }
+    }
+}
+
+@Composable
+private fun QueueCard(state: PetArenaUiState, paused: Boolean, onRemove: (Int) -> Unit) {
+    ElevatedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(R.string.pet_arena_queue_header, state.queue.size, state.queueMax), style = MaterialTheme.typography.titleSmall)
+            if (paused) Text(stringResource(R.string.pet_arena_queue_paused), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            state.queue.forEachIndexed { i, q ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("${i + 1}. ${q.emoji} ${q.name}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    IconButton(onClick = { onRemove(i) }) {
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.pet_arena_queue_remove))
+                    }
+                }
+            }
         }
     }
 }
@@ -230,7 +284,7 @@ private fun ActiveBattleCard(active: ArenaActiveUi, viewModel: PetArenaViewModel
             if (active.completed) {
                 Text(stringResource(R.string.pet_arena_finished), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                 Button(onClick = viewModel::collect, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pet_arena_collect)) }
-                OutlinedButton(onClick = onWatch, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pet_battle_watch_end)) }
+                if (!active.banked) OutlinedButton(onClick = onWatch, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pet_battle_watch_end)) }
             } else {
                 Button(onClick = onWatch, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pet_battle_watch)) }
                 val total = (active.endsAt - active.startedAt).coerceAtLeast(1L)
@@ -271,7 +325,7 @@ private fun CreatureChip(emoji: String, name: String, type: String, level: Int? 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ZoneCard(z: ArenaZoneUi, canStart: Boolean, onStart: () -> Unit) {
+private fun ZoneCard(z: ArenaZoneUi, canStart: Boolean, queueing: Boolean, queueFull: Boolean, onQueue: () -> Unit, onStart: () -> Unit) {
     val context = LocalContext.current
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -286,7 +340,8 @@ private fun ZoneCard(z: ArenaZoneUi, canStart: Boolean, onStart: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Button(onClick = onStart, enabled = canStart && z.unlocked) { Text(stringResource(R.string.pet_arena_battle)) }
+                if (queueing) OutlinedButton(onClick = onQueue, enabled = z.unlocked && !queueFull) { Text(stringResource(R.string.pet_arena_queue)) }
+                else Button(onClick = onStart, enabled = canStart && z.unlocked) { Text(stringResource(R.string.pet_arena_battle)) }
             }
             Text(stringResource(R.string.pet_arena_zone_creatures), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -316,7 +371,7 @@ private fun ZoneCard(z: ArenaZoneUi, canStart: Boolean, onStart: () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TrainerCard(t: ArenaTrainerUi, canStart: Boolean, onStart: () -> Unit) {
+private fun TrainerCard(t: ArenaTrainerUi, canStart: Boolean, queueing: Boolean, queueFull: Boolean, onQueue: () -> Unit, onStart: () -> Unit) {
     val context = LocalContext.current
     val badge = "${t.trainer.badgeEmoji} ${GameStrings.arenaBadgeName(context, t.trainer.id)}"
     ElevatedCard(Modifier.fillMaxWidth()) {
@@ -335,7 +390,8 @@ private fun TrainerCard(t: ArenaTrainerUi, canStart: Boolean, onStart: () -> Uni
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                OutlinedButton(onClick = onStart, enabled = canStart && t.unlocked) { Text(stringResource(R.string.pet_arena_challenge)) }
+                if (queueing) OutlinedButton(onClick = onQueue, enabled = t.unlocked && !queueFull) { Text(stringResource(R.string.pet_arena_queue)) }
+                else OutlinedButton(onClick = onStart, enabled = canStart && t.unlocked) { Text(stringResource(R.string.pet_arena_challenge)) }
             }
             Text(stringResource(R.string.pet_arena_trainer_team), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -354,7 +410,7 @@ private fun TrainerCard(t: ArenaTrainerUi, canStart: Boolean, onStart: () -> Uni
 }
 
 @Composable
-private fun UltimateCard(u: ArenaUltimateUi, canStart: Boolean, onStart: () -> Unit) {
+private fun UltimateCard(u: ArenaUltimateUi, canStart: Boolean, queueing: Boolean, queueFull: Boolean, onQueue: () -> Unit, onStart: () -> Unit) {
     val context = LocalContext.current
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -364,7 +420,8 @@ private fun UltimateCard(u: ArenaUltimateUi, canStart: Boolean, onStart: () -> U
                     Text(GameStrings.arenaCreatureName(context, u.ultimate.id), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(stringResource(R.string.pet_arena_ultimate_subtitle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Button(onClick = onStart, enabled = canStart && u.unlocked) { Text(stringResource(R.string.pet_arena_challenge)) }
+                if (queueing) OutlinedButton(onClick = onQueue, enabled = u.unlocked && !queueFull) { Text(stringResource(R.string.pet_arena_queue)) }
+                else Button(onClick = onStart, enabled = canStart && u.unlocked) { Text(stringResource(R.string.pet_arena_challenge)) }
             }
             if (!u.unlocked) {
                 Text(stringResource(R.string.pet_arena_ultimate_locked), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
@@ -523,6 +580,30 @@ private fun PetCard(
                 )
             }
             action()
+        }
+    }
+}
+
+/** Every pet treat, strongest first (the order auto-feed eats them), with what you own and how to cook more. */
+@Composable
+private fun TreatsTab(treats: List<ArenaTreatUi>) {
+    val context = LocalContext.current
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(treats.sortedByDescending { it.treat.heal }, key = { it.key }) { t ->
+            ElevatedCard(Modifier.fillMaxWidth().alpha(if (t.owned > 0) 1f else 0.5f)) {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text  = stringResource(R.string.pet_arena_treat_line, GameStrings.itemName(context, t.key), t.owned,
+                            (t.treat.heal * 100).toInt(), t.treat.wellFed),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (t.rawItem != null) Text(
+                        text  = stringResource(R.string.pet_arena_treat_recipe, GameStrings.itemName(context, t.rawItem), t.cookingLevel),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
         }
     }
 }

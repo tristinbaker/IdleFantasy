@@ -352,7 +352,10 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch { sessionRepo.recoverActiveSession(queuedSessionStarter) }
         viewModelScope.launch { sessionRepo.recoverActiveWorkerSession(1, workerStarter) }
         viewModelScope.launch { sessionRepo.recoverActiveWorkerSession(2, workerStarter) }
-        viewModelScope.launch { sessionRepo.recoverPetArenaSession() }
+        viewModelScope.launch {
+            sessionRepo.recoverPetArenaSession()
+            arenaRepo.advanceQueue()
+        }
         viewModelScope.launch { playerRepo.awardMissingCapes() }
         viewModelScope.launch { playerRepo.migratePetsFromInventory(gameData.pets) }
         viewModelScope.launch { playerRepo.ensureCharacterCreatedAt() }
@@ -396,26 +399,30 @@ class HomeViewModel @Inject constructor(
         sessionRepo.activeWorkerSessionFlow(PetArenaRepository.PET_ARENA_SLOT),
         playerRepo.playerFlow,
     ) { session, player ->
-        if (session == null) return@combine null
-        val frames: List<SessionFrame> = try { json.decodeFromString(session.frames) } catch (_: Exception) { emptyList() }
         val flags: PlayerFlags? = player?.let { p -> try { json.decodeFromString<PlayerFlags>(p.flags) } catch (_: Exception) { null } }
+        val banked = flags?.petArenaBanked
+        if (session == null && banked == null) return@combine null
+        val frames: List<SessionFrame> = session?.let { s -> try { json.decodeFromString<List<SessionFrame>>(s.frames) } catch (_: Exception) { null } }.orEmpty()
         var running = 0
-        val zoneId = PetArenaRepository.zoneIdOf(session.activityKey)
-        val trainerId = PetArenaRepository.trainerIdOf(session.activityKey)
-        val ultimateId = PetArenaRepository.ultimateIdOf(session.activityKey)
+        val activityKey = session?.activityKey ?: banked?.lastKey.orEmpty()
+        val zoneId = PetArenaRepository.zoneIdOf(activityKey)
+        val trainerId = PetArenaRepository.trainerIdOf(activityKey)
+        val ultimateId = PetArenaRepository.ultimateIdOf(activityKey)
         PetArenaHomeUi(
-            sessionId    = session.sessionId,
+            sessionId    = session?.sessionId.orEmpty(),
             zoneId       = zoneId,
             trainerId    = trainerId,
             ultimateId   = ultimateId,
             emoji        = gameData.petArena.ultimate?.takeIf { it.id == ultimateId }?.emoji
                 ?: gameData.petArena.trainers.firstOrNull { it.id == trainerId }?.emoji
                 ?: gameData.petArena.zones.firstOrNull { it.id == zoneId }?.emoji ?: "🐾",
-            startedAt    = session.startedAt,
-            endsAt       = session.endsAt,
-            completed    = session.completed,
-            winsByMinute = frames.map { running += it.kills; running },
+            startedAt    = session?.startedAt ?: 0L,
+            endsAt       = session?.endsAt ?: 0L,
+            completed    = session?.completed ?: true,
+            winsByMinute = if (session != null) frames.map { running += it.kills; running } else listOf(banked?.wins ?: 0),
             teamEmoji    = flags?.petTeam.orEmpty().mapNotNull { gameData.pets[it]?.emoji },
+            queued       = flags?.petArenaQueue?.size ?: 0,
+            banked       = session == null,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -440,6 +447,16 @@ class HomeViewModel @Inject constructor(
     val petEmoji: Map<String, String> = gameData.pets.mapValues { it.value.emoji }
     val petData: Map<String, com.fantasyidler.data.json.PetData> = gameData.pets
     fun petArenaResultConsumed() { petArenaResult.value = null }
+
+    /** The arena results dialog's Battle again, from Home. */
+    fun battleAgainPetArena(activityKey: String) {
+        petArenaResultConsumed()
+        viewModelScope.launch {
+            val start = arenaRepo.start(activityKey)
+            val message = petArenaStartMessage(context.withAppLocale(), start, PetArenaRepository.ultimateIdOf(activityKey) != null)
+            if (message != null) _extra.update { it.copy(snackbarMessage = message) }
+        }
+    }
 
     val uiState: StateFlow<HomeUiState> = combine(
         combine(playerRepo.playerFlow, sessionRepo.activeSessionFlow, sessionRepo.completedCountFlow) { a, b, c -> Triple(a, b, c) },

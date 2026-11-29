@@ -75,13 +75,15 @@ private fun levelProgress(xp: Long): Float {
 
 /**
  * The collect screen for an arena session: result, loot, and every pet's XP bar filling up,
- * then an evolution scene for each pet that evolved.
+ * then an evolution scene for each pet that evolved. [onBattleAgain] (null hides the button)
+ * restarts the same fight once any evolution scenes have played.
  */
 @Composable
 fun PetArenaResultDialog(
     result: PetArenaCollectResult,
     petEmoji: Map<String, String>,
     petData: Map<String, PetData> = emptyMap(),
+    onBattleAgain: ((String) -> Unit)? = null,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -89,9 +91,11 @@ fun PetArenaResultDialog(
         result.levelChanges.filter { PetBattle.stage(it.newLevel) > PetBattle.stage(it.oldLevel) }
     }
     var step by remember(result) { mutableIntStateOf(-1) }  // -1 = summary, then one per evolution
+    var again by remember(result) { mutableStateOf(false) }
+    val finish = { if (again && onBattleAgain != null) onBattleAgain(result.activityKey) else onDismiss() }
     if (step >= 0) {
         val evo = evolutions.getOrNull(step)
-        if (evo == null) { onDismiss(); return }
+        if (evo == null) { finish(); return }
         PetEvolutionDialog(
             petId     = evo.petId,
             fromStage = PetBattle.stage(evo.oldLevel),
@@ -109,6 +113,12 @@ fun PetArenaResultDialog(
                 modifier            = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                if (result.fights > 1) {
+                    for (badge in result.badges) Text(stringResource(R.string.pet_arena_result_badge, GameStrings.arenaBadgeName(context, badge)),
+                        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.tertiary)
+                    if (result.ultimateWon) Text(stringResource(R.string.pet_arena_result_ultimate_won, GameStrings.arenaCreatureName(context, "aetherion")),
+                        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.tertiary)
+                }
                 result.petFound?.let { id ->
                     Text(stringResource(R.string.pet_arena_results_pet_found, "${petEmoji[id] ?: ""} ${GameStrings.petName(context, id)}"),
                         style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.tertiary)
@@ -141,6 +151,13 @@ fun PetArenaResultDialog(
                 Text(stringResource(R.string.pet_arena_continue))
             }
         },
+        dismissButton    = if (onBattleAgain != null && result.activityKey.isNotEmpty()) {
+            {
+                TextButton(onClick = { again = true; if (evolutions.isEmpty()) finish() else step = 0 }) {
+                    Text(stringResource(R.string.pet_arena_battle_again))
+                }
+            }
+        } else null,
     )
 }
 

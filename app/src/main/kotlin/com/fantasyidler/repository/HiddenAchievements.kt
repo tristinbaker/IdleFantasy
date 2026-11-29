@@ -3,6 +3,7 @@ package com.fantasyidler.repository
 import com.fantasyidler.data.model.MainStory
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.SessionFrame
+import com.fantasyidler.data.model.Skills
 import kotlin.math.abs
 
 /**
@@ -216,6 +217,8 @@ object HiddenAchievements {
             }
             return f
         }
+
+        if (info.skillName == Skills.PRAYER) f = onBonesBuried(f, frames.sumOf { it.kills }, now)
 
         val petId = info.skillPetId ?: return f
         if (info.isElder) return f

@@ -79,7 +79,6 @@ import com.fantasyidler.R
 import com.fantasyidler.repository.MercenaryRepository
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.data.json.BossData
-import com.fantasyidler.data.json.CookingRecipe
 import com.fantasyidler.data.json.DungeonData
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.json.SpellData
@@ -278,7 +277,6 @@ fun CombatScreen(
                             inventory      = invState.inventory,
                             equippedFood   = invState.equippedFood,
                             foodHealValues = inventoryVm.foodHealValues,
-                            cookingRecipes = inventoryVm.cookingRecipes,
                             allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
                             heirloomXp     = invState.heirloomXp,
                             context        = context,
@@ -379,7 +377,6 @@ fun CombatScreen(
                             inventory      = invState.inventory,
                             equippedFood   = invState.equippedFood,
                             foodHealValues = inventoryVm.foodHealValues,
-                            cookingRecipes = inventoryVm.cookingRecipes,
                             allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
                             heirloomXp     = invState.heirloomXp,
                             context        = context,
@@ -676,7 +673,6 @@ private fun CombatGearTab(
     inventory: Map<String, Int>,
     equippedFood: Map<String, Int>,
     foodHealValues: Map<String, Int>,
-    cookingRecipes: Map<String, CookingRecipe>,
     allEquipment: Map<String, EquipmentData>,
     heirloomXp: Map<String, Long>,
     context: Context,
@@ -705,11 +701,9 @@ private fun CombatGearTab(
     val visibleArmorSlots = remember(ancientSignetSeen) {
         if (ancientSignetSeen) EquipSlot.ARMOR_SLOTS else EquipSlot.ARMOR_SLOTS - EquipSlot.SIGNET
     }
-    val cookedItemKeys = remember(cookingRecipes) {
-        cookingRecipes.values.map { it.cookedItem }.toSet()
-    }
-    val foodInInventory = remember(inventory, cookedItemKeys, foodHealValues, foodEatOrder) {
-        inventory.filterKeys { it in cookedItemKeys }.entries
+    // Pet treats heal nothing in combat, so they only show while still equipped from before (to take off).
+    val foodInInventory = remember(inventory, equippedFood, foodHealValues, foodEatOrder) {
+        inventory.filterKeys { it in foodHealValues || it in equippedFood }.entries
             .sortedBy {
                 when (foodEatOrder) {
                     "descending" -> -(foodHealValues[it.key] ?: 0)

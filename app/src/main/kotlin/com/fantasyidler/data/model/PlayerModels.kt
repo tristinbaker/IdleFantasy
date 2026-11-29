@@ -385,6 +385,35 @@ data class PlayerFlags(
     /** The 8-pet team for the Ultimate Challenge (separate from [petTeam]). */
     @SerialName("pet_challenge_team") val petChallengeTeam: List<String> = emptyList(),
     @SerialName("pet_ultimate_wins") val petUltimateWins: Int = 0,
+    /** Pet Arena: heal the team with treats (best first) right before each battle starts. */
+    @SerialName("pet_auto_feed") val petAutoFeed: Boolean = false,
+    /** Pet Arena fights waiting to start, as activity keys (zone:, trainer:, ultimate:). */
+    @SerialName("pet_arena_queue") val petArenaQueue: List<String> = emptyList(),
+    /** Queued fights already collected in the background, shown on the player's next collect. */
+    @SerialName("pet_arena_banked") val petArenaBanked: PetArenaBanked? = null,
+)
+
+/**
+ * Pet Arena fights collected in the background so the next queued fight could start with real
+ * HP. Their rewards are already applied; this only feeds the combined results dialog.
+ */
+@Serializable
+data class PetArenaBanked(
+    @SerialName("fights") val fights: Int = 0,
+    @SerialName("wins") val wins: Int = 0,
+    @SerialName("wiped") val wiped: Boolean = false,
+    @SerialName("loot_halved") val lootHalved: Boolean = false,
+    @SerialName("items") val items: Map<String, Int> = emptyMap(),
+    @SerialName("coins") val coins: Long = 0L,
+    @SerialName("badges") val badges: List<String> = emptyList(),
+    @SerialName("ultimate_won") val ultimateWon: Boolean = false,
+    @SerialName("pet_found") val petFound: String? = null,
+    /** Each pet's XP before the first banked fight and after the latest. */
+    @SerialName("xp_before") val xpBefore: Map<String, Long> = emptyMap(),
+    @SerialName("xp_after") val xpAfter: Map<String, Long> = emptyMap(),
+    @SerialName("hp_end") val hpEnd: Map<String, Double> = emptyMap(),
+    /** The latest fight's activity key, for Battle again. */
+    @SerialName("last_key") val lastKey: String = "",
 )
 
 /** One completed bulk sell: what was sold and what it paid. */

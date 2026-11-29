@@ -177,6 +177,13 @@ class HiddenAchievementsTest {
     private val temple = H.SessionInfo(skillName = "combat", activityKey = "ancient_temple", dungeonRecommendedLevel = 65)
 
     @Test
+    fun `prayer sessions feed the ossuary bone count like the altar`() {
+        val prayer = H.SessionInfo(skillName = "prayer", activityKey = "big_bones", skillPetId = "prayer_pet")
+        val f = H.onSessionCollected(H.onBonesBuried(PlayerFlags(), 100), prayer, (0 until 60).map { frame(minute = it, kills = 3) })
+        assertEquals(280L, f.lifetimeStats[H.STAT_BONES_BURIED])
+    }
+
+    @Test
     fun `deaths feed professional corpse and a first-minute death is a speedrun`() {
         var f = PlayerFlags()
         repeat(99) { f = H.onSessionCollected(f, temple, listOf(frame(), frame(minute = 1, died = true))) }

@@ -235,6 +235,33 @@ class SaveSlotSwitchTest {
     }
 
     @Test
+    fun `switching away and back keeps a running pet arena battle`() = runBlocking {
+        globalStateRepo.setActiveSaveSlot(1)
+        val base = System.currentTimeMillis()
+        seedCharacterA(base)
+        sessionRepo.insertSession(
+            SkillSession(
+                sessionId = "a_arena",
+                skillName = PetArenaRepository.SKILL_NAME,
+                startedAt = base,
+                endsAt = base + 3_600_000L,
+                completed = false,
+                activityKey = "meadow",
+                isWorkerSession = true,
+                workerSlot = PetArenaRepository.PET_ARENA_SLOT,
+            )
+        )
+        saveSlotRepo.switchTo(2)
+        assertNull(sessionRepo.getActiveWorkerSession(PetArenaRepository.PET_ARENA_SLOT))
+
+        saveSlotRepo.switchTo(1)
+
+        val arena = sessionRepo.getActiveWorkerSession(PetArenaRepository.PET_ARENA_SLOT)
+        assertEquals("a_arena", arena?.sessionId)
+        assertEquals(base + 3_600_000L, arena!!.endsAt)
+    }
+
+    @Test
     fun `imported incomplete session anchors monotonic clock so post-import clock jump cannot complete it`() = runBlocking {
         globalStateRepo.setActiveSaveSlot(1)
         seedCharacterA(System.currentTimeMillis())

@@ -95,11 +95,11 @@ class SaveSlotRepository @Inject constructor(
     // Full-save export/import — shared with SettingsViewModel
     // ------------------------------------------------------------------
 
-    /** All sessions worth persisting: the active one plus completed ones, player and both worker slots. */
+    /** All sessions worth persisting: the active one plus completed ones, player, both worker slots and the Pet Arena. */
     suspend fun collectSessionExports(): List<SkillSessionExport> = buildList {
         sessionRepo.getActiveSession()?.let { add(it.toExport()) }
         addAll(sessionRepo.getAllCompletedSessions().map { it.toExport() })
-        for (slot in 1..2) {
+        for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT)) {
             sessionRepo.getActiveWorkerSession(slot)?.let { add(it.toExport()) }
             addAll(sessionRepo.getAllCompletedWorkerSessions(slot).map { it.toExport() })
         }
@@ -506,7 +506,7 @@ class SaveSlotRepository @Inject constructor(
             if (!livePlayerMatchesExport(export)) return null
             if (sessionRepo.getActiveSession() != null) return null
             if (sessionRepo.getAllCompletedSessions().isNotEmpty()) return null
-            for (slot in 1..2) {
+            for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT)) {
                 if (sessionRepo.getActiveWorkerSession(slot) != null) return null
                 if (sessionRepo.getAllCompletedWorkerSessions(slot).isNotEmpty()) return null
             }

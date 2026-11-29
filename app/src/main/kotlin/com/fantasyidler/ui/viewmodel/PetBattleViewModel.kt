@@ -7,6 +7,7 @@ import com.fantasyidler.data.model.SkillSession
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PetArenaCollectResult
 import com.fantasyidler.repository.PetArenaRepository
+import com.fantasyidler.repository.PetBattleStartResult
 import com.fantasyidler.repository.SessionRepository
 import com.fantasyidler.simulator.PetBattle
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -106,4 +107,12 @@ class PetBattleViewModel @Inject constructor(
     }
 
     fun resultConsumed() { result.value = null }
+
+    /** The results dialog's Battle again; [onFailed] runs when the fight couldn't start. */
+    fun battleAgain(activityKey: String, onFailed: () -> Unit) {
+        resultConsumed()
+        viewModelScope.launch {
+            if (arenaRepo.start(activityKey).result != PetBattleStartResult.SUCCESS) onFailed()
+        }
+    }
 }

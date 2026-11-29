@@ -934,6 +934,15 @@ internal fun PetArenaSessionCard(
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
+            if (arena.queued > 0) {
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text  = if (arena.banked) stringResource(R.string.pet_arena_queue_paused_short, arena.queued)
+                            else stringResource(R.string.pet_arena_home_queued, arena.queued),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (arena.banked) MaterialTheme.colorScheme.error else titleColor.copy(alpha = 0.7f),
+                )
+            }
             Spacer(Modifier.height(12.dp))
             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
             Spacer(Modifier.height(8.dp))

@@ -16,6 +16,7 @@ import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PetArenaCollectResult
 import com.fantasyidler.repository.PetArenaRepository
+import com.fantasyidler.repository.PetBattleStart
 import com.fantasyidler.repository.PetBattleStartResult
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.SessionRepository
@@ -87,10 +88,15 @@ data class PetArenaHomeUi(
     /** Wins banked by the end of each simulated minute. */
     val winsByMinute: List<Int>,
     val teamEmoji: List<String>,
+    /** Fights waiting in the arena queue. */
+    val queued: Int = 0,
+    /** No fight is in the slot, only queued fights collected in the background waiting for Collect. */
+    val banked: Boolean = false,
 )
 
 /** The headline of a collected arena session (badge, wins, or what went wrong). */
 internal fun petArenaResultTitle(ctx: Context, r: PetArenaCollectResult): String = when {
+    r.fights > 1             -> ctx.getString(R.string.pet_arena_result_queue, r.fights, r.wins)
     r.ultimate && r.wins > 0 -> ctx.getString(R.string.pet_arena_result_ultimate_won, GameStrings.arenaCreatureName(ctx, "aetherion"))
     r.ultimate               -> ctx.getString(R.string.pet_arena_result_ultimate_lost, GameStrings.arenaCreatureName(ctx, "aetherion"))
     r.trainerId != null && r.wins > 0 -> r.badgeEarned
@@ -101,6 +107,17 @@ internal fun petArenaResultTitle(ctx: Context, r: PetArenaCollectResult): String
     else                -> ctx.getString(R.string.pet_arena_result_wins, r.wins)
 }
 
+/** Why an arena start failed, or which treats auto-feed spent on one that went ahead; null when there's nothing to say. */
+internal fun petArenaStartMessage(ctx: Context, start: PetBattleStart, ultimate: Boolean): String? = when (start.result) {
+    PetBattleStartResult.SUCCESS -> start.fed.takeIf { it.isNotEmpty() }?.let { fed ->
+        ctx.getString(R.string.pet_arena_auto_fed, fed.entries.joinToString(", ") { (key, qty) -> "${"%,d".format(qty)} ${GameStrings.itemName(ctx, key)}" })
+    }
+    PetBattleStartResult.NO_TEAM          -> ctx.getString(if (ultimate) R.string.pet_arena_ultimate_need_team else R.string.pet_arena_no_team)
+    PetBattleStartResult.NEEDS_REST       -> ctx.getString(if (ultimate) R.string.pet_arena_ultimate_needs_rest else R.string.pet_arena_needs_rest)
+    PetBattleStartResult.ALREADY_BATTLING -> ctx.getString(R.string.pet_arena_already_battling)
+    PetBattleStartResult.LOCKED,
+    PetBattleStartResult.UNKNOWN          -> ctx.getString(R.string.pet_arena_locked_action)
+}
 
 data class ArenaTrainerUi(val trainer: ArenaTrainer, val unlocked: Boolean, val beaten: Boolean, val creatures: List<ArenaCreature> = emptyList())
 
@@ -114,9 +131,17 @@ data class ArenaActiveUi(
     /** Wins banked by the end of each simulated minute, for the live counter. */
     val winsByMinute: List<Int>,
     val wiped: Boolean,
-)
+    /** No fight is in the slot, only queued fights collected in the background waiting for Collect. */
+    val banked: Boolean = false,
+) {
+    val running: Boolean get() = !completed && !banked
+}
 
-data class ArenaTreatUi(val key: String, val owned: Int, val treat: ArenaTreat)
+/** A fight waiting in the arena queue. */
+data class ArenaQueuedUi(val key: String, val emoji: String, val name: String)
+
+/** A pet treat: how many are owned, what it does, and the crop and Cooking level it is cooked from. */
+data class ArenaTreatUi(val key: String, val owned: Int, val treat: ArenaTreat, val rawItem: String? = null, val cookingLevel: Int = 0)
 
 data class PetArenaUiState(
     val isLoading: Boolean = true,
@@ -132,6 +157,9 @@ data class PetArenaUiState(
     /** A collected session waiting on its results dialog. */
     val result: PetArenaCollectResult? = null,
     val ultimate: ArenaUltimateUi? = null,
+    val autoFeed: Boolean = false,
+    val queue: List<ArenaQueuedUi> = emptyList(),
+    val queueMax: Int = 0,
 )
 
 
@@ -202,6 +230,18 @@ class PetArenaViewModel @Inject constructor(
                 winsByMinute = frames.map { running += it.kills; running },
                 wiped        = frames.any { it.died },
             )
+        } ?: flags.petArenaBanked?.let { b ->
+            ArenaActiveUi(
+                trainerId    = PetArenaRepository.trainerIdOf(b.lastKey),
+                zoneId       = PetArenaRepository.zoneIdOf(b.lastKey),
+                ultimateId   = PetArenaRepository.ultimateIdOf(b.lastKey),
+                startedAt    = 0L,
+                endsAt       = 0L,
+                completed    = true,
+                winsByMinute = listOf(b.wins),
+                wiped        = b.wiped,
+                banked       = true,
+            )
         }
         extra.copy(
             isLoading    = false,
@@ -217,16 +257,34 @@ class PetArenaViewModel @Inject constructor(
             },
             badgeCount   = arena.trainers.count { it.id in flags.petBadges },
             active       = active,
-            treats       = arena.treats.map { (key, treat) -> ArenaTreatUi(key, inventory[key] ?: 0, treat) },
+            treats       = arena.treats.map { (key, treat) ->
+                val recipe = gameData.cookingRecipes.values.firstOrNull { it.cookedItem == key }
+                ArenaTreatUi(key, inventory[key] ?: 0, treat, recipe?.rawItem, recipe?.levelRequired ?: 0)
+            },
             ultimate     = arena.ultimate?.let { u ->
                 ArenaUltimateUi(u, PetArenaRepository.ultimateUnlocked(arena.trainers, flags.petBadges), flags.petUltimateWins,
                     flags.petChallengeTeam.filter { id -> owned.any { it.id == id } })
             },
+            autoFeed     = flags.petAutoFeed,
+            queue        = flags.petArenaQueue.map { key -> queuedUi(ctx, key) },
+            queueMax     = playerRepo.maxQueueSize(flags),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PetArenaUiState())
 
     init {
-        viewModelScope.launch { arenaRepo.completeIfExpired() }
+        viewModelScope.launch { arenaRepo.completeIfExpired(retryPausedQueue = true) }
+    }
+
+    private fun queuedUi(ctx: Context, key: String): ArenaQueuedUi {
+        val arena = gameData.petArena
+        PetArenaRepository.zoneIdOf(key)?.let { id ->
+            return ArenaQueuedUi(key, arena.zones.firstOrNull { it.id == id }?.emoji ?: "🐾", GameStrings.arenaZoneName(ctx, id))
+        }
+        PetArenaRepository.trainerIdOf(key)?.let { id ->
+            return ArenaQueuedUi(key, arena.trainers.firstOrNull { it.id == id }?.emoji ?: "🐾", GameStrings.arenaTrainerName(ctx, id))
+        }
+        val id = PetArenaRepository.ultimateIdOf(key) ?: key
+        return ArenaQueuedUi(key, arena.ultimate?.emoji ?: "🐾", GameStrings.arenaCreatureName(ctx, id))
     }
 
     private fun message(text: String) = _extra.update { it.copy(snackbarMessage = text) }
@@ -255,18 +313,14 @@ class PetArenaViewModel @Inject constructor(
         viewModelScope.launch { arenaRepo.completeIfExpired() }
     }
 
-    private fun startMessage(result: PetBattleStartResult) = when (result) {
-        PetBattleStartResult.SUCCESS          -> null
-        PetBattleStartResult.NO_TEAM          -> str(R.string.pet_arena_no_team)
-        PetBattleStartResult.NEEDS_REST       -> str(R.string.pet_arena_needs_rest)
-        PetBattleStartResult.ALREADY_BATTLING -> str(R.string.pet_arena_already_battling)
-        PetBattleStartResult.LOCKED,
-        PetBattleStartResult.UNKNOWN          -> str(R.string.pet_arena_locked_action)
+    private fun start(activityKey: String) {
+        viewModelScope.launch {
+            val start = arenaRepo.start(activityKey)
+            petArenaStartMessage(context.withAppLocale(), start, PetArenaRepository.ultimateIdOf(activityKey) != null)?.let(::message)
+        }
     }
 
-    fun startZone(zoneId: String) {
-        viewModelScope.launch { startMessage(arenaRepo.startZone(zoneId))?.let(::message) }
-    }
+    fun startZone(zoneId: String) = start(PetArenaRepository.zoneKey(zoneId))
 
     fun toggleChallenge(petId: String) {
         val ult = uiState.value.ultimate ?: return
@@ -281,19 +335,32 @@ class PetArenaViewModel @Inject constructor(
     }
 
     fun startUltimate() {
+        gameData.petArena.ultimate?.let { start(PetArenaRepository.ultimateKey(it.id)) }
+    }
+
+    fun startTrainer(trainerId: String) = start(PetArenaRepository.trainerKey(trainerId))
+
+    /** The results dialog's Battle again: the same zone, trainer or Ultimate as [activityKey]. */
+    fun battleAgain(activityKey: String) {
+        resultConsumed()
+        start(activityKey)
+    }
+
+    fun queue(activityKey: String) {
         viewModelScope.launch {
-            when (arenaRepo.startUltimate()) {
-                PetBattleStartResult.SUCCESS          -> Unit
-                PetBattleStartResult.NO_TEAM          -> message(str(R.string.pet_arena_ultimate_need_team))
-                PetBattleStartResult.NEEDS_REST       -> message(str(R.string.pet_arena_ultimate_needs_rest))
-                PetBattleStartResult.ALREADY_BATTLING -> message(str(R.string.pet_arena_already_battling))
-                else                                  -> message(str(R.string.pet_arena_locked_action))
+            if (!arenaRepo.enqueue(activityKey)) {
+                val s = uiState.value
+                message(str(R.string.pet_arena_queue_full, s.queue.size, s.queueMax))
             }
         }
     }
 
-    fun startTrainer(trainerId: String) {
-        viewModelScope.launch { startMessage(arenaRepo.startTrainer(trainerId))?.let(::message) }
+    fun removeQueued(index: Int) {
+        viewModelScope.launch { arenaRepo.removeQueued(index) }
+    }
+
+    fun setAutoFeed(on: Boolean) {
+        viewModelScope.launch { arenaRepo.setAutoFeed(on) }
     }
 
     fun collect() {

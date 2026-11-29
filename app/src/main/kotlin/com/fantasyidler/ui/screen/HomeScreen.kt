@@ -131,7 +131,16 @@ fun HomeScreen(
 
     AppBannerEffect(state.snackbarMessage, viewModel::snackbarConsumed)
     val petArenaResult by viewModel.petArenaResult.collectAsState()
-    petArenaResult?.let { PetArenaResultDialog(it, viewModel.petEmoji, viewModel.petData, viewModel::petArenaResultConsumed) }
+    val petArenaSlot by viewModel.petArenaSession.collectAsState()
+    petArenaResult?.let {
+        PetArenaResultDialog(
+            result        = it,
+            petEmoji      = viewModel.petEmoji,
+            petData       = viewModel.petData,
+            onBattleAgain = if (petArenaSlot == null || petArenaSlot?.banked == true) viewModel::battleAgainPetArena else null,
+            onDismiss     = viewModel::petArenaResultConsumed,
+        )
+    }
 
     // Story notes wait while Home has a dialog of its own up, so a dungeon's completion
     // note follows the session summary instead of stacking on top of it.

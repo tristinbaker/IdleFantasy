@@ -157,6 +157,26 @@ object PetBattle {
     fun treatsToHeal(fraction: Double, treat: ArenaTreat): Int =
         kotlin.math.ceil(((1.0 - fraction).coerceAtLeast(0.0) / treat.heal) - 1e-9).toInt().coerceAtLeast(1)
 
+    /** One pet's auto-feed: the treats it ate and its HP share and Well Fed afterwards. */
+    data class AutoFeed(val eaten: Map<String, Int>, val fraction: Double, val wellFed: Int)
+
+    /** Auto-feed for a pet at [fraction] HP: [treats] best healer first, until it is full or [stock] runs out. */
+    fun autoFeed(fraction: Double, wellFed: Int, treats: Map<String, ArenaTreat>, stock: Map<String, Int>): AutoFeed {
+        var hp = fraction
+        var fed = wellFed
+        val eaten = linkedMapOf<String, Int>()
+        for ((key, treat) in treats.entries.sortedByDescending { it.value.heal }) {
+            if (hp >= 1.0 - 1e-9) break
+            val qty = minOf(stock[key] ?: 0, treatsToHeal(hp, treat))
+            if (qty <= 0) continue
+            val (healed, wellFedAfter) = feed(hp, fed, treat, qty)
+            hp = healed
+            fed = wellFedAfter
+            eaten[key] = qty
+        }
+        return AutoFeed(eaten, hp, fed)
+    }
+
     fun creatureFighter(creature: ArenaCreature, level: Int, strength: Double): Fighter =
         fighter(creature.id, creature.battleType, level, creature.baseAttack, creature.baseDefense, creature.baseHp, strength)
 

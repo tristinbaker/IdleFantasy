@@ -259,6 +259,24 @@ class PetBattleTest {
     }
 
     @Test
+    fun `auto-feed eats the best treats first until the pet is full`() {
+        val stock = mapOf("starfruit_treat" to 1, "dragon_fruit_treat" to 5, "carrot_treat" to 9)
+        val fed = PetBattle.autoFeed(0.1, 0, arena.treats, stock)
+        assertEquals(mapOf("starfruit_treat" to 1, "dragon_fruit_treat" to 1), fed.eaten)
+        assertEquals(1.0, fed.fraction, 0.0)
+        assertEquals(arena.treats.getValue("starfruit_treat").wellFed, fed.wellFed)
+    }
+
+    @Test
+    fun `auto-feed heals as far as the treats go and skips full pets`() {
+        val short = PetBattle.autoFeed(0.0, 0, arena.treats, mapOf("carrot_treat" to 2))
+        assertEquals(mapOf("carrot_treat" to 2), short.eaten)
+        assertEquals(0.3, short.fraction, 1e-9)
+        assertTrue(PetBattle.autoFeed(1.0, 0, arena.treats, mapOf("starfruit_treat" to 3)).eaten.isEmpty())
+        assertTrue(PetBattle.autoFeed(0.4, 0, arena.treats, emptyMap()).eaten.isEmpty())
+    }
+
+    @Test
     fun `Well Fed raises attack and defense, not HP`() {
         val pet = pets.getValue("rock_golem")
         val plain = PetBattle.petFighter(pet, xpAt(40))

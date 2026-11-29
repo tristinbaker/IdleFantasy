@@ -1622,6 +1622,35 @@ class PlayerRepository @Inject constructor(
     }
 
     /**
+     * Pet Arena auto-feed: heals each of [petIds] from the inventory's treats, best healer first,
+     * until it is full or the treats run out (see PetBattle.autoFeed). One write; returns the
+     * treats eaten.
+     */
+    suspend fun autoFeedPets(petIds: List<String>, treats: Map<String, ArenaTreat>, now: Long = System.currentTimeMillis()): Map<String, Int> = playerMutex.withLock {
+        val player = getOrCreatePlayer()
+        val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
+        val pets: MutableList<OwnedPet> = json.decodeFromString(player.pets)
+        val eaten = linkedMapOf<String, Int>()
+        for (id in petIds) {
+            val i = pets.indexOfFirst { it.id == id }
+            if (i < 0) continue
+            val fed = PetBattle.autoFeed(PetBattle.restedFraction(pets[i].hpFraction, pets[i].hpAt, now), pets[i].wellFed, treats, inventory)
+            if (fed.eaten.isEmpty()) continue
+            for ((key, qty) in fed.eaten) {
+                val left = (inventory[key] ?: 0) - qty
+                if (left <= 0) inventory.remove(key) else inventory[key] = left
+                eaten[key] = (eaten[key] ?: 0) + qty
+            }
+            pets[i] = pets[i].copy(hpFraction = fed.fraction, hpAt = now, wellFed = fed.wellFed)
+        }
+        if (eaten.isNotEmpty()) playerDao.upsert(player.copy(
+            inventory = json.encode<Map<String, Int>>(inventory),
+            pets      = json.encode<List<OwnedPet>>(pets),
+        ))
+        eaten
+    }
+
+    /**
      * Feeds [qty] of [treatKey] to owned pet [petId]: heals it and makes it Well Fed for its next
      * battle (see PetBattle.feed). False when the pet or treats are missing, or it would do nothing.
      */

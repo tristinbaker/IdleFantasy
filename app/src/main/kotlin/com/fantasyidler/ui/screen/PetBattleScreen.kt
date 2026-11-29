@@ -84,7 +84,12 @@ fun PetBattleScreen(
     val state by viewModel.uiState.collectAsState()
     val context = LocalContext.current
     state.result?.let { result ->
-        PetArenaResultDialog(result, viewModel.petEmoji, viewModel.petData) { viewModel.resultConsumed(); onBack() }
+        PetArenaResultDialog(
+            result        = result,
+            petEmoji      = viewModel.petEmoji,
+            petData       = viewModel.petData,
+            onBattleAgain = if (state.sessionId == null) { key -> viewModel.battleAgain(key, onFailed = onBack) } else null,
+        ) { viewModel.resultConsumed(); onBack() }
     }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(state.sessionId, state.completed) {
