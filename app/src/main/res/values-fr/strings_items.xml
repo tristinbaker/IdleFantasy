@@ -1,6 +1,1331 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lignes non traduites traduites en français — commentaires de section conservés, sans marqueurs untranslated -->
 <resources>
+    <!-- ===== Ores ===== -->
+    <string name="item_copper_ore_name">Minerai de cuivre</string>
+    <string name="item_copper_ore_desc">Minerai courant. Se combine avec du minerai d\'étain pour fondre des lingots de bronze.</string>
+    <string name="item_tin_ore_name">Minerai d\'étain</string>
+    <string name="item_tin_ore_desc">Minerai courant. Se combine avec du minerai de cuivre pour fondre des lingots de bronze.</string>
+    <string name="item_iron_ore_name">Minerai de fer</string>
+    <string name="item_iron_ore_desc">Minerai polyvalent utilisé pour fondre des lingots de fer et d\'acier.</string>
+    <string name="item_coal_name">Charbon</string>
+    <string name="item_coal_desc">Utilisé comme combustible lors de la fonte d\'acier et de lingots de niveau supérieur.</string>
+    <string name="item_silver_ore_name">Minerai d\'argent</string>
+    <string name="item_silver_ore_desc">Minerai précieux utilisé pour fabriquer des lingots d\'argent et des bijoux.</string>
+    <string name="item_gold_ore_name">Minerai d\'or</string>
+    <string name="item_gold_ore_desc">Minerai précieux utilisé pour fabriquer des lingots d\'or et des bijoux.</string>
+    <string name="item_mithril_ore_name">Minerai de mithril</string>
+    <string name="item_mithril_ore_desc">Un minerai rare doté de propriétés magiques.</string>
+    <string name="item_adamantite_ore_name">Minerai d\'adamantite</string>
+    <string name="item_adamantite_ore_desc">Un minerai extrêmement dur et très rare.</string>
+    <string name="item_platinum_ore_name">Minerai de platine</string>
+    <string name="item_platinum_ore_desc">Un minerai de platine rare utilisé pour des lingots de platine.</string>
+    <string name="item_runite_ore_name">Minerai de runite</string>
+    <string name="item_runite_ore_desc">Le minerai exploitable le plus rare, utilisé pour la fabrication des équipements les plus puissants.</string>
+    <string name="item_rune_essence_name">Essence de runes</string>
+    <string name="item_rune_essence_desc">Pierre magique brute utilisée pour fabriquer tous types de runes.</string>
+
+    <!-- ===== Metal bars ===== -->
+    <string name="item_bronze_bar_name">Lingot de bronze</string>
+    <string name="item_bronze_bar_desc">Fondue à partir de minerai de cuivre et d\'étain. Le lingot de métal la plus basique.</string>
+    <string name="item_iron_bar_name">Lingot de fer</string>
+    <string name="item_iron_bar_desc">Un lingot de fer robuste utilisée pour fabriquer du matériel en fer.</string>
+    <string name="item_silver_bar_name">Lingot d\'argent</string>
+    <string name="item_silver_bar_desc">Lingot d\'argent raffinée utilisée pour la fabrication de bijoux.</string>
+    <string name="item_steel_bar_name">Lingot d\'acier</string>
+    <string name="item_steel_bar_desc">Plus résistante que le fer. Utilisée pour fabriquer du matériel en acier.</string>
+    <string name="item_gold_bar_name">Lingot d\'or</string>
+    <string name="item_gold_bar_desc">Lingot d\'or raffinée utilisée pour fabriquer des bijoux et du matériel en or.</string>
+    <string name="item_mithril_bar_name">Lingot de mithril</string>
+    <string name="item_mithril_bar_desc">Un lingot de métal magique légère.</string>
+    <string name="item_adamantite_bar_name">Lingot d\'adamantite</string>
+    <string name="item_adamantite_bar_desc">Un lingot de métal exceptionnellement dure.</string>
+    <string name="item_platinum_bar_name">Lingot de platine</string>
+    <string name="item_platinum_bar_desc">Lingot rare et brillant. Utile pour fabriquer des bijoux de haut niveau en platine.</string>
+    <string name="item_runite_bar_name">Lingot de Runite</string>
+    <string name="item_runite_bar_desc">Lingot de métal fusible la plus résistante.</string>
+
+    <!-- ===== Gems ===== -->
+    <string name="item_sapphire_name">Saphir</string>
+    <string name="item_sapphire_desc">Pierre précieuse bleue. Utile pour fabriquer des bijoux en saphir.</string>
+    <string name="item_emerald_name">Émeraude</string>
+    <string name="item_emerald_desc">Une pierre précieuse verte de rareté modérée. Utile pour fabriquer des bijoux en Émeraude.</string>
+    <string name="item_ruby_name">Rubis</string>
+    <string name="item_ruby_desc">Une pierre précieuse rouge, rarissime et de haute valeur. Utile pour fabriquer des bijoux en rubis.</string>
+    <string name="item_diamond_name">Diamant</string>
+    <string name="item_diamond_desc">La pierre précieuse la plus rare et la plus chère. Utile pour fabriquer des bijoux en diamant.</string>
+
+    <!-- ===== Logs ===== -->
+    <string name="item_log_name">Bûches</string>
+    <string name="item_log_desc">Bûches de base provenant d\'arbres normaux. Utilisées en Incinération et en Art du Bois.</string>
+    <string name="item_oak_log_name">Bûches de chêne</string>
+    <string name="item_oak_log_desc">Bûches provenant des chênes.</string>
+    <string name="item_willow_log_name">Bûches de saule</string>
+    <string name="item_willow_log_desc">Bûches légères provenant des saules.</string>
+    <string name="item_maple_log_name">Bûches d\'érable</string>
+    <string name="item_maple_log_desc">Bûches épaisses provenant des érables.</string>
+    <string name="item_yew_log_name">Bûches d\'if</string>
+    <string name="item_yew_log_desc">Bûches provenant d\'ifs anciens.</string>
+    <string name="item_magic_log_name">Bûches magiques</string>
+    <string name="item_magic_log_desc">Bûches chargées provenant d\'arbres magiques rares.</string>
+    <string name="item_redwood_log_name">Bûches de séquoia</string>
+    <string name="item_redwood_log_desc">Bûches massives provenant des plus grands séquoias.</string>
+
+    <!-- ===== Raw fish ===== -->
+    <string name="item_raw_shrimp_name">Crevette Crue</string>
+    <string name="item_raw_shrimp_desc">Crevette crue. Consommable après cuisson.</string>
+    <string name="item_raw_sardine_name">Sardine Crue</string>
+    <string name="item_raw_sardine_desc">Sardine crue. Consommable après cuisson.</string>
+    <string name="item_raw_herring_name">Hareng Cru</string>
+    <string name="item_raw_herring_desc">Hareng cru. Consommable après cuisson.</string>
+    <string name="item_raw_mackerel_name">Maquereau Cru</string>
+    <string name="item_raw_mackerel_desc">Maquereau cru. Consommable après cuisson.</string>
+    <string name="item_raw_trout_name">Truite Crue</string>
+    <string name="item_raw_trout_desc">Truite crue. Consommable après cuisson.</string>
+    <string name="item_raw_salmon_name">Saumon Cru</string>
+    <string name="item_raw_salmon_desc">Saumon cru. Consommable après cuisson.</string>
+    <string name="item_raw_tuna_name">Thon Cru</string>
+    <string name="item_raw_tuna_desc">Thon cru. Consommable après cuisson.</string>
+    <string name="item_raw_lobster_name">Homard Cru</string>
+    <string name="item_raw_lobster_desc">Homard cru. Consommable après cuisson.</string>
+    <string name="item_raw_swordfish_name">Espadon Cru</string>
+    <string name="item_raw_swordfish_desc">Espadon cru. Consommable après cuisson.</string>
+    <string name="item_raw_monkfish_name">Lotte Crue</string>
+    <string name="item_raw_monkfish_desc">Lotte crue. Consommable après cuisson.</string>
+    <string name="item_raw_shark_name">Requin Cru</string>
+    <string name="item_raw_shark_desc">Requin cru. Consommable après cuisson.</string>
+    <string name="item_raw_sea_turtle_name">Tortue de Mer Crue</string>
+    <string name="item_raw_sea_turtle_desc">Tortue de mer crue. Consommable après cuisson.</string>
+    <string name="item_raw_manta_ray_name">Raie Manta Crue</string>
+    <string name="item_raw_manta_ray_desc">Raie manta crue. Consommable après cuisson.</string>
+
+    <!-- ===== Cooked fish ===== -->
+    <string name="item_shrimp_name">Crevettes cuites</string>
+    <string name="item_shrimp_desc">Crevettes cuites. Restaure une petite quantité de PV.</string>
+    <string name="item_sardine_name">Sardine cuite</string>
+    <string name="item_sardine_desc">Sardine cuite. Restaure des PV lorsqu\'elle est consommée.</string>
+    <string name="item_herring_name">Hareng cuit</string>
+    <string name="item_herring_desc">Hareng cuit. Restaure des PV lorsqu\'il est consommé.</string>
+    <string name="item_mackerel_name">Maquereau cuit</string>
+    <string name="item_mackerel_desc">Maquereau cuit. Restaure des PV lorsqu\'il est consommé.</string>
+    <string name="item_trout_name">Truite cuite</string>
+    <string name="item_trout_desc">Truite cuite. Restaure des PV lorsqu\'elle est consommée.</string>
+    <string name="item_salmon_name">Saumon cuit</string>
+    <string name="item_salmon_desc">Saumon cuit. Restaure des PV lorsqu\'il est consommé.</string>
+    <string name="item_tuna_name">Thon cuit</string>
+    <string name="item_tuna_desc">Thon cuit. Restaure des PV lorsqu\'il est consommé.</string>
+    <string name="item_lobster_name">Homard cuit</string>
+    <string name="item_lobster_desc">Homard cuit. Restaure une bonne quantité de PV.</string>
+    <string name="item_swordfish_name">Espadon cuit</string>
+    <string name="item_swordfish_desc">Espadon cuit. Restaure une quantité importante de PV.</string>
+    <string name="item_monkfish_name">Lotte cuite</string>
+    <string name="item_monkfish_desc">Lotte cuite. Restaure une quantité massive de PV.</string>
+    <string name="item_shark_name">Requin cuit</string>
+    <string name="item_shark_desc">Requin cuit. Restaure une grande quantité de PV.</string>
+    <string name="item_sea_turtle_name">Tortue de mer cuite</string>
+    <string name="item_sea_turtle_desc">Tortue de mer cuite. Restaure une très grande quantité de PV.</string>
+    <string name="item_manta_ray_name">Raie manta cuite</string>
+    <string name="item_manta_ray_desc">Raie manta cuite. L\'un des meilleurs aliments disponibles.</string>
+
+    <!-- ===== Raw meat ===== -->
+    <string name="item_raw_rat_meat_name">Viande de Rat Crue</string>
+    <string name="item_raw_rat_meat_desc">Viande de rat crue. Consommable après cuisson.</string>
+    <string name="item_raw_chicken_name">Poulet Cru</string>
+    <string name="item_raw_chicken_desc">Poulet cru. Consommable après cuisson.</string>
+    <string name="item_raw_mutton_name">Mouton Cru</string>
+    <string name="item_raw_mutton_desc">Mouton cru. Consommable après cuisson.</string>
+    <string name="item_raw_beef_name">Bœuf Cru</string>
+    <string name="item_raw_beef_desc">Bœuf cru. Consommable après cuisson.</string>
+    <string name="item_raw_meat_name">Viande Crue</string>
+    <string name="item_raw_meat_desc">Viande crue non identifiée. Consommable après cuisson.</string>
+
+    <!-- ===== Cooked meat ===== -->
+    <string name="item_cooked_rat_meat_name">Viande de rat cuite</string>
+    <string name="item_cooked_rat_meat_desc">Viande de rat cuite. À peine comestible, mais restaure une petite quantité de PV.</string>
+    <string name="item_cooked_chicken_name">Poulet cuit</string>
+    <string name="item_cooked_chicken_desc">Poulet cuit. Restaure des PV lorsqu\'il est mangé.</string>
+    <string name="item_cooked_mutton_name">Mouton cuit</string>
+    <string name="item_cooked_mutton_desc">Mouton cuit. Restaure des PV lorsqu\'il est mangé.</string>
+    <string name="item_cooked_beef_name">Bœuf cuit</string>
+    <string name="item_cooked_beef_desc">Bœuf cuit. Restaure des PV lorsqu\'il est mangé.</string>
+
+    <!-- ===== Melee weapons — bronze ===== -->
+    <string name="item_bronze_sword_name">Épée de Bronze</string>
+    <string name="item_bronze_sword_desc">Une épée de bronze simple à une main.</string>
+    <string name="item_bronze_scimitar_name">Cimeterre de Bronze</string>
+    <string name="item_bronze_scimitar_desc">Une épée courbée à une main en bronze avec un bon bonus de force.</string>
+    <string name="item_bronze_2h_sword_name">Épée à 2 Mains en Bronze</string>
+    <string name="item_bronze_2h_sword_desc">Une épée à deux mains en bronze. Dégâts élevés, vitesse lente.</string>
+    <string name="item_bronze_warhammer_name">Marteau de Guerre en Bronze</string>
+    <string name="item_bronze_warhammer_desc">Un marteau lourd à une main en bronze.</string>
+    <string name="item_bronze_battleaxe_name">Hache de Combat en Bronze</string>
+    <string name="item_bronze_battleaxe_desc">Une hache redoutable à une main en Bronze.</string>
+    <string name="item_bronze_dagger_name">Dague en Bronze</string>
+    <string name="item_bronze_dagger_desc">Une dague légère et rapide en bronze.</string>
+
+    <!-- Melee weapons — iron -->
+    <string name="item_iron_sword_name">Épée en Fer</string>
+    <string name="item_iron_sword_desc">Une épée à une main en fer.</string>
+    <string name="item_iron_scimitar_name">Cimeterre en Fer</string>
+    <string name="item_iron_scimitar_desc">Une épée courbée à une main en fer avec un bon bonus de force.</string>
+    <string name="item_iron_2h_sword_name">Épée à 2 Mains en Fer</string>
+    <string name="item_iron_2h_sword_desc">Une épée à deux mains en fer.</string>
+    <string name="item_iron_warhammer_name">Marteau de Guerre en Fer</string>
+    <string name="item_iron_warhammer_desc">Un marteau lourd à une main en fer.</string>
+    <string name="item_iron_battleaxe_name">Hache de Combat en Fer</string>
+    <string name="item_iron_battleaxe_desc">Une hache redoutable à une main en fer.</string>
+    <string name="item_iron_dagger_name">Dague en Fer</string>
+    <string name="item_iron_dagger_desc">Une dague rapide et légère en fer.</string>
+
+    <!-- Melee weapons — steel -->
+    <string name="item_steel_sword_name">Épée d\'acier</string>
+    <string name="item_steel_sword_desc">Une épée en acier à une main.</string>
+    <string name="item_steel_scimitar_name">Cimeterre d\'acier</string>
+    <string name="item_steel_scimitar_desc">Une épée courbée en acier à une main avec un bon bonus de force.</string>
+    <string name="item_steel_2h_sword_name">Épée d\'acier à 2 mains</string>
+    <string name="item_steel_2h_sword_desc">Une épée en acier à deux mains.</string>
+    <string name="item_steel_warhammer_name">Marteau de guerre d\'acier</string>
+    <string name="item_steel_warhammer_desc">Un marteau lourd en acier à une main.</string>
+    <string name="item_steel_battleaxe_name">Hache de combat en acier</string>
+    <string name="item_steel_battleaxe_desc">Une hache en acier redoutable à une main.</string>
+
+    <!-- Melee weapons — mithril -->
+    <string name="item_mithril_sword_name">Épée en Mithril</string>
+    <string name="item_mithril_sword_desc">Une épée légère et magique à une main.</string>
+    <string name="item_mithril_scimitar_name">Cimeterre en Mithril</string>
+    <string name="item_mithril_scimitar_desc">Une épée courbée, extrêmement tranchante en mithril.</string>
+    <string name="item_mithril_2h_sword_name">Épée à 2 Mains en Mithril</string>
+    <string name="item_mithril_2h_sword_desc">Une épée à deux mains en mithril.</string>
+    <string name="item_mithril_warhammer_name">Marteau de Guerre en Mithril</string>
+    <string name="item_mithril_warhammer_desc">Un marteau de guerre léger et magique en mithril.</string>
+    <string name="item_mithril_battleaxe_name">Hache de mithril</string>
+    <string name="item_mithril_battleaxe_desc">Une hache de mithril d\'une qualité exceptionnelle.</string>
+
+    <!-- Melee weapons — adamantite -->
+    <string name="item_adamantite_sword_name">Épée d\'adamantite</string>
+    <string name="item_adamantite_sword_desc">Une épée à une main exceptionnellement dure.</string>
+    <string name="item_adamantite_scimitar_name">Cimeterre d\'adamantite</string>
+    <string name="item_adamantite_scimitar_desc">Une épée courbée incroyablement dure avec un excellent bonus de force.</string>
+    <string name="item_adamantite_2h_sword_name">Épée d\'adamantite à 2 mains</string>
+    <string name="item_adamantite_2h_sword_desc">Une épée à deux mains forgée en adamantite.</string>
+    <string name="item_adamantite_warhammer_name">Marteau de guerre d\'adamantite</string>
+    <string name="item_adamantite_warhammer_desc">Un marteau de guerre extrêmement lourd et dur.</string>
+    <string name="item_adamantite_battleaxe_name">Hache de combat d\'adamantite</string>
+    <string name="item_adamantite_battleaxe_desc">Une hache de combat dévastatrice en adamantite.</string>
+
+    <!-- Melee weapons — runite -->
+    <string name="item_runite_sword_name">Épée en Runite</string>
+    <string name="item_runite_sword_desc">La meilleure épée à une main disponible.</string>
+    <string name="item_runite_scimitar_name">Cimeterre en Runite</string>
+    <string name="item_runite_scimitar_desc">Le meilleur cimeterre, avec un bonus de force exceptionnel.</string>
+    <string name="item_runite_2h_sword_name">Épée à 2 Mains en Runite</string>
+    <string name="item_runite_2h_sword_desc">La meilleure épée à deux mains disponible.</string>
+    <string name="item_runite_warhammer_name">Marteau de Guerre en Runite</string>
+    <string name="item_runite_warhammer_desc">Le meilleur marteau de guerre disponible.</string>
+    <string name="item_runite_battleaxe_name">Hache de Combat en Runite</string>
+    <string name="item_runite_battleaxe_desc">La meilleure hache de combat disponible.</string>
+
+    <!-- ===== Ranged weapons ===== -->
+    <string name="item_wooden_bow_name">Arc en bois</string>
+    <string name="item_wooden_bow_desc">Un arc en bois simple. Idéal pour l\'entraînement au Tir à distance.</string>
+    <string name="item_oak_bow_name">Arc en chêne</string>
+    <string name="item_oak_bow_desc">Un arc fiable fabriqué en bois de chêne.</string>
+
+    <!-- ===== Magic weapons ===== -->
+    <string name="item_basic_staff_name">Bâton de Base</string>
+    <string name="item_basic_staff_desc">Un bâton magique simple pour apprentis mages.</string>
+    <string name="item_apprentice_staff_name">Bâton d\'apprenti</string>
+    <string name="item_apprentice_staff_desc">Un bâton amélioré pour mages en développement.</string>
+    <string name="item_staff_of_air_name">Bâton d\'air</string>
+    <string name="item_staff_of_air_desc">Un bâton élémentaire chargé du pouvoir de l\'air.</string>
+    <string name="item_staff_of_water_name">Bâton d\'eau</string>
+    <string name="item_staff_of_water_desc">Un bâton élémentaire chargé du pouvoir de l\'eau.</string>
+    <string name="item_staff_of_earth_name">Bâton de terre</string>
+    <string name="item_staff_of_earth_desc">Un bâton élémentaire chargé du pouvoir de la terre.</string>
+    <string name="item_staff_of_fire_name">Bâton de Feu</string>
+    <string name="item_staff_of_fire_desc">Un bâton élémentaire chargé du pouvoir du feu.</string>
+    <string name="item_staff_of_mind_name">Bâton de l\'esprit</string>
+    <string name="item_staff_of_mind_desc">Un bâton chargé d\'énergie psychique.</string>
+    <string name="item_staff_of_chaos_name">Bâton du chaos</string>
+    <string name="item_staff_of_chaos_desc">Un bâton chaotique pulsant d\'énergie magique sauvage.</string>
+    <string name="item_staff_of_death_name">Bâton de la mort</string>
+    <string name="item_staff_of_death_desc">Un bâton sombre entouré du pouvoir de la mort.</string>
+    <string name="item_staff_of_blood_name">Bâton de Sang</string>
+    <string name="item_staff_of_blood_desc">Un bâton puissant alimenté par la magie du sang.</string>
+
+    <!-- ===== Armour — bronze ===== -->
+    <string name="item_bronze_helmet_name">Heaume en Bronze</string>
+    <string name="item_bronze_helmet_desc">Protection de tête en bronze basique.</string>
+    <string name="item_bronze_platebody_name">Plastron en Bronze</string>
+    <string name="item_bronze_platebody_desc">Armure de corps en bronze basique.</string>
+    <string name="item_bronze_platelegs_name">Jambières en Bronze</string>
+    <string name="item_bronze_platelegs_desc">Protection de jambes en bronze basique.</string>
+    <string name="item_bronze_shield_name">Bouclier en Bronze</string>
+    <string name="item_bronze_shield_desc">Un bouclier en bronze simple.</string>
+
+    <!-- Armour — iron -->
+    <string name="item_iron_helmet_name">Heaume en Fer</string>
+    <string name="item_iron_helmet_desc">Protection de tête en fer.</string>
+    <string name="item_iron_platebody_name">Plastron en Fer</string>
+    <string name="item_iron_platebody_desc">Armure de corps en fer.</string>
+    <string name="item_iron_platelegs_name">Jambières en Fer</string>
+    <string name="item_iron_platelegs_desc">Protection de jambes en fer.</string>
+    <string name="item_iron_shield_name">Bouclier en Fer</string>
+    <string name="item_iron_shield_desc">Un bouclier en fer.</string>
+
+    <!-- Armour — steel -->
+    <string name="item_steel_helmet_name">Heaume en Acier</string>
+    <string name="item_steel_helmet_desc">Protection de tête solide en acier.</string>
+    <string name="item_steel_platebody_name">Plastron en Acier</string>
+    <string name="item_steel_platebody_desc">Armure de corps solide en acier.</string>
+    <string name="item_steel_platelegs_name">Jambières en Acier</string>
+    <string name="item_steel_platelegs_desc">Protection de jambes solide en acier.</string>
+    <string name="item_steel_shield_name">Bouclier en Acier</string>
+    <string name="item_steel_shield_desc">Un bouclier robuste en acier.</string>
+
+    <!-- Armour — mithril -->
+    <string name="item_mithril_helmet_name">Heaume en Mithril</string>
+    <string name="item_mithril_helmet_desc">Protection de tête légère et magique.</string>
+    <string name="item_mithril_platebody_name">Plastron en Mithril</string>
+    <string name="item_mithril_platebody_desc">Armure de corps légère et magique.</string>
+    <string name="item_mithril_platelegs_name">Jambières en Mithril</string>
+    <string name="item_mithril_platelegs_desc">Protection de jambes légère et magique.</string>
+    <string name="item_mithril_shield_name">Bouclier en Mithril</string>
+    <string name="item_mithril_shield_desc">Un bouclier léger et magique.</string>
+
+    <!-- Armour — adamantite -->
+    <string name="item_adamantite_helmet_name">Heaume en Adamantite</string>
+    <string name="item_adamantite_helmet_desc">Protection de tête extrêmement dure.</string>
+    <string name="item_adamantite_platebody_name">Plastron en Adamantite</string>
+    <string name="item_adamantite_platebody_desc">Armure de corps extrêmement dure.</string>
+    <string name="item_adamantite_platelegs_name">Jambières en Adamantite</string>
+    <string name="item_adamantite_platelegs_desc">Protection de jambes extrêmement dure.</string>
+    <string name="item_adamantite_shield_name">Bouclier en Adamantite</string>
+    <string name="item_adamantite_shield_desc">Un bouclier extrêmement dur.</string>
+
+    <!-- Armour — runite -->
+    <string name="item_runite_helmet_name">Heaume en Runite</string>
+    <string name="item_runite_helmet_desc">La meilleure protection de tête disponible.</string>
+    <string name="item_runite_platebody_name">Plastron en Runite</string>
+    <string name="item_runite_platebody_desc">La meilleure armure de corps disponible.</string>
+    <string name="item_runite_platelegs_name">Jambières en Runite</string>
+    <string name="item_runite_platelegs_desc">La meilleure protection de jambes disponible.</string>
+    <string name="item_runite_shield_name">Bouclier en Runite</string>
+    <string name="item_runite_shield_desc">Le meilleur bouclier disponible.</string>
+
+    <!-- Slayer gear item names/descs (used by Shop + Slayer screen) -->
+    <string name="item_slayer_helm_name">Heaume de Tueur</string>
+    <string name="item_slayer_helm_desc">Un heaume robuste porté par les tueurs expérimentés.</string>
+    <string name="item_abyssal_whip_name">Fouet Abyssal</string>
+    <string name="item_abyssal_whip_desc">Un fouet forgé à partir d\'énergie abyssale. Excellent pour l\'entraînement à la force.</string>
+    <string name="item_slayer_platebody_name">Plastron de Tueur</string>
+    <string name="item_slayer_platebody_desc">Armure lourde gravée de runes de tueur.</string>
+    <string name="item_slayer_platelegs_name">Jambières de Tueur</string>
+    <string name="item_slayer_platelegs_desc">Jambières protectrices conçues pour des excursions prolongées en donjon.</string>
+    <string name="item_slayer_plateskirt_name">Jupe de Plaques de Tueur</string>
+    <string name="item_slayer_plateskirt_desc">Jupe de protection conçue pour les longues parties de donjons.</string>
+
+    <!-- ===== Tools — pickaxes ===== -->
+    <string name="item_bronze_pickaxe_name">Pioche en bronze</string>
+    <string name="item_bronze_pickaxe_desc">Une pioche basique pour l\'exploitation minière.</string>
+    <string name="item_iron_pickaxe_name">Pioche en fer</string>
+    <string name="item_iron_pickaxe_desc">Une pioche fiable pour l\'exploitation minière.</string>
+    <string name="item_steel_pickaxe_name">Pioche en acier</string>
+    <string name="item_steel_pickaxe_desc">Une pioche robuste pour l\'exploitation minière.</string>
+    <string name="item_mithril_pickaxe_name">Pioche en mithril</string>
+    <string name="item_mithril_pickaxe_desc">Une pioche légère et magique pour l\'exploitation minière.</string>
+    <string name="item_adamantite_pickaxe_name">Pioche en adamantite</string>
+    <string name="item_adamantite_pickaxe_desc">Une pioche extrêmement dure pour l\'exploitation minière.</string>
+    <string name="item_runite_pickaxe_name">Pioche en runite</string>
+    <string name="item_runite_pickaxe_desc">La meilleure pioche disponible pour l\'exploitation minière.</string>
+    <string name="item_divine_pickaxe_name">Pioche Divine</string>
+    <string name="item_divine_pickaxe_desc">Une pioche touchée par une lumière divine. La pierre s\'écarte devant elle comme de l\'eau.</string>
+
+    <!-- Tools — axes -->
+    <string name="item_bronze_axe_name">Hache en Bronze</string>
+    <string name="item_bronze_axe_desc">Une hache basique pour le bûcheronnage.</string>
+    <string name="item_iron_axe_name">Hache en Fer</string>
+    <string name="item_iron_axe_desc">Une hache fiable pour le bûcheronnage.</string>
+    <string name="item_steel_axe_name">Hache en Acier</string>
+    <string name="item_steel_axe_desc">Une hache robuste pour le bûcheronnage.</string>
+    <string name="item_mithril_axe_name">Hache en Mithril</string>
+    <string name="item_mithril_axe_desc">Une hache légère et magique pour le bûcheronnage.</string>
+    <string name="item_adamantite_axe_name">Hache en Adamantite</string>
+    <string name="item_adamantite_axe_desc">Une hache extrêmement dure pour le bûcheronnage.</string>
+    <string name="item_runite_axe_name">Hache en Runite</string>
+    <string name="item_runite_axe_desc">La meilleure hache disponible pour le bûcheronnage.</string>
+    <string name="item_divine_axe_name">Hache Divine</string>
+    <string name="item_divine_axe_desc">Une hache qui abat même les arbres les plus vieux d\'un seul coup.</string>
+
+    <!-- Tools — fishing rods -->
+    <string name="item_bronze_fishing_rod_name">Canne à Pêche en Bronze</string>
+    <string name="item_bronze_fishing_rod_desc">Une canne à pêche basique.</string>
+    <string name="item_iron_fishing_rod_name">Canne à Pêche en Fer</string>
+    <string name="item_iron_fishing_rod_desc">Une canne à pêche fiable.</string>
+    <string name="item_steel_fishing_rod_name">Canne à Pêche en Acier</string>
+    <string name="item_steel_fishing_rod_desc">Une canne à pêche robuste.</string>
+    <string name="item_mithril_fishing_rod_name">Canne à Pêche en Mithril</string>
+    <string name="item_mithril_fishing_rod_desc">Une canne à pêche légère et magique.</string>
+    <string name="item_adamantite_fishing_rod_name">Canne à Pêche en Adamantite</string>
+    <string name="item_adamantite_fishing_rod_desc">Une canne à pêche extrêmement durable.</string>
+    <string name="item_runite_fishing_rod_name">Canne à Pêche en Runite</string>
+    <string name="item_runite_fishing_rod_desc">La meilleure canne à pêche disponible.</string>
+    <string name="item_divine_fishing_rod_name">Canne à Pêche Divine</string>
+    <string name="item_divine_fishing_rod_desc">Une canne bénie par les dieux de la mer. Les poissons bondissent pratiquement dessus.</string>
+
+    <!-- ===== Arrows ===== -->
+    <string name="item_bronze_arrow_name">Flèches en Bronze</string>
+    <string name="item_bronze_arrow_desc">Flèches basiques pour le combat à distance.</string>
+    <string name="item_iron_arrow_name">Flèches en Fer</string>
+    <string name="item_iron_arrow_desc">Flèches en fer pour le combat à distance.</string>
+    <string name="item_steel_arrow_name">Flèches en Acier</string>
+    <string name="item_steel_arrow_desc">Flèches en acier pour le combat à distance.</string>
+    <string name="item_mithril_arrow_name">Flèches en Mithril</string>
+    <string name="item_mithril_arrow_desc">Flèches en mithril pour le combat à distance.</string>
+    <string name="item_adamantite_arrow_name">Flèches en Adamantite</string>
+    <string name="item_adamantite_arrow_desc">Flèches en adamantite pour le combat à distance.</string>
+    <string name="item_runite_arrow_name">Flèches en Runite</string>
+    <string name="item_runite_arrow_desc">Les meilleures flèches disponibles.</string>
+
+    <!-- Arrow components -->
+    <string name="item_arrow_shaft_name">Fûts de Flèche</string>
+    <string name="item_arrow_shaft_desc">Tiges en bois utilisés pour fabriquer des flèches.</string>
+    <string name="item_bronze_arrow_tips_name">Pointes de Flèche en Bronze</string>
+    <string name="item_bronze_arrow_tips_desc">Pointes en bronze pour fabriquer des flèches en bronze.</string>
+    <string name="item_iron_arrow_tips_name">Pointes de Flèche en Fer</string>
+    <string name="item_iron_arrow_tips_desc">Pointes en fer pour fabriquer des flèches en fer.</string>
+    <string name="item_steel_arrow_tips_name">Pointes de Flèche en Acier</string>
+    <string name="item_steel_arrow_tips_desc">Pointes en acier pour fabriquer des flèches en acier.</string>
+    <string name="item_mithril_arrow_tips_name">Pointes de Flèche en Mithril</string>
+    <string name="item_mithril_arrow_tips_desc">Pointes en mithril pour fabriquer des flèches en mithril.</string>
+    <string name="item_adamantite_arrow_tips_name">Pointes de Flèche en Adamantite</string>
+    <string name="item_adamantite_arrow_tips_desc">Pointes en adamantite pour fabriquer des flèches en adamantite.</string>
+    <string name="item_runite_arrow_tips_name">Pointes de Flèche en Runite</string>
+    <string name="item_runite_arrow_tips_desc">Pointes en runite pour fabriquer des flèches en runite.</string>
+
+    <!-- ===== Jewellery — plain ===== -->
+    <string name="item_silver_ring_name">Bague en Argent</string>
+    <string name="item_silver_ring_desc">Une bague simple en argent.</string>
+    <string name="item_silver_necklace_name">Collier en Argent</string>
+    <string name="item_silver_necklace_desc">Un collier simple en argent.</string>
+    <string name="item_gold_ring_name">Bague en Or</string>
+    <string name="item_gold_ring_desc">Une bague simple en or.</string>
+    <string name="item_gold_necklace_name">Collier en Or</string>
+    <string name="item_gold_necklace_desc">Un collier simple en or.</string>
+    <string name="item_platinum_ring_name">Bague en Platine</string>
+    <string name="item_platinum_ring_desc">Une bague simple en platine.</string>
+    <string name="item_platinum_necklace_name">Collier en Platine</string>
+    <string name="item_platinum_necklace_desc">Un collier simple en platine.</string>
+
+    <!-- Jewellery — sapphire -->
+    <string name="item_silver_sapphire_ring_name">Bague en argent avec saphir</string>
+    <string name="item_silver_sapphire_ring_desc">Une bague en argent sertie d\'un saphir.</string>
+    <string name="item_silver_sapphire_necklace_name">Collier en argent avec saphir</string>
+    <string name="item_silver_sapphire_necklace_desc">Un collier en argent serti d\'un saphir.</string>
+    <string name="item_gold_sapphire_ring_name">Bague en or avec saphir</string>
+    <string name="item_gold_sapphire_ring_desc">Une bague en or sertie d\'un saphir.</string>
+    <string name="item_gold_sapphire_necklace_name">Collier en or avec saphir</string>
+    <string name="item_gold_sapphire_necklace_desc">Un collier en or serti d\'un saphir.</string>
+    <string name="item_platinum_sapphire_ring_name">Bague en platine avec saphir</string>
+    <string name="item_platinum_sapphire_ring_desc">Une bague en platine sertie d\'un saphir.</string>
+    <string name="item_platinum_sapphire_necklace_name">Collier en platine avec saphir</string>
+    <string name="item_platinum_sapphire_necklace_desc">Un collier en platine serti d\'un saphir.</string>
+
+    <!-- Jewellery — emerald -->
+    <string name="item_gold_emerald_ring_name">Bague en or avec émeraude</string>
+    <string name="item_gold_emerald_ring_desc">Une bague en or sertie d\'une émeraude.</string>
+    <string name="item_gold_emerald_necklace_name">Collier en or avec émeraude</string>
+    <string name="item_gold_emerald_necklace_desc">Un collier en or serti d\'une émeraude.</string>
+    <string name="item_platinum_emerald_ring_name">Bague en platine avec émeraude</string>
+    <string name="item_platinum_emerald_ring_desc">Une bague en platine sertie d\'une émeraude.</string>
+    <string name="item_platinum_emerald_necklace_name">Collier en platine avec émeraude</string>
+    <string name="item_platinum_emerald_necklace_desc">Un collier en platine serti d\'une émeraude.</string>
+
+    <!-- Jewellery — ruby -->
+    <string name="item_gold_ruby_ring_name">Bague en or avec rubis</string>
+    <string name="item_gold_ruby_ring_desc">Une bague en or sertie d\'un rubis.</string>
+    <string name="item_gold_ruby_necklace_name">Collier en or avec rubis</string>
+    <string name="item_gold_ruby_necklace_desc">Un collier en or serti d\'un rubis.</string>
+    <string name="item_platinum_ruby_ring_name">Bague en platine avec rubis</string>
+    <string name="item_platinum_ruby_ring_desc">Une bague en platine sertie d\'un rubis.</string>
+    <string name="item_platinum_ruby_necklace_name">Collier en platine avec rubis</string>
+    <string name="item_platinum_ruby_necklace_desc">Un collier en platine serti d\'un rubis.</string>
+
+    <!-- Jewellery — diamond -->
+    <string name="item_gold_diamond_ring_name">Bague en or avec diamant</string>
+    <string name="item_gold_diamond_ring_desc">Une bague en or sertie d\'un diamant.</string>
+    <string name="item_gold_diamond_necklace_name">Collier en or avec diamant</string>
+    <string name="item_gold_diamond_necklace_desc">Un collier en or serti d\'un diamant.</string>
+    <string name="item_platinum_diamond_ring_name">Bague en platine avec diamant</string>
+    <string name="item_platinum_diamond_ring_desc">Une bague en platine sertie d\'un diamant.</string>
+    <string name="item_platinum_diamond_necklace_name">Collier en platine avec diamant</string>
+    <string name="item_platinum_diamond_necklace_desc">Un collier en platine serti d\'un diamant.</string>
+
+    <!-- Jewellery — other -->
+    <string name="item_shadow_signet_name">Chevalière de l\'Ombre</string>
+    <string name="item_shadow_signet_desc">Une bague portant le sceau de la Guilde des Ombres. Seuls les agents les plus dangereux de la guilde en portaient une.</string>
+
+    <!-- Junk items -->
+    <string name="item_bread_name">Pain</string>
+    <string name="item_leather_name">Cuir</string>
+    <string name="item_flour_name">Farine</string>
+    <string name="item_cooked_trout_name">Truite Cuite</string>
+    <string name="item_thread_name">Fil</string>
+    <string name="item_ruby_ring_name">Anneau avec Rubis</string>
+    <string name="item_diamond_ring_name">Anneau avec Diamant</string>
+    <string name="item_diamond_necklace_name">Collier avec Diamant</string>
+    <string name="item_ancient_treasure_name">Ancien Trésor</string>
+    <string name="item_seaweed_name">Algue</string>
+    <string name="item_old_boot_name">Vieille Botte</string>
+    <string name="item_pearl_name">Perle</string>
+    <string name="item_black_pearl_name">Perle Noire</string>
+    <string name="item_nature_rune_name">Rune de Nature</string>
+    <string name="item_herb_name">Herbe</string>
+    <string name="item_mahogany_log_name">Bûche d\'Acajou</string>
+    <string name="item_oyster_name">Huître</string>
+    <string name="item_crab_name">Crabe</string>
+    <string name="item_bird_nest_name">Nid d\'Oiseau</string>
+    <string name="item_tree_seed_name">Graine d\'Arbre</string>
+    <string name="item_teak_log_name">Bûche de Teck</string>
+
+    <!-- ===== Miscellaneous drops ===== -->
+    <string name="item_ashes_name">Cendres</string>
+    <string name="item_ashes_desc">Restes brûlés de bois normaux. À disperser dans l\'aptitude Prière pour gagner des XP en Prière.</string>
+    <string name="item_oak_ashes_name">Cendres de chêne</string>
+    <string name="item_oak_ashes_desc">Restes brûlés de bois de chêne. À disperser pour plus d\'XP en Prière que les cendres normales.</string>
+    <string name="item_willow_ashes_name">Cendres de saule</string>
+    <string name="item_willow_ashes_desc">Restes brûlés de bois de saule. À disperser pour XP en Prière.</string>
+    <string name="item_maple_ashes_name">Cendres d\'érable</string>
+    <string name="item_maple_ashes_desc">Restes brûlés de bois d\'érable. À disperser pour XP en Prière.</string>
+    <string name="item_yew_ashes_name">Cendres d\'if</string>
+    <string name="item_yew_ashes_desc">Restes brûlés de bois d\'if. À disperser pour un XP significatif en Prière.</string>
+    <string name="item_magic_ashes_name">Cendres magiques</string>
+    <string name="item_magic_ashes_desc">Restes brûlés de bois magique. À disperser pour une XP substantielle en Prière.</string>
+    <string name="item_redwood_ashes_name">Cendres de séquoia</string>
+    <string name="item_redwood_ashes_desc">Restes brûlés de bois de séquoia. La plus grande XP en Prière de toutes les cendres.</string>
+    <string name="item_bones_name">Os</string>
+    <string name="item_bones_desc">Os d\'une petite créature. À enterrer pour XP en Prière.</string>
+    <string name="item_big_bones_name">Gros os</string>
+    <string name="item_big_bones_desc">Os plus gros. Donne plus d\'XP en Prière lorsqu\'ils sont enterrés.</string>
+    <string name="item_giant_bones_name">Gros os de géant</string>
+    <string name="item_giant_bones_desc">Os énormes d\'ennemis puissants. Donnent une XP importante en Prière.</string>
+    <string name="item_dragon_bone_name">Os de dragon</string>
+    <string name="item_dragon_bone_desc">Os de dragon ancien. Donne la plus grande XP en Prière quand enterré.</string>
+    <string name="item_dragon_scale_name">Écaille de dragon</string>
+    <string name="item_dragon_scale_desc">Une écaille résistante d\'un dragon vert. Rare et précieuse.</string>
+    <string name="item_coins_name">Pièces</string>
+    <string name="item_coins_desc">La monnaie du royaume. À dépenser dans le magasin.</string>
+    <string name="item_goblin_mail_name">Maille de Gobelin</string>
+    <string name="item_goblin_mail_desc">Armure endommagée laissée par des gobelins. Se vend bien.</string>
+    <string name="item_imp_hide_name">Peau de diablotin</string>
+    <string name="item_imp_hide_desc">Peau tannée d\'un diablotin.</string>
+    <string name="item_spider_silk_name">Soie d\'araignée</string>
+    <string name="item_spider_silk_desc">Soie fine tissée par de gigantesques araignées. Précieuse pour les artisans.</string>
+    <string name="item_spider_fang_name">Croc d\'araignée</string>
+    <string name="item_spider_fang_desc">Un croc venimeux d\'une araignée géante.</string>
+    <string name="item_cowhide_name">Peau de vache</string>
+    <string name="item_cowhide_desc">Peau grossière d\'une vache. Utilisée en cuir.</string>
+    <string name="item_wool_name">Laine</string>
+    <string name="item_wool_desc">Laine douce d\'un mouton.</string>
+    <string name="item_feather_name">Plume</string>
+    <string name="item_feather_desc">Une plume utilisée pour l\'empennage des flèches.</string>
+    <string name="item_rotten_flesh_name">Chair putréfiée</string>
+    <string name="item_rotten_flesh_desc">Chair en décomposition d\'une créature morte-vivante. Odeur horrible.</string>
+    <string name="item_lockpick_name">Rossignol</string>
+    <string name="item_lockpick_desc">Un rossignol laissé par des voleurs.</string>
+    <string name="item_magic_bean_name">Haricot magique</string>
+    <string name="item_magic_bean_desc">Un haricot magique aux propriétés mystérieuses.</string>
+    <string name="item_hellhound_fang_name">Crocs de chien de l\'enfer</string>
+    <string name="item_hellhound_fang_desc">Une dent brûlée d\'un chien de l\'enfer.</string>
+    <string name="item_demon_horn_name">Corne de démon</string>
+    <string name="item_demon_horn_desc">Une corne déchiquetée d\'un démon mineur.</string>
+    <string name="item_troll_bone_name">Os de troll</string>
+    <string name="item_troll_bone_desc">Un os massif et noueux d\'un troll des montagnes.</string>
+
+    <!-- ===== Runes ===== -->
+    <string name="item_air_rune_name">Rune d\'air</string>
+    <string name="item_air_rune_desc">Une rune imprégnée du pouvoir de l\'air. Utilisée dans les sorts d\'air.</string>
+    <string name="item_water_rune_name">Rune d\'eau</string>
+    <string name="item_water_rune_desc">Une rune imprégnée du pouvoir de l\'eau.</string>
+    <string name="item_earth_rune_name">Rune de terre</string>
+    <string name="item_earth_rune_desc">Une rune imprégnée du pouvoir de la terre.</string>
+    <string name="item_fire_rune_name">Rune de feu</string>
+    <string name="item_fire_rune_desc">Une rune imprégnée du pouvoir du feu.</string>
+    <string name="item_mind_rune_name">Rune de l\'esprit</string>
+    <string name="item_mind_rune_desc">Une rune canalysant l\'énergie psychique.</string>
+    <string name="item_chaos_rune_name">Rune du chaos</string>
+    <string name="item_chaos_rune_desc">Une rune de magie sauvage et chaotique.</string>
+    <string name="item_death_rune_name">Rune de la mort</string>
+    <string name="item_death_rune_desc">Une rune infusée du pouvoir de la mort.</string>
+    <string name="item_blood_rune_name">Rune de sang</string>
+    <string name="item_blood_rune_desc">Une rune rare alimentée par la magie du sang.</string>
+
+    <!-- ===== Crops ===== -->
+    <string name="crop_potato_name">Pommes de terre</string>
+    <string name="crop_onion_name">Oignon</string>
+    <string name="crop_cabbage_name">Chou</string>
+    <string name="crop_carrot_name">Carotte</string>
+    <string name="crop_tomato_name">Tomate</string>
+    <string name="crop_corn_name">Maïs</string>
+    <string name="crop_pumpkin_name">Citrouille</string>
+    <string name="crop_watermelon_name">Pastèque</string>
+    <string name="crop_strawberry_name">Fraise</string>
+    <string name="crop_magic_herb_name">Herbe magique</string>
+    <string name="crop_dragon_fruit_name">Fruit du dragon</string>
+    <string name="crop_golden_wheat_name">Blé doré</string>
+    <string name="crop_spirit_herb_name">Herbe spirituelle</string>
+    <string name="crop_spirit_herb_desc">Une herbe rare utilisée en herboristerie de haut niveau.</string>
+    <string name="crop_celestial_bloom_name">Fleur céleste</string>
+    <string name="crop_celestial_bloom_desc">Une fleur éthérée utilisée dans des potions de maître.</string>
+    <string name="crop_starfruit_name">Fruit d\'étoile</string>
+    <string name="crop_void_lotus_name">Lotus du vide</string>
+    <string name="crop_void_lotus_desc">Un lotus mystérieux utilisé dans les préparations les plus rares.</string>
+
+    <!-- ===== Spells ===== -->
+    <string name="spell_wind_strike_name">Frappe de vent</string>
+    <string name="spell_wind_bolt_name">Éclair de vent</string>
+    <string name="spell_wind_blast_name">Explosion de vent</string>
+    <string name="spell_wind_wave_name">Vague de vent</string>
+    <string name="spell_water_strike_name">Frappe d\'eau</string>
+    <string name="spell_water_bolt_name">Éclair d\'eau</string>
+    <string name="spell_water_blast_name">Explosion d\'eau</string>
+    <string name="spell_water_wave_name">Vague d\'eau</string>
+    <string name="spell_earth_strike_name">Frappe de terre</string>
+    <string name="spell_earth_bolt_name">Éclair de terre</string>
+    <string name="spell_earth_blast_name">Explosion de terre</string>
+    <string name="spell_earth_wave_name">Vague de terre</string>
+    <string name="spell_fire_strike_name">Frappe de feu</string>
+    <string name="spell_fire_bolt_name">Éclair de feu</string>
+    <string name="spell_fire_blast_name">Explosion de feu</string>
+    <string name="spell_fire_wave_name">Vague de feu</string>
+    <string name="spell_mind_strike_name">Frappe d\'esprit</string>
+    <string name="spell_mind_bolt_name">Éclair d\'esprit</string>
+    <string name="spell_mind_blast_name">Explosion d\'esprit</string>
+    <string name="spell_mind_wave_name">Vague d\'esprit</string>
+    <string name="spell_chaos_strike_name">Frappe du chaos</string>
+    <string name="spell_chaos_bolt_name">Éclair du chaos</string>
+    <string name="spell_chaos_blast_name">Explosion du chaos</string>
+    <string name="spell_chaos_wave_name">Vague du chaos</string>
+    <string name="spell_death_strike_name">Frappe de la mort</string>
+    <string name="spell_death_bolt_name">Éclair de la mort</string>
+    <string name="spell_death_blast_name">Explosion de la mort</string>
+    <string name="spell_death_wave_name">Vague de la mort</string>
+    <string name="spell_blood_strike_name">Frappe de sang</string>
+    <string name="spell_blood_bolt_name">Éclair de sang</string>
+    <string name="spell_blood_blast_name">Explosion de sang</string>
+    <string name="spell_blood_wave_name">Vague de sang</string>
+
+    <!-- ===== Hoes ===== -->
+    <string name="item_bronze_hoe_name">Houe en Bronze</string>
+    <string name="item_iron_hoe_name">Houe en Fer</string>
+    <string name="item_steel_hoe_name">Houe en Acier</string>
+    <string name="item_mithril_hoe_name">Houe en Mithril</string>
+    <string name="item_adamantite_hoe_name">Houe en Adamantite</string>
+    <string name="item_runite_hoe_name">Houe en Runite</string>
+
+    <!-- ===== Lockpicks ===== -->
+    <string name="item_bronze_lockpick_name">Rossignol en Bronze</string>
+    <string name="item_iron_lockpick_name">Rossignol en Fer</string>
+    <string name="item_steel_lockpick_name">Rossignol en Acier</string>
+    <string name="item_mithril_lockpick_name">Rossignol en Mithril</string>
+    <string name="item_adamantite_lockpick_name">Rossignol en Adamantite</string>
+    <string name="item_runite_lockpick_name">Rossignol en Runite</string>
+
+    <!-- ===== Smithing hammers ===== -->
+    <string name="item_bronze_hammer_name">Marteau en Bronze</string>
+    <string name="item_iron_hammer_name">Marteau en Fer</string>
+    <string name="item_steel_hammer_name">Marteau en Acier</string>
+    <string name="item_mithril_hammer_name">Marteau en Mithril</string>
+    <string name="item_adamantite_hammer_name">Marteau en Adamantite</string>
+    <string name="item_runite_hammer_name">Marteau en Runite</string>
+
+    <!-- ===== Cooking frying pans ===== -->
+    <string name="item_bronze_frying_pan_name">Poêle à Frire en Bronze</string>
+    <string name="item_iron_frying_pan_name">Poêle à Frire en Fer</string>
+    <string name="item_steel_frying_pan_name">Poêle à Frire en Acier</string>
+    <string name="item_mithril_frying_pan_name">Poêle à Frire en Mithril</string>
+    <string name="item_adamantite_frying_pan_name">Poêle à Frire en Adamantite</string>
+    <string name="item_runite_frying_pan_name">Poêle à Frire en Runite</string>
+
+    <!-- ===== Firemaking tinderboxes ===== -->
+    <string name="item_bronze_tinderbox_name">Briquet à Amadou en Bronze</string>
+    <string name="item_iron_tinderbox_name">Briquet à Amadou en Fer</string>
+    <string name="item_steel_tinderbox_name">Briquet à Amadou en Acier</string>
+    <string name="item_mithril_tinderbox_name">Briquet à Amadou en Mithril</string>
+    <string name="item_adamantite_tinderbox_name">Briquet à Amadou en Adamantite</string>
+    <string name="item_runite_tinderbox_name">Briquet à Amadou en Runite</string>
+
+    <!-- ===== Agility grappling hooks ===== -->
+    <string name="item_bronze_grappling_hook_name">Grappin en Bronze</string>
+    <string name="item_iron_grappling_hook_name">Grappin en Fer</string>
+    <string name="item_steel_grappling_hook_name">Grappin en Acier</string>
+    <string name="item_mithril_grappling_hook_name">Grappin en Mithril</string>
+    <string name="item_adamantite_grappling_hook_name">Grappin en Adamantite</string>
+    <string name="item_runite_grappling_hook_name">Grappin en Runite</string>
+
+    <!-- ===== Carnival prizes ===== -->
+    <string name="item_tricksters_amulet_name">Amulette du Farceur</string>
+    <string name="item_tricksters_amulet_desc">Un porte-bonheur porté par les artistes de carnaval. Il confère un léger avantage au combat.</string>
+    <string name="item_strongmans_sigil_name">Sceau de l\'Homme Fort</string>
+    <string name="item_strongmans_sigil_desc">Un lourd anneau de fer gravé du sceau du champion des Hommes Forts. Augmente la Force.</string>
+    <string name="item_carnival_cape_name">Cape de Kermesse</string>
+    <string name="item_carnival_cape_desc" formatted="false">Une cape éclatante portée par les champions de la kermesse. Permet d\'obtenir 5 % de tickets supplémentaires lors des sessions de kermesse.</string>
+
+    <!-- Herblore potions -->
+    <string name="item_attack_brew_name">Bière d\'attaque</string>
+    <string name="item_defense_brew_name">Bière de défense</string>
+    <string name="item_attack_potion_name">Potion d\'attaque</string>
+    <string name="item_defense_potion_name">Potion de défense</string>
+    <string name="item_onion_brew_name">Bière d\'oignon</string>
+    <string name="item_carrot_brew_name">Bière de carotte</string>
+    <string name="item_strength_brew_name">Bière de force</string>
+    <string name="item_strength_potion_name">Potion de force</string>
+    <string name="item_ranging_potion_name">Potion de tir à distance</string>
+    <string name="item_magic_potion_name">Potion magique</string>
+    <string name="item_super_strength_potion_name">Super potion de force</string>
+    <string name="item_super_attack_potion_name">Super potion d\'attaque</string>
+    <string name="item_super_defense_potion_name">Super potion de défense</string>
+    <string name="item_super_ranging_potion_name">Super potion de tir à distance</string>
+    <string name="item_super_magic_potion_name">Super potion magique</string>
+    <string name="item_overload_potion_name">Potion de surchage</string>
+
+    <!-- Enhanced potions -->
+    <string name="item_enhanced_attack_brew_name">Bière d\'attaque améliorée</string>
+    <string name="item_enhanced_defense_brew_name">Bière de défense améliorée</string>
+    <string name="item_enhanced_attack_potion_name">Potion d\'attaque améliorée</string>
+    <string name="item_enhanced_defense_potion_name">Potion de défense améliorée</string>
+    <string name="item_enhanced_onion_brew_name">Bière d\'oignon améliorée</string>
+    <string name="item_enhanced_carrot_brew_name">Bière de carotte améliorée</string>
+    <string name="item_enhanced_strength_brew_name">Bière de force améliorée</string>
+    <string name="item_enhanced_strength_potion_name">Potion de force améliorée</string>
+    <string name="item_enhanced_ranging_potion_name">Potion de tir améliorée</string>
+    <string name="item_enhanced_magic_potion_name">Potion de magie améliorée</string>
+    <string name="item_enhanced_super_strength_potion_name">Potion de super force améliorée</string>
+    <string name="item_enhanced_super_attack_potion_name">Potion de super attaque améliorée</string>
+    <string name="item_enhanced_super_defense_potion_name">Potion de super défense améliorée</string>
+    <string name="item_enhanced_super_ranging_potion_name">Potion de super tir améliorée</string>
+    <string name="item_enhanced_super_magic_potion_name">Potion de super magie améliorée</string>
+    <string name="item_enhanced_overload_potion_name">Potion de surcharge améliorée</string>
+
+    <string name="item_any_fish_name">poisson (tout type)</string>
+
+    <!-- Construction item names (planks, nails, stone) -->
+    <string name="item_plank_name">Planche</string>
+    <string name="item_oak_plank_name">Planche de Chêne</string>
+    <string name="item_willow_plank_name">Planche de Saule</string>
+    <string name="item_maple_plank_name">Planche d\'Érable</string>
+    <string name="item_yew_plank_name">Planche d\'If</string>
+    <string name="item_magic_plank_name">Planche Magique</string>
+    <string name="item_redwood_plank_name">Planche de Séquoia</string>
+    <string name="item_iron_nail_name">Clou en Fer</string>
+    <string name="item_steel_nail_name">Clou en Acier</string>
+    <string name="item_mithril_nail_name">Clou en Mithril</string>
+    <string name="item_runite_nail_name">Clou en Runite</string>
+    <string name="item_stone_name">Pierre</string>
+    <string name="item_stone_desc">Un bloc de pierre. Utilisé pour la construction.</string>
+    <string name="item_carved_stone_name">Pierre Sculptée</string>
+    <string name="item_stone_block_name">Bloc de Pierre</string>
+
+    <!-- Construction furniture names -->
+    <string name="item_wooden_rack_name">Étagère en Bois</string>
+    <string name="item_wooden_shelf_name">Tablette en Bois</string>
+    <string name="item_oak_table_name">Table en Chêne</string>
+    <string name="item_oak_bookshelf_name">Bibliothèque en Chêne</string>
+    <string name="item_willow_cabinet_name">Armoire en Saule</string>
+    <string name="item_maple_dresser_name">Commode en Érable</string>
+    <string name="item_yew_wardrobe_name">Armoire en If</string>
+    <string name="item_magic_throne_name">Trône Magique</string>
+    <string name="item_redwood_bench_name">Banc en Séquoia</string>
+    <string name="item_redwood_bookcase_name">Bibliothèque en Séquoia</string>
+    <string name="item_redwood_grand_bed_name">Grand lit en Séquoia</string>
+
+
+    <!-- ===== Seed names ===== -->
+    <string name="item_potato_seed_name">Graine de Pommes de Terre</string>
+    <string name="item_potato_seed_desc">Plantez pour cultiver des pommes de terre. Pousse en 2 heures.
+
+Nécessite un niveau d\'agriculture de 1.</string>
+    <string name="item_onion_seed_name">Graine d\'Oignon</string>
+    <string name="item_onion_seed_desc">Plantez pour cultiver des oignons. Pousse en 3 heures.
+
+Nécessite le niveau 5 d\'agriculture.</string>
+    <string name="item_cabbage_seed_name">Graine de Chou</string>
+    <string name="item_cabbage_seed_desc">Plantez pour cultiver des choux. Pousse en 4 heures.
+
+Nécessite le niveau 10 d\'agriculture.</string>
+    <string name="item_carrot_seed_name">Graine de Carotte</string>
+    <string name="item_carrot_seed_desc">Plantez pour cultiver des carottes. Pousse en 5 heures.
+
+Nécessite le niveau 15 d\'agriculture.</string>
+    <string name="item_tomato_seed_name">Graine de Tomate</string>
+    <string name="item_tomato_seed_desc">Plantez pour cultiver des tomates. Pousse en 6 heures.
+
+Nécessite le niveau 20 d\'agriculture.</string>
+    <string name="item_corn_seed_name">Graine de Maïs</string>
+    <string name="item_corn_seed_desc">Plantez pour cultiver du maïs. Pousse en 7 heures.
+
+Nécessite le niveau 25 d\'agriculture.</string>
+    <string name="item_pumpkin_seed_name">Graine de Citrouille</string>
+    <string name="item_pumpkin_seed_desc">Plantez pour cultiver des citrouilles. Pousse en 9 heures.
+
+Nécessite le niveau 30 d\'agriculture.</string>
+    <string name="item_watermelon_seed_name">Graine de Pastèque</string>
+    <string name="item_watermelon_seed_desc">Plantez pour cultiver des pastèques. Pousse en 10 heures.
+
+Nécessite le niveau 35 d\'agriculture.</string>
+    <string name="item_strawberry_seed_name">Graine de Fraise</string>
+    <string name="item_strawberry_seed_desc">Plantez pour cultiver des fraises. Pousse en 11 heures.
+
+Nécessite le niveau 40 d\'agriculture.</string>
+    <string name="item_magic_herb_seed_name">Graine d\'Herbe Magique</string>
+    <string name="item_magic_herb_seed_desc">Plantez pour cultiver des herbes magiques. Pousse en 13 heures.
+
+Nécessite le niveau 50 d\'agriculture.</string>
+    <string name="item_dragon_fruit_seed_name">Graine de Fruit du Dragon</string>
+    <string name="item_dragon_fruit_seed_desc">Plantez pour cultiver des fruits du dragon. Pousse en 14 heures.
+
+Nécessite le niveau 55 d\'agriculture.</string>
+    <string name="item_golden_wheat_seed_name">Graine de Blé Doré</string>
+    <string name="item_golden_wheat_seed_desc">Plantez pour cultiver du blé doré. Pousse en 16 heures.
+
+Nécessite le niveau 65 d\'agriculture.</string>
+    <string name="item_spirit_seed_name">Graine d\'Esprit</string>
+    <string name="item_spirit_seed_desc">Plantez pour cultiver des herbes spirituelles. Pousse en 19 heures.
+
+Nécessite le niveau 75 d\'agriculture.</string>
+    <string name="item_celestial_bloom_seed_name">Graine de Fleur Céleste</string>
+    <string name="item_celestial_bloom_seed_desc">Plantez pour cultiver des fleurs célestes. Pousse en 21 heures.
+
+Nécessite le niveau 85 d\'agriculture.</string>
+    <string name="item_starfruit_seed_name">Graine de Fruit d\'Étoile</string>
+    <string name="item_starfruit_seed_desc">Plantez pour cultiver des fruits d\'étoile. Pousse en 23 heures.
+
+Nécessite le niveau 95 d\'agriculture.</string>
+    <string name="item_void_lotus_seed_name">Graine de Lotus du Vide</string>
+    <string name="item_void_lotus_seed_desc">Plantez pour cultiver des lotus du vide. Pousse en 24 heures.
+
+Nécessite le niveau 99 d\'agriculture.</string>
+
+
+    <!-- Additional item/boss/food names (English placeholders) -->
+    <string name="item_abyssal_rod_name">Canne à Pêche Abyssale</string>
+    <string name="item_adamantite_arrow_tip_name">Pointes de Flèche en Adamantite</string>
+    <string name="item_adamantite_boots_name">Bottes en Adamantite</string>
+    <string name="item_adamantite_chainbody_name">Cotte de Maille en Adamantite</string>
+    <string name="item_adamantite_dagger_name">Dague en Adamantite</string>
+    <string name="item_adamantite_full_helmet_name">Heaume Intégral en Adamantite</string>
+    <string name="item_adamantite_kiteshield_name">Écu en Adamantite</string>
+    <string name="item_adamantite_longsword_name">Épée Longue en Adamantite</string>
+    <string name="item_adamantite_med_helmet_name">Casque Moyen en Adamantite</string>
+    <string name="item_adamantite_plateskirt_name">Jupe de Plaques en Adamantite</string>
+    <string name="item_adamantite_square_shield_name">Bouclier Carré en Adamantite</string>
+    <string name="item_agility_cape_name">Cape d\'Agilité</string>
+    <string name="item_agility_guild_cape_name">Cape de la Guilde des Agiles</string>
+    <string name="item_amulet_of_fury_name">Amulette De Furie</string>
+    <string name="item_amulet_of_fury_desc">Une puissante amulette conférant des bonus à tous les styles de combat. Nécessite le niveau 80 en Commerce pour l\'acheter.</string>
+    <string name="item_amulet_of_strength_name">Amulette De Force</string>
+    <string name="item_amulet_of_strength_desc">Augmente le bonus de force au corps à corps. Nécessite le niveau 20 en Commerce pour l\'acheter.</string>
+    <string name="item_amulet_of_the_kraken_name">Amulette Du Kraken</string>
+    <string name="item_arcane_grappling_hook_name">Grappin Arcanique</string>
+    <string name="item_arcane_staff_name">Bâton Arcanique</string>
+    <string name="item_archers_guild_cape_name">Cape de la Guilde des Archers</string>
+    <string name="item_archers_ring_name">Anneau des Archers</string>
+    <string name="item_archers_ring_desc">Augmente la précision à distance. Nécessite le niveau 60 en Commerce pour l\'acheter.</string>
+    <string name="item_attack_cape_name">Cape d\'Attaque</string>
+    <string name="item_baby_kraken_name">Bébé Kraken</string>
+    <string name="item_balrog_name">Braisette Gothique, Ancienne Flamme des Profondeurs</string>
+    <string name="item_balrog_whip_name">Fouet Enflammé de Braise Gothique</string>
+    <string name="item_balrog_wings_name">Ailes de Braise Gothique</string>
+    <string name="item_beef_name">Bœuf Cuit</string>
+    <string name="item_berserker_ring_name">Anneau de Berserker</string>
+    <string name="item_berserker_ring_desc">Augmente la force au corps à corps. Nécessite le niveau 60 en Commerce pour l\'acheter.</string>
+    <string name="item_blessed_fishing_rod_name">Canne à Pêche Bénie</string>
+    <string name="item_bronze_arrow_tip_name">Pointes de Flèche en Bronze</string>
+    <string name="item_bronze_boots_name">Bottes en Bronze</string>
+    <string name="item_bronze_chainbody_name">Cotte de Maille en Bronze</string>
+    <string name="item_bronze_full_helmet_name">Heaume Intégral en Bronze</string>
+    <string name="item_bronze_kiteshield_name">Écu en Bronze</string>
+    <string name="item_bronze_longsword_name">Épée Longue en Bronze</string>
+    <string name="item_bronze_med_helmet_name">Casque Moyen en Bronze</string>
+    <string name="item_bronze_plateskirt_name">Jupe de Plaques en Bronze</string>
+    <string name="item_bronze_square_shield_name">Bouclier Carré en Bronze</string>
+    <string name="item_chicken_name">Poulet Cuit</string>
+    <string name="item_construction_guild_cape_name">Cape de la Guilde des Bâtisseurs</string>
+    <string name="item_cooking_cape_name">Cape de Cuisine</string>
+    <string name="item_cooking_guild_cape_name">Cape de la Guilde des Cuisiniers</string>
+    <string name="item_crafting_cape_name">Cape d\'Artisanat</string>
+    <string name="item_crafting_guild_cape_name">Cape de la Guilde des Artisans</string>
+    <string name="item_deep_iron_pickaxe_name">Pioche des Profondeurs en Fer</string>
+    <string name="item_defense_cape_name">Cape de Défense</string>
+    <string name="item_demon_lord_name">Seigneur Démon</string>
+    <string name="item_divine_frying_pan_name">Poêle à Frire Divine</string>
+    <string name="item_divine_grappling_hook_name">Grappin Divin</string>
+    <string name="item_divine_hammer_name">Marteau Divin</string>
+    <string name="item_divine_hoe_name">Houe Divine</string>
+    <string name="item_divine_lockpick_name">Rossignol Divin</string>
+    <string name="item_divine_tinderbox_name">Briquet à Amadou Divin</string>
+    <string name="item_dragon_amulet_name">Amulette de Dragon</string>
+    <string name="item_dragon_boots_name">Bottes de Dragon</string>
+    <string name="item_dragon_longsword_name">Épée Longue de Dragon</string>
+    <string name="item_dragon_scimitar_name">Cimeterre de Dragon</string>
+    <string name="item_dragon_whelp_name">Dragonnet</string>
+    <string name="item_dwarven_axe_name">Hache Naine</string>
+    <string name="item_dwarven_boots_name">Bottes Naines</string>
+    <string name="item_dwarven_fishing_rod_name">Canne à Pêche Naine</string>
+    <string name="item_dwarven_frying_pan_name">Poêle à Frire Naine</string>
+    <string name="item_dwarven_grappling_hook_name">Grappin Nain</string>
+    <string name="item_dwarven_hammer_name">Marteau Nain</string>
+    <string name="item_dwarven_helm_name">Heaume Nain</string>
+    <string name="item_dwarven_hoe_name">Houe Naine</string>
+    <string name="item_dwarven_lockpick_name">Rossignol Nain</string>
+    <string name="item_dwarven_pickaxe_name">Pioche Naine</string>
+    <string name="item_dwarven_platebody_name">Jupe de Plaques Naine</string>
+    <string name="item_dwarven_platelegs_name">Jambières Naines</string>
+    <string name="item_dwarven_scimitar_name">Cimeterre Nain</string>
+    <string name="item_dwarven_shield_name">Bouclier Nain</string>
+    <string name="item_dwarven_sword_name">Épée Naine</string>
+    <string name="item_dwarven_tinderbox_name">Briquet à Amadou Nain</string>
+    <string name="item_dwarven_warhammer_name">Marteau de Guerre Nain</string>
+    <string name="item_ent_name">Ent</string>
+    <string name="item_farming_cape_name">Cape d\'Agriculture</string>
+    <string name="item_farming_guild_cape_name">Cape de la Guilde des Agriculteurs</string>
+    <string name="item_firemaking_cape_name">Cape d\'Incinération</string>
+    <string name="item_firemaking_guild_cape_name">Cape de la Guilde des Brûleurs</string>
+    <string name="item_fishing_cape_name">Cape de Pêche</string>
+    <string name="item_fishing_guild_cape_name">Cape de la Guilde des Pêcheurs</string>
+    <string name="item_flame_heart_amulet_name">Amulette de Cœur de Flamme</string>
+    <string name="item_fletching_cape_name">Cape d\'Art du Bois</string>
+    <string name="item_fletching_guild_cape_name">Cape de la Guilde des Artistes du Bois</string>
+    <string name="item_forge_pickaxe_name">Pioche de Forge</string>
+    <string name="item_hellfire_staff_name">Bâton de Flammes Infernales</string>
+    <string name="item_herblore_guild_cape_name">Cape de la Guilde des Herboristes</string>
+    <string name="item_hp_cape_name">Cape de PV</string>
+    <string name="item_imp_pet_name">Diablotin de Compagnie</string>
+    <string name="item_iron_arrow_tip_name">Pointes de Flèche en Fer</string>
+    <string name="item_iron_boots_name">Bottes en Fer</string>
+    <string name="item_iron_chainbody_name">Cotte de Maille en Fer</string>
+    <string name="item_iron_full_helmet_name">Heaume Intégral en Fer</string>
+    <string name="item_iron_kiteshield_name">Écu en Fer</string>
+    <string name="item_iron_longsword_name">Épée Longue en Fer</string>
+    <string name="item_iron_med_helmet_name">Casque Moyen en Fer</string>
+    <string name="item_iron_plateskirt_name">Jupe de Plaques en Fer</string>
+    <string name="item_iron_square_shield_name">Bouclier Carré en Fer</string>
+    <string name="item_ironwood_axe_name">Hache en Bois de Fer en Fer</string>
+    <string name="item_king_black_dragon_name">Roi Dragon Noir</string>
+    <string name="item_kraken_name">Kraken</string>
+    <string name="item_kraken_tentacle_name">Tentacule du Kraken</string>
+    <string name="item_mages_guild_cape_name">Cape de la Guilde des Mages</string>
+    <string name="item_magic_cape_name">Cape Magique</string>
+    <string name="item_magic_longbow_name">Arc Long Magique</string>
+    <string name="item_magic_shortbow_name">Arc Court Magique</string>
+    <string name="item_elven_shortbow_name">Arc Court elfique</string>
+    <string name="item_elven_longbow_name">Arc Long Elfique</string>
+    <string name="item_maple_shortbow_name">Arc Court en Érable</string>
+    <string name="item_mercantile_guild_cape_name">Cape de la Guilde des Marchands</string>
+    <string name="item_mining_cape_name">Cape d\'Extraction</string>
+    <string name="item_mining_guild_cape_name">Cape de la Guilde des Mineurs</string>
+    <string name="item_mithril_arrow_tip_name">Pointes de Flèche en Mithril</string>
+    <string name="item_mithril_boots_name">Bottes en Mithril</string>
+    <string name="item_mithril_chainbody_name">Cotte de Maille en Mithril</string>
+    <string name="item_mithril_dagger_name">Dague en Mithril</string>
+    <string name="item_mithril_full_helmet_name">Heaume Intégral en Mithril</string>
+    <string name="item_mithril_kiteshield_name">Écu en Mithril</string>
+    <string name="item_mithril_longsword_name">Épée Longue en Mithril</string>
+    <string name="item_mithril_med_helmet_name">Casque Moyen en Mithril</string>
+    <string name="item_mithril_plateskirt_name">Jupe de Plaques en Mithril</string>
+    <string name="item_mithril_square_shield_name">Bouclier Carré en Mithril</string>
+    <string name="item_mutton_name">Mouton Cuit</string>
+    <string name="item_necklace_of_anguish_name">Collier d\'Angoisse</string>
+    <string name="item_necklace_of_anguish_desc">Confère des bonus d\'attaque à distance exceptionnels. Nécessite le niveau 99 en Commerce pour l\'acheter.</string>
+    <string name="item_oak_shortbow_name">Arc Court en Chêne</string>
+    <string name="item_prayer_cape_name">Cape de Prière</string>
+    <string name="item_prayer_guild_cape_name">Cape de la Guilde des Prêtres</string>
+    <string name="item_ranged_cape_name">Cape de Tir à Distance</string>
+    <string name="item_rat_meat_name">Viande de rat cuite</string>
+    <string name="item_ring_of_dragons_might_name">Anneau De Puissance des Dragons</string>
+    <string name="item_ring_of_flame_name">Anneau De Flammes</string>
+    <string name="item_ring_of_recoil_name">Anneau De Retournement</string>
+    <string name="item_ring_of_recoil_desc">Un anneau à la bande dentelée et renforcée. Nécessite le niveau 20 en Commerce pour l\'acheter.</string>
+    <string name="item_ring_of_suffering_name">Anneau De Souffrance</string>
+    <string name="item_ring_of_suffering_desc">Un anneau puissant offrant une défense considérable. Nécessite le niveau 80 en Commerce pour l\'acheter.</string>
+    <string name="item_ring_of_the_seas_name">Anneau Des Mers</string>
+    <string name="item_ring_of_wealth_name">Anneau De Richesse</string>
+    <string name="item_ring_of_wealth_desc">Un anneau orné d\'une gemme violette éclatante. Nécessite le niveau 40 en Commerce pour l\'acheter.</string>
+    <string name="item_rock_golem_name">Golem de Pierre</string>
+    <string name="item_rogues_lockpick_name">Rossignol des Malfrats</string>
+    <string name="item_runecrafting_cape_name">Cape de Gravure de Runes</string>
+    <string name="item_runecrafting_guild_cape_name">Cape de la Guilde des Graveurs de Runes</string>
+    <string name="item_runite_arrow_tip_name">Pointes de Flèche en Runite</string>
+    <string name="item_runite_boots_name">Bottes en Runite</string>
+    <string name="item_runite_chainbody_name">Cotte de Maille en Runite</string>
+    <string name="item_runite_dagger_name">Dague en Runite</string>
+    <string name="item_runite_full_helmet_name">Heaume Intégral en Runite</string>
+    <string name="item_runite_kiteshield_name">Écu en Runite</string>
+    <string name="item_runite_longsword_name">Épée Longue en Runite</string>
+    <string name="item_runite_med_helmet_name">Casque Moyen en Runite</string>
+    <string name="item_runite_plateskirt_name">Jupe de Plaques en Runite</string>
+    <string name="item_runite_square_shield_name">Bouclier Carré en Runite</string>
+    <string name="item_sanctum_axe_name">Hache Sacrée</string>
+    <string name="item_seers_ring_name">Anneau du Voyant</string>
+    <string name="item_seers_ring_desc">Augmente la précision magique. Nécessite le niveau 60 en Commerce pour l\'acheter.</string>
+    <string name="item_shadow_dagger_name">Dague d\'Ombre</string>
+    <string name="item_shadow_grappling_hook_name">Grappin des Ombres</string>
+    <string name="item_shadow_lockpick_name">Rossignol des Ombres</string>
+    <string name="item_shortbow_name">Arc Court</string>
+    <string name="item_silver_diamond_necklace_name">Collier en Argent avec Diamant</string>
+    <string name="item_silver_diamond_ring_name">Anneau en Argent avec Diamant</string>
+    <string name="item_silver_emerald_necklace_name">Collier en Argent avec Émeraude</string>
+    <string name="item_silver_emerald_ring_name">Anneau en Argent avec Émeraude</string>
+    <string name="item_silver_ruby_necklace_name">Collier en Argent avec Rubis</string>
+    <string name="item_silver_ruby_ring_name">Anneau en Argent avec Rubis</string>
+    <string name="item_slayer_guild_cape_name">Cape de la Guilde des Tueurs</string>
+    <string name="item_smithing_cape_name">Cape de Forge</string>
+    <string name="item_smithing_guild_cape_name">Cape de la Guilde des Forgerons</string>
+    <string name="item_steel_arrow_tip_name">Pointes de Flèche en Acier</string>
+    <string name="item_steel_boots_name">Bottes en Acier</string>
+    <string name="item_steel_chainbody_name">Cotte de Maille en Acier</string>
+    <string name="item_steel_dagger_name">Dague en Acier</string>
+    <string name="item_steel_full_helmet_name">Heaume Intégral en Acier</string>
+    <string name="item_steel_kiteshield_name">Écu en Acier</string>
+    <string name="item_steel_longsword_name">Épée Longue en Acier</string>
+    <string name="item_steel_med_helmet_name">Casque Moyen en Acier</string>
+    <string name="item_steel_plateskirt_name">Jupe de Plaques en Acier</string>
+    <string name="item_steel_square_shield_name">Bouclier Carré en Acier</string>
+    <string name="item_strength_cape_name">Cape de Force en Acier</string>
+    <string name="item_tangleroot_name">Racine Enchevêtrée</string>
+    <string name="item_thieving_guild_cape_name">Cape de la Guilde des Voleurs</string>
+    <string name="item_tiny_templar_name">Petit Templier</string>
+    <string name="item_tormented_necklace_name">Collier Tourmenté</string>
+    <string name="item_tormented_necklace_desc">Confère des bonus magiques exceptionnels. Nécessite le niveau 99 en Commerce pour l\'acheter.</string>
+    <string name="item_trident_of_the_seas_name">Trident Des Mers</string>
+    <string name="item_warriors_guild_cape_name">Cape de la Guilde des Guerriers</string>
+    <string name="item_willow_shortbow_name">Arc Court en Saule</string>
+    <string name="item_woodcutting_cape_name">Cape de Bûcheronnage</string>
+    <string name="item_woodcutting_guild_cape_name">Cape de la Guilde des Bûcherons</string>
+    <string name="item_yew_longbow_name">Arc Long en If</string>
+    <string name="item_yew_shortbow_name">Arc Court en If</string>
+    <string name="item_void_reaver_name">Ravageur du Vide</string>
+    <string name="item_void_reaver_desc">Une lame forgée d\'énergie du vide cristallisée. Son tranchant traverse l\'armure comme du tissu.</string>
+    <string name="item_sovereign_crown_name">Couronne Souveraine</string>
+    <string name="item_sovereign_crown_desc">La couronne du Souverain du Vide lui-même, rayonnant de sombre majesté. Offre une protection inégalée.</string>
+    <string name="item_amulet_of_the_void_name">Amulette du Vide</string>
+    <string name="item_amulet_of_the_void_desc">Un pendentif de pure essence du vide. Améliore toutes les statistiques de combat du porteur.</string>
+    <string name="item_bronze_longsword_desc">Une épée longue en bronze.</string>
+    <string name="item_iron_longsword_desc">Une épée longue en fer.</string>
+    <string name="item_shadow_dagger_desc">Une dague à lame noire récupérée dans le Repaire des Ombres. Redoutablement tranchante et parfaitement équilibrée pour le combat rapproché.</string>
+    <string name="item_steel_dagger_desc">Une dague en acier.</string>
+    <string name="item_steel_longsword_desc">Une épée longue en acier.</string>
+    <string name="item_mithril_dagger_desc">Une dague en mithril.</string>
+    <string name="item_mithril_longsword_desc">Une épée longue en mithril.</string>
+    <string name="item_adamantite_dagger_desc">Une dague en adamantite.</string>
+    <string name="item_adamantite_longsword_desc">Une épée longue en adamantite.</string>
+    <string name="item_runite_dagger_desc">Une dague en runite.</string>
+    <string name="item_runite_longsword_desc">Une épée longue en runite.</string>
+    <string name="item_dragon_scimitar_desc">Un cimeterre au tranchant tel un rasoir, forgé à partir de métal de dragon.</string>
+    <string name="item_dragon_longsword_desc">Une puissante épée longue forgée à partir de métal de dragon.</string>
+    <string name="item_dwarven_sword_desc">Une ancienne lame naine, forgée dans les profondeurs de la terre.</string>
+    <string name="item_dwarven_scimitar_desc">Une lame naine incurvée, idéale pour des frappes rapides.</string>
+    <string name="item_dwarven_warhammer_desc">Un massif marteau nain qui écrase tout sur son passage.</string>
+    <string name="item_tower_sword_name">Épée de la Tour</string>
+    <string name="item_tower_sword_desc">Une lame qui a fendu d\'innombrables étages de la Tour.</string>
+    <string name="item_balrog_whip_desc">Un fouet de flammes pures, arraché à la Braise Gothique elle-même. Brûle dans un feu éternel.</string>
+    <string name="item_divine_sword_name">Épée Divine</string>
+    <string name="item_divine_sword_desc">Une lame de pure lumière divine, dont on dit qu\'elle n\'est maniée que par l\'élu.</string>
+    <string name="item_divine_greatblade_name">Grande Lame Divine</string>
+    <string name="item_divine_greatblade_desc">Une lame divine colossale qui canalise une puissance brute dans chaque coup.</string>
+    <string name="item_shortbow_desc">Un arc court façonné à partir de bûches ordinaires.</string>
+    <string name="item_oak_shortbow_desc">Un arc court façonné à partir de bûches de chêne.</string>
+    <string name="item_willow_shortbow_desc">Un arc court façonné à partir de bûches de saule.</string>
+    <string name="item_maple_shortbow_desc">Un arc court façonné à partir de bûches d\'érable.</string>
+    <string name="item_yew_shortbow_desc">Un arc court façonné à partir de bûches d\'if.</string>
+    <string name="item_yew_longbow_desc">Un arc long façonné à partir de bûches d\'if.</string>
+    <string name="item_magic_shortbow_desc">Un arc court façonné à partir de bûches magiques.</string>
+    <string name="item_magic_longbow_desc">Un arc long façonné à partir de bûches magiques.</string>
+    <string name="item_elven_shortbow_desc">Un arc rapide dont la corde est faite de soie elfique. Seules les mains des elfes connaissent cet art du bois.</string>
+    <string name="item_elven_longbow_desc">Un grand arc de guerre elfique en bois rouge stratifié. Seules les mains des elfes connaissent cet art du bois.</string>
+    <string name="item_tower_crossbow_name">Arbalète de la Tour</string>
+    <string name="item_tower_crossbow_desc">Une arbalète de précision façonnée à partir de métal de la Tour.</string>
+    <string name="item_arcane_staff_desc">Un bâton récupéré dans les Ruines des Arcanes, vibrant encore de l\'énergie magique contenue issue de la catastrophe qui a détruit la flèche située au-dessus.</string>
+    <string name="item_hellfire_staff_desc">Un bâton enveloppé de flammes démoniaques, arraché à l\'emprise du Seigneur Démon.</string>
+    <string name="item_void_staff_name">Bâton du Vide</string>
+    <string name="item_void_staff_desc">Un bâton d\'énergie du vide pure. Confère des runes infinies pour tous les sorts.</string>
+    <string name="item_trident_of_the_seas_desc">Un trident redoutable imprégné du pouvoir des abysses, dérobé dans l\'antre du Kraken.</string>
+    <string name="item_bronze_med_helmet_desc">Un casque moyen en bronze.</string>
+    <string name="item_bronze_full_helmet_desc">Un heaume intégral en bronze.</string>
+    <string name="item_bronze_chainbody_desc">Une cotte de mailles en bronze.</string>
+    <string name="item_bronze_plateskirt_desc">Une jupe de plaques en bronze.</string>
+    <string name="item_bronze_boots_desc">Une paire de bottes en bronze.</string>
+    <string name="item_bronze_square_shield_desc">Un bouclier carré en bronze.</string>
+    <string name="item_bronze_kiteshield_desc">Un écu en bronze.</string>
+    <string name="item_iron_med_helmet_desc">Un casque moyen en fer.</string>
+    <string name="item_iron_full_helmet_desc">Un heaume intégral en fer.</string>
+    <string name="item_iron_chainbody_desc">Une cotte de mailles en fer.</string>
+    <string name="item_iron_plateskirt_desc">Une jupe de plaques en fer.</string>
+    <string name="item_iron_boots_desc">Une paire de bottes en fer.</string>
+    <string name="item_iron_square_shield_desc">Un bouclier carré en fer.</string>
+    <string name="item_iron_kiteshield_desc">Un écu en fer.</string>
+    <string name="item_steel_med_helmet_desc">Un casque moyen en acier.</string>
+    <string name="item_steel_full_helmet_desc">Un heaume intégral en acier.</string>
+    <string name="item_steel_chainbody_desc">Une cotte de mailles en acier.</string>
+    <string name="item_steel_plateskirt_desc">Une jupe de plaques en acier.</string>
+    <string name="item_steel_boots_desc">Une paire de bottes en acier.</string>
+    <string name="item_steel_square_shield_desc">Un bouclier carré en acier.</string>
+    <string name="item_steel_kiteshield_desc">Un écu en acier.</string>
+    <string name="item_mithril_med_helmet_desc">Un casque moyen en mithril.</string>
+    <string name="item_mithril_full_helmet_desc">Un heaume intégral en mithril.</string>
+    <string name="item_mithril_chainbody_desc">Une cotte de mailles en mithril.</string>
+    <string name="item_mithril_plateskirt_desc">Une jupe de plaques en mithril.</string>
+    <string name="item_mithril_boots_desc">Une paire de bottes en mithril.</string>
+    <string name="item_mithril_square_shield_desc">Un bouclier carré en mithril.</string>
+    <string name="item_mithril_kiteshield_desc">Un écu en mithril.</string>
+    <string name="item_adamantite_med_helmet_desc">Un casque moyen en adamantite.</string>
+    <string name="item_adamantite_full_helmet_desc">Un heaume intégral en adamantite.</string>
+    <string name="item_adamantite_chainbody_desc">Une cotte de mailles en adamantite.</string>
+    <string name="item_adamantite_plateskirt_desc">Une jupe de plaques en adamantite.</string>
+    <string name="item_adamantite_boots_desc">Une paire de bottes en adamantite.</string>
+    <string name="item_adamantite_square_shield_desc">Un bouclier carré en adamantite.</string>
+    <string name="item_adamantite_kiteshield_desc">Un écu en adamantite.</string>
+    <string name="item_runite_med_helmet_desc">Un casque moyen en runite.</string>
+    <string name="item_runite_full_helmet_desc">Un heaume intégral en runite.</string>
+    <string name="item_runite_chainbody_desc">Une cotte de mailles en runite.</string>
+    <string name="item_runite_plateskirt_desc">Une jupe de plaques en runite.</string>
+    <string name="item_runite_boots_desc">Une paire de bottes en runite.</string>
+    <string name="item_runite_square_shield_desc">Un bouclier carré en runite.</string>
+    <string name="item_runite_kiteshield_desc">Un écu en runite.</string>
+    <string name="item_dwarven_helm_desc">Un heaume nain robuste, forgé à partir de métaux anciens.</string>
+    <string name="item_dwarven_platebody_desc">Ancienne armure naine, presque impénétrable.</string>
+    <string name="item_dwarven_platelegs_desc">Armure de jambes naine, parfaitement équilibrée pour le combat.</string>
+    <string name="item_dwarven_boots_desc">Bottes naines de chef-d\'œuvre, plus lourdes que l\'acier mais presque indestructibles.</string>
+    <string name="item_dwarven_shield_desc">Un bouclier nain qui a résisté à d\'innombrables batailles.</string>
+    <string name="item_dragon_boots_desc">Une paire de bottes de dragon.</string>
+    <string name="item_tower_helm_name">Heaume de la Tour</string>
+    <string name="item_tower_helm_desc">Un casque taillé dans les étages supérieurs de la tour.</string>
+    <string name="item_tower_body_name">Plaque de la Tour</string>
+    <string name="item_tower_body_desc">Une armure impénétrable provenant du sanctuaire intérieur de la tour.</string>
+    <string name="item_tower_legs_name">Cnémides de la Tour</string>
+    <string name="item_tower_legs_desc">Cnémides forgées dans la forge la plus profonde de la Tour.</string>
+    <string name="item_tower_plateskirt_name">Jupe de Plaques de la Tour</string>
+    <string name="item_tower_plateskirt_desc">Une jupe de plaques forgée dans la plus profonde forge de la Tour</string>
+    <string name="item_tower_boots_name">Bottes de la Tour</string>
+    <string name="item_tower_boots_desc">Bottes forgées dans la forge la plus profonde de la Tour.</string>
+    <string name="item_tower_shield_name">Bouclier de la Tour</string>
+    <string name="item_tower_shield_desc">Un bouclier massif taillé dans la pierre de la Tour.</string>
+    <string name="item_balrog_wings_desc">Les puissantes ailes de la Braise Gothique, imprégnées d\'une force noire. L\'armure ultime.</string>
+    <string name="item_divine_helm_name">Heaume Divin</string>
+    <string name="item_divine_helm_desc">Un heaume rayonnant béni par les dieux. Il détourne les coups qui abattraient n\'importe quel mortel.</string>
+    <string name="item_divine_platebody_name">Plastron Divin</string>
+    <string name="item_divine_platebody_desc">Armure forgée dans un métal céleste. On dit qu\'elle est quasi indestructible.</string>
+    <string name="item_divine_platelegs_name">Jambières Divines</string>
+    <string name="item_divine_platelegs_desc">Armure de jambes d\'une facture divine. Plus lourde qu\'elle n\'en a l\'air, plus légère qu\'elle ne devrait l\'être.</string>
+    <string name="item_divine_boots_name">Bottes Divines</string>
+    <string name="item_divine_boots_desc">Bottes de facture divine. Ne laissent aucune trace de pas.</string>
+    <string name="item_divine_shield_name">Bouclier Divin</string>
+    <string name="item_divine_shield_desc">Un bouclier béni qui rayonne d\'une faible lumière dorée.</string>
+    <string name="item_silver_emerald_necklace_desc">Un collier en argent orné d\'une émeraude. Améliore les tirs à distance.</string>
+    <string name="item_silver_ruby_necklace_desc">Un collier en argent orné d\'un rubis. Améliore le combat au corps à corps.</string>
+    <string name="item_silver_diamond_necklace_desc">Un collier en argent avec un diamant. Équilibré pour le combat.</string>
+    <string name="item_tower_amulet_name">Amulette de la Tour</string>
+    <string name="item_tower_amulet_desc">Une amulette vibrant de l\'ancien pouvoir de la Tour.</string>
+    <string name="item_dragon_amulet_desc">Une puissante amulette forgée à partir d\'écailles de dragon. Améliore tous les styles de combat.</string>
+    <string name="item_flame_heart_amulet_desc">Le cœur cristallisé d\'un ancien démon des flammes. Il irradie une puissance immense.</string>
+    <string name="item_amulet_of_the_kraken_desc">Une amulette sombre vibrant de l\'énergie magique du Kraken.</string>
+    <string name="item_silver_emerald_ring_desc">Une bague en argent ornée d\'une émeraude. Améliore les tirs à distance.</string>
+    <string name="item_silver_ruby_ring_desc">Une bague en argent ornée d\'un rubis. Améliore le combat au corps à corps.</string>
+    <string name="item_silver_diamond_ring_desc">Une bague en argent avec un diamant. Équilibré pour le combat.</string>
+    <string name="item_tower_ring_name">Anneau de la Tour</string>
+    <string name="item_tower_ring_desc">Un anneau forgé dans la pierre de la Tour Infinie.</string>
+    <string name="item_ring_of_flame_desc">Forgé dans les flammes des profondeurs de la terre. Ceux qui le portent ressentent la force de la Braise Gothique.</string>
+    <string name="item_ring_of_dragons_might_desc">Un anneau imprégné du feu de dragon. Augmente considérablement la force au corps à corps.</string>
+    <string name="item_ring_of_the_seas_desc">Une bague bénie par les profondeurs marines. Elle améliore la précision et la puissance des tirs à distance.</string>
+    <string name="item_kraken_tentacle_desc">Un anneau en forme de tentacule enroulé qui canalise le pouvoir arcanique du Kraken.</string>
+    <string name="item_tower_cape_name">Cape de la Tour</string>
+    <string name="item_tower_cape_desc">Une cape fluide qui rayonne de l\'énergie de la tour.</string>
+    <string name="item_mining_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Extraction. Permet d\'obtenir 10 % de minerais en plus par session.</string>
+    <string name="item_construction_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Bâtisseurs. Permet d\'obtenir 5 % de meubles en plus par session.</string>
+    <string name="item_mining_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Mineurs. Permet d\'obtenir 5 % de minerais en plus par session.</string>
+    <string name="item_fishing_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Pêche. Permet d\'obtenir 10 % de poissons en plus par session.</string>
+    <string name="item_fishing_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Pêcheurs. Permet d\'obtenir 5 % de poissons en plus par session.</string>
+    <string name="item_woodcutting_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Bûcheronnage. Permet d\'obtenir 10 % de bûches en plus par session.</string>
+    <string name="item_woodcutting_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Bûcherons. Permet d\'obtenir 5 % de bûches en plus par session.</string>
+    <string name="item_farming_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Agriculture. Permet d\'obtenir 10 % de récoltes en plus par session.</string>
+    <string name="item_farming_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Agriculteurs. Permet d\'obtenir 5 % de récoltes en plus par session.</string>
+    <string name="item_thieving_cape_name">Cape de Voleur</string>
+    <string name="item_thieving_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Vol à la tire. Permet de réussir 10 % de vols à la tire en plus par session.</string>
+    <string name="item_thieving_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Voleurs. Permet de réussir 5 % de vols à la tire en plus par session.</string>
+    <string name="item_smithing_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Forge. Permet d\'obtenir 10 % d\'objets en plus par session.</string>
+    <string name="item_smithing_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Forgerons. Permet d\'obtenir 5 % d\'objets en plus par session.</string>
+    <string name="item_cooking_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Cuisine. Permet d\'obtenir 10 % de nourriture en plus par session.</string>
+    <string name="item_cooking_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Cuisiniers. Permet d\'obtenir 5 % de nourriture en plus par session.</string>
+    <string name="item_fletching_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Art du bois. Permet d\'obtenir 10 % de flèches en plus par session.</string>
+    <string name="item_fletching_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Artistes du Bois. Permet d\'obtenir 5 % de flèches en plus par session.</string>
+    <string name="item_crafting_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Artisanat. Permet d\'obtenir 10 % d\'objets en plus par session.</string>
+    <string name="item_crafting_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Artisans. Permet d\'obtenir 5 % d\'objets en plus par session.</string>
+    <string name="item_firemaking_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Incinération. Permet d\'obtenir 10 % de nourritures en plus par session.</string>
+    <string name="item_firemaking_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Brûleurs. Permet d\'obtenir 5 % de récoltes en plus par session.</string>
+    <string name="item_runecrafting_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Gravure de Runes. Permet d\'obtenir 10 % de runes en plus par session.</string>
+    <string name="item_runecrafting_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Graveurs de Runes. Permet d\'obtenir 5 % de runes en plus par session.</string>
+    <string name="item_herblore_cape_name">Cape d\'Herboriste</string>
+    <string name="item_herblore_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Herboristerie. Permet d\'obtenir 10 % de potions en plus par session.</string>
+    <string name="item_herblore_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Herboristes. Permet d\'obtenir 5 % de potions en plus par session.</string>
+    <string name="item_construction_cape_name">Cape de la Construction</string>
+    <string name="item_construction_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Construction. Permet d\'obtenir 10 % d\'objets en plus par session.</string>
+    <string name="item_prayer_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Prière. Augmente de 10% la prière active.</string>
+    <string name="item_prayer_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Prêtres. Augmente de 5% la prière active.</string>
+    <string name="item_mercantile_cape_name">Cape du Marchand</string>
+    <string name="item_mercantile_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Commerce. Permet d\'obtenir de meilleurs prix en magasin et de gains des routes commerciales, de 10 %.</string>
+    <string name="item_mercantile_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Marchands. Permet d\'obtenir 5 % de récolte en plus par session.</string>
+    <string name="item_agility_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Agilité. Permet d\'obtenir 10 % d\'XP en plus par session.</string>
+    <string name="item_agility_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Agiles. Permet d\'obtenir 5 % d\'XP en plus par session.</string>
+    <string name="item_slayer_cape_name">Cape de Tueur</string>
+    <string name="item_slayer_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Tueur. Permet d\'obtenir 10 % de points de Tueur en plus par session.</string>
+    <string name="item_attack_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Attaque. Permet d\'obtenir un bonus d\'XP en Attaque de 10 %.</string>
+    <string name="item_strength_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Force. Permet d\'obtenir un bonus d\'XP en Force de 10 %.</string>
+    <string name="item_defense_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Défense. Permet d\'obtenir un bonus d\'XP en Défense de 10 %.</string>
+    <string name="item_warriors_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Guerriers. Permet d\'obtenir un bonus de 5 % d\'XP en Attaque, Force et Défense.</string>
+    <string name="item_ranged_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Tir à Distance. Permet d\'obtenir un bonus d\'XP en Tir à Distance de 10 %.</string>
+    <string name="item_archers_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Archers. Permet d\'obtenir un bonus de 5 % d\'XP en Tir à Distance.</string>
+    <string name="item_magic_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Magie. Permet d\'obtenir un bonus d\'XP en Magie de 10 %.</string>
+    <string name="item_mages_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Mages. Permet d\'obtenir un bonus de 5 % d\'XP en Magie.</string>
+    <string name="item_slayer_guild_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 10 de la Guilde des Tueurs. Permet d\'obtenir un bonus de 5 % d\'XP en Tueur.</string>
+    <string name="item_hp_cape_desc" formatted="false">Décerné pour avoir atteint le niveau 99 en Attaque. Permet d\'obtenir un bonus d\'XP en Points de Vie de 10 %.</string>
+    <string name="item_deep_iron_pickaxe_desc">Forgé à partir de minerai extrait des galeries les plus profondes de la Mine effondrée. Frappe avec une précision surnaturelle.</string>
+    <string name="item_dwarven_pickaxe_desc">Une pioche naine de qualité magistrale. Le meilleur outil d\'extraction jamais façonné.</string>
+    <string name="item_forge_pickaxe_desc">Trempée dans les flammes de l\'Ancienne Forge elle-même. La pioche la plus rare et la plus puissante qui soit.</string>
+    <string name="item_ironwood_axe_desc">Taillé dans les bois de fer qui se dressaient autrefois dans les Ruines de la Forêt Ancienne. D\'une durabilité exceptionnelle.</string>
+    <string name="item_dwarven_axe_desc">Une hache naine légendaire. Elle abat n\'importe quel arbre avec facilité.</string>
+    <string name="item_sanctum_axe_desc">Forgée dans l\'ombre du Sanctuaire Corrompu. Sa lame tranche avec aisance même les bûches imprégnées de magie.</string>
+    <string name="item_blessed_fishing_rod_desc">Façonné à partir de bois flotté récupéré au Temple Englouti, béni par d\'anciens rites marins.</string>
+    <string name="item_dwarven_fishing_rod_desc">Une canne à pêche de facture naine. Elle sort pratiquement les poissons de l\'eau toute seule.</string>
+    <string name="item_abyssal_rod_desc">Tissé à partir de filaments imprégnés du Vide, récupérés dans les Ruines abyssales. Les poissons bondissent littéralement dessus.</string>
+    <string name="item_bronze_hoe_desc">Une houe en bronze ordinaire. Augmente légèrement le rendement des récoltes.</string>
+    <string name="item_iron_hoe_desc">Une houe en fer. Augmente le rendement des récoltes.</string>
+    <string name="item_steel_hoe_desc">Une houe en acier. Augmente notablement le rendement des récoltes.</string>
+    <string name="item_mithril_hoe_desc">Une houe en mithril. Augmente considérablement le rendement des récoltes.</string>
+    <string name="item_adamantite_hoe_desc">Une houe en adamantite. Augmente substantiellement le rendement des récoltes.</string>
+    <string name="item_runite_hoe_desc">Une houe en runite. L\'outil agricole le plus raffiné disponible.</string>
+    <string name="item_dwarven_hoe_desc">Une houe naine légendaire. Elle double la récolte de n\'importe quelle culture.</string>
+    <string name="item_divine_hoe_desc">Une houe bénie par la lumière divine. Les cultures prospèrent à son contact.</string>
+    <string name="item_bronze_hammer_desc">Un marteau en bronze pour la forge.</string>
+    <string name="item_iron_hammer_desc">Un marteau en fer pour la forge.</string>
+    <string name="item_steel_hammer_desc">Un marteau en acier pour la forge.</string>
+    <string name="item_mithril_hammer_desc">Un marteau en mithril pour la forge.</string>
+    <string name="item_adamantite_hammer_desc">Un marteau en adamantite pour la forge.</string>
+    <string name="item_runite_hammer_desc">Un marteau en runite pour la forge.</string>
+    <string name="item_dwarven_hammer_desc">Un marteau forgé par des nains. Il frappe juste à tous les coups.</string>
+    <string name="item_divine_hammer_desc">Un marteau touché par la lumière divine. Le métal se plie à sa volonté.</string>
+    <string name="item_bronze_tinderbox_desc">Un briquet à amadou en bronze pour faire du feu.</string>
+    <string name="item_iron_tinderbox_desc">Un briquet à amadou en fer pour faire du feu.</string>
+    <string name="item_steel_tinderbox_desc">Un briquet à amadou en acier pour faire du feu.</string>
+    <string name="item_mithril_tinderbox_desc">Un briquet à amadou en mithril pour faire du feu.</string>
+    <string name="item_adamantite_tinderbox_desc">Un briquet à amadou en adamantite pour faire du feu.</string>
+    <string name="item_runite_tinderbox_desc">Un briquet à amadou en runite pour faire du feu.</string>
+    <string name="item_dwarven_tinderbox_desc">Un briquet à amadou forgée par des nains. Il produit instantanément une flamme ardente.</string>
+    <string name="item_divine_tinderbox_desc">Un briquet à amadou touché par une lumière divine. Il attise la flamme à la moindre étincelle.</string>
+    <string name="item_bronze_grappling_hook_desc">Un grappin en bronze pour l\'agilité.</string>
+    <string name="item_iron_grappling_hook_desc">Un grappin en fer pour l\'agilité.</string>
+    <string name="item_steel_grappling_hook_desc">Un grappin en acier pour l\'agilité.</string>
+    <string name="item_mithril_grappling_hook_desc">Un grappin en mithril pour l\'agilité.</string>
+    <string name="item_adamantite_grappling_hook_desc">Un grappin en adamantite pour l\'agilité.</string>
+    <string name="item_runite_grappling_hook_desc">Un grappin en runite pour l\'agilité.</string>
+    <string name="item_shadow_grappling_hook_desc">Un grappin tissé d\'ombre. Il s\'accroche même là où il n\'y a rien à saisir.</string>
+    <string name="item_dwarven_grappling_hook_desc">Un grappin forgé par des nains. Il ne glisse jamais.</string>
+    <string name="item_arcane_grappling_hook_desc">Un grappin vibrant d\'énergie arcanique. Il vous propulse par-delà les gouffres en un instant.</string>
+    <string name="item_divine_grappling_hook_desc">Un grappin baigné de lumière divine. Il s\'accroche partout où il est lancé.</string>
+    <string name="item_bronze_frying_pan_desc">Une poêle à frire en bronze pour la cuisson.</string>
+    <string name="item_iron_frying_pan_desc">Une poêle à frire en fer pour la cuisson.</string>
+    <string name="item_steel_frying_pan_desc">Une poêle à frire en acier pour la cuisson.</string>
+    <string name="item_mithril_frying_pan_desc">Une poêle à frire en mithril pour la cuisson.</string>
+    <string name="item_adamantite_frying_pan_desc">Une poêle à frire en adamantite pour la cuisson.</string>
+    <string name="item_runite_frying_pan_desc">Une poêle à frire en runite pour la cuisson.</string>
+    <string name="item_dwarven_frying_pan_desc">Une poêle à frire forgée par des nains. Elle cuit les aliments à la perfection à tous les coups.</string>
+    <string name="item_divine_frying_pan_desc">Une poêle à frire touchée par une lumière divine. Elle ne brûle jamais le moindre plat.</string>
+    <string name="item_bronze_lockpick_desc">Un crochet de base en bronze pour le vol.</string>
+    <string name="item_iron_lockpick_desc">Un crochet en fer pour voler.</string>
+    <string name="item_steel_lockpick_desc">Un crochet en acier pour voler.</string>
+    <string name="item_mithril_lockpick_desc">Un crochet en mithril pour voler.</string>
+    <string name="item_adamantite_lockpick_desc">Un crochet en adamantite pour voler.</string>
+    <string name="item_runite_lockpick_desc">Un crochet en runite pour voler.</string>
+    <string name="item_rogues_lockpick_desc">Un crochet usé, prisé des voleurs de la guilde. Il s\'insère dans n\'importe quelle serrure.</string>
+    <string name="item_dwarven_lockpick_desc">Un crochet de serrurier forgé par des nains. Il trouve instantanément les goupilles.</string>
+    <string name="item_shadow_lockpick_desc">Un crochet forgé dans l\'ombre. Aucune serrure ne lui résiste longtemps.</string>
+    <string name="item_divine_lockpick_desc">Un crochet imprégné de lumière divine. Chaque serrure lui cède.</string>
+    <string name="item_wraithbone_ring_desc">Un anneau pâle taillé dans de l\'os de spectre durant la Sombre Moisson. Il stabilise la main et le cœur.</string>
+    <string name="item_reaper_scythe_desc">L\'outil de moisson du Roi Creux. Il ne moissonne pas que du blé.</string>
+    <string name="item_gloomweave_cape_desc">Tissé à partir du crépuscule et de la fumée des lanternes au Marché de nuit. Vendu uniquement durant la Sombre Moisson.</string>
+    <string name="item_gilded_full_helmet_desc">Un heaume intégral en runite recouvert d\'or monumental. Lâché par le Guardien de la Chambre Forte.</string>
+    <string name="item_gilded_platebody_desc">Une plastron en runite recouvert d\'or monumental. Lâché par le Guardien de la Chambre Forte.</string>
+    <string name="item_gilded_kiteshield_desc">Un écu en runite recouvert d\'or monumental. Lâché par le Guardien de la Chambre Forte.</string>
+    <string name="item_wind_strike_name">Frappe de Vent</string>
+    <string name="item_wind_strike_desc">Un sort d\'air élémentaire qui frappe votre adversaire.</string>
+    <string name="item_wind_bolt_name">Trait de Vent</string>
+    <string name="item_wind_bolt_desc">Un sort d\'air modéré qui frappe votre adversaire d\'un trait.</string>
+    <string name="item_wind_blast_name">Explosion de Vent</string>
+    <string name="item_wind_blast_desc">Un puissant sort d\'air qui projette une déferlante sur votre adversaire.</string>
+    <string name="item_wind_wave_name">Vague de Vent</string>
+    <string name="item_wind_wave_desc">Un sort d\'air dévastateur qui balaie votre adversaire.</string>
+    <string name="item_water_strike_name">Frappe d\'Eau</string>
+    <string name="item_water_strike_desc">Un sort d\'eau élémentaire qui frappe votre adversaire.</string>
+    <string name="item_water_bolt_name">Trait d\'Eau</string>
+    <string name="item_water_bolt_desc">Un sort d\'eau modéré qui frappe votre adversaire d\'un trait.</string>
+    <string name="item_water_blast_name">Explosion d\'Eau</string>
+    <string name="item_water_blast_desc">Un puissant sort d\'eau qui projette une déferlante sur votre adversaire.</string>
+    <string name="item_water_wave_name">Vague d\'Eau</string>
+    <string name="item_water_wave_desc">Un sort d\'eau dévastateur qui déferle sur votre adversaire.</string>
+    <string name="item_earth_strike_name">Frappe de Terre</string>
+    <string name="item_earth_strike_desc">Un sort de terre élémentaire qui frappe votre adversaire.</string>
+    <string name="item_earth_bolt_name">Trait de Terre</string>
+    <string name="item_earth_bolt_desc">Un sort de terre modéré qui frappe votre adversaire d\'un trait.</string>
+    <string name="item_earth_blast_name">Explosion de Terre</string>
+    <string name="item_earth_blast_desc">Un puissant sort de terre qui projette une déferlante sur votre adversaire.</string>
+    <string name="item_earth_wave_name">Vague de Terre</string>
+    <string name="item_earth_wave_desc">Un sort de terre dévastateur qui déferle sur votre adversaire.</string>
+    <string name="item_fire_strike_name">Frappe de Feu</string>
+    <string name="item_fire_strike_desc">Un sort de feu élémentaire qui frappe votre adversaire.</string>
+    <string name="item_fire_bolt_name">Trait de Feu</string>
+    <string name="item_fire_bolt_desc">Un sort de feu modéré qui frappe votre adversaire d\'un trait.</string>
+    <string name="item_fire_blast_name">Explosion de Feu</string>
+    <string name="item_fire_blast_desc">Un puissant sort de feu qui projette une déferlante sur votre adversaire.</string>
+    <string name="item_fire_wave_name">Vague de Feu</string>
+    <string name="item_fire_wave_desc">Un sort de feu dévastateur qui déferle sur votre adversaire.</string>
+    <string name="item_mind_strike_name">Frappe Mentale</string>
+    <string name="item_mind_strike_desc">Un sort mental élémentaire qui frappe votre adversaire.</string>
+    <string name="item_mind_bolt_name">Trait Mental</string>
+    <string name="item_mind_bolt_desc">Un sort mental modéré qui frappe votre adversaire d\'un trait.</string>
+    <string name="item_mind_blast_name">Explosion Mentale</string>
+    <string name="item_mind_blast_desc">Un puissant sort mental qui projette une déferlante sur votre adversaire.</string>
+    <string name="item_mind_wave_name">Vague Mentale</string>
+    <string name="item_mind_wave_desc">Un sort mental dévastateur qui déferle sur votre adversaire.</string>
+    <string name="item_chaos_strike_name">Frappe du Chaos</string>
+    <string name="item_chaos_strike_desc">Un sort de chaos élémentaire qui frappe votre adversaire.</string>
+    <string name="item_chaos_bolt_name">Trait du Chaos</string>
+    <string name="item_chaos_bolt_desc">Un sort de chaos modéré qui frappe votre adversaire d\'un trait.</string>
+    <string name="item_chaos_blast_name">Explosion du Chaos</string>
+    <string name="item_chaos_blast_desc">Un puissant sort de chaos qui projette une déferlante sur votre adversaire.</string>
+    <string name="item_chaos_wave_name">Vague du Chaos</string>
+    <string name="item_chaos_wave_desc">Un sort de chaos dévastateur qui déferle sur votre adversaire.</string>
+    <string name="item_death_strike_name">Frappe de la Mort</string>
+    <string name="item_death_strike_desc">Un sort de mort élémentaire qui frappe votre adversaire.</string>
+    <string name="item_death_bolt_name">Trait de la Mort</string>
+    <string name="item_death_bolt_desc">Un sort de mort modéré qui frappe votre adversaire d\'un trait.</string>
+    <string name="item_death_blast_name">Explosion de la Mort</string>
+    <string name="item_death_blast_desc">Un puissant sort de mort qui projette une déferlante sur votre adversaire.</string>
+    <string name="item_death_wave_name">Vague de la Mort</string>
+    <string name="item_death_wave_desc">Un sort de mort dévastateur qui déferle sur votre adversaire.</string>
+    <string name="item_blood_strike_name">Frappe de Sang</string>
+    <string name="item_blood_strike_desc">Un sort de sang élémentaire qui frappe votre adversaire.</string>
+    <string name="item_blood_bolt_name">Trait de Sang</string>
+    <string name="item_blood_bolt_desc">Un sort de sang modéré qui frappe votre adversaire d\'un trait.</string>
+    <string name="item_blood_blast_name">Explosion de Sang</string>
+    <string name="item_blood_blast_desc">Un puissant sort de sang qui projette une déferlante sur votre adversaire.</string>
+    <string name="item_blood_wave_name">Vague de Sang</string>
+    <string name="item_blood_wave_desc">Un sort de sang dévastateur qui déferle sur votre adversaire.</string>
+    <string name="item_spirit_herb_name">Herbe Spirituelle</string>
+    <string name="item_spirit_herb_desc">Une herbe rare utilisée en herboristerie de haut niveau. Nécessite le niveau 20 en Commerce pour l\'acheter.</string>
+    <string name="item_celestial_bloom_name">Fleur Céleste</string>
+    <string name="item_celestial_bloom_desc">Une fleur éthérée utilisée dans des potions de maître. Nécessite le niveau 40 en Commerce pour l\'acheter.</string>
+    <string name="item_void_lotus_name">Lotus du Vide</string>
+    <string name="item_void_lotus_desc">Un lotus mystérieux utilisé dans les préparations les plus rares. Nécessite le niveau 60 en Commerce pour l\'acheter.</string>
+    <string name="crop_magic_bean_name">Haricot Magique</string>
+
     <!-- Seasonal rotation gear -->
     <string name="item_sunstone_ring_desc">Un anneau serti d\'un éclat de lumière solsticiale. Tiède au toucher, même en plein hiver.</string>
     <string name="item_sunforged_sabre_desc">Forgé au cœur du feu de joie de la Flèche du Soleil. Son tranchant ne refroidit jamais tout à fait.</string>
@@ -11,6 +1336,7 @@
     <string name="item_seedheart_ring_desc">Une graine vivante scellée dans l\'argent. Elle vibre de la patience des choses qui poussent.</string>
     <string name="item_bloomwood_staff_desc">Une branche fleurie du Bosquet Sauvage qui ne fane jamais. Des sorts s\'épanouissent à son extrémité.</string>
     <string name="item_petalweave_cape_desc">Cousue de mille pétales printaniers au Marché de Nuit. Vendue uniquement durant Floraison.</string>
+
     <!-- Main story keepsakes (v2.0.0) -->
     <string name="item_keepsake_obsidian_key_name">Clé d\'obsidienne</string>
     <string name="item_keepsake_obsidian_key_desc">Une clé ouvragée en pierre noire provenant du coffre du chef bandit, dotée d\'une encoche vide taillée pour une gemme.</string>
