@@ -77,25 +77,25 @@
 
     <!-- ===== Dungeon names and descriptions ===== -->
     <string name="dungeon_imp_cavern_name">Caverne des Diablotins</string>
-    <string name="dungeon_imp_cavern_desc">Une grotte peu profonde peuplée de petits diablotins espiègles. Idéal pour les débutants !</string>
+    <string name="dungeon_imp_cavern_desc">Une grotte peu profonde peuplée de petits diablotins espiègles. Idéal pour les débutants !</string>
     <string name="dungeon_goblin_cave_name">Cave des gobelins</string>
     <string name="dungeon_goblin_cave_desc">Une grotte sombre infestée de gobelins et de rats géants. Un endroit idéal pour que les nouveaux aventuriers s\'entraînent.</string>
     <string name="dungeon_spider_den_name">Repaire des araignées</string>
-    <string name="dungeon_spider_den_desc">Une caverne remplie de toiles d\'araignées, grouillant d\'araignées venimeuses. N\'oubliez pas l\'antivenin !</string>
+    <string name="dungeon_spider_den_desc">Une caverne remplie de toiles d\'araignées, grouillant d\'araignées venimeuses. N\'oubliez pas l\'antivenin !</string>
     <string name="dungeon_bandit_camp_name">Camp de bandits</string>
-    <string name="dungeon_bandit_camp_desc">Un repaire de voleurs et de brigands en pleine nature. Surveillez bien votre bourse !</string>
+    <string name="dungeon_bandit_camp_desc">Un repaire de voleurs et de brigands en pleine nature. Surveillez bien votre bourse !</string>
     <string name="dungeon_undead_crypt_name">Cryptes des Morts-vivants</string>
-    <string name="dungeon_undead_crypt_desc">Une ancienne nécropole où les morts refusent de reposer en paix. Méfiez-vous de la magie noire !</string>
+    <string name="dungeon_undead_crypt_desc">Une ancienne nécropole où les morts refusent de reposer en paix. Méfiez-vous de la magie noire !</string>
     <string name="dungeon_fortress_ruins_name">Ruines de la forteresse</string>
     <string name="dungeon_fortress_ruins_desc">Les ruines délabrées d\'un ancien château, maintenant gardées par des chevaliers et des soldats.</string>
     <string name="dungeon_orc_stronghold_name">Forteresse des orcs</string>
     <string name="dungeon_orc_stronghold_desc">Une forteresse orc située au cœur des montagnes. Seuls les braves osent y entrer.</string>
     <string name="dungeon_volcanic_depths_name">Profondeurs Volcaniques</string>
-    <string name="dungeon_volcanic_depths_desc">Une cavité brûlante habitée par des chiens de feu et des démons insignifiants. La chaleur y est insupportable !</string>
+    <string name="dungeon_volcanic_depths_desc">Une cavité brûlante habitée par des chiens de feu et des démons insignifiants. La chaleur y est insupportable !</string>
     <string name="dungeon_dragon_lair_name">Repaire du Dragon</string>
     <string name="dungeon_dragon_lair_desc">La demeure légendaire des dragons verts. Seuls les maîtres guerriers survivent à ce défi.</string>
     <string name="dungeon_farm_name">Ferme</string>
-    <string name="dungeon_farm_desc">Une ferme paisible avec du bétail. Parfait pour les débutants souhaitant récolter de la nourriture !</string>
+    <string name="dungeon_farm_desc">Une ferme paisible avec du bétail. Parfait pour les débutants souhaitant récolter de la nourriture !</string>
     <string name="dungeon_infernal_stronghold_name">Forteresse infernale</string>
     <string name="dungeon_infernal_stronghold_desc">Une forteresse de feu et de soufre, contrôlée par des démons et des chiens de l\'enfer. La chaleur seule peut tuer les non préparés.</string>
     <string name="dungeon_ancient_temple_name">Temple ancien</string>
@@ -113,7 +113,7 @@
     <string name="dungeon_hollowfen_name">Le Marais Creux</string>
     <string name="dungeon_hollowfen_desc">Un marais noyé de brume, où reposent des tertres engloutis et où les morts de la moisson marchent encore. Fait partie de l\'événement de la Sombre Moisson.</string>
     <string name="dungeon_cloud_kingdom_name">Royaume de Nuage</string>
-    <string name="dungeon_cloud_kingdom_desc">Un royaume au-dessus des nuages, que l\'on atteint en grimpant le long d\'un légendaire haricot géant. Des géants arpentent de vastes îles flottantes, des serpents célestes dérivent entre les bancs de nuages ​​et des diablotins de tempête crépitent d\'une énergie agitée. Rares sont ceux qui l\'ont vu. Plus rares encore sont ceux qui en sont revenus pour le raconter.</string>
+    <string name="dungeon_cloud_kingdom_desc">Un royaume au-dessus des nuages, que l\'on atteint en grimpant le long d\'un légendaire haricot géant. Des géants arpentent de vastes îles flottantes, des serpents célestes dérivent entre les bancs de nuages et des diablotins de tempête crépitent d\'une énergie agitée. Rares sont ceux qui l\'ont vu. Plus rares encore sont ceux qui en sont revenus pour le raconter.</string>
     <string name="dungeon_blightwood_name">Le Bois Flétri</string>
     <string name="dungeon_blightwood_desc">Une forêt en décomposition située bien au-delà du Marais Creux, où se rassemblent les horreurs les plus redoutables de la Sombre Moisson. Fait partie de l\'événement de la Sombre Moisson.</string>
 
@@ -122,8 +122,8 @@
     <string name="boss_king_black_dragon_desc">Le légendaire dragon à trois têtes, craint dans tout le royaume.</string>
     <string name="boss_demon_lord_name">Seigneur Démon</string>
     <string name="boss_demon_lord_desc">Un ancien démon des abysses, maître de la magie noire.</string>
-    <string name="boss_kurzul_name">Kur’zul</string> <!-- untranslated -->
-    <string name="boss_kurzul_desc">The Orc necromancer who led the first Triptych expedition, waiting at the altar of Kargral’s Temple with a blade of coldflame.</string> <!-- untranslated -->
+    <string name="boss_kurzul_name">Kur’zul</string>
+    <string name="boss_kurzul_desc">Le nécromancien orque qui a mené la première expédition du Triptyque, attendant à l\'autel du Temple de Kargral avec une lame de flamme froide.</string>
     <string name="boss_kraken_name">Kraken</string>
     <string name="boss_kraken_desc">La terreur des mers profondes, un monstre marin colossal.</string>
     <string name="boss_balrog_name">Braise Gothique</string>
@@ -166,56 +166,56 @@
     <string name="dungeon_guild_of_shadows_desc">Le sanctuaire le plus profond de la guilde des voleurs, gardé par ses exécuteurs les plus redoutables.</string>
 
     <!-- Elder Isle enemies (two per dungeon) -->
-    <string name="enemy_beach_marauder_name">Beach Marauder</string> <!-- untranslated -->
-    <string name="enemy_beach_leviathan_name">Beach Leviathan</string> <!-- untranslated -->
-    <string name="enemy_grove_stalker_name">Grove Stalker</string> <!-- untranslated -->
-    <string name="enemy_grove_dryad_name">Grove Dryad</string> <!-- untranslated -->
-    <string name="enemy_ash_beast_name">Ash Beast</string> <!-- untranslated -->
-    <string name="enemy_lava_wraith_name">Lava Wraith</string> <!-- untranslated -->
-    <string name="enemy_abyssal_horror_name">Abyssal Horror</string> <!-- untranslated -->
-    <string name="enemy_void_seraph_name">Void Seraph</string> <!-- untranslated -->
+    <string name="enemy_beach_marauder_name">Maraudeur de la plage</string>
+    <string name="enemy_beach_leviathan_name">Léviathan de la plage</string>
+    <string name="enemy_grove_stalker_name">Traqueur du bosquet</string>
+    <string name="enemy_grove_dryad_name">Dryade du bosquet</string>
+    <string name="enemy_ash_beast_name">Bête de cendre</string>
+    <string name="enemy_lava_wraith_name">Spectre de lave</string>
+    <string name="enemy_abyssal_horror_name">Horreur abyssale</string>
+    <string name="enemy_void_seraph_name">Séraphin du Vide</string>
 
     <!-- Elder Isle dungeons -->
-    <string name="dungeon_beach_and_cliffs_name">Beach &amp; Cliffs</string> <!-- untranslated -->
-    <string name="dungeon_beach_and_cliffs_desc">The isle\'s landing zone. Coastal enemies scavenge the wrecks of prior voyages. Every clear has a chance to drop Ancient Sigils.</string> <!-- untranslated -->
-    <string name="dungeon_ancient_forest_name">Ancient Forest</string> <!-- untranslated -->
-    <string name="dungeon_ancient_forest_desc">A rune-laced jungle grown over an old library. Grove stalkers and rune-touched dryads keep visitors from the ruins beneath. Every clear has a chance to drop Ancient Sigils.</string> <!-- untranslated -->
-    <string name="dungeon_volcano_peak_name">Volcano Peak</string> <!-- untranslated -->
-    <string name="dungeon_volcano_peak_desc">The isle\'s smoking spine, once an Elder altar. Ash beasts and lava wraiths guard the sealing site. Every clear has a chance to drop Ancient Sigils.</string> <!-- untranslated -->
-    <string name="dungeon_abyssal_depths_name">Abyssal Depths</string> <!-- untranslated -->
-    <string name="dungeon_abyssal_depths_desc">A flooded pressure-chamber at the foot of the isle, where the Last Elder waits. Abyssal horrors and void seraphs patrol the approach. Every clear drops Ancient Sigils.</string> <!-- untranslated -->
+    <string name="dungeon_beach_and_cliffs_name">Plage et falaises</string>
+    <string name="dungeon_beach_and_cliffs_desc">La zone de débarquement de l\'île. Des ennemis côtiers fouillent les épaves des voyages précédents. Chaque victoire offre une chance d\'obtenir des Sceaux anciens.</string>
+    <string name="dungeon_ancient_forest_name">Forêt ancienne</string>
+    <string name="dungeon_ancient_forest_desc">Une jungle traversée de runes qui a poussé sur une ancienne bibliothèque. Des traqueurs du bosquet et des dryades imprégnées de runes empêchent les visiteurs d\'atteindre les ruines en contrebas. Chaque victoire offre une chance d\'obtenir des Sceaux anciens.</string>
+    <string name="dungeon_volcano_peak_name">Sommet du volcan</string>
+    <string name="dungeon_volcano_peak_desc">L\'arête fumante de l\'île, autrefois un autel des Anciens. Des bêtes de cendre et des spectres de lave gardent le site du sceau. Chaque victoire offre une chance d\'obtenir des Sceaux anciens.</string>
+    <string name="dungeon_abyssal_depths_name">Profondeurs abyssales</string>
+    <string name="dungeon_abyssal_depths_desc">Une chambre de pression inondée au pied de l\'île, où attend le Dernier Ancien. Des horreurs abyssales et des séraphins du Vide patrouillent les abords. Chaque victoire rapporte des Sceaux anciens.</string>
 
     <!-- Elder Isle raid bosses -->
-    <string name="boss_sea_serpent_name">Sea Serpent</string> <!-- untranslated -->
-    <string name="boss_sea_serpent_desc">The voyage boss. A rune-scarred serpent that circles the isle and turns back everyone it doesn\'t drown. Defeat once to permanently enable Set Sail.</string> <!-- untranslated -->
-    <string name="boss_last_elder_name">The Last Elder</string> <!-- untranslated -->
-    <string name="boss_last_elder_desc">The last of the Elders, sealed at the bottom of the Abyssal Depths. Only a full Elder set can survive the fight.</string> <!-- untranslated -->
+    <string name="boss_sea_serpent_name">Serpent des mers</string>
+    <string name="boss_sea_serpent_desc">Le boss du voyage. Un serpent couvert de cicatrices runiques qui encercle l\'île et repousse tous ceux qu\'il ne noie pas. Vainquez-le une fois pour débloquer définitivement Mettre le cap.</string>
+    <string name="boss_last_elder_name">Le Dernier Ancien</string>
+    <string name="boss_last_elder_desc">Le dernier des Anciens, scellé au fond des Profondeurs abyssales. Seul un ensemble complet d\'Ancien permet de survivre au combat.</string>
 
     <!-- Frostfall and Bloomtide -->
-    <string name="enemy_frost_sprite_name">Frost Sprite</string> <!-- untranslated -->
-    <string name="enemy_snow_wolf_name">Snow Wolf</string> <!-- untranslated -->
-    <string name="enemy_ice_troll_name">Ice Troll</string> <!-- untranslated -->
-    <string name="enemy_rime_revenant_name">Rime Revenant</string> <!-- untranslated -->
-    <string name="enemy_glacier_yeti_name">Glacier Yeti</string> <!-- untranslated -->
-    <string name="enemy_rime_giant_name">Rime Giant</string> <!-- untranslated -->
-    <string name="enemy_frostbound_jarl_name">Frostbound Jarl</string> <!-- untranslated -->
-    <string name="enemy_pollen_sprite_name">Pollen Sprite</string> <!-- untranslated -->
-    <string name="enemy_bramble_boar_name">Bramble Boar</string> <!-- untranslated -->
-    <string name="enemy_briar_beast_name">Briar Beast</string> <!-- untranslated -->
-    <string name="enemy_verdant_drake_name">Verdant Drake</string> <!-- untranslated -->
-    <string name="enemy_thorn_stalker_name">Thorn Stalker</string> <!-- untranslated -->
-    <string name="enemy_blossom_treant_name">Blossom Treant</string> <!-- untranslated -->
-    <string name="enemy_bramble_titan_name">Bramble Titan</string> <!-- untranslated -->
-    <string name="dungeon_rimewaste_name">The Rimewaste</string> <!-- untranslated -->
-    <string name="dungeon_rimewaste_desc">A wind-scoured snowfield where the Frostfall\'s creatures drift down from the peaks. Part of the Frostfall event.</string> <!-- untranslated -->
-    <string name="dungeon_glacier_hollows_name">The Glacier Hollows</string> <!-- untranslated -->
-    <string name="dungeon_glacier_hollows_desc">Blue-lit caverns carved through the glacier, home to the Frostfall\'s fiercest beasts. Part of the Frostfall event.</string> <!-- untranslated -->
-    <string name="dungeon_thornmeadow_name">The Thornmeadow</string> <!-- untranslated -->
-    <string name="dungeon_thornmeadow_desc">A meadow gone wild with the spring thaw, its flowers hiding thorns and teeth. Part of the Bloomtide event.</string> <!-- untranslated -->
-    <string name="dungeon_wildgrove_name">The Wildgrove</string> <!-- untranslated -->
-    <string name="dungeon_wildgrove_desc">An ancient grove past the Thornmeadow where the Thorn Queen\'s court takes root. Part of the Bloomtide event.</string> <!-- untranslated -->
-    <string name="boss_the_rime_wyrm_name">The Rime Wyrm</string> <!-- untranslated -->
-    <string name="boss_the_rime_wyrm_desc">An ancient wyrm of living ice that wakes each Frostfall, burying the Glacier Hollows in endless winter.</string> <!-- untranslated -->
-    <string name="boss_the_thorn_queen_name">The Thorn Queen</string> <!-- untranslated -->
-    <string name="boss_the_thorn_queen_desc">The briar-crowned ruler of the Wildgrove, whose roses bloom each spring with thorns as long as swords.</string> <!-- untranslated -->
+    <string name="enemy_frost_sprite_name">Farfadet de givre</string>
+    <string name="enemy_snow_wolf_name">Loup des neiges</string>
+    <string name="enemy_ice_troll_name">Troll de glace</string>
+    <string name="enemy_rime_revenant_name">Revenant de givre</string>
+    <string name="enemy_glacier_yeti_name">Yéti des glaciers</string>
+    <string name="enemy_rime_giant_name">Géant de givre</string>
+    <string name="enemy_frostbound_jarl_name">Jarl lié au givre</string>
+    <string name="enemy_pollen_sprite_name">Farfadet de pollen</string>
+    <string name="enemy_bramble_boar_name">Sanglier des ronces</string>
+    <string name="enemy_briar_beast_name">Bête d\'églantier</string>
+    <string name="enemy_verdant_drake_name">Drake verdoyant</string>
+    <string name="enemy_thorn_stalker_name">Traqueur d\'épines</string>
+    <string name="enemy_blossom_treant_name">Tréant fleuri</string>
+    <string name="enemy_bramble_titan_name">Titan des ronces</string>
+    <string name="dungeon_rimewaste_name">La Désolation de Givre</string>
+    <string name="dungeon_rimewaste_desc">Une étendue enneigée balayée par les vents où les créatures de Frimas descendent des sommets. Fait partie de l\'événement Frimas.</string>
+    <string name="dungeon_glacier_hollows_name">Les Creux Glaciaires</string>
+    <string name="dungeon_glacier_hollows_desc">Des cavernes aux reflets bleutés creusées dans le glacier, abritant les bêtes les plus féroces de Frimas. Fait partie de l\'événement Frimas.</string>
+    <string name="dungeon_thornmeadow_name">La Prairie d\'Épines</string>
+    <string name="dungeon_thornmeadow_desc">Une prairie devenue sauvage au dégel printanier, dont les fleurs cachent des épines et des crocs. Fait partie de l\'événement Floraison.</string>
+    <string name="dungeon_wildgrove_name">Le Bosquet Sauvage</string>
+    <string name="dungeon_wildgrove_desc">Un bosquet ancien au-delà de la Prairie d\'Épines où la cour de la Reine des Épines prend racine. Fait partie de l\'événement Floraison.</string>
+    <string name="boss_the_rime_wyrm_name">Le Wyrm de Givre</string>
+    <string name="boss_the_rime_wyrm_desc">Un ancien wyrm de glace vivante qui s\'éveille à chaque Frimas, ensevelissant les Creux Glaciaires sous un hiver sans fin.</string>
+    <string name="boss_the_thorn_queen_name">La Reine des Épines</string>
+    <string name="boss_the_thorn_queen_desc">La souveraine couronnée d\'églantier du Bosquet Sauvage, dont les roses fleurissent chaque printemps avec des épines longues comme des épées.</string>
 </resources>
