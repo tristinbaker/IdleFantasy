@@ -52,9 +52,9 @@
     <string name="quest_weekly_void_champion_name">Campeón del Vacío</string>
     <string name="quest_weekly_void_champion_desc">Derrota al Soberano del Vacío 5 veces.</string>
     <string name="quest_weekly_slayer_novice_name">Tomador de Tareas</string>
-    <string name="quest_weekly_slayer_novice_desc">Completa 15 tareas del Cazador esta semana.</string>
-    <string name="quest_weekly_slayer_master_name">Campeón del Cazador</string>
-    <string name="quest_weekly_slayer_master_desc">Completa 30 tareas del Cazador esta semana.</string>
+    <string name="quest_weekly_slayer_novice_desc">Completa 15 tareas de Slayer esta semana.</string>
+    <string name="quest_weekly_slayer_master_name">Campeón de Slayer</string>
+    <string name="quest_weekly_slayer_master_desc">Completa 30 tareas de Slayer esta semana.</string>
     <string name="quest_weekly_devout_name">Devoto</string>
     <string name="quest_weekly_devout_desc">Entierra 450 huesos esta semana.</string>
     <string name="quest_weekly_farmer_name">Cosecha de Temporada</string>

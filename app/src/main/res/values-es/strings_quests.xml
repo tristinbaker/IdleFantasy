@@ -522,7 +522,7 @@
     <string name="quest_obj_dungeon_magic_only">Completa %1$s usando solo magia</string>
     <string name="quest_obj_dungeon_no_food">Completa %1$s sin usar comida</string>
     <string name="quest_obj_collect">Recoge %1$d %2$s en combate</string>
-    <string name="quest_obj_slayer_task">Completa %1$d tareas del Cazador</string>
+    <string name="quest_obj_slayer_task">Completa %1$d tareas de Slayer</string>
 
     <string name="skilling_dungeon_shattered_spire_note_1">Piedra carbonizada y vidrio fundido en cien metros a la redonda. Lo que haya ocurrido aquí fue catastrófico.</string>
     <string name="skilling_dungeon_shattered_spire_note_2">Una página arrancada de un diario de investigación: «El experimento de convergencia supera todas las previsiones. Debemos seguir adelante».</string>
