@@ -91,10 +91,10 @@
     <string name="home_sessions_complete_title">¡%1$d Sesiones Completas!</string>
     <string name="home_boss_defeated_title">¡Derrotaste a %1$s!</string>
     <string name="home_boss_defeated_by_title">Derrotado por %1$s.</string>
-    <string name="home_dungeon_died_title">%1$s — Moriste</string>
-    <string name="home_dungeon_complete_title">¡%1$s Completo!</string>
-    <string name="home_expedition_complete_title">Expedición de %1$s Completa</string>
-    <string name="home_skill_session_complete_title">Sesión de %1$s Completa</string>
+    <string name="home_dungeon_died_title">%1$s — Has muerto</string>
+    <string name="home_dungeon_complete_title">¡%1$s completada!</string>
+    <string name="home_expedition_complete_title">Expedición de %1$s completada</string>
+    <string name="home_skill_session_complete_title">Sesión de %1$s completada</string>
     <string name="home_bones_buried_row">%1$s enterrados</string>
     <string name="worker_sessions_complete_title">¡Trabajador: %1$d Sesiones Completas!</string>
     <string name="worker_boss_defeated_title">¡Trabajador: Derrotó a %1$s!</string>
@@ -328,22 +328,22 @@
     <string name="settings_swipe_tabs_desc">Desliza a izquierda o derecha para cambiar de pestaña. Desactiva esta opción si las pestañas cambian por accidente, por ejemplo con un control remoto.</string>
     <string name="settings_compact_numbers">Números abreviados</string>
     <string name="settings_compact_numbers_desc">Abrevia las cantidades grandes de objetos (p. ej. 2,46 M en lugar de 2.461.940).</string>
-    <string name="settings_home_screen">Pantalla de Inicio</string>
+    <string name="settings_home_screen">Pantalla de inicio</string>
     <string name="settings_home_screen_desc">Elige qué se muestra en la pantalla de inicio</string>
     <string name="settings_recent_activity">Registro de actividad reciente</string>
-    <string name="settings_recent_activity_desc">Mostrar el botón de Actividad Reciente en el encabezado de la pantalla de inicio</string>
-    <string name="settings_journal_button">Botón de Diario</string>
+    <string name="settings_recent_activity_desc">Muestra el botón de actividad reciente en el encabezado de la pantalla de inicio</string>
+    <string name="settings_journal_button">Botón de diario</string>
     <string name="settings_journal_button_desc">Muestra un botón de diario en la barra superior de la pantalla de inicio para tomar notas</string>
-    <string name="settings_seasonal_events">Eventos de Temporada</string>
-    <string name="settings_seasonal_events_desc">Muestra el banner del Evento de Temporada activo en la pantalla de inicio</string>
-    <string name="settings_collapsible_town_grid">Cuadrícula de Ciudad Colapsable</string>
-    <string name="settings_collapsible_town_grid_desc">Muestra la sección de la Ciudad (Tienda, Posada, Gremio, etc.) como una tarjeta que puedes colapsar en la pantalla de inicio</string>
-    <string name="settings_character_viewer">Visor de Personaje</string>
+    <string name="settings_seasonal_events">Eventos de temporada</string>
+    <string name="settings_seasonal_events_desc">Muestra el banner del evento de temporada activo en la pantalla de inicio</string>
+    <string name="settings_collapsible_town_grid">Cuadrícula de ciudad colapsable</string>
+    <string name="settings_collapsible_town_grid_desc">Muestra la sección de ciudad (tienda, posada, gremio, etc.) como una tarjeta plegable en la pantalla de inicio</string>
+    <string name="settings_character_viewer">Visor de personaje</string>
     <string name="settings_character_viewer_desc">Muestra el sprite de tu personaje en la pantalla de inicio</string>
-    <string name="settings_stats_bar">Barra de Estadísticas</string>
-    <string name="settings_stats_bar_desc">Muestra el Nivel de Combate, el Nivel Total y las Monedas en la pantalla de inicio</string>
-    <string name="settings_session_end_time">Hora de Finalización</string>
-    <string name="settings_session_end_time_desc">Muestra la hora estimada de finalización junto a los contadores de sesión y cola</string>
+    <string name="settings_stats_bar">Barra de estadísticas</string>
+    <string name="settings_stats_bar_desc">Muestra el nivel de combate, el nivel total y las monedas en la pantalla de inicio</string>
+    <string name="settings_session_end_time">Hora de finalización</string>
+    <string name="settings_session_end_time_desc">Muestra la hora prevista de finalización junto a las cuentas atrás de sesión y de cola</string>
     <string name="label_no_sessions_yet">Aún no se han completado sesiones.</string>
 
     <!-- ===== CombatScreen ===== -->
@@ -361,7 +361,7 @@
     <string name="label_claim_reward">Reclama tu recompensa</string>
     <string name="label_daily">Diaria</string>
     <string name="label_weekly">Semanal</string>
-    <string name="label_daily_quests">Misiones Diarias</string>
+    <string name="label_daily_quests">Misiones diarias</string>
     <string name="label_daily_reset">Se reinicia a las %1$s</string>
     <string name="label_weekly_reset">Se reinicia el lunes a las %1$s</string>
     <string name="weekly_bonus_title">¡Bonus Semanal!</string>
@@ -371,7 +371,7 @@
     <string name="label_daily_info_complete">Cada misión diaria recompensa monedas. ¡Ya tienes cada pieza de equipo Enano!</string>
     <string name="label_weekly_info">Cada desafío semanal recompensa monedas según su requisito de nivel. Completa los 5 para un bonus: 100.000 monedas, o una probabilidad de %1$s de una pieza de equipo Divino.</string>
     <string name="label_weekly_info_complete">Cada desafío semanal recompensa monedas según su requisito de nivel. Completa los 5 para un bonus: 100.000 monedas. ¡Ya tienes cada pieza de equipo Divino!</string>
-    <string name="label_daily_reward_pity">2.000 monedas (1/%1$d: equipo Enano)</string>
+    <string name="label_daily_reward_pity">2.000 monedas (1/%1$d: equipo enano)</string>
     <string name="label_daily_reward_pity_divine">2.000 monedas (1/%1$d: Equipo Divino)</string>
     <string name="label_daily_reward_complete">2.000 monedas</string>
     <string name="msg_daily_claimed_coins">¡Misión diaria completa! +2.000 monedas.</string>
@@ -460,7 +460,7 @@
     <string name="theme_editor_export">Exportar</string>
     <string name="theme_editor_saved_ok">Tema guardado y aplicado</string>
     <string name="theme_editor_exported_ok">Tema exportado</string>
-    <string name="settings_language_desc">Sobrescribir el idioma de la aplicación</string>
+    <string name="settings_language_desc">Cambia el idioma de la aplicación</string>
 
 
 
@@ -523,11 +523,11 @@
 
     <!-- ===== HomeScreen ===== -->
     <string name="home_town_title">Ciudad</string>
-    <string name="home_town_desc">Visita la tienda, la posada, el gremio, la iglesia, el taller del constructor, el maestro cazador y el salón de juegos</string>
+    <string name="home_town_desc">Visita la tienda, la posada, el gremio, la iglesia, el taller del constructor, el maestro cazador y el carnaval</string>
     <string name="guild_not_unlocked">Aún no desbloqueado</string>
     <string name="guild_dailies_done_today">Diarias completadas hoy</string>
     <string name="guild_dailies_remaining_today">%1$d restantes hoy</string>
-    <string name="guild_do_dailies_hint">Completa solicitudes diarias para avanzar al siguiente rango</string>
+    <string name="guild_do_dailies_hint">Completa misiones diarias para avanzar al siguiente rango</string>
     <string name="guild_quest_gate_blocked">Completa misiones para avanzar de rango.</string>
     <string name="guild_quest_required">Se requiere una misión para avanzar</string>
     <string name="guild_progress_dailies_and_quest">Completa %1$d/%2$d solicitudes diarias y misiones para avanzar</string>
@@ -676,7 +676,7 @@
     <!-- Translator note: %1$d = estimated number of ores mined in one session -->
     <string name="skill_mining_qty_estimate">~%1$d minerales/sesión</string>
     <string name="skills_only_craftable">Solo se puede fabricar</string>
-    <string name="skills_filter_all">Todo</string>
+    <string name="skills_filter_all">Todos</string>
     <string name="skills_add_to_queue">Agregar a la fila de actividades</string>
     <string name="skills_add_queue_short">Agregar a la fila</string>
     <!-- Translator note: %1$d = level required, %2$s = XP per action -->
@@ -1000,7 +1000,7 @@
     <string name="guild_combat_warriors">cuerpo a cuerpo</string>
     <string name="guild_combat_archers">a distancia</string>
     <string name="guild_combat_mages">mágico</string>
-    <string name="guild_rep_label">%1$d / %2$d rep</string>
+    <string name="guild_rep_label">%1$d / %2$d diarias</string>
     <string name="guild_quest_complete">¡Misión completada: %1$s!</string>
     <string name="guild_daily_complete">¡Recompensa diaria reclamada!</string>
     <string name="guild_name_mining">Gremio de Mineros</string>
@@ -1743,11 +1743,11 @@
     <string name="achievement_town_first_upgrade_name">Primera Renovación</string>
     <string name="achievement_town_first_upgrade_desc">Mejora cualquier edificio del pueblo por primera vez</string>
     <string name="achievement_town_all_tier1_name">Mejorador del Pueblo</string>
-    <string name="achievement_town_all_tier1_desc">Mejora los cuatro edificios del pueblo al menos al Nivel 1</string>
+    <string name="achievement_town_all_tier1_desc">Mejora todos los edificios del pueblo al menos al Nivel 1</string>
     <string name="achievement_town_one_maxed_name">Maestro Constructor</string>
     <string name="achievement_town_one_maxed_desc">Mejora cualquier edificio al nivel máximo</string>
     <string name="achievement_town_all_maxed_name">Pueblo Legendario</string>
-    <string name="achievement_town_all_maxed_desc">Mejora los cuatro edificios del pueblo al nivel máximo</string>
+    <string name="achievement_town_all_maxed_desc">Mejora todos los edificios del pueblo al nivel máximo</string>
     <string name="achievement_tower_first_floor_name">Primer Paso</string>
     <string name="achievement_tower_first_floor_desc">Supera tu primer piso de la Torre Infinita</string>
     <string name="achievement_tower_floor_10_name">Iniciado de la Torre</string>

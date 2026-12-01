@@ -92,10 +92,10 @@
     <string name="home_boss_defeated_title">¡Derrotaste a %1$s!</string>
     <string name="home_boss_defeated_by_title">Derrotado por %1$s.</string>
     <string name="home_dungeon_died_title">%1$s — Has muerto</string>
-    <string name="home_dungeon_complete_title">%1$s Completado!</string>
-    <string name="home_expedition_complete_title">%1$s Expedición completada</string>
-    <string name="home_skill_session_complete_title">%1$s Sesión completada</string>
-    <string name="home_bones_buried_row">%1$s enterrado</string>
+    <string name="home_dungeon_complete_title">¡%1$s completada!</string>
+    <string name="home_expedition_complete_title">Expedición de %1$s completada</string>
+    <string name="home_skill_session_complete_title">Sesión de %1$s completada</string>
+    <string name="home_bones_buried_row">%1$s enterrados</string>
     <string name="worker_sessions_complete_title">¡Trabajador: %1$d Sesiones Completas!</string>
     <string name="worker_boss_defeated_title">¡Trabajador: Derrotó a %1$s!</string>
     <string name="worker_dungeon_died_title">Trabajador: %1$s — Murió</string>
@@ -258,7 +258,7 @@
         <item quantity="other">%1$d parcelas</item>
     </plurals>
     <plurals name="plural_kills">
-        <item quantity="one">%1$d kill</item>
+        <item quantity="one">%1$d muerte</item>
         <item quantity="other">%1$d muertes</item>
     </plurals>
     <plurals name="plural_quests_completed">
@@ -329,21 +329,21 @@
     <string name="settings_compact_numbers">Números abreviados</string>
     <string name="settings_compact_numbers_desc">Abrevia las cantidades grandes de objetos (p. ej. 2,46 M en lugar de 2.461.940).</string>
     <string name="settings_home_screen">Pantalla de inicio</string>
-    <string name="settings_home_screen_desc">Elige qué se muestra en la pantalla de inicio.</string>
+    <string name="settings_home_screen_desc">Elige qué se muestra en la pantalla de inicio</string>
     <string name="settings_recent_activity">Registro de actividad reciente</string>
-    <string name="settings_recent_activity_desc">Muestra el botón de actividad reciente en el encabezado de la pantalla de inicio.</string>
+    <string name="settings_recent_activity_desc">Muestra el botón de actividad reciente en el encabezado de la pantalla de inicio</string>
     <string name="settings_journal_button">Botón de diario</string>
-    <string name="settings_journal_button_desc">Muestra un botón de diario en la barra superior de la pantalla de inicio para tomar notas.</string>
+    <string name="settings_journal_button_desc">Muestra un botón de diario en la barra superior de la pantalla de inicio para tomar notas</string>
     <string name="settings_seasonal_events">Eventos de temporada</string>
-    <string name="settings_seasonal_events_desc">Muestra el banner del evento de temporada activo en la pantalla de inicio.</string>
+    <string name="settings_seasonal_events_desc">Muestra el banner del evento de temporada activo en la pantalla de inicio</string>
     <string name="settings_collapsible_town_grid">Cuadrícula de ciudad colapsable</string>
-    <string name="settings_collapsible_town_grid_desc">Muestra la sección de ciudad (tienda, posada, gremio, etc.) como una tarjeta plegable en la pantalla de inicio.</string>
+    <string name="settings_collapsible_town_grid_desc">Muestra la sección de ciudad (tienda, posada, gremio, etc.) como una tarjeta plegable en la pantalla de inicio</string>
     <string name="settings_character_viewer">Visor de personaje</string>
-    <string name="settings_character_viewer_desc">Muestra el sprite de tu personaje en la pantalla de inicio.</string>
+    <string name="settings_character_viewer_desc">Muestra el sprite de tu personaje en la pantalla de inicio</string>
     <string name="settings_stats_bar">Barra de estadísticas</string>
-    <string name="settings_stats_bar_desc">Muestra el nivel de combate, el nivel total y las monedas en la pantalla de inicio.</string>
+    <string name="settings_stats_bar_desc">Muestra el nivel de combate, el nivel total y las monedas en la pantalla de inicio</string>
     <string name="settings_session_end_time">Hora de finalización</string>
-    <string name="settings_session_end_time_desc">Muestra la hora prevista de finalización junto a las cuentas atrás de sesión y de cola.</string>
+    <string name="settings_session_end_time_desc">Muestra la hora prevista de finalización junto a las cuentas atrás de sesión y de cola</string>
     <string name="label_no_sessions_yet">Aún no se han completado sesiones.</string>
 
     <!-- ===== CombatScreen ===== -->
@@ -362,8 +362,8 @@
     <string name="label_daily">Diaria</string>
     <string name="label_weekly">Semanal</string>
     <string name="label_daily_quests">Misiones diarias</string>
-    <string name="label_daily_reset">Reinicia a las %1$s</string>
-    <string name="label_weekly_reset">Reinicia el lunes a las %1$s</string>
+    <string name="label_daily_reset">Se reinicia a las %1$s</string>
+    <string name="label_weekly_reset">Se reinicia el lunes a las %1$s</string>
     <string name="weekly_bonus_title">¡Bonus Semanal!</string>
     <string name="weekly_bonus_claim">Reclamar Bonus Semanal</string>
     <string name="label_daily_info_pity">Cada misión diaria recompensa monedas. Cada misión además tiene 1 posibilidad entre %1$d de soltar una pieza de equipo Enano que aún no tengas. Cada reclamo sin botín mejora las probabilidades; un botín las reinicia a 1 entre 100.</string>
@@ -371,7 +371,7 @@
     <string name="label_daily_info_complete">Cada misión diaria recompensa monedas. ¡Ya tienes cada pieza de equipo Enano!</string>
     <string name="label_weekly_info">Cada desafío semanal recompensa monedas según su requisito de nivel. Completa los 5 para un bonus: 100.000 monedas, o una probabilidad de %1$s de una pieza de equipo Divino.</string>
     <string name="label_weekly_info_complete">Cada desafío semanal recompensa monedas según su requisito de nivel. Completa los 5 para un bonus: 100.000 monedas. ¡Ya tienes cada pieza de equipo Divino!</string>
-    <string name="label_daily_reward_pity">2.000 monedas (1/%1$d: Equipo enano)</string>
+    <string name="label_daily_reward_pity">2.000 monedas (1/%1$d: equipo enano)</string>
     <string name="label_daily_reward_pity_divine">2.000 monedas (1/%1$d: Equipo Divino)</string>
     <string name="label_daily_reward_complete">2.000 monedas</string>
     <string name="msg_daily_claimed_coins">¡Misión diaria completa! +2.000 monedas.</string>
@@ -388,7 +388,7 @@
     <string name="settings_performance_header">Rendimiento</string>
     <string name="settings_general_header">General</string>
     <string name="settings_tutorial_title">Tutorial</string>
-    <string name="settings_tutorial_desc">Mostrar la introducción de nuevo.</string>
+    <string name="settings_tutorial_desc">Mostrar la introducción de nuevo</string>
     <string name="settings_reopen">Reabrir</string>
     <string name="settings_changelog_title">Qué hay de nuevo</string>
     <string name="settings_changelog_desc">Ver los cambios de la última actualización.</string>
@@ -431,10 +431,10 @@
     <string name="settings_font_very_large">Very Large</string>
     <string name="settings_font_huge">Enorme</string>
     <string name="settings_import_theme">Importar temas</string>
-    <string name="settings_import_theme_desc">Importa temas personalizados desde un archivo.</string>
+    <string name="settings_import_theme_desc">Importa temas personalizados desde un archivo</string>
     <string name="settings_delete_theme_btn">Eliminar tema</string>
-    <string name="settings_theme_imported_ok">Archivo de tema importado correctamente.</string>
-    <string name="settings_theme_imported_fail">Error al importar: archivo no válido.</string>
+    <string name="settings_theme_imported_ok">Archivo de tema importado correctamente</string>
+    <string name="settings_theme_imported_fail">Error al importar: archivo no válido</string>
     <string name="settings_theme_editor">Editor de temas</string>
     <string name="theme_editor_new_btn">Nuevo tema</string>
     <string name="theme_editor_edit_btn">Editar tema</string>
@@ -459,8 +459,8 @@
     <string name="theme_editor_save">Guardar tema</string>
     <string name="theme_editor_export">Exportar</string>
     <string name="theme_editor_saved_ok">Tema guardado y aplicado</string>
-    <string name="theme_editor_exported_ok">Tema exportado.</string>
-    <string name="settings_language_desc">Cambia el idioma de la aplicación.</string>
+    <string name="theme_editor_exported_ok">Tema exportado</string>
+    <string name="settings_language_desc">Cambia el idioma de la aplicación</string>
 
 
 
@@ -622,7 +622,7 @@
     <!-- Translator note: %1$d = current run number, %2$d = total runs requested, e.g. "Run 12/24" -->
     <string name="combat_run_progress">Partida %1$d/%2$d</string>
     <string name="combat_xp_on_victory">XP por victoria</string>
-    <string name="combat_you_died">Has muerto!</string>
+    <string name="combat_you_died">¡Has muerto!</string>
     <string name="combat_died_reward" formatted="false">Recibiste el 10% de las recompensas.</string>
     <!-- Translator note: %1$d = gear bonus value -->
     <string name="combat_gear_bonus">+%1$d de equipo</string>
@@ -819,7 +819,7 @@
     <string name="character_name_too_long">Solo se usarán los primeros %1$d caracteres.</string>
     <string name="character_gender">Género</string>
     <string name="character_gender_male">Hombre</string>
-    <string name="character_gender_female">Femenino</string>
+    <string name="character_gender_female">Mujer</string>
     <string name="character_gender_other">Otro</string>
     <string name="character_gender_custom_hint">Describe tu género</string>
     <string name="character_race">Raza</string>
@@ -892,9 +892,9 @@
     <string name="worker_journeyman">Oficial</string>
     <string name="worker_master">Maestro</string>
     <string name="inn_long_laborer_desc">Un trabajo por contratación, despedido al recoger. 8h de recolección, eficiencia 0,5x, cantidad de fabricación ilimitada. Es lento, pero hace de todo.</string>
-    <string name="inn_apprentice_desc">Un trabajo por contratación, despedido después de recoger. 8h de recolección, eficiencia 1x. Artesanía, oración y runecraft limitados a 480 objetos por sesión.</string>
-    <string name="inn_journeyman_desc">Un trabajo por contratación, despedido después de recoger. 6h de recolección, eficiencia 1.5x. Artesanía, oración y runecraft limitados a 540 objetos por sesión.</string>
-    <string name="inn_master_desc">Un trabajo por contratación, despedido después de recoger. 4h de recolección, eficiencia 2.5x. Artesanía, oración y runecraft limitados a 600 objetos por sesión.</string>
+    <string name="inn_apprentice_desc">Un trabajo por contratación, despedido al recoger. 8h de recolección, eficiencia 1x. Artesanía, plegarias y creación de runas limitadas a 480 objetos por sesión.</string>
+    <string name="inn_journeyman_desc">Un trabajo por contratación, despedido al recoger. 6h de recolección, eficiencia 1,5x. Artesanía, plegarias y creación de runas limitadas a 540 objetos por sesión.</string>
+    <string name="inn_master_desc">Un trabajo por contratación, despedido al recoger. 4h de recolección, eficiencia 2,5x. Artesanía, plegarias y creación de runas limitadas a 600 objetos por sesión.</string>
     <string name="inn_gathering_note">Recolección: horas de sesión x multiplicador de eficiencia aplicado al botín y la XP</string>
     <string name="inn_crafting_note">Artesanía, plegarias y creación de runas: cantidad limitada por nivel; el Peón no tiene límite</string>
     <string name="worker_skills_title">Trabajador: %1$s</string>
@@ -999,7 +999,7 @@
     <string name="guild_locked_hint">Requiere nivel de gremio %1$d</string>
     <string name="guild_no_dailies">Completa misiones de gremio para desbloquear solicitudes diarias.</string>
     <string name="guild_dailies_all_done">Todas las solicitudes diarias de hoy están completas. ¡Vuelve mañana!</string>
-    <string name="guild_contribute_inventory">Contribuir desde el inventario (%1$d disponible)</string>
+    <string name="guild_contribute_inventory">Contribuir desde el inventario (%1$d disponibles)</string>
     <string name="guild_go_to_skill">Ir a la habilidad</string>
     <string name="guild_quest_desc_gather">%1$s %2$d %3$s para el %4$s.</string>
     <string name="guild_quest_desc_kill">Derrota %1$d enemigos usando combate %2$s.</string>
@@ -2241,7 +2241,7 @@
     <string name="farming_bean_note_8">Casi ahí. El aire se enrarece. Casi puedes ver la cima.</string>
     <string name="farming_bean_ready">La planta llega más allá de las nubes. ¿Listo para trepar?</string>
     <string name="farming_bean_climb">Trepar</string>
-    <string name="farming_bean_climbed">Has trepado la planta de frijol. Algo te aguarda…</string>
+    <string name="farming_bean_climbed">Has trepado la planta de frijol. El siseo de una serpiente atrae tu atención…</string>
     <string name="farming_bean_climbed_title">¡Tallo Escalado!</string>
     <string name="farming_bean_unlock_hint">Mazmorra nueva desbloqueada: %1$s. Búscala en Combate, en la lista de Mazmorras.</string>
     <string name="farming_bean_cleared">La Haba Mágica volvió a tu inventario.</string>
@@ -2349,7 +2349,7 @@
     <string name="pet_found_title">¡Nueva mascota!</string>
     <string name="home_congratulations_received">¡Felicidades! Has recibido: %1$s</string>
     <!-- Translator note: shown when a session's rewards were voided (e.g. a level requirement changed mid-session) and any materials it consumed were refunded -->
-    <string name="home_session_voided">XP perdida (prestige). Se otorgaron las demás recompensas.</string>
+    <string name="home_session_voided">XP perdida (prestigio). Se otorgaron las demás recompensas.</string>
     <string name="home_not_enough_coins_repeat">No hay suficientes monedas para repetir %1$s.</string>
     <string name="home_not_enough_materials_repeat">No hay suficientes materiales para repetir %1$s.</string>
     <string name="combat_no_food_title">Sin comida equipada</string>
@@ -2374,7 +2374,7 @@
     <string name="snackbar_queue_full">La cola está llena.</string>
     <string name="combat_start_failed">No se pudo iniciar: %1$s</string>
     <string name="skill_session_voided_prestige">Tu nivel de %1$s ya no cumple con el requisito de esta sesión (probablemente por prestigiar) — sus recompensas fueron anuladas y los materiales usados fueron reembolsados.</string>
-    <string name="combat_session_voided_prestige">Tu nivel bajó tras el prestige, así que la XP de esta sesión se perdió. Las demás recompensas sí se otorgaron.</string>
+    <string name="combat_session_voided_prestige">Tu nivel bajó tras prestigiar, así que la XP de esta sesión se perdió. Las demás recompensas sí se otorgaron.</string>
     <string name="combat_select_spell">Elige un hechizo antes de entrar.</string>
     <string name="combat_spell_level_required">Necesitas Magia %1$d para %2$s.</string>
     <string name="guild_daily_reward_claimed">¡Recompensa diaria reclamada!</string>
