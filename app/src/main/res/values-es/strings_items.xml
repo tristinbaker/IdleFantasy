@@ -133,8 +133,8 @@
     <string name="item_raw_chicken_desc">Pollo crudo. Cocinar antes de consumir.</string>
     <string name="item_raw_mutton_name">Cordero crudo</string>
     <string name="item_raw_mutton_desc">Cordero crudo. Cocinar antes de consumir.</string>
-    <string name="item_raw_beef_name">Carne cruda</string>
-    <string name="item_raw_beef_desc">Carne cruda. Cocinar antes de consumir.</string>
+    <string name="item_raw_beef_name">Carne de vaca cruda</string>
+    <string name="item_raw_beef_desc">Carne de vaca cruda. Cocinar antes de consumir.</string>
     <string name="item_raw_meat_name">Carne cruda</string>
     <string name="item_raw_meat_desc">Carne cruda no identificada. Cocinar antes de consumir.</string>
 
@@ -149,79 +149,79 @@
     <string name="item_cooked_beef_desc">Carne de res cocida. Restaura los puntos de vida al consumirla.</string>
 
     <!-- ===== Melee weapons — bronze ===== -->
-    <string name="item_bronze_sword_name">Espada de Bronce</string>
+    <string name="item_bronze_sword_name">Espada de bronce</string>
     <string name="item_bronze_sword_desc">Una hoja básica de bronce para usar con una sola mano.</string>
-    <string name="item_bronze_scimitar_name">Cimitarra de Bronce</string>
+    <string name="item_bronze_scimitar_name">Cimitarra de bronce</string>
     <string name="item_bronze_scimitar_desc">Una hoja curva de bronce para una sola mano con una buena bonificación de resistencia.</string>
-    <string name="item_bronze_2h_sword_name">Espada de Bronce 2M</string>
+    <string name="item_bronze_2h_sword_name">Espada de bronce 2M</string>
     <string name="item_bronze_2h_sword_desc">Una espada de bronce a dos manos. Gran daño, velocidad lenta.</string>
-    <string name="item_bronze_warhammer_name">Martillo de guerra de Bronce</string>
+    <string name="item_bronze_warhammer_name">Martillo de guerra de bronce</string>
     <string name="item_bronze_warhammer_desc">Un pesado martillo de bronce que se usa con una sola mano.</string>
-    <string name="item_bronze_battleaxe_name">Hacha de batalla de Bronce</string>
+    <string name="item_bronze_battleaxe_name">Hacha de batalla de bronce</string>
     <string name="item_bronze_battleaxe_desc">Un temible hacha de bronce que se puede usar con una sola mano.</string>
-    <string name="item_bronze_dagger_name">Daga de Bronce</string>
+    <string name="item_bronze_dagger_name">Daga de bronce</string>
     <string name="item_bronze_dagger_desc">Una daga de bronce rápida y ligera.</string>
 
     <!-- Melee weapons — iron -->
-    <string name="item_iron_sword_name">Espada de Hierro</string>
+    <string name="item_iron_sword_name">Espada de hierro</string>
     <string name="item_iron_sword_desc">Una hoja de hierro que se puede usar con una sola mano.</string>
-    <string name="item_iron_scimitar_name">Cimitarra de Hierro</string>
+    <string name="item_iron_scimitar_name">Cimitarra de hierro</string>
     <string name="item_iron_scimitar_desc">Una hoja de hierro curva de una sola mano con una buena bonificación de resistencia.</string>
-    <string name="item_iron_2h_sword_name">Espada de Hierro 2M</string>
+    <string name="item_iron_2h_sword_name">Espada de hierro 2M</string>
     <string name="item_iron_2h_sword_desc">Una espada de hierro de dos manos.</string>
-    <string name="item_iron_warhammer_name">Martillo de guerra de Hierro</string>
+    <string name="item_iron_warhammer_name">Martillo de guerra de hierro</string>
     <string name="item_iron_warhammer_desc">Un pesado martillo de hierro que se usa con una sola mano.</string>
-    <string name="item_iron_battleaxe_name">Hacha de batalla de Hierro</string>
+    <string name="item_iron_battleaxe_name">Hacha de batalla de hierro</string>
     <string name="item_iron_battleaxe_desc">Un temible hacha de hierro de una sola mano.</string>
-    <string name="item_iron_dagger_name">Daga de Hierro</string>
+    <string name="item_iron_dagger_name">Daga de hierro</string>
     <string name="item_iron_dagger_desc">Una daga de hierro rápida y ligera.</string>
 
     <!-- Melee weapons — steel -->
-    <string name="item_steel_sword_name">Espada de Acero</string>
+    <string name="item_steel_sword_name">Espada de acero</string>
     <string name="item_steel_sword_desc">Una hoja de acero que se puede usar con una sola mano.</string>
-    <string name="item_steel_scimitar_name">Cimitarra de Acero</string>
+    <string name="item_steel_scimitar_name">Cimitarra de acero</string>
     <string name="item_steel_scimitar_desc">Una hoja de acero curva para usar con una sola mano, con una buena bonificación de resistencia.</string>
-    <string name="item_steel_2h_sword_name">Espada de Acero 2M</string>
+    <string name="item_steel_2h_sword_name">Espada de acero 2M</string>
     <string name="item_steel_2h_sword_desc">Una espada de acero de dos manos.</string>
-    <string name="item_steel_warhammer_name">Martillo de guerra de Acero</string>
+    <string name="item_steel_warhammer_name">Martillo de guerra de acero</string>
     <string name="item_steel_warhammer_desc">Un martillo de acero pesado que se usa con una sola mano.</string>
-    <string name="item_steel_battleaxe_name">Hacha de batalla de Acero</string>
+    <string name="item_steel_battleaxe_name">Hacha de batalla de acero</string>
     <string name="item_steel_battleaxe_desc">Un temible hacha de acero que se maneja con una sola mano.</string>
 
     <!-- Melee weapons — mithril -->
-    <string name="item_mithril_sword_name">Espada de Mithril</string>
+    <string name="item_mithril_sword_name">Espada de mithril</string>
     <string name="item_mithril_sword_desc">Una espada mágica ligera que se puede usar con una sola mano.</string>
-    <string name="item_mithril_scimitar_name">Cimitarra de Mithril</string>
+    <string name="item_mithril_scimitar_name">Cimitarra de mithril</string>
     <string name="item_mithril_scimitar_desc">Una hoja curva de mithril, de un filo sobrenatural.</string>
-    <string name="item_mithril_2h_sword_name">Espada de Mithril 2M</string>
+    <string name="item_mithril_2h_sword_name">Espada de mithril 2M</string>
     <string name="item_mithril_2h_sword_desc">Una espada de mithril a dos manos.</string>
-    <string name="item_mithril_warhammer_name">Martillo de guerra de Mithril</string>
+    <string name="item_mithril_warhammer_name">Martillo de guerra de mithril</string>
     <string name="item_mithril_warhammer_desc">Un martillo de guerra mágico y ligero.</string>
-    <string name="item_mithril_battleaxe_name">Hacha de batalla de Mithril</string>
+    <string name="item_mithril_battleaxe_name">Hacha de batalla de mithril</string>
     <string name="item_mithril_battleaxe_desc">Un hacha de batalla de mithril de calidad excepcional.</string>
 
     <!-- Melee weapons — adamantite -->
-    <string name="item_adamantite_sword_name">Espada de Adamantita</string>
+    <string name="item_adamantite_sword_name">Espada de adamantita</string>
     <string name="item_adamantite_sword_desc">Una espada de una mano extraordinariamente dura.</string>
-    <string name="item_adamantite_scimitar_name">Cimitarra de Adamantita</string>
+    <string name="item_adamantite_scimitar_name">Cimitarra de adamantita</string>
     <string name="item_adamantite_scimitar_desc">Una hoja curva increíblemente dura con una excelente bonificación de resistencia.</string>
-    <string name="item_adamantite_2h_sword_name">Espada de Adamantita 2M</string>
+    <string name="item_adamantite_2h_sword_name">Espada de adamantita 2M</string>
     <string name="item_adamantite_2h_sword_desc">Una espada a dos manos forjada en adamantita.</string>
-    <string name="item_adamantite_warhammer_name">Martillo de guerra de Adamantita</string>
+    <string name="item_adamantite_warhammer_name">Martillo de guerra de adamantita</string>
     <string name="item_adamantite_warhammer_desc">Un martillo de guerra extraordinariamente pesado y duro.</string>
-    <string name="item_adamantite_battleaxe_name">Hacha de batalla de Adamantita</string>
+    <string name="item_adamantite_battleaxe_name">Hacha de batalla de adamantita</string>
     <string name="item_adamantite_battleaxe_desc">Un hacha de batalla de adamantita devastadora.</string>
 
     <!-- Melee weapons — runite -->
-    <string name="item_runite_sword_name">Espada de Runite</string>
+    <string name="item_runite_sword_name">Espada de runite</string>
     <string name="item_runite_sword_desc">La mejor espada de una mano disponible.</string>
-    <string name="item_runite_scimitar_name">Cimitarra de Runite</string>
+    <string name="item_runite_scimitar_name">Cimitarra de runite</string>
     <string name="item_runite_scimitar_desc">La mejor cimitarra disponible, con una bonificación de fuerza excepcional.</string>
-    <string name="item_runite_2h_sword_name">Espada de Runite 2M</string>
+    <string name="item_runite_2h_sword_name">Espada de runite 2M</string>
     <string name="item_runite_2h_sword_desc">La mejor espada a dos manos disponible.</string>
-    <string name="item_runite_warhammer_name">Martillo de guerra de Runite</string>
+    <string name="item_runite_warhammer_name">Martillo de guerra de runite</string>
     <string name="item_runite_warhammer_desc">El mejor martillo de guerra disponible.</string>
-    <string name="item_runite_battleaxe_name">Hacha de batalla de Runite</string>
+    <string name="item_runite_battleaxe_name">Hacha de batalla de runite</string>
     <string name="item_runite_battleaxe_desc">La mejor hacha de batalla disponible.</string>
 
     <!-- ===== Ranged weapons ===== -->
@@ -253,33 +253,33 @@
     <string name="item_staff_of_blood_desc">Un poderoso bastón alimentado por magia de sangre.</string>
 
     <!-- ===== Armour — bronze ===== -->
-    <string name="item_bronze_helmet_name">Casco de Bronce</string>
+    <string name="item_bronze_helmet_name">Casco de bronce</string>
     <string name="item_bronze_helmet_desc">Protección básica de bronce para la cabeza.</string>
-    <string name="item_bronze_platebody_name">Armadura de Bronce</string>
+    <string name="item_bronze_platebody_name">Armadura de bronce</string>
     <string name="item_bronze_platebody_desc">Armadura básica de bronce.</string>
-    <string name="item_bronze_platelegs_name">Grebas de Bronce</string>
+    <string name="item_bronze_platelegs_name">Grebas de bronce</string>
     <string name="item_bronze_platelegs_desc">Protección básica de bronce para las piernas.</string>
-    <string name="item_bronze_shield_name">Escudo de Bronce</string>
+    <string name="item_bronze_shield_name">Escudo de bronce</string>
     <string name="item_bronze_shield_desc">Un escudo básico de bronce.</string>
 
     <!-- Armour — iron -->
-    <string name="item_iron_helmet_name">Casco de Hierro</string>
+    <string name="item_iron_helmet_name">Casco de hierro</string>
     <string name="item_iron_helmet_desc">Protección de hierro para la cabeza.</string>
-    <string name="item_iron_platebody_name">Armadura de Hierro</string>
+    <string name="item_iron_platebody_name">Armadura de hierro</string>
     <string name="item_iron_platebody_desc">Armadura de hierro.</string>
-    <string name="item_iron_platelegs_name">Grebas de Hierro</string>
+    <string name="item_iron_platelegs_name">Grebas de hierro</string>
     <string name="item_iron_platelegs_desc">Protección de hierro para las piernas.</string>
-    <string name="item_iron_shield_name">Escudo de Hierro</string>
+    <string name="item_iron_shield_name">Escudo de hierro</string>
     <string name="item_iron_shield_desc">Un escudo de hierro.</string>
 
     <!-- Armour — steel -->
-    <string name="item_steel_helmet_name">Casco de Acero</string>
+    <string name="item_steel_helmet_name">Casco de acero</string>
     <string name="item_steel_helmet_desc">Un resistente casco de acero que protege la cabeza en combate.</string>
-    <string name="item_steel_platebody_name">Armadura de Acero</string>
+    <string name="item_steel_platebody_name">Armadura de acero</string>
     <string name="item_steel_platebody_desc">Una sólida armadura de acero diseñada para soportar fuertes golpes.</string>
-    <string name="item_steel_platelegs_name">Grebas de Acero.</string>
+    <string name="item_steel_platelegs_name">Grebas de acero</string>
     <string name="item_steel_platelegs_desc">Protección de acero reforzada para las piernas.</string>
-    <string name="item_steel_shield_name">Escudo de Acero</string>
+    <string name="item_steel_shield_name">Escudo de acero</string>
     <string name="item_steel_shield_desc">Un escudo de acero</string>
 
     <!-- Armour — mithril -->
@@ -299,17 +299,17 @@
     <string name="item_adamantite_platebody_desc">Una pesada armadura de adamantita forjada para soportar ataques devastadores.</string>
     <string name="item_adamantite_platelegs_name">Grebas de Adamantita</string>
     <string name="item_adamantite_platelegs_desc">Grebas de adamantita extremadamente duraderas que protegen las piernas en combate.</string>
-    <string name="item_adamantite_shield_name">Escudo de Adamantite</string>
+    <string name="item_adamantite_shield_name">Escudo de adamantita</string>
     <string name="item_adamantite_shield_desc">Un escudo de adamantita capaz de resistir incluso los golpes más brutales.</string>
 
     <!-- Armour — runite -->
-    <string name="item_runite_helmet_name">Casco de Runite</string>
+    <string name="item_runite_helmet_name">Casco de runite</string>
     <string name="item_runite_helmet_desc">Un legendario casco de runite forjado para los guerreros más poderosos.</string>
-    <string name="item_runite_platebody_name">Armadura de Runite</string>
+    <string name="item_runite_platebody_name">Armadura de runite</string>
     <string name="item_runite_platebody_desc">La mejor armadura de runite, creada para resistir los combates más mortales.</string>
-    <string name="item_runite_platelegs_name">Grebas de Runite</string>
+    <string name="item_runite_platelegs_name">Grebas de runite</string>
     <string name="item_runite_platelegs_desc">Grebas de runite de calidad excepcional que ofrecen una protección incomparable.</string>
-    <string name="item_runite_shield_name">Escudo de Runite</string>
+    <string name="item_runite_shield_name">Escudo de runite</string>
     <string name="item_runite_shield_desc">Un imponente escudo de runite capaz de detener ataques devastadores.</string>
 
     <!-- Slayer gear item names/descs (used by Shop + Slayer screen) -->
@@ -325,49 +325,49 @@
     <string name="item_slayer_plateskirt_desc">Faldar protector para largas incursiones en mazmorras.</string>
 
     <!-- ===== Tools — pickaxes ===== -->
-    <string name="item_bronze_pickaxe_name">Pico de Bronce</string>
+    <string name="item_bronze_pickaxe_name">Pico de bronce</string>
     <string name="item_bronze_pickaxe_desc">Un pico básico para minería.</string>
-    <string name="item_iron_pickaxe_name">Pico de Hierro</string>
+    <string name="item_iron_pickaxe_name">Pico de hierro</string>
     <string name="item_iron_pickaxe_desc">Un pico confiable para minería.</string>
-    <string name="item_steel_pickaxe_name">Pico de Acero</string>
+    <string name="item_steel_pickaxe_name">Pico de acero</string>
     <string name="item_steel_pickaxe_desc">Un resistente pico de acero para minería.</string>
-    <string name="item_mithril_pickaxe_name">Pico de Mithril</string>
-    <string name="item_mithril_pickaxe_desc">Un ligero pico de Mithril imbuido con energía mágica.</string>
+    <string name="item_mithril_pickaxe_name">Pico de mithril</string>
+    <string name="item_mithril_pickaxe_desc">Un ligero pico de mithril imbuido con energía mágica.</string>
     <string name="item_adamantite_pickaxe_name">Pico de Adamantita</string>
     <string name="item_adamantite_pickaxe_desc">Un pico de adamantita extremadamente resistente.</string>
-    <string name="item_runite_pickaxe_name">Pico de Runite</string>
+    <string name="item_runite_pickaxe_name">Pico de runite</string>
     <string name="item_runite_pickaxe_desc">El mejor pico disponible, utilizado por los mineros más experimentados.</string>
     <string name="item_divine_pickaxe_name">Pico Divino</string>
     <string name="item_divine_pickaxe_desc">Un pico tocado por la luz divina. La piedra se abre ante él como el agua.</string>
 
     <!-- Tools — axes -->
-    <string name="item_bronze_axe_name">Hacha de Bronce</string>
+    <string name="item_bronze_axe_name">Hacha de bronce</string>
     <string name="item_bronze_axe_desc">Un hacha básica para tala.</string>
-    <string name="item_iron_axe_name">Hacha de Hierro</string>
+    <string name="item_iron_axe_name">Hacha de hierro</string>
     <string name="item_iron_axe_desc">Un hacha confiable para tala.</string>
-    <string name="item_steel_axe_name">Hacha de Acero</string>
+    <string name="item_steel_axe_name">Hacha de acero</string>
     <string name="item_steel_axe_desc">Una resistente hacha de acero para tala.</string>
-    <string name="item_mithril_axe_name">Hacha de Mithril</string>
-    <string name="item_mithril_axe_desc">Una ligera hacha de Mithril imbuida con energía mágica.</string>
+    <string name="item_mithril_axe_name">Hacha de mithril</string>
+    <string name="item_mithril_axe_desc">Una ligera hacha de mithril imbuida con energía mágica.</string>
     <string name="item_adamantite_axe_name">Hacha de Adamantita</string>
     <string name="item_adamantite_axe_desc">Un hacha de adamantita extremadamente resistente.</string>
-    <string name="item_runite_axe_name">Hacha de Runite</string>
+    <string name="item_runite_axe_name">Hacha de runite</string>
     <string name="item_runite_axe_desc">La mejor hacha disponible, utilizada por los leñadores más experimentados.</string>
     <string name="item_divine_axe_name">Hacha Divina</string>
     <string name="item_divine_axe_desc">Un hacha que derriba hasta los árboles más antiguos de un solo golpe.</string>
 
     <!-- Tools — fishing rods -->
-    <string name="item_bronze_fishing_rod_name">Caña de pescar de Bronce</string>
+    <string name="item_bronze_fishing_rod_name">Caña de pescar de bronce</string>
     <string name="item_bronze_fishing_rod_desc">Una caña de pescar básica.</string>
-    <string name="item_iron_fishing_rod_name">Caña de pescar de Hierro</string>
+    <string name="item_iron_fishing_rod_name">Caña de pescar de hierro</string>
     <string name="item_iron_fishing_rod_desc">Una caña de pescar fiable.</string>
-    <string name="item_steel_fishing_rod_name">Caña de pescar de Acero</string>
+    <string name="item_steel_fishing_rod_name">Caña de pescar de acero</string>
     <string name="item_steel_fishing_rod_desc">Una caña de pescar resistente.</string>
-    <string name="item_mithril_fishing_rod_name">Caña de pescar de Mithril</string>
+    <string name="item_mithril_fishing_rod_name">Caña de pescar de mithril</string>
     <string name="item_mithril_fishing_rod_desc">Una caña de pescar mágica y ligera.</string>
-    <string name="item_adamantite_fishing_rod_name">Caña de pescar de Adamantita</string>
+    <string name="item_adamantite_fishing_rod_name">Caña de pescar de adamantita</string>
     <string name="item_adamantite_fishing_rod_desc">Una caña de pescar extremadamente duradera.</string>
-    <string name="item_runite_fishing_rod_name">Caña de pescar de Runite</string>
+    <string name="item_runite_fishing_rod_name">Caña de pescar de runite</string>
     <string name="item_runite_fishing_rod_desc">La mejor caña de pescar disponible.</string>
     <string name="item_divine_fishing_rod_name">Caña de Pescar Divina</string>
     <string name="item_divine_fishing_rod_desc">Una caña bendecida por los dioses del mar. Los peces casi saltan solos al anzuelo.</string>
@@ -380,10 +380,10 @@
     <string name="item_steel_arrow_name">Flechas de acero</string>
     <string name="item_steel_arrow_desc">Flechas de acero para combate a distancia.</string>
     <string name="item_mithril_arrow_name">Flechas de mithril</string>
-    <string name="item_mithril_arrow_desc">Flechas de Mithril imbuidas con energía mágica.</string>
+    <string name="item_mithril_arrow_desc">Flechas de mithril imbuidas con energía mágica.</string>
     <string name="item_adamantite_arrow_name">Flechas de adamantita</string>
     <string name="item_adamantite_arrow_desc">Flechas de adamantita capaces de atravesar armaduras resistentes.</string>
-    <string name="item_runite_arrow_name">Flechas de Runite</string>
+    <string name="item_runite_arrow_name">Flechas de runite</string>
     <string name="item_runite_arrow_desc">Las mejores flechas disponibles, utilizadas por arqueros legendarios.</string>
 
     <!-- Arrow components -->
@@ -396,11 +396,11 @@
     <string name="item_steel_arrow_tips_name">Puntas de flecha de acero</string>
     <string name="item_steel_arrow_tips_desc">Puntas de acero utilizadas para fabricar flechas de acero.</string>
     <string name="item_mithril_arrow_tips_name">Puntas de flecha de mithril</string>
-    <string name="item_mithril_arrow_tips_desc">Puntas de Mithril utilizadas para fabricar flechas de Mithril.</string>
+    <string name="item_mithril_arrow_tips_desc">Puntas de mithril utilizadas para fabricar flechas de mithril.</string>
     <string name="item_adamantite_arrow_tips_name">Puntas de flecha de adamantita</string>
     <string name="item_adamantite_arrow_tips_desc">Puntas de adamantita utilizadas para fabricar flechas de adamantita.</string>
     <string name="item_runite_arrow_tips_name">Puntas de flecha de runite</string>
-    <string name="item_runite_arrow_tips_desc">Puntas de Runite utilizadas para fabricar flechas de Runite.</string>
+    <string name="item_runite_arrow_tips_desc">Puntas de runite utilizadas para fabricar flechas de runite.</string>
 
     <!-- ===== Jewellery — plain ===== -->
     <string name="item_silver_ring_name">Anillo de plata</string>
@@ -615,12 +615,12 @@
     <string name="spell_blood_wave_name">Ola de sangre</string>
 
     <!-- ===== Hoes ===== -->
-    <string name="item_bronze_hoe_name">Azada de Bronce</string>
-    <string name="item_iron_hoe_name">Azada de Hierro</string>
-    <string name="item_steel_hoe_name">Azada de Acero</string>
-    <string name="item_mithril_hoe_name">Azada de Mithril</string>
-    <string name="item_adamantite_hoe_name">Azada de Adamantita</string>
-    <string name="item_runite_hoe_name">Azada de Runite</string>
+    <string name="item_bronze_hoe_name">Azada de bronce</string>
+    <string name="item_iron_hoe_name">Azada de hierro</string>
+    <string name="item_steel_hoe_name">Azada de acero</string>
+    <string name="item_mithril_hoe_name">Azada de mithril</string>
+    <string name="item_adamantite_hoe_name">Azada de adamantita</string>
+    <string name="item_runite_hoe_name">Azada de runite</string>
 
     <!-- ===== Lockpicks ===== -->
     <string name="item_bronze_lockpick_name">Ganzúa de Bronce</string>
