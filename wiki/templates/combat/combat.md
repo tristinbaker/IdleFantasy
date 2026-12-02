@@ -4,6 +4,8 @@ _Note: The explanations on this page are valid as of v1.13.8 and could be subjec
 
 Combat is a core mechanic of the game allowing you to fight monsters for loot and receive special items only available through combat.
 
+New to combat? Start with {basics_link} for a plain overview; this page goes into the details.
+
 Dungeons and bosses have various different bonuses and features however do simulate quite similarly.
 
 {table_of_contents}

@@ -85,6 +85,7 @@ import com.fantasyidler.ui.screen.ShopScreen
 import com.fantasyidler.ui.screen.SkillsScreen
 import com.fantasyidler.ui.screen.SlayerScreen
 import com.fantasyidler.ui.screen.WorkerSkillsScreen
+import com.fantasyidler.ui.screen.CloudSyncHost
 import com.fantasyidler.ui.viewmodel.HiddenAchievementsViewModel
 import com.fantasyidler.ui.viewmodel.NavBadgeViewModel
 import com.fantasyidler.ui.viewmodel.OnboardingViewModel
@@ -118,6 +119,7 @@ fun AppNavigation(
     LaunchedEffect(hiddenAchievementsVm) {
         hiddenAchievementsVm.unlockBanners.collect { AppBannerCenter.enqueue(it) }
     }
+    CloudSyncHost()
 
     LaunchedEffect(pendingNavigateTo) {
         when (pendingNavigateTo) {

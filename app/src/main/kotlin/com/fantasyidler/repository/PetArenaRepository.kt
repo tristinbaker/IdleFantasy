@@ -125,6 +125,8 @@ class PetArenaRepository @Inject constructor(
         private const val TRAINER_PREFIX = "trainer:"
         private const val MINUTE_MS = 60_000L
         private const val ESTIMATE_RUNS = 5
+        /** Most fights one catch-up runs through, however long the app was away. */
+        private const val MAX_CATCH_UP = 500
 
         /** Ladder rule: a trainer can be challenged once every trainer before it is beaten. */
         fun trainerUnlocked(trainers: List<ArenaTrainer>, index: Int, badges: Set<String>): Boolean =
@@ -188,10 +190,12 @@ class PetArenaRepository @Inject constructor(
         activityKey: String,
         seed: Long,
         ultimate: Boolean = false,
+        /** When the fight starts: now, or when the one before ended during a catch-up. */
+        startAt: Long = System.currentTimeMillis(),
         simulate: (List<PetBattle.Fighter>, Random, List<Int>) -> List<SessionFrame>,
     ): PetBattleStart {
         if (activeSession() != null) return PetBattleStart(PetBattleStartResult.ALREADY_BATTLING)
-        val now = System.currentTimeMillis()
+        val now = startAt
         val fed = autoFeed(ultimate, now)
         val player = playerRepo.getOrCreatePlayer()
         val flags: PlayerFlags = json.decodeFromString(player.flags)
@@ -223,6 +227,7 @@ class PetArenaRepository @Inject constructor(
             durationMs           = frames.size.coerceAtLeast(1) * MINUTE_MS,
             skillDisplayName     = "Pet Arena",
             efficiencyMultiplier = 1.0f,
+            startedAt            = startAt,
         )
         return PetBattleStart(PetBattleStartResult.SUCCESS, fed)
     }
@@ -246,24 +251,24 @@ class PetArenaRepository @Inject constructor(
     suspend fun startUltimate(seed: Long = Random.nextLong()): PetBattleStartResult =
         arena.ultimate?.let { start(ultimateKey(it.id), seed).result } ?: PetBattleStartResult.UNKNOWN
 
-    private suspend fun startUnlocked(activityKey: String, seed: Long): PetBattleStart {
+    private suspend fun startUnlocked(activityKey: String, seed: Long, startAt: Long = System.currentTimeMillis()): PetBattleStart {
         val badges = playerRepo.getFlags().petBadges
         zoneIdOf(activityKey)?.let { id ->
             val zone = arena.zones.firstOrNull { it.id == id } ?: return PetBattleStart(PetBattleStartResult.UNKNOWN)
             if (!zoneUnlocked(zone, badges)) return PetBattleStart(PetBattleStartResult.LOCKED)
-            return begin(activityKey, seed) { team, rnd, hp -> PetBattle.simulateZone(team, zone, arena.creatures, rnd, hp) }
+            return begin(activityKey, seed, startAt = startAt) { team, rnd, hp -> PetBattle.simulateZone(team, zone, arena.creatures, rnd, hp) }
         }
         trainerIdOf(activityKey)?.let { id ->
             val index = arena.trainers.indexOfFirst { it.id == id }
             if (index < 0) return PetBattleStart(PetBattleStartResult.UNKNOWN)
             if (!trainerUnlocked(arena.trainers, index, badges)) return PetBattleStart(PetBattleStartResult.LOCKED)
             val trainer = arena.trainers[index]
-            return begin(activityKey, seed) { team, rnd, hp -> PetBattle.simulateTrainer(team, trainer, arena.creatures, rnd, hp) }
+            return begin(activityKey, seed, startAt = startAt) { team, rnd, hp -> PetBattle.simulateTrainer(team, trainer, arena.creatures, rnd, hp) }
         }
         ultimateIdOf(activityKey)?.let { id ->
             val u = arena.ultimate?.takeIf { it.id == id } ?: return PetBattleStart(PetBattleStartResult.UNKNOWN)
             if (!ultimateUnlocked(arena.trainers, badges)) return PetBattleStart(PetBattleStartResult.LOCKED)
-            return begin(activityKey, seed, ultimate = true) { team, rnd, hp -> PetBattle.simulateUltimate(team, u, rnd, hp) }
+            return begin(activityKey, seed, ultimate = true, startAt = startAt) { team, rnd, hp -> PetBattle.simulateUltimate(team, u, rnd, hp) }
         }
         return PetBattleStart(PetBattleStartResult.UNKNOWN)
     }
@@ -314,31 +319,45 @@ class PetArenaRepository @Inject constructor(
     /**
      * Queue hand-off: once the running fight has finished, collects it in the background (banked
      * for the next results dialog, since HP and XP only land on collect) and starts the next queued
-     * fight. With [retryPaused], a queue that stopped because the team couldn't fight tries again.
-     * True when a fight started.
+     * fight from the moment that one ended. Repeats through any time the app missed (another
+     * character was active, the phone was off, an alarm came late) until a fight is still running,
+     * as if every alarm had fired on time. With [retryPaused], a queue that stopped because the
+     * team couldn't fight tries again. True when a fight started.
      */
     suspend fun advanceQueue(retryPaused: Boolean = false): Boolean = mutex.withLock {
-        val session = activeSession()
-        if (session != null && !session.completed) return@withLock false
-        if (session == null && !retryPaused) return@withLock false
-        if (queuedFights(playerRepo.getFlags()) == 0) return@withLock false
-        if (session != null) {
-            val fight = collectFinished() ?: return@withLock false
-            endRunOnLoss(fight)
-            playerRepo.updateFlagsAtomically { it.copy(petArenaBanked = it.petArenaBanked.addFight(fight)) }
+        var started = false
+        var retry = retryPaused
+        repeat(MAX_CATCH_UP) {
+            val now = System.currentTimeMillis()
+            val session = activeSession()
+            if (session != null && !session.completed) {
+                if (session.endsAt > now || !sessionRepo.hasTrustedClock(session)) return@withLock started
+                sessionRepo.markCompleted(session.sessionId)
+            }
+            if (session == null && !retry) return@withLock started
+            if (queuedFights(playerRepo.getFlags()) == 0) return@withLock started
+            val startAt = if (session != null) minOf(session.endsAt, now) else now
+            if (session != null) {
+                val fight = collectFinished() ?: return@withLock started
+                endRunOnLoss(fight)
+                playerRepo.updateFlagsAtomically { it.copy(petArenaBanked = it.petArenaBanked.addFight(fight)) }
+            }
+            if (!startNextQueued(startAt)) return@withLock started
+            started = true
+            retry = false
         }
-        startNextQueued()
+        started
     }
 
     /**
      * Starts the next fight: the run in progress first, then the first queued entry. A fight the
      * team can't take yet stays first in line (paused).
      */
-    private suspend fun startNextQueued(): Boolean {
+    private suspend fun startNextQueued(startAt: Long = System.currentTimeMillis()): Boolean {
         val flags = playerRepo.getFlags()
         val runKey = flags.petArenaRunKey
         if (runKey != null && flags.petArenaRunLeft > 0) {
-            when (startUnlocked(runKey, Random.nextLong()).result) {
+            when (startUnlocked(runKey, Random.nextLong(), startAt).result) {
                 PetBattleStartResult.SUCCESS -> { setRun(runKey, flags.petArenaRunLeft - 1); return true }
                 PetBattleStartResult.LOCKED, PetBattleStartResult.UNKNOWN -> setRun(null, 0)
                 else -> return false
@@ -347,7 +366,7 @@ class PetArenaRepository @Inject constructor(
         while (true) {
             val entry = playerRepo.getFlags().petArenaQueue.firstOrNull() ?: return false
             val key = entryKey(entry)
-            when (startUnlocked(key, Random.nextLong()).result) {
+            when (startUnlocked(key, Random.nextLong(), startAt).result) {
                 PetBattleStartResult.SUCCESS -> {
                     dropQueued(entry)
                     setRun(key, entryCount(entry) - 1)

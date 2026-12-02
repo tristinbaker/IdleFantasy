@@ -35,4 +35,14 @@ class GlobalStateRepository @Inject constructor(
             updatedAt = System.currentTimeMillis(),
         ))
     }
+
+    suspend fun getCloudSyncState(): String? = dao.getValue(GlobalStateKey.CLOUD_SYNC)
+
+    suspend fun setCloudSyncState(value: String) {
+        dao.setValue(GlobalState(
+            key       = GlobalStateKey.CLOUD_SYNC,
+            value     = value,
+            updatedAt = System.currentTimeMillis(),
+        ))
+    }
 }

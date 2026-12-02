@@ -1,0 +1,3 @@
+• Cloud save sync: keep all three save slots in sync between your phone and PC. Off until you turn it on in Settings, and you can use your own server
+• A Pet Arena queue keeps going while you play another character or while the app is closed, and catches up on any fights it missed
+• Added a Combat Basics page to the wiki: a plain overview of combat for new players

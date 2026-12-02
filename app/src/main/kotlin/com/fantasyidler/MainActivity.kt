@@ -24,6 +24,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fantasyidler.notification.SessionNotificationManager
 import com.fantasyidler.repository.BackupScheduler
+import com.fantasyidler.repository.CloudSyncRepository
 import com.fantasyidler.repository.GlobalStateRepository
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.QueuedSessionStarter
@@ -55,6 +56,7 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var sessionRepository: SessionRepository
     @Inject lateinit var queuedSessionStarter: QueuedSessionStarter
     @Inject lateinit var workerQueuedSessionStarter: WorkerQueuedSessionStarter
+    @Inject lateinit var cloudSync: CloudSyncRepository
 
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -83,6 +85,17 @@ class MainActivity : AppCompatActivity() {
                         } catch (_: Exception) {}
                     }
                     delay(1_000L)
+                }
+            }
+        }
+        lifecycleScope.launch {
+            switchRecovery.join()
+            // Cloud save sync (off unless turned on): catch up on every return, then every few minutes.
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                cloudSync.onForeground()
+                while (true) {
+                    delay(CloudSyncRepository.PERIODIC_MS)
+                    cloudSync.onPeriodic()
                 }
             }
         }
@@ -162,6 +175,7 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         sessionNotificationManager.setAppInForeground(false)
+        cloudSync.onBackground()
     }
 
     private fun requestNotificationPermissionIfNeeded() {

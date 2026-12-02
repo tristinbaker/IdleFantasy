@@ -261,4 +261,46 @@ class PetArenaQueueTest {
         assertTrue("trainer fight should end early, was $trainerMs", trainerMs < 60 * 60_000L)
         assertNull(arenaRepo.estimateFightMs(zone, flags.copy(petTeam = emptyList()), pets))
     }
+
+    private val hour = 60 * 60_000L
+
+    /** Moves the running fight so it started at [startedAt], as if the app had been away since. */
+    private suspend fun moveRunningFight(startedAt: Long) {
+        val s = arenaRepo.activeSession()!!
+        sessionRepo.deleteSession(s.sessionId)
+        sessionRepo.insertSession(s.copy(startedAt = startedAt, endsAt = startedAt + (s.endsAt - s.startedAt), startElapsedMs = null))
+    }
+
+    @Test
+    fun `fights missed while away run back to back from when each one ended`() = runBlocking {
+        seed(queue = listOf(zone, zone))
+        arenaRepo.start(zone)
+        val firstEnd = System.currentTimeMillis() - 90 * 60_000L
+        moveRunningFight(firstEnd - hour)
+
+        assertTrue(arenaRepo.advanceQueue())
+
+        // Fight 2 ran from 90 to 30 minutes ago; fight 3 started 30 minutes ago and is still going.
+        val running = arenaRepo.activeSession()!!
+        assertFalse(running.completed)
+        assertEquals(firstEnd + hour, running.startedAt)
+        val flags = playerRepo.getFlags()
+        assertEquals(2, flags.petArenaBanked?.fights)
+        assertTrue(flags.petArenaQueue.isEmpty())
+    }
+
+    @Test
+    fun `a catch-up stops at the fight that is still running`() = runBlocking {
+        seed(queue = listOf(zone))
+        arenaRepo.start(zone)
+        val firstEnd = System.currentTimeMillis() - 30 * 60_000L
+        moveRunningFight(firstEnd - hour)
+
+        assertTrue(arenaRepo.advanceQueue())
+
+        val running = arenaRepo.activeSession()!!
+        assertFalse(running.completed)
+        assertEquals(firstEnd, running.startedAt)
+        assertEquals(1, playerRepo.getFlags().petArenaBanked?.fights)
+    }
 }

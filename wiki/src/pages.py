@@ -99,6 +99,7 @@ def add_static_pages():
             ("heirlooms", PageInfo("Heirlooms", "Heirlooms.md", gen_heirlooms)),
         ]],
         ["Combat", False, [
+            ("combat_basics", PageInfo("Combat Basics", "CombatBasics.md", gen_combat_basics)),
             ("combat", PageInfo("Combat", "Combat.md", gen_combat_page)),
             ("bosses", PageInfo("Bosses", "Bosses.md", gen_bosses)),
             ("dungeons", PageInfo("Dungeons", "Dungeons.md", gen_dungeons)),
@@ -2253,8 +2254,33 @@ def gen_titles() -> str:
     )
 
 
+def gen_combat_basics() -> str:
+    page = get_template("combat/combat_basics").format(
+        combat_link=link("combat"),
+        dungeons_link=link("dungeons"),
+        bosses_link=link("bosses"),
+        mercenaries_link=link("mercenaries"),
+        smithing_link=link("smithing"),
+        fletching_link=link("fletching"),
+        crafting_link=link("crafting"),
+        runecrafting_link=link("runecrafting"),
+        herblore_link=link("herblore"),
+        cooking_link=link("cooking"),
+        fishing_link=link("fishing"),
+        shop_link=link("shop"),
+        mercantile_link=link("mercantile"),
+        slayer_link=link("slayer"),
+        enemies_link=link("enemies"),
+        pets_link=link("pets"),
+        table_of_contents="{table_of_contents}",
+        combat_footer=gen_combat_footer(),
+    )
+    return page.format(table_of_contents=f"## Table of contents\n\n{gen_table_of_contents(page)}")
+
+
 def gen_combat_page() -> str:
     page = make_latex_safe(get_template("combat/combat"), 2).format(
+        basics_link=link("combat_basics"),
         bosses_link=link("bosses"),
         dungeons_link=link("dungeons"),
         table_of_contents="{table_of_contents}",

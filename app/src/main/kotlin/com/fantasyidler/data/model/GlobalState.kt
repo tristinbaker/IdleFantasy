@@ -19,4 +19,6 @@ object GlobalStateKey {
     const val ONBOARDING_COMPLETE = "onboarding_complete"
     /** 1-based save slot the live DB currently holds. Absent = 1 (pre-slots installs). */
     const val ACTIVE_SAVE_SLOT    = "active_save_slot"
+    /** This device's cloud save sync link ([CloudSyncState] JSON). Device-level, never part of a save. */
+    const val CLOUD_SYNC          = "cloud_sync"
 }

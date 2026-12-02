@@ -151,13 +151,16 @@ class SessionRepository @Inject constructor(
         playerMutexHeld: Boolean = false,
         catalystKey: String? = null,
         catalystQty: Int = 0,
+        /** Backdates the start (a fight caught up after time the app missed); null = now. */
+        startedAt: Long? = null,
     ): SkillSession {
         val now = System.currentTimeMillis()
+        val start = startedAt ?: now
         val session = SkillSession(
             sessionId            = UUID.randomUUID().toString(),
             skillName            = skillName,
-            startedAt            = now,
-            endsAt               = now + durationMs,
+            startedAt            = start,
+            endsAt               = start + durationMs,
             frames               = frames,
             activityKey          = activityKey,
             isWorkerSession      = true,
@@ -166,7 +169,9 @@ class SessionRepository @Inject constructor(
             levelAtStart         = levelAtStart,
             catalystKey          = catalystKey,
             catalystQty          = catalystQty,
-            startElapsedMs       = SystemClock.elapsedRealtime(),
+            // Anchored as if the clock had been running since the backdated start, so the
+            // ironman clock check measures it like any other session.
+            startElapsedMs       = SystemClock.elapsedRealtime() - (now - start),
             startBootCount       = currentBootCount(),
         )
         sessionDao.insert(session)

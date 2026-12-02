@@ -136,7 +136,7 @@ class WorkerDismissAshRefundTest {
         val backupScheduler = BackupScheduler(context, sessionRepo, globalStateRepo)
         val saveSlotRepo = SaveSlotRepository(
             context, playerRepo, sessionRepo, questRepo, farmingRepo, guildRepo,
-            globalStateRepo, queuedStarter, workerStarter, backupScheduler, buffScheduler, json,
+            globalStateRepo, queuedStarter, workerStarter, backupScheduler, buffScheduler, json, PetArenaRepository(playerRepo, sessionRepo, gameData, json),
         )
         viewModel = HomeViewModel(
             boostRepo, context, playerRepo, sessionRepo, gameData, questRepo, guildRepo,

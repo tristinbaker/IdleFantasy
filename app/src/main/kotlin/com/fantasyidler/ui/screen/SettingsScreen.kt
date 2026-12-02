@@ -556,6 +556,12 @@ fun SettingsScreen(
                 }
             )
 
+            // Cloud save sync section
+            HorizontalDivider()
+
+            SectionHeader(title = stringResource(R.string.cloud_sync_title))
+            CloudSyncSettings()
+
             // Automatic Backup section
             HorizontalDivider()
 

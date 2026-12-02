@@ -44,6 +44,7 @@ class SaveSlotIntegrationTest {
     private lateinit var sessionRepo: SessionRepository
     private lateinit var saveSlotRepo: SaveSlotRepository
     private lateinit var globalStateRepo: GlobalStateRepository
+    private lateinit var arenaRepo: PetArenaRepository
 
     @Before
     fun setup() {
@@ -80,7 +81,7 @@ class SaveSlotIntegrationTest {
         saveSlotRepo = SaveSlotRepository(
             context, playerRepo, sessionRepo, questRepo, farmingRepo, guildRepo,
             globalStateRepo, queuedSessionStarter, workerStarter, backupScheduler,
-            buffNotifScheduler, json,
+            buffNotifScheduler, json, PetArenaRepository(playerRepo, sessionRepo, gameData, json).also { arenaRepo = it },
         )
         slotsDir().listFiles()?.forEach { it.delete() }
     }
@@ -670,5 +671,30 @@ class SaveSlotIntegrationTest {
             assertEquals(liveBefore, playerRepo.getOrCreatePlayer())
             assertFalse(File(slotsDir(), "pending_switch.marker").exists())
         }
+    }
+
+    @Test
+    fun `switching back to a character catches its Pet Arena queue up`() = runBlocking {
+        val zone = PetArenaRepository.zoneKey("sunny_meadow")
+        db.playerDao().upsert(playerRepo.getOrCreatePlayer().copy(
+            pets  = json.encodeToString<List<com.fantasyidler.data.model.OwnedPet>>(listOf(
+                com.fantasyidler.data.model.OwnedPet(id = "rock_golem", xp = com.fantasyidler.simulator.PetBattle.MAX_XP, hpFraction = 1.0, hpAt = System.currentTimeMillis()),
+            )),
+            flags = json.encodeToString<PlayerFlags>(PlayerFlags(petArenaStarter = "rock_golem", petTeam = listOf("rock_golem"), petArenaQueue = listOf(zone))),
+        ))
+        assertEquals(PetBattleStartResult.SUCCESS, arenaRepo.start(zone).result)
+        val running = arenaRepo.activeSession()!!
+        val hour = running.endsAt - running.startedAt
+        val endedAt = System.currentTimeMillis() - 20 * 60_000L
+        sessionRepo.deleteSession(running.sessionId)
+        sessionRepo.insertSession(running.copy(startedAt = endedAt - hour, endsAt = endedAt, startElapsedMs = null))
+        val snapshot = saveSlotRepo.exportFullSave()
+
+        saveSlotRepo.importFullSave(snapshot, freezeSessionTimers = false)
+
+        val next = arenaRepo.activeSession()!!
+        assertEquals(endedAt, next.startedAt)
+        assertEquals(1, playerRepo.getFlags().petArenaBanked?.fights)
+        assertTrue(playerRepo.getFlags().petArenaQueue.isEmpty())
     }
 }
