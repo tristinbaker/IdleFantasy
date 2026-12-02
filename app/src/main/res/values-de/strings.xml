@@ -1930,11 +1930,11 @@
     <string name="pet_arena_type_melee">Melee</string> <!-- untranslated -->
     <string name="pet_arena_type_ranged">Ranged</string> <!-- untranslated -->
     <string name="pet_arena_type_magic">Magic</string> <!-- untranslated -->
-    <string name="pet_arena_rarity_common">Common</string> <!-- untranslated -->
-    <string name="pet_arena_rarity_uncommon">Uncommon</string> <!-- untranslated -->
-    <string name="pet_arena_rarity_rare">Rare</string> <!-- untranslated -->
-    <string name="pet_arena_rarity_epic">Epic</string> <!-- untranslated -->
-    <string name="pet_arena_rarity_legendary">Legendary</string> <!-- untranslated -->
+    <string name="pet_arena_rarity_common">Gewöhnlich</string>
+    <string name="pet_arena_rarity_uncommon">Ungewöhnlich</string>
+    <string name="pet_arena_rarity_rare">Selten</string>
+    <string name="pet_arena_rarity_epic">Episch</string>
+    <string name="pet_arena_rarity_legendary">Legendär</string>
     <string name="pet_arena_no_team">Add a pet to your team first</string> <!-- untranslated -->
     <string name="pet_arena_already_battling">Your pets are already battling</string> <!-- untranslated -->
     <string name="pet_arena_locked_action">That isn\'t unlocked yet</string> <!-- untranslated -->
