@@ -1179,89 +1179,119 @@ class CombatViewModel @Inject constructor(
         // Pending-aware remainder so badges refresh when the backlog changes.
         val remaining = FoodReservation.remaining(flags.equippedFood.keys.associateWith { inventory[it] ?: 0 }, pending)
         val foodQtys  = flags.equippedFood.keys.sorted().joinToString(",") { "$it=${remaining[it] ?: 0}" }
-        val combatLevels = listOf(
+        val ratedSkills = listOf(
             Skills.ATTACK, Skills.STRENGTH, Skills.DEFENSE,
             Skills.HITPOINTS, Skills.RANGED, Skills.MAGIC, Skills.AGILITY,
-        ).joinToString(",") { "${it}=${levels[it] ?: 1}" }
-        return "$combatLevels|${player.equipped}|${flags.equippedFood}|$foodQtys|${flags.prestigeNodes},${flags.characterRace}|${flags.activeWeaponSlot}|${flags.activeSpell}|${flags.activeBlessingKey}|${flags.activeBlessingExpiresAt}"
+        )
+        val combatLevels = ratedSkills.joinToString(",") { "${it}=${levels[it] ?: 1}" }
+        val elderCombatLevels = ratedSkills.joinToString(",") { "${it}=${flags.elderSkillLevels[it] ?: 1}" }
+        return "$combatLevels|$elderCombatLevels|${player.equipped}|${flags.equippedFood}|$foodQtys|${flags.prestigeNodes},${flags.characterRace}|${flags.activeWeaponSlot}|${flags.activeSpell}|${flags.activeBlessingKey}|${flags.activeBlessingExpiresAt}"
     }
 
+    /** Gear and stats a rating run fights with, resolved on one location's levels. */
+    private class RatingLoadout(
+        val weapon: EquipmentData?,
+        val combatStyle: String,
+        val totalAtk: Int,
+        val totalStr: Int,
+        val atk: Int,
+        val str: Int,
+        val def: Int,
+        val hp: Int,
+        val rng: Int,
+        val mgc: Int,
+        val spellMaxHit: Int,
+    )
+
     private fun simulateAllDungeons(player: Player, pending: Map<String, Int> = emptyMap()): Map<String, CombatSimulator.SurvivalRating> {
-        val levels    = try { json.decodeFromString<Map<String, Int>>(player.skillLevels) } catch (_: Exception) { emptyMap() }
+        val mainlandLevels = try { json.decodeFromString<Map<String, Int>>(player.skillLevels) } catch (_: Exception) { emptyMap() }
         val equipped  = try { json.decodeFromString<Map<String, String?>>(player.equipped) } catch (_: Exception) { emptyMap() }
         val flags     = try { json.decodeFromString<PlayerFlags>(player.flags) } catch (_: Exception) { PlayerFlags() }
         val inventory = try { json.decodeFromString<Map<String, Int>>(player.inventory) } catch (_: Exception) { emptyMap() }
-        val equipMap = HeirloomStats.resolveAll(gameData.equipment, levels, flags.heirloomXp)
 
         val activeWeaponSlot = flags.activeWeaponSlot
             ?: EquipSlot.WEAPON_SLOTS.firstOrNull { equipped[it] != null }
             ?: EquipSlot.WEAPON_ATK
-        val weapon       = equipped[activeWeaponSlot]?.let { equipMap[it] }
-        val combatStyle  = when (weapon?.combatStyle) {
-            "ranged" -> "ranged"; "magic" -> "magic"; "strength" -> "strength"; else -> "attack"
-        }
+        val activeSpell = flags.activeSpell?.let { gameData.spells[it] }
 
-        val armorAtk = EquipSlot.ARMOR_SLOTS.sumOf { slot ->
-            val eq = equipMap[equipped[slot]] ?: return@sumOf 0
-            eq.attackBonus + when (combatStyle) {
-                "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0
+        fun loadoutFor(levels: Map<String, Int>): RatingLoadout {
+            val equipMap = HeirloomStats.resolveAll(gameData.equipment, levels, flags.heirloomXp)
+            val weapon       = equipped[activeWeaponSlot]?.let { equipMap[it] }
+            val combatStyle  = when (weapon?.combatStyle) {
+                "ranged" -> "ranged"; "magic" -> "magic"; "strength" -> "strength"; else -> "attack"
             }
-        }
-        val armorStr = when (combatStyle) {
-            "ranged" -> EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.rangedStrengthBonus ?: 0 }
-            else     -> EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.strengthBonus ?: 0 }
-        }
-        val armorDef = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.defenseBonus ?: 0 }
 
-        val totalAtk = armorAtk + (weapon?.attackBonus ?: 0) + when (combatStyle) {
-            "ranged" -> weapon?.rangedAttackBonus ?: 0; "magic" -> weapon?.magicAttackBonus ?: 0; else -> 0
+            val armorAtk = EquipSlot.ARMOR_SLOTS.sumOf { slot ->
+                val eq = equipMap[equipped[slot]] ?: return@sumOf 0
+                eq.attackBonus + when (combatStyle) {
+                    "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0
+                }
+            }
+            val armorStr = when (combatStyle) {
+                "ranged" -> EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.rangedStrengthBonus ?: 0 }
+                else     -> EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.strengthBonus ?: 0 }
+            }
+            val armorDef = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.defenseBonus ?: 0 }
+
+            val totalAtk = armorAtk + (weapon?.attackBonus ?: 0) + when (combatStyle) {
+                "ranged" -> weapon?.rangedAttackBonus ?: 0; "magic" -> weapon?.magicAttackBonus ?: 0; else -> 0
+            }
+            val totalStr = armorStr + when (combatStyle) {
+                "ranged" -> weapon?.rangedStrengthBonus ?: 0; else -> weapon?.strengthBonus ?: 0
+            }
+            val totalDef = armorDef + (weapon?.defenseBonus ?: 0)
+
+            return RatingLoadout(
+                weapon      = weapon,
+                combatStyle = combatStyle,
+                totalAtk    = totalAtk,
+                totalStr    = totalStr,
+                atk = (levels[Skills.ATTACK]    ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1),
+                str = (levels[Skills.STRENGTH]  ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
+                def = (levels[Skills.DEFENSE]   ?: 1) + totalDef + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
+                hp  = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.combatStatBonus(Skills.HITPOINTS, flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
+                rng = (levels[Skills.RANGED]    ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
+                mgc = (levels[Skills.MAGIC]     ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                spellMaxHit = if (combatStyle == "magic") activeSpell?.maxHit ?: 0 else 0,
+            )
         }
-        val totalStr = armorStr + when (combatStyle) {
-            "ranged" -> weapon?.rangedStrengthBonus ?: 0; else -> weapon?.strengthBonus ?: 0
-        }
-        val totalDef = armorDef + (weapon?.defenseBonus ?: 0)
+        val mainland = loadoutFor(mainlandLevels)
+        // Isle fights run on isle levels, and heirloom gear scales with the wielder's level, so
+        // the same equipped gear is rated the way a real isle start would resolve it.
+        val isle = loadoutFor(mainlandLevels.mapValues { flags.elderSkillLevels[it.key] ?: 1 })
 
         val availableArrows = ARROW_TIERS.filter { (inventory[it] ?: 0) > 0 }.associate { it to (inventory[it] ?: 0) }
 
-        val activeSpell = flags.activeSpell?.let { gameData.spells[it] }
-        val spellMaxHit = if (combatStyle == "magic") activeSpell?.maxHit ?: 0 else 0
-
         // Pending-aware estimate input (issue #1960): same source as real starts.
         val foodQtys = FoodReservation.available(inventory, flags.equippedFood.keys, pending)
-
-        val atk     = (levels[Skills.ATTACK]    ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1)
-        val str     = (levels[Skills.STRENGTH]  ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1)
-        val def     = (levels[Skills.DEFENSE]   ?: 1) + totalDef + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1)
-        val hp      = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.combatStatBonus(Skills.HITPOINTS, flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus
-        val rng     = (levels[Skills.RANGED]    ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1)
-        val mgc     = (levels[Skills.MAGIC]     ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1)
-        val agility = levels[Skills.AGILITY]    ?: 1
+        val agility = mainlandLevels[Skills.AGILITY] ?: 1
 
         return gameData.dungeons.mapValues { (_, dungeon) ->
+            val lo = if (dungeon.name in ELDER_DUNGEON_KEYS) isle else mainland
             var survived = 0
             repeat(SURVIVAL_SIM_RUNS) {
                 val result = CombatSimulator.simulateDungeon(
                     dungeon             = dungeon,
                     enemies             = gameData.enemies,
-                    playerAttack        = atk,
-                    playerStrength      = str,
-                    playerDefence       = def,
+                    playerAttack        = lo.atk,
+                    playerStrength      = lo.str,
+                    playerDefence       = lo.def,
                     blessingDefBonus    = ChurchRepository.defBonus(flags, blessingPrayerCapeMult(flags, equipped, inventory.keys, gameData), gameData.blessings),
-                    playerHp            = hp,
-                    weaponAttackBonus   = totalAtk,
-                    weaponStrengthBonus = totalStr,
-                    combatStyle         = combatStyle,
-                    playerRanged        = rng,
-                    playerMagic         = mgc,
-                    rangedGearStrengthBonus = if (combatStyle == "ranged") totalStr else 0,
-                    spellMaxHit         = spellMaxHit,
+                    playerHp            = lo.hp,
+                    weaponAttackBonus   = lo.totalAtk,
+                    weaponStrengthBonus = lo.totalStr,
+                    combatStyle         = lo.combatStyle,
+                    playerRanged        = lo.rng,
+                    playerMagic         = lo.mgc,
+                    rangedGearStrengthBonus = if (lo.combatStyle == "ranged") lo.totalStr else 0,
+                    spellMaxHit         = lo.spellMaxHit,
                     agilityLevel        = agility,
                     floorReductionMin     = boostRepo.sessionFloorReductionMin(flags),
                     equippedFood        = foodQtys,
                     foodHealValues      = gameData.foodHealValues,
                     availableArrows     = availableArrows,
                     arrowStrengthBonuses = ARROW_STRENGTH_BONUS,
-                    attackSpeedSec      = weapon?.attackSpeed ?: CombatSimulator.BASE_ATTACK_SPEED_SEC,
+                    attackSpeedSec      = lo.weapon?.attackSpeed ?: CombatSimulator.BASE_ATTACK_SPEED_SEC,
                     eatThresholdPct     = flags.foodEatThresholdPct,
                     foodEatOrder        = flags.foodEatOrder,
                     chronosMultiplier   = townRepo.playerSessionDurationMultiplier(flags),

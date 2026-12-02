@@ -137,7 +137,7 @@ fun HomeScreen(
             result        = it,
             petEmoji      = viewModel.petEmoji,
             petData       = viewModel.petData,
-            onBattleAgain = if (petArenaSlot == null || petArenaSlot?.banked == true) viewModel::battleAgainPetArena else null,
+            onBattleAgain = if (!state.onElderIsle && (petArenaSlot == null || petArenaSlot?.banked == true)) viewModel::battleAgainPetArena else null,
             onDismiss     = viewModel::petArenaResultConsumed,
         )
     }
@@ -1053,8 +1053,9 @@ fun HomeScreen(
                     context     = context,
                     showEndTime = state.showSessionEndTime,
                     onCollect   = viewModel::collectPetArena,
-                    onOpenArena = onNavigateToPetArena,
+                    onOpenArena = if (state.onElderIsle) null else onNavigateToPetArena,
                     onWatch     = onNavigateToPetBattle,
+                    onAbandon   = viewModel::abandonPetArena,
                 )
             }
         }

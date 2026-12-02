@@ -522,6 +522,9 @@ class QueuedSessionStarter @Inject constructor(
         val agilityLevel    = if (isElder) 1 else levels[Skills.AGILITY] ?: 1
         val floorReductionMin = if (isElder) 0.0 else boostRepo.sessionFloorReductionMin(flags)
         val chronosMult     = if (isElder) 1.0f else townRepo.playerSessionDurationMultiplier(flags)
+        // Heirloom gear scales with the wielder's level, so isle fights resolve it on isle levels
+        // like the direct start does.
+        val combatEquipMap = if (isElder) HeirloomStats.resolveAll(gameData.equipment, combatLevelsFor(true, levels, flags.elderSkillLevels), flags.heirloomXp) else equipMap
         val effectiveSessionMs = if (isElder)
             SkillSimulator.elderSessionDurationMs(flags.elderSkillLevels[Skills.AGILITY] ?: 1)
         else SkillSimulator.sessionDurationMs(agilityLevel, floorReductionMin, chronosMult)
@@ -896,21 +899,21 @@ class QueuedSessionStarter @Inject constructor(
                 val bossWeaponSlot = action.weaponSlot
                     ?: EquipSlot.WEAPON_SLOTS.firstOrNull { bossEquipped[it] != null }
                     ?: EquipSlot.WEAPON
-                val bossWeapon = bossEquipped[bossWeaponSlot]?.let { equipMap[it] }
+                val bossWeapon = bossEquipped[bossWeaponSlot]?.let { combatEquipMap[it] }
                 val combatStyle = when (bossWeapon?.combatStyle) {
                     "ranged"   -> "ranged"
                     "magic"    -> "magic"
                     "strength" -> "strength"
                     else       -> "melee"
                 }
-                val totalAtkBonus    = (EquipSlot.ARMOR_SLOTS.mapNotNull { equipMap[bossEquipped[it]] } + listOfNotNull(bossWeapon)).sumOf { eq ->
+                val totalAtkBonus    = (EquipSlot.ARMOR_SLOTS.mapNotNull { combatEquipMap[bossEquipped[it]] } + listOfNotNull(bossWeapon)).sumOf { eq ->
                     eq.attackBonus + when (combatStyle) { "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0 }
                 }
-                val totalStrBonus    = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[bossEquipped[it]]?.strengthBonus ?: 0 } + (bossWeapon?.strengthBonus ?: 0)
-                val totalDefBonus    = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[bossEquipped[it]]?.defenseBonus  ?: 0 } + (bossWeapon?.defenseBonus  ?: 0)
-                val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { equipMap[bossEquipped[it]]?.magicDamageBonus ?: 0 } + (bossWeapon?.magicDamageBonus ?: 0) else 0
+                val totalStrBonus    = EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[bossEquipped[it]]?.strengthBonus ?: 0 } + (bossWeapon?.strengthBonus ?: 0)
+                val totalDefBonus    = EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[bossEquipped[it]]?.defenseBonus  ?: 0 } + (bossWeapon?.defenseBonus  ?: 0)
+                val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[bossEquipped[it]]?.magicDamageBonus ?: 0 } + (bossWeapon?.magicDamageBonus ?: 0) else 0
                 val totalRangedStrBonus = if (combatStyle == "ranged") {
-                    EquipSlot.ARMOR_SLOTS.sumOf { equipMap[bossEquipped[it]]?.rangedStrengthBonus ?: 0 } + (bossWeapon?.rangedStrengthBonus ?: 0)
+                    EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[bossEquipped[it]]?.rangedStrengthBonus ?: 0 } + (bossWeapon?.rangedStrengthBonus ?: 0)
                 } else 0
                 val equippedFoodKeys  = flags.equippedFood.keys
                 val prevFoodConsumed = sessionRepo.pendingFoodConsumed()
@@ -1016,7 +1019,7 @@ class QueuedSessionStarter @Inject constructor(
                     ?: EquipSlot.WEAPON_SLOTS.firstOrNull { combatEquipped[it] != null }
                     ?: EquipSlot.WEAPON
                 val weaponKey  = combatEquipped[activeWeaponSlot]
-                val weapon     = weaponKey?.let { equipMap[it] }
+                val weapon     = weaponKey?.let { combatEquipMap[it] }
                 val combatStyle = when (weapon?.combatStyle) {
                     "ranged"   -> "ranged"
                     "magic"    -> "magic"
@@ -1032,14 +1035,14 @@ class QueuedSessionStarter @Inject constructor(
                 val prevFoodConsumed = sessionRepo.pendingFoodConsumed()
                 val availableFood = FoodReservation.available(inventory, equippedFoodKeys, prevFoodConsumed)
                 val spell = gameData.spells[combatSpellName]
-                val totalAtkBonus = (EquipSlot.ARMOR_SLOTS.mapNotNull { equipMap[combatEquipped[it]] } + listOfNotNull(weapon)).sumOf { eq ->
+                val totalAtkBonus = (EquipSlot.ARMOR_SLOTS.mapNotNull { combatEquipMap[combatEquipped[it]] } + listOfNotNull(weapon)).sumOf { eq ->
                     eq.attackBonus + when (combatStyle) { "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0 }
                 }
-                val totalStrBonus = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[combatEquipped[it]]?.strengthBonus ?: 0 } + (weapon?.strengthBonus ?: 0)
-                val totalDefBonus = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[combatEquipped[it]]?.defenseBonus  ?: 0 } + (weapon?.defenseBonus  ?: 0)
-                val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { equipMap[combatEquipped[it]]?.magicDamageBonus ?: 0 } + (weapon?.magicDamageBonus ?: 0) else 0
+                val totalStrBonus = EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[combatEquipped[it]]?.strengthBonus ?: 0 } + (weapon?.strengthBonus ?: 0)
+                val totalDefBonus = EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[combatEquipped[it]]?.defenseBonus  ?: 0 } + (weapon?.defenseBonus  ?: 0)
+                val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[combatEquipped[it]]?.magicDamageBonus ?: 0 } + (weapon?.magicDamageBonus ?: 0) else 0
                 val totalRangedStrBonus = if (combatStyle == "ranged") {
-                    EquipSlot.ARMOR_SLOTS.sumOf { equipMap[combatEquipped[it]]?.rangedStrengthBonus ?: 0 } + (weapon?.rangedStrengthBonus ?: 0)
+                    EquipSlot.ARMOR_SLOTS.sumOf { combatEquipMap[combatEquipped[it]]?.rangedStrengthBonus ?: 0 } + (weapon?.rangedStrengthBonus ?: 0)
                 } else 0
                 val staffCoversRune = combatStyle == "magic" && spell != null && (weapon?.infiniteRunes == "all" || weapon?.infiniteRunes == spell.runeType)
                 val queueRuneKey  = if (combatStyle == "magic" && spell != null && !staffCoversRune) spell.runeType else null

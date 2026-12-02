@@ -16,7 +16,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.random.Random
 
-enum class PetBattleStartResult { SUCCESS, NO_TEAM, NEEDS_REST, LOCKED, ALREADY_BATTLING, UNKNOWN }
+/** [MAINLAND_ONLY]: new fights start from the mainland town; queued ones still run while on the isle. */
+enum class PetBattleStartResult { SUCCESS, NO_TEAM, NEEDS_REST, LOCKED, ALREADY_BATTLING, UNKNOWN, MAINLAND_ONLY }
 
 /** A start attempt and the treats auto-feed spent first (empty when it was off or nobody was hurt). */
 data class PetBattleStart(val result: PetBattleStartResult, val fed: Map<String, Int> = emptyMap())
@@ -123,6 +124,7 @@ class PetArenaRepository @Inject constructor(
         private const val ZONE_PREFIX = "zone:"
         private const val TRAINER_PREFIX = "trainer:"
         private const val MINUTE_MS = 60_000L
+        private const val ESTIMATE_RUNS = 5
 
         /** Ladder rule: a trainer can be challenged once every trainer before it is beaten. */
         fun trainerUnlocked(trainers: List<ArenaTrainer>, index: Int, badges: Set<String>): Boolean =
@@ -138,6 +140,15 @@ class PetArenaRepository @Inject constructor(
         fun trainerKey(id: String) = "$TRAINER_PREFIX$id"
         fun trainerIdOf(activityKey: String): String? = activityKey.removePrefix(TRAINER_PREFIX).takeIf { activityKey.startsWith(TRAINER_PREFIX) }
         fun zoneIdOf(activityKey: String): String? = activityKey.removePrefix(ZONE_PREFIX).takeIf { activityKey.startsWith(ZONE_PREFIX) }
+
+        private const val RUN_SEP = '#'
+        /** Queue entry for [count] fights of [activityKey] in a row; a plain key is a single fight. */
+        fun runEntry(activityKey: String, count: Int) = if (count > 1) "$activityKey$RUN_SEP$count" else activityKey
+        fun entryKey(entry: String) = entry.substringBefore(RUN_SEP)
+        fun entryCount(entry: String) = entry.substringAfter(RUN_SEP, "").toIntOrNull()?.coerceAtLeast(1) ?: 1
+        /** Fights waiting to start: every queued entry's count plus what's left of the run in progress. */
+        fun queuedFights(flags: PlayerFlags) =
+            flags.petArenaQueue.sumOf { entryCount(it) } + if (flags.petArenaRunKey != null) flags.petArenaRunLeft else 0
     }
 
     val arena get() = gameData.petArena
@@ -216,12 +227,21 @@ class PetArenaRepository @Inject constructor(
         return PetBattleStart(PetBattleStartResult.SUCCESS, fed)
     }
 
-    /** Starts the fight behind [activityKey] (a zone, trainer or Ultimate key). */
-    suspend fun start(activityKey: String, seed: Long = Random.nextLong()): PetBattleStart = mutex.withLock { startUnlocked(activityKey, seed) }
+    /**
+     * Starts the fight behind [activityKey] (a zone, trainer or Ultimate key). A [count] above 1
+     * makes it a run: the next fights start on their own until the count is used up or one is lost.
+     */
+    suspend fun start(activityKey: String, seed: Long = Random.nextLong(), count: Int = 1): PetBattleStart = mutex.withLock {
+        if (playerRepo.getFlags().onElderIsle) return@withLock PetBattleStart(PetBattleStartResult.MAINLAND_ONLY)
+        val start = startUnlocked(activityKey, seed)
+        if (start.result == PetBattleStartResult.SUCCESS && count > 1) setRun(activityKey, count - 1)
+        start
+    }
 
     suspend fun startZone(zoneId: String, seed: Long = Random.nextLong()): PetBattleStartResult = start(zoneKey(zoneId), seed).result
 
-    suspend fun startTrainer(trainerId: String, seed: Long = Random.nextLong()): PetBattleStartResult = start(trainerKey(trainerId), seed).result
+    suspend fun startTrainer(trainerId: String, seed: Long = Random.nextLong(), count: Int = 1): PetBattleStartResult =
+        start(trainerKey(trainerId), seed, count).result
 
     suspend fun startUltimate(seed: Long = Random.nextLong()): PetBattleStartResult =
         arena.ultimate?.let { start(ultimateKey(it.id), seed).result } ?: PetBattleStartResult.UNKNOWN
@@ -250,14 +270,41 @@ class PetArenaRepository @Inject constructor(
 
     suspend fun setAutoFeed(on: Boolean) = playerRepo.updateFlagsAtomically { it.copy(petAutoFeed = on) }
 
-    /** Adds [activityKey] to the end of the arena queue; false when the queue is full. */
-    suspend fun enqueue(activityKey: String): Boolean {
+    /** Adds [count] fights of [activityKey] to the end of the arena queue as one entry; false when the queue is full. */
+    suspend fun enqueue(activityKey: String, count: Int = 1): Boolean {
         var added = false
         playerRepo.updateFlagsAtomically { f ->
-            if (f.petArenaQueue.size >= playerRepo.maxQueueSize(f)) f
-            else { added = true; f.copy(petArenaQueue = f.petArenaQueue + activityKey) }
+            if (f.onElderIsle || f.petArenaQueue.size >= playerRepo.maxQueueSize(f)) f
+            else { added = true; f.copy(petArenaQueue = f.petArenaQueue + runEntry(activityKey, count)) }
         }
         return added
+    }
+
+    private suspend fun setRun(activityKey: String?, left: Int) = playerRepo.updateFlagsAtomically { f ->
+        if (activityKey == null || left <= 0) f.copy(petArenaRunKey = null, petArenaRunLeft = 0)
+        else f.copy(petArenaRunKey = activityKey, petArenaRunLeft = left)
+    }
+
+    /** Stops the run in progress; the fight already running still finishes. */
+    suspend fun endRun() = mutex.withLock { setRun(null, 0) }
+
+    /**
+     * Abandons the running fight: nothing is paid out and pets keep the HP they went in with, since
+     * damage only lands on collect. Ends the trainer run and starts the next queued fight, like
+     * abandoning any other session. True when a running fight was abandoned.
+     */
+    suspend fun abandon(): Boolean = mutex.withLock {
+        val session = activeSession()?.takeIf { !it.completed } ?: return@withLock false
+        sessionRepo.abandonSession(session.sessionId)
+        setRun(null, 0)
+        startNextQueued()
+        true
+    }
+
+    /** A lost fight ends the run it belongs to, the same as a boss repeat. */
+    private suspend fun endRunOnLoss(fight: PetArenaCollectResult) {
+        val f = playerRepo.getFlags()
+        if (f.petArenaRunKey != null && f.petArenaRunKey == fight.activityKey && fight.wins == 0) setRun(null, 0)
     }
 
     suspend fun removeQueued(index: Int) = playerRepo.updateFlagsAtomically { f ->
@@ -274,28 +321,46 @@ class PetArenaRepository @Inject constructor(
         val session = activeSession()
         if (session != null && !session.completed) return@withLock false
         if (session == null && !retryPaused) return@withLock false
-        if (playerRepo.getFlags().petArenaQueue.isEmpty()) return@withLock false
+        if (queuedFights(playerRepo.getFlags()) == 0) return@withLock false
         if (session != null) {
             val fight = collectFinished() ?: return@withLock false
+            endRunOnLoss(fight)
             playerRepo.updateFlagsAtomically { it.copy(petArenaBanked = it.petArenaBanked.addFight(fight)) }
         }
         startNextQueued()
     }
 
-    /** Starts the first queued fight that can go; one the team can't fight yet stays first in line (paused). */
+    /**
+     * Starts the next fight: the run in progress first, then the first queued entry. A fight the
+     * team can't take yet stays first in line (paused).
+     */
     private suspend fun startNextQueued(): Boolean {
+        val flags = playerRepo.getFlags()
+        val runKey = flags.petArenaRunKey
+        if (runKey != null && flags.petArenaRunLeft > 0) {
+            when (startUnlocked(runKey, Random.nextLong()).result) {
+                PetBattleStartResult.SUCCESS -> { setRun(runKey, flags.petArenaRunLeft - 1); return true }
+                PetBattleStartResult.LOCKED, PetBattleStartResult.UNKNOWN -> setRun(null, 0)
+                else -> return false
+            }
+        }
         while (true) {
-            val key = playerRepo.getFlags().petArenaQueue.firstOrNull() ?: return false
+            val entry = playerRepo.getFlags().petArenaQueue.firstOrNull() ?: return false
+            val key = entryKey(entry)
             when (startUnlocked(key, Random.nextLong()).result) {
-                PetBattleStartResult.SUCCESS -> { dropQueued(key); return true }
-                PetBattleStartResult.LOCKED, PetBattleStartResult.UNKNOWN -> dropQueued(key)
+                PetBattleStartResult.SUCCESS -> {
+                    dropQueued(entry)
+                    setRun(key, entryCount(entry) - 1)
+                    return true
+                }
+                PetBattleStartResult.LOCKED, PetBattleStartResult.UNKNOWN -> dropQueued(entry)
                 else -> return false
             }
         }
     }
 
-    private suspend fun dropQueued(key: String) = playerRepo.updateFlagsAtomically { f ->
-        if (f.petArenaQueue.firstOrNull() == key) f.copy(petArenaQueue = f.petArenaQueue.drop(1)) else f
+    private suspend fun dropQueued(entry: String) = playerRepo.updateFlagsAtomically { f ->
+        if (f.petArenaQueue.firstOrNull() == entry) f.copy(petArenaQueue = f.petArenaQueue.drop(1)) else f
     }
 
     /** Marks a finished arena session complete if its alarm was missed (reboot, battery saver), then hands off to the queue. */
@@ -318,6 +383,7 @@ class PetArenaRepository @Inject constructor(
     suspend fun collect(): PetArenaCollectResult? = mutex.withLock {
         markIfExpired()
         val fight = collectFinished()
+        if (fight != null) endRunOnLoss(fight)
         val banked = playerRepo.getFlags().petArenaBanked
         if (fight == null && banked == null) return@withLock null
         if (banked != null) playerRepo.updateFlagsAtomically { it.copy(petArenaBanked = null) }
@@ -327,6 +393,34 @@ class PetArenaRepository @Inject constructor(
             fight == null  -> banked.toResult()
             else           -> banked.addFight(fight).toResult()
         }
+    }
+
+    /**
+     * Typical length of one fight behind [activityKey]: the median of a few seeded runs with the
+     * team at full HP. A real fight is simulated when it starts, from the HP the last one left, so
+     * this is only an estimate. Null when there's no team or no such fight.
+     */
+    fun estimateFightMs(activityKey: String, flags: PlayerFlags, pets: List<OwnedPet>): Long? {
+        val ultimate = ultimateIdOf(activityKey)?.let { id -> arena.ultimate?.takeIf { it.id == id } }
+        val zone = zoneIdOf(activityKey)?.let { id -> arena.zones.firstOrNull { it.id == id } }
+        val trainer = trainerIdOf(activityKey)?.let { id -> arena.trainers.firstOrNull { it.id == id } }
+        if (ultimate == null && zone == null && trainer == null) return null
+        val owned = pets.associateBy { it.id }
+        val team = (if (ultimate != null) flags.petChallengeTeam else flags.petTeam).mapNotNull { id ->
+            val pet = owned[id] ?: return@mapNotNull null
+            gameData.pets[id]?.let { PetBattle.petFighter(it, pet.xp) }
+        }
+        if (team.isEmpty()) return null
+        val minutes = (1..ESTIMATE_RUNS).map { seed ->
+            val rnd = Random(seed)
+            val frames = when {
+                ultimate != null -> PetBattle.simulateUltimate(team, ultimate, rnd)
+                zone != null     -> PetBattle.simulateZone(team, zone, arena.creatures, rnd)
+                else             -> PetBattle.simulateTrainer(team, trainer!!, arena.creatures, rnd)
+            }
+            frames.size.coerceAtLeast(1)
+        }.sorted()[ESTIMATE_RUNS / 2]
+        return minutes * MINUTE_MS
     }
 
     /** Pays out the finished fight in the arena slot and clears it; null when none has finished. */

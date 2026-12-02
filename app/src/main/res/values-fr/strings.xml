@@ -200,6 +200,7 @@
     <string name="label_dig_depth">Profondeur du trou</string>
     <string name="label_version">Version</string>
 
+
     <!-- ===== Format strings — all use positional args for Weblate ===== -->
     <!-- Translator note: %1$d = level number, %2$s = formatted XP string -->
     <string name="format_level_xp">Niveau %1$d — %2$s XP</string>
@@ -1954,6 +1955,8 @@ Commencez par l\'onglet Aptitudes. Dirigez-vous vers Extraction ou Bûcheronnage
     <string name="pet_arena_queue_paused_short">File en pause, %1$d en attente : votre équipe doit se reposer</string>
     <string name="pet_arena_home_queued">%1$d en file</string>
     <string name="pet_arena_queue_remove">Retirer de la file</string>
+    <string name="pet_arena_run_left">×%1$d left</string> <!-- untranslated -->
+    <string name="pet_arena_mainland_only">The Pet Arena is on the mainland. Sail back to start new battles.</string> <!-- untranslated -->
     <string name="pet_arena_auto_feed">Alimentation auto</string>
     <string name="pet_arena_auto_feed_desc">Avant chaque combat, les familiers blessés de l\'équipe mangent vos meilleures friandises jusqu\'à être soignés ou à court de friandises</string>
     <string name="pet_arena_auto_fed">Équipe nourrie avant le combat : %1$s</string>
@@ -2096,7 +2099,7 @@ Commencez par l\'onglet Aptitudes. Dirigez-vous vers Extraction ou Bûcheronnage
     <string name="achievement_hidden_pet_hater_name">Malchanceux des familiers</string>
     <string name="achievement_hidden_pet_hater_desc">Faire 100 sessions dans une aptitude sans obtenir son familier</string>
     <string name="achievement_hidden_bone_dry_name">À sec</string>
-    <string name="achievement_hidden_bone_dry_desc">Remporter 500 combats contre un boss de raid à 1/100 sans obtenir son familier</string>
+    <string name="achievement_hidden_bone_dry_desc">Win 500 fights in a row against one boss without its pet dropping</string> <!-- untranslated -->
     <string name="achievement_hidden_void_stares_back_name">Le Vide vous fixe en retour</string>
     <string name="achievement_hidden_void_stares_back_desc">Vaincre le Souverain du Vide 1 000 fois sans obtenir son familier</string>
     <string name="achievement_hidden_green_thumb_of_fate_name">Main verte du destin</string>
@@ -3032,7 +3035,7 @@ Commencez par l\'onglet Aptitudes. Dirigez-vous vers Extraction ou Bûcheronnage
     <string name="item_heirloom_staff_name">Bâton Ancestral de Famille</string>
     <string name="item_heirloom_staff_desc">Un bâton imprégné des incantations de chaque mage qui l\'a arboré. Son pouvoir se renforce encore.</string>
     <string name="heirloom_section_title">Objet Ancestral de Famille</string>
-    <!-- Translator note: %1$d = the heirloom item's current level (1-99) -->
+    <!-- Translator note: %1$d = the heirloom item\'s current level (1-99) -->
     <string name="heirloom_level_label">Objet Ancestral de Famille Niv. %1$d</string>
     <!-- Translator note: %1$s = a skill name, used twice -->
     <string name="heirloom_desc">Grandit avec l\'XP de %1$s jusqu\'au Niv. 99. Son pouvoir grandit aussi avec votre niveau de %1$s, arrivant à son plein potentiel au niveau 85. Ses stats correspondent à quand le plein potentiel est exploitable.</string>

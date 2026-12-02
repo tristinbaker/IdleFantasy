@@ -1689,7 +1689,6 @@ class PlayerRepository @Inject constructor(
             isElder                 = session.isElderSession,
             skillPetId              = skillPetId,
             bossPetId               = boss?.pet?.id,
-            bossPetChance           = boss?.pet?.chance ?: 0.0,
             dungeonRecommendedLevel = dungeon?.recommendedLevel ?: 0,
             dungeonSafeZone         = dungeon?.safeZone ?: false,
         )

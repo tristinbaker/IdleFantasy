@@ -88,7 +88,7 @@ fun PetBattleScreen(
             result        = result,
             petEmoji      = viewModel.petEmoji,
             petData       = viewModel.petData,
-            onBattleAgain = if (state.sessionId == null) { key -> viewModel.battleAgain(key, onFailed = onBack) } else null,
+            onBattleAgain = if (state.sessionId == null && !state.onElderIsle) { key -> viewModel.battleAgain(key, onFailed = onBack) } else null,
         ) { viewModel.resultConsumed(); onBack() }
     }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }

@@ -1950,6 +1950,8 @@
     <string name="pet_arena_queue_paused_short">Cola en pausa, %1$d en espera: tu equipo necesita descansar</string>
     <string name="pet_arena_home_queued">%1$d en cola</string>
     <string name="pet_arena_queue_remove">Quitar de la cola</string>
+    <string name="pet_arena_run_left">×%1$d left</string> <!-- untranslated -->
+    <string name="pet_arena_mainland_only">The Pet Arena is on the mainland. Sail back to start new battles.</string> <!-- untranslated -->
     <string name="pet_arena_auto_feed">Alimentación automática</string>
     <string name="pet_arena_auto_feed_desc">Antes de cada combate, las mascotas heridas de tu equipo comen tus mejores golosinas hasta saciarse o hasta que te quedes sin ellas</string>
     <string name="pet_arena_auto_fed">Alimentaste a tu equipo antes del combate: %1$s</string>
@@ -2092,7 +2094,7 @@
     <string name="achievement_hidden_pet_hater_name">Enemigo de las Mascotas</string>
     <string name="achievement_hidden_pet_hater_desc">Completa 100 sesiones en una misma habilidad sin que aparezca su mascota</string>
     <string name="achievement_hidden_bone_dry_name">Hueso Seco</string>
-    <string name="achievement_hidden_bone_dry_desc">Gana 500 combates contra un jefe de incursión de 1/100 sin que aparezca su mascota</string>
+    <string name="achievement_hidden_bone_dry_desc">Win 500 fights in a row against one boss without its pet dropping</string> <!-- untranslated -->
     <string name="achievement_hidden_void_stares_back_name">El Vacío te Observa</string>
     <string name="achievement_hidden_void_stares_back_desc">Derrota al Soberano del Vacío 1.000 veces sin que aparezca su mascota</string>
     <string name="achievement_hidden_green_thumb_of_fate_name">Mano Verde del Destino</string>

@@ -1,0 +1,8 @@
+• The Bone Dry hidden achievement now counts any boss with a pet, so 500 dry wins on Balrog or Void Sovereign unlock it too
+• Lower battery use in the background: on-screen timers pause while the app isn't visible
+• Updated French, German, Italian, Russian and Spanish translations
+• Elder Isle survival predictions and queued isle fights now use your isle levels for heirloom gear and combat stats, matching a direct isle start
+• Pet Arena trainers can now be challenged ×1 to ×100 times in a row, like bosses; a loss ends the run
+• A running Pet Arena battle can now be abandoned from Home or the arena, like any other session
+• The Pet Arena queue now shows about how long each fight and the whole queue will take
+• New Pet Arena battles start from the mainland only; queued battles keep running on the Elder Isle and can be collected there

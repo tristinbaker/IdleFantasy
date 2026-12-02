@@ -411,7 +411,7 @@ class HomeViewModel @Inject constructor(
             completed    = session?.completed ?: true,
             winsByMinute = if (session != null) frames.map { running += it.kills; running } else listOf(banked?.wins ?: 0),
             teamEmoji    = flags?.petTeam.orEmpty().mapNotNull { gameData.pets[it]?.emoji },
-            queued       = flags?.petArenaQueue?.size ?: 0,
+            queued       = flags?.let { PetArenaRepository.queuedFights(it) } ?: 0,
             banked       = session == null,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -430,6 +430,10 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             petArenaResult.value = arenaRepo.collect() ?: return@launch
         }
+    }
+
+    fun abandonPetArena() {
+        viewModelScope.launch { arenaRepo.abandon() }
     }
 
     /** A collected arena session waiting on its results dialog. */

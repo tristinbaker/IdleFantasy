@@ -860,10 +860,13 @@ internal fun PetArenaSessionCard(
     context: Context,
     showEndTime: Boolean = true,
     onCollect: () -> Unit,
-    onOpenArena: () -> Unit,
+    /** Null hides Open Arena: new fights start from the mainland town only. */
+    onOpenArena: (() -> Unit)?,
     onWatch: () -> Unit = {},
+    onAbandon: () -> Unit = {},
 ) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var showAbandonConfirm by remember { mutableStateOf(false) }
     LaunchedEffect(arena.endsAt) {
         while (System.currentTimeMillis() < arena.endsAt) {
             now = System.currentTimeMillis()
@@ -952,10 +955,27 @@ internal fun PetArenaSessionCard(
             ) {
                 if (isDone) Button(onClick = onCollect) { Text(stringResource(R.string.pet_arena_collect)) }
                 else Button(onClick = onWatch) { Text(stringResource(R.string.pet_battle_watch)) }
-                OutlinedButton(onClick = onOpenArena) { Text(stringResource(R.string.pet_arena_open)) }
+                if (onOpenArena != null) OutlinedButton(onClick = onOpenArena) { Text(stringResource(R.string.pet_arena_open)) }
+                if (!isDone) OutlinedButton(
+                    onClick = { showAbandonConfirm = true },
+                    colors  = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) { Text(stringResource(R.string.btn_abandon)) }
             }
         }
     }
+    if (showAbandonConfirm) AbandonSessionDialog(onConfirm = { showAbandonConfirm = false; onAbandon() }, onDismiss = { showAbandonConfirm = false })
+}
+
+/** The "Abandon Session?" confirmation shared by session cards that can be abandoned. */
+@Composable
+internal fun AbandonSessionDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title            = { Text(stringResource(R.string.session_abandon_title)) },
+        text             = { Text(stringResource(R.string.session_abandon_body)) },
+        confirmButton    = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.btn_confirm)) } },
+        dismissButton    = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel)) } },
+    )
 }
 
 @Composable

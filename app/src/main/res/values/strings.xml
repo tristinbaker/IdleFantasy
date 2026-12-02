@@ -1950,6 +1950,8 @@
     <string name="pet_arena_queue_paused_short">Queue paused, %1$d waiting: your team needs rest</string>
     <string name="pet_arena_home_queued">%1$d queued</string>
     <string name="pet_arena_queue_remove">Remove from queue</string>
+    <string name="pet_arena_run_left">×%1$d left</string>
+    <string name="pet_arena_mainland_only">The Pet Arena is on the mainland. Sail back to start new battles.</string>
     <string name="pet_arena_auto_feed">Auto-feed</string>
     <string name="pet_arena_auto_feed_desc">Before each battle, hurt team pets eat your best treats until they are full or you run out</string>
     <string name="pet_arena_auto_fed">Fed your team before battle: %1$s</string>
@@ -2092,7 +2094,7 @@
     <string name="achievement_hidden_pet_hater_name">Pet Hater</string>
     <string name="achievement_hidden_pet_hater_desc">Go 100 sessions in one skill without its pet dropping</string>
     <string name="achievement_hidden_bone_dry_name">Bone Dry</string>
-    <string name="achievement_hidden_bone_dry_desc">Win 500 fights against a 1/100 raid boss without its pet dropping</string>
+    <string name="achievement_hidden_bone_dry_desc">Win 500 fights in a row against one boss without its pet dropping</string>
     <string name="achievement_hidden_void_stares_back_name">Void Stares Back</string>
     <string name="achievement_hidden_void_stares_back_desc">Defeat the Void Sovereign 1,000 times without its pet dropping</string>
     <string name="achievement_hidden_green_thumb_of_fate_name">Green Thumb of Fate</string>

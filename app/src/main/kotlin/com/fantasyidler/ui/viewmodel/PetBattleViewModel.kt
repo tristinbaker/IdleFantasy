@@ -2,12 +2,14 @@ package com.fantasyidler.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.data.model.SkillSession
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PetArenaCollectResult
 import com.fantasyidler.repository.PetArenaRepository
 import com.fantasyidler.repository.PetBattleStartResult
+import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.SessionRepository
 import com.fantasyidler.simulator.PetBattle
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -16,6 +18,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -35,12 +39,15 @@ data class PetBattleUiState(
     /** Null for battles started before replays existed (no seed stored). */
     val replay: PetBattleReplay? = null,
     val result: PetArenaCollectResult? = null,
+    /** New fights start from the mainland town only, so Battle again hides on the isle. */
+    val onElderIsle: Boolean = false,
 )
 
 /** The Pokemon-style battle screen: replays the running arena session in sync with the clock. */
 @HiltViewModel
 class PetBattleViewModel @Inject constructor(
     sessionRepo: SessionRepository,
+    playerRepo: PlayerRepository,
     private val arenaRepo: PetArenaRepository,
     private val gameData: GameDataRepository,
     private val json: Json,
@@ -59,8 +66,11 @@ class PetBattleViewModel @Inject constructor(
     val uiState: StateFlow<PetBattleUiState> = combine(
         sessionRepo.activeWorkerSessionFlow(PetArenaRepository.PET_ARENA_SLOT),
         result,
-    ) { session, r ->
-        if (session == null) return@combine PetBattleUiState(isLoading = false, result = r)
+        playerRepo.playerFlow.map { p ->
+            p != null && (try { json.decodeFromString<PlayerFlags>(p.flags) } catch (_: Exception) { PlayerFlags() }).onElderIsle
+        }.distinctUntilChanged(),
+    ) { session, r, onIsle ->
+        if (session == null) return@combine PetBattleUiState(isLoading = false, result = r, onElderIsle = onIsle)
         val replay = if (session.sessionId == cachedId) cachedReplay
             else buildReplay(session).also { cachedId = session.sessionId; cachedReplay = it }
         PetBattleUiState(
@@ -74,6 +84,7 @@ class PetBattleViewModel @Inject constructor(
             completed = session.completed,
             replay    = replay,
             result    = r,
+            onElderIsle = onIsle,
         )
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PetBattleUiState())
 

@@ -138,26 +138,30 @@ class HiddenAchievementsTest {
         assertFalse(f.has(H.PET_HATER))
     }
 
-    private val kbd = H.SessionInfo(skillName = "boss", activityKey = "king_black_dragon", bossPetId = "kbd_pet", bossPetChance = 0.01)
+    private val kbd = H.SessionInfo(skillName = "boss", activityKey = "king_black_dragon", bossPetId = "kbd_pet")
     private fun bossWin(pet: Boolean = false) = listOf(frame(kills = 1, items = if (pet) mapOf("kbd_pet" to 1) else emptyMap()))
 
     @Test
-    fun `bone dry needs 500 dry wins against a 1 in 100 boss`() {
+    fun `bone dry needs 500 dry wins against one boss`() {
         var f = PlayerFlags()
         repeat(499) { f = H.onSessionCollected(f, kbd, bossWin()) }
         assertFalse(f.has(H.BONE_DRY))
         assertTrue(H.onSessionCollected(f, kbd, bossWin()).has(H.BONE_DRY))
         // Losses don't roll the pet, so they don't count.
         assertFalse(H.onSessionCollected(f, kbd, listOf(frame(died = true))).has(H.BONE_DRY))
-        // A rarer pet doesn't qualify.
+        // Any boss with a pet counts, whatever its odds.
         var balrog = PlayerFlags()
-        repeat(500) { balrog = H.onSessionCollected(balrog, kbd.copy(activityKey = "balrog", bossPetChance = 0.005), bossWin()) }
-        assertFalse(balrog.has(H.BONE_DRY))
+        repeat(500) { balrog = H.onSessionCollected(balrog, kbd.copy(activityKey = "balrog", bossPetId = "baby_balrog"), bossWin()) }
+        assertTrue(balrog.has(H.BONE_DRY))
+        // Wins spread across bosses don't add up.
+        var mixed = PlayerFlags()
+        repeat(250) { mixed = H.onSessionCollected(H.onSessionCollected(mixed, kbd, bossWin()), kbd.copy(activityKey = "demon_lord"), bossWin()) }
+        assertFalse(mixed.has(H.BONE_DRY))
     }
 
     @Test
     fun `void stares back needs 1000 dry void sovereign wins`() {
-        val void = kbd.copy(activityKey = H.VOID_SOVEREIGN, bossPetChance = 0.003)
+        val void = kbd.copy(activityKey = H.VOID_SOVEREIGN)
         var f = PlayerFlags()
         repeat(999) { f = H.onSessionCollected(f, void, bossWin()) }
         assertFalse(f.has(H.VOID_STARES_BACK))
@@ -277,6 +281,8 @@ class HiddenAchievementsTest {
         assertTrue(H.SCROOGE in state(coins = 1_000_000_000L))
         assertTrue(H.ELDER_OBSESSION in state(pets = H.ELDER_ISLE_PET_IDS))
         assertFalse(H.ELDER_OBSESSION in state(pets = H.ELDER_ISLE_PET_IDS - "elder_familiar"))
+        assertTrue(H.BONE_DRY in state(PlayerFlags(lifetimeStats = mapOf(H.bossDryKey("balrog") to 500L))))
+        assertFalse(H.BONE_DRY in state(PlayerFlags(lifetimeStats = mapOf(H.bossDryKey("balrog") to 499L, H.skillDryKey("mining") to 500L))))
     }
 
     @Test

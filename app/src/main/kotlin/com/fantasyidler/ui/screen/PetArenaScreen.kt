@@ -33,9 +33,11 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -52,10 +54,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
@@ -74,11 +78,14 @@ import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
 import com.fantasyidler.ui.viewmodel.ArenaActiveUi
 import com.fantasyidler.ui.viewmodel.ArenaPetUi
+import com.fantasyidler.ui.viewmodel.ArenaQueuedUi
 import com.fantasyidler.ui.viewmodel.ArenaTreatUi
+import com.fantasyidler.ui.viewmodel.CombatViewModel.Companion.MAX_BOSS_REPEAT_COUNT
 import com.fantasyidler.ui.viewmodel.PetArenaUiState
 import com.fantasyidler.ui.viewmodel.PetArenaViewModel
 import com.fantasyidler.util.GameStrings
 import com.fantasyidler.util.formatDurationMs
+import com.fantasyidler.util.toClockTime
 import com.fantasyidler.util.formatXp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -196,7 +203,9 @@ private fun BattleTab(state: PetArenaUiState, viewModel: PetArenaViewModel, onWa
     val queueFull = state.queue.size >= state.queueMax
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         state.active?.let { active -> item(key = "active") { ActiveBattleCard(active, viewModel, onWatch) } }
-        if (state.queue.isNotEmpty()) item(key = "queue") { QueueCard(state, paused = slotFree, onRemove = viewModel::removeQueued) }
+        if (state.queue.isNotEmpty() || state.run != null) item(key = "queue") {
+            QueueCard(state, paused = slotFree, onRemove = viewModel::removeQueued, onEndRun = viewModel::endRun)
+        }
         item(key = "autofeed") { AutoFeedRow(state.autoFeed, viewModel::setAutoFeed) }
         if (state.team.isEmpty()) item(key = "noteam") {
             Text(stringResource(R.string.pet_arena_no_team), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
@@ -212,7 +221,8 @@ private fun BattleTab(state: PetArenaUiState, viewModel: PetArenaViewModel, onWa
         }
         item(key = "trainers_hdr") { SectionTitle(stringResource(R.string.pet_arena_trainers)) }
         items(state.trainers, key = { "trainer_${it.trainer.id}" }) { t ->
-            TrainerCard(t, canStart = idle, queueing = queueing, queueFull = queueFull, onQueue = { viewModel.queue(PetArenaRepository.trainerKey(t.trainer.id)) }) { viewModel.startTrainer(t.trainer.id) }
+            TrainerCard(t, canStart = idle, queueing = queueing, queueFull = queueFull,
+                onQueue = { n -> viewModel.queue(PetArenaRepository.trainerKey(t.trainer.id), n) }) { n -> viewModel.startTrainer(t.trainer.id, n) }
         }
         state.ultimate?.let { u ->
             item(key = "ultimate_hdr") { SectionTitle(stringResource(R.string.pet_arena_ultimate)) }
@@ -238,18 +248,44 @@ private fun AutoFeedRow(on: Boolean, onChange: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun QueueCard(state: PetArenaUiState, paused: Boolean, onRemove: (Int) -> Unit) {
+private fun QueueCard(state: PetArenaUiState, paused: Boolean, onRemove: (Int) -> Unit, onEndRun: () -> Unit) {
+    val context = LocalContext.current
+    fun about(q: ArenaQueuedUi) = q.fightMs?.let { "  ~${(it * q.count).formatDurationMs(context)}" } ?: ""
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(stringResource(R.string.pet_arena_queue_header, state.queue.size, state.queueMax), style = MaterialTheme.typography.titleSmall)
             if (paused) Text(stringResource(R.string.pet_arena_queue_paused), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            state.run?.let { run ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text     = "${run.emoji} ${run.name} ${stringResource(R.string.pet_arena_run_left, run.count)}${about(run)}",
+                        style    = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    IconButton(onClick = onEndRun) {
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.pet_arena_queue_remove))
+                    }
+                }
+            }
             state.queue.forEachIndexed { i, q ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${i + 1}. ${q.emoji} ${q.name}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    val times = if (q.count > 1) " ×${q.count}" else ""
+                    Text("${i + 1}. ${q.emoji} ${q.name}$times${about(q)}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                     IconButton(onClick = { onRemove(i) }) {
                         Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.pet_arena_queue_remove))
                     }
                 }
+            }
+            if (state.queueMs > 0L) {
+                // Fight lengths are only known once each one starts, so this is the estimate's sum.
+                val now = System.currentTimeMillis()
+                val endsAt = maxOf(now, state.active?.takeIf { it.running }?.endsAt ?: now) + state.queueMs
+                val left = stringResource(R.string.home_queue_ends_in, "~${(endsAt - now).formatDurationMs(context)}")
+                Text(
+                    text  = if (state.showEndTime) "$left (~${endsAt.toClockTime(context)})" else left,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
@@ -259,6 +295,7 @@ private fun QueueCard(state: PetArenaUiState, paused: Boolean, onRemove: (Int) -
 private fun ActiveBattleCard(active: ArenaActiveUi, viewModel: PetArenaViewModel, onWatch: () -> Unit) {
     val context = LocalContext.current
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var showAbandonConfirm by remember { mutableStateOf(false) }
     LaunchedEffect(active.endsAt, active.completed) {
         while (!active.completed) {
             now = System.currentTimeMillis()
@@ -299,9 +336,15 @@ private fun ActiveBattleCard(active: ArenaActiveUi, viewModel: PetArenaViewModel
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                OutlinedButton(
+                    onClick  = { showAbandonConfirm = true },
+                    colors   = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(stringResource(R.string.btn_abandon)) }
             }
         }
     }
+    if (showAbandonConfirm) AbandonSessionDialog(onConfirm = { showAbandonConfirm = false; viewModel.abandon() }, onDismiss = { showAbandonConfirm = false })
 }
 
 /** "25%" for a per-win drop chance, with a decimal below 10%. */
@@ -371,8 +414,9 @@ private fun ZoneCard(z: ArenaZoneUi, canStart: Boolean, queueing: Boolean, queue
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TrainerCard(t: ArenaTrainerUi, canStart: Boolean, queueing: Boolean, queueFull: Boolean, onQueue: () -> Unit, onStart: () -> Unit) {
+private fun TrainerCard(t: ArenaTrainerUi, canStart: Boolean, queueing: Boolean, queueFull: Boolean, onQueue: (Int) -> Unit, onStart: (Int) -> Unit) {
     val context = LocalContext.current
+    var count by rememberSaveable(t.trainer.id) { mutableIntStateOf(1) }
     val badge = "${t.trainer.badgeEmoji} ${GameStrings.arenaBadgeName(context, t.trainer.id)}"
     ElevatedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -390,8 +434,8 @@ private fun TrainerCard(t: ArenaTrainerUi, canStart: Boolean, queueing: Boolean,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                if (queueing) OutlinedButton(onClick = onQueue, enabled = t.unlocked && !queueFull) { Text(stringResource(R.string.pet_arena_queue)) }
-                else OutlinedButton(onClick = onStart, enabled = canStart && t.unlocked) { Text(stringResource(R.string.pet_arena_challenge)) }
+                if (queueing) OutlinedButton(onClick = { onQueue(count) }, enabled = t.unlocked && !queueFull) { Text(stringResource(R.string.pet_arena_queue)) }
+                else OutlinedButton(onClick = { onStart(count) }, enabled = canStart && t.unlocked) { Text(stringResource(R.string.pet_arena_challenge)) }
             }
             Text(stringResource(R.string.pet_arena_trainer_team), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -405,6 +449,13 @@ private fun TrainerCard(t: ArenaTrainerUi, canStart: Boolean, queueing: Boolean,
                 text  = if (t.beaten) stringResource(R.string.pet_arena_trainer_rematch) else stringResource(R.string.pet_arena_trainer_reward, reward),
                 style = MaterialTheme.typography.bodySmall,
             )
+            if (t.unlocked) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(1, 5, 10, 25, MAX_BOSS_REPEAT_COUNT).forEach { n ->
+                        FilterChip(selected = count == n, onClick = { count = n }, label = { Text("×$n") })
+                    }
+                }
+            }
         }
     }
 }

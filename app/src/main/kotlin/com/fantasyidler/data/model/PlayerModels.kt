@@ -387,8 +387,11 @@ data class PlayerFlags(
     @SerialName("pet_ultimate_wins") val petUltimateWins: Int = 0,
     /** Pet Arena: heal the team with treats (best first) right before each battle starts. */
     @SerialName("pet_auto_feed") val petAutoFeed: Boolean = false,
-    /** Pet Arena fights waiting to start, as activity keys (zone:, trainer:, ultimate:). */
+    /** Pet Arena fights waiting to start, as activity keys (zone:, trainer:, ultimate:); a trainer run of N carries "#N". */
     @SerialName("pet_arena_queue") val petArenaQueue: List<String> = emptyList(),
+    /** Trainer run in progress: the trainer's activity key and how many of its fights are still to start. */
+    @SerialName("pet_arena_run_key") val petArenaRunKey: String? = null,
+    @SerialName("pet_arena_run_left") val petArenaRunLeft: Int = 0,
     /** Queued fights already collected in the background, shown on the player's next collect. */
     @SerialName("pet_arena_banked") val petArenaBanked: PetArenaBanked? = null,
 )

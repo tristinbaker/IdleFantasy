@@ -56,13 +56,17 @@ class PetArenaQueueTest {
     }
 
     /** A max-level team pet, so Sunny Meadow can't knock it out and pause the queue. */
-    private suspend fun seed(hp: Double = 1.0, inventory: String = "{}", autoFeed: Boolean = false, queue: List<String> = emptyList()) {
+    private suspend fun seed(
+        hp: Double = 1.0, inventory: String = "{}", autoFeed: Boolean = false, queue: List<String> = emptyList(),
+        xp: Long = PetBattle.MAX_XP, badges: Set<String> = emptySet(), onIsle: Boolean = false,
+    ) {
         val now = System.currentTimeMillis()
         db.playerDao().upsert(playerRepo.getOrCreatePlayer().copy(
-            pets      = json.encodeToString<List<OwnedPet>>(listOf(OwnedPet(id = "rock_golem", xp = PetBattle.MAX_XP, hpFraction = hp, hpAt = now))),
+            pets      = json.encodeToString<List<OwnedPet>>(listOf(OwnedPet(id = "rock_golem", xp = xp, hpFraction = hp, hpAt = now))),
             inventory = inventory,
             flags     = json.encodeToString<PlayerFlags>(PlayerFlags(
                 petArenaStarter = "rock_golem", petTeam = listOf("rock_golem"), petAutoFeed = autoFeed, petArenaQueue = queue,
+                petBadges = badges, onElderIsle = onIsle,
             )),
         ))
     }
@@ -136,5 +140,125 @@ class PetArenaQueueTest {
         repeat(cap) { assertTrue(arenaRepo.enqueue(zone)) }
         assertFalse(arenaRepo.enqueue(zone))
         assertEquals(cap, playerRepo.getFlags().petArenaQueue.size)
+    }
+
+    private val pip = PetArenaRepository.trainerKey("pip")
+
+    @Test
+    fun `a trainer run starts its next fights on its own until the count is used up`() = runBlocking {
+        seed()
+        assertEquals(PetBattleStartResult.SUCCESS, arenaRepo.start(pip, count = 3).result)
+        assertEquals(2, playerRepo.getFlags().petArenaRunLeft)
+
+        finishRunning()
+        assertTrue(arenaRepo.advanceQueue())
+        assertEquals(1, playerRepo.getFlags().petArenaRunLeft)
+
+        finishRunning()
+        assertTrue(arenaRepo.advanceQueue())
+        assertNull(playerRepo.getFlags().petArenaRunKey)
+
+        finishRunning()
+        assertFalse(arenaRepo.advanceQueue())
+        val result = arenaRepo.collect()!!
+        assertEquals(3, result.fights)
+        assertEquals(3, result.wins)
+    }
+
+    @Test
+    fun `a queued trainer run takes one slot and becomes the run when it starts`() = runBlocking {
+        seed()
+        assertEquals(PetBattleStartResult.SUCCESS, arenaRepo.start(zone).result)
+        assertTrue(arenaRepo.enqueue(pip, 25))
+        assertEquals(listOf("$pip#25"), playerRepo.getFlags().petArenaQueue)
+        assertEquals(25, PetArenaRepository.queuedFights(playerRepo.getFlags()))
+
+        finishRunning()
+        assertTrue(arenaRepo.advanceQueue())
+
+        val flags = playerRepo.getFlags()
+        assertTrue(flags.petArenaQueue.isEmpty())
+        assertEquals(pip, flags.petArenaRunKey)
+        assertEquals(24, flags.petArenaRunLeft)
+        assertEquals(pip, arenaRepo.activeSession()!!.activityKey)
+    }
+
+    @Test
+    fun `a lost fight ends the trainer run`() = runBlocking {
+        val orrin = PetArenaRepository.trainerKey("orrin")
+        seed(xp = 0L, badges = setOf("pip", "marla", "brannoc", "sable", "ignatia", "corvin", "thalassa"))
+        assertEquals(PetBattleStartResult.SUCCESS, arenaRepo.start(orrin, count = 5).result)
+
+        finishRunning()
+        assertFalse(arenaRepo.advanceQueue())
+
+        val flags = playerRepo.getFlags()
+        assertNull(flags.petArenaRunKey)
+        assertEquals(0, flags.petArenaRunLeft)
+        assertNull(arenaRepo.activeSession())
+        assertEquals(0, flags.petArenaBanked?.wins)
+    }
+
+    @Test
+    fun `ending a run leaves the running fight alone`() = runBlocking {
+        seed()
+        arenaRepo.start(pip, count = 10)
+        arenaRepo.endRun()
+
+        assertNull(playerRepo.getFlags().petArenaRunKey)
+        assertNotNull(arenaRepo.activeSession())
+    }
+
+    @Test
+    fun `abandoning pays nothing, ends the run and starts the next queued fight`() = runBlocking {
+        seed()
+        arenaRepo.start(pip, count = 5)
+        val abandoned = arenaRepo.activeSession()!!.sessionId
+        assertTrue(arenaRepo.enqueue(zone))
+
+        assertTrue(arenaRepo.abandon())
+
+        val flags = playerRepo.getFlags()
+        assertNull(flags.petArenaRunKey)
+        assertEquals(0L, flags.petArenaWins)
+        assertTrue(flags.petBadges.isEmpty())
+        assertNull(flags.petArenaBanked)
+        assertTrue(flags.petArenaQueue.isEmpty())
+        val next = arenaRepo.activeSession()!!
+        assertNotEquals(abandoned, next.sessionId)
+        assertEquals(zone, next.activityKey)
+    }
+
+    @Test
+    fun `a finished fight can't be abandoned`() = runBlocking {
+        seed()
+        arenaRepo.start(pip)
+        finishRunning()
+
+        assertFalse(arenaRepo.abandon())
+        assertNotNull(arenaRepo.collect())
+    }
+
+    @Test
+    fun `on the isle new fights can't start or be queued, but queued ones still run`() = runBlocking {
+        seed(queue = listOf(zone), onIsle = true)
+
+        assertEquals(PetBattleStartResult.MAINLAND_ONLY, arenaRepo.start(pip).result)
+        assertFalse(arenaRepo.enqueue(zone))
+        assertTrue(arenaRepo.advanceQueue(retryPaused = true))
+        assertEquals(zone, arenaRepo.activeSession()!!.activityKey)
+    }
+
+    @Test
+    fun `fight length estimates follow how each fight ends`() = runBlocking {
+        seed()
+        val flags = playerRepo.getFlags()
+        val pets: List<OwnedPet> = json.decodeFromString(playerRepo.getOrCreatePlayer().pets)
+
+        // A max-level team never wipes in Sunny Meadow, so it fights the whole hour.
+        assertEquals(60 * 60_000L, arenaRepo.estimateFightMs(zone, flags, pets))
+        val trainerMs = arenaRepo.estimateFightMs(pip, flags, pets)!!
+        assertTrue("trainer fight should end early, was $trainerMs", trainerMs < 60 * 60_000L)
+        assertNull(arenaRepo.estimateFightMs(zone, flags.copy(petTeam = emptyList()), pets))
     }
 }

@@ -4,7 +4,6 @@ import com.fantasyidler.data.model.MainStory
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.data.model.Skills
-import kotlin.math.abs
 
 /**
  * Hidden achievements (2.1.0): extra challenges for masochists that never count toward
@@ -65,7 +64,6 @@ object HiddenAchievements {
 
     const val PET_HATER_SESSIONS      = 100L
     const val BONE_DRY_KILLS          = 500L
-    const val BONE_DRY_PET_CHANCE     = 0.01
     const val VOID_SOVEREIGN          = "void_sovereign"
     const val VOID_KILLS              = 1_000L
     const val GREEN_THUMB_HARVESTS    = 3_000L
@@ -108,8 +106,9 @@ object HiddenAchievements {
     const val STAT_DAILY_STREAK_RESET = "daily_streak_reset"
     /** Sessions in a skill since its pet last hit. */
     fun skillDryKey(skill: String) = "pet_dry:$skill"
+    private const val BOSS_DRY_PREFIX = "boss_dry:"
     /** Won fights against a boss since its pet last hit. */
-    fun bossDryKey(boss: String) = "boss_dry:$boss"
+    fun bossDryKey(boss: String) = "$BOSS_DRY_PREFIX$boss"
     /** Rolls since a pet last hit; absent until the first hit seen after 2.1.0. */
     fun petGapKey(petId: String) = "pet_gap:$petId"
 
@@ -188,7 +187,6 @@ object HiddenAchievements {
         /** Pet this skill rolls once a minute, or null when it has none (or it's raid-only). */
         val skillPetId: String? = null,
         val bossPetId: String? = null,
-        val bossPetChance: Double = 0.0,
         val dungeonRecommendedLevel: Int = 0,
         val dungeonSafeZone: Boolean = false,
     )
@@ -238,7 +236,7 @@ object HiddenAchievements {
         val dryKey = bossDryKey(info.activityKey)
         var f = if (hit) withStat(flags, dryKey, 0L) else withStat(flags, dryKey, stat(flags, dryKey) + 1)
         val dry = stat(f, dryKey)
-        if (abs(info.bossPetChance - BONE_DRY_PET_CHANCE) < 1e-9 && dry >= BONE_DRY_KILLS) f = unlock(f, BONE_DRY, now)
+        if (dry >= BONE_DRY_KILLS) f = unlock(f, BONE_DRY, now)
         if (info.activityKey == VOID_SOVEREIGN && dry >= VOID_KILLS) f = unlock(f, VOID_STARES_BACK, now)
         return advancePetGap(f, info.bossPetId!!, rolls = 1L, hits = if (hit) listOf(1L) else emptyList(), BACK_TO_BACK_KILLS, BACK_TO_BACK, now)
     }
@@ -289,6 +287,8 @@ object HiddenAchievements {
         if (allDivine) earned += DIVINE_DENIED
         if (allDivine && allDwarven) { earned += CURSED; earned += TWICE_BLESSED }
 
+        // Streaks counted back when only 1/100 bosses qualified unlock without needing another win.
+        if (f.lifetimeStats.any { (key, dry) -> key.startsWith(BOSS_DRY_PREFIX) && dry >= BONE_DRY_KILLS }) earned += BONE_DRY
         if (f.enemyKills.values.any { it >= EXTERMINATOR_KILLS }) earned += EXTERMINATOR
         if (f.dungeonRuns.values.any { it >= REGULAR_RUNS }) earned += REGULAR
         if (f.towerBestFloor >= SKY_FLOOR_1) earned += SKY_500

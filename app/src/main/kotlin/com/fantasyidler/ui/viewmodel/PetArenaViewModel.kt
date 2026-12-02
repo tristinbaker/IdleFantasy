@@ -115,6 +115,7 @@ internal fun petArenaStartMessage(ctx: Context, start: PetBattleStart, ultimate:
     PetBattleStartResult.NO_TEAM          -> ctx.getString(if (ultimate) R.string.pet_arena_ultimate_need_team else R.string.pet_arena_no_team)
     PetBattleStartResult.NEEDS_REST       -> ctx.getString(if (ultimate) R.string.pet_arena_ultimate_needs_rest else R.string.pet_arena_needs_rest)
     PetBattleStartResult.ALREADY_BATTLING -> ctx.getString(R.string.pet_arena_already_battling)
+    PetBattleStartResult.MAINLAND_ONLY    -> ctx.getString(R.string.pet_arena_mainland_only)
     PetBattleStartResult.LOCKED,
     PetBattleStartResult.UNKNOWN          -> ctx.getString(R.string.pet_arena_locked_action)
 }
@@ -137,8 +138,8 @@ data class ArenaActiveUi(
     val running: Boolean get() = !completed && !banked
 }
 
-/** A fight waiting in the arena queue. */
-data class ArenaQueuedUi(val key: String, val emoji: String, val name: String)
+/** A fight waiting in the arena queue; [count] fights in a row for a trainer run, each typically [fightMs] long. */
+data class ArenaQueuedUi(val key: String, val emoji: String, val name: String, val count: Int = 1, val fightMs: Long? = null)
 
 /** A pet treat: how many are owned, what it does, and the crop and Cooking level it is cooked from. */
 data class ArenaTreatUi(val key: String, val owned: Int, val treat: ArenaTreat, val rawItem: String? = null, val cookingLevel: Int = 0)
@@ -160,6 +161,11 @@ data class PetArenaUiState(
     val autoFeed: Boolean = false,
     val queue: List<ArenaQueuedUi> = emptyList(),
     val queueMax: Int = 0,
+    /** The trainer run in progress, [ArenaQueuedUi.count] being the fights still to start. */
+    val run: ArenaQueuedUi? = null,
+    /** Estimated length of everything waiting to start (the run and the queue). */
+    val queueMs: Long = 0L,
+    val showEndTime: Boolean = true,
 )
 
 
@@ -217,6 +223,13 @@ class PetArenaViewModel @Inject constructor(
             )
         }.sortedWith(compareByDescending<ArenaPetUi> { it.onTeam }.thenByDescending { it.level }.thenBy { it.name })
         val arena = gameData.petArena
+        val queue = flags.petArenaQueue.map { entry ->
+            val key = PetArenaRepository.entryKey(entry)
+            queuedUi(ctx, key).copy(count = PetArenaRepository.entryCount(entry), fightMs = fightMs(key, flags, owned))
+        }
+        val run = flags.petArenaRunKey?.takeIf { flags.petArenaRunLeft > 0 }?.let { key ->
+            queuedUi(ctx, key).copy(count = flags.petArenaRunLeft, fightMs = fightMs(key, flags, owned))
+        }
         val active = session?.let { s ->
             val frames: List<SessionFrame> = try { json.decodeFromString(s.frames) } catch (_: Exception) { emptyList() }
             var running = 0
@@ -266,13 +279,27 @@ class PetArenaViewModel @Inject constructor(
                     flags.petChallengeTeam.filter { id -> owned.any { it.id == id } })
             },
             autoFeed     = flags.petAutoFeed,
-            queue        = flags.petArenaQueue.map { key -> queuedUi(ctx, key) },
+            queue        = queue,
             queueMax     = playerRepo.maxQueueSize(flags),
+            run          = run,
+            queueMs      = (listOfNotNull(run) + queue).sumOf { (it.fightMs ?: 0L) * it.count },
+            showEndTime  = flags.showSessionEndTime,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PetArenaUiState())
 
     init {
         viewModelScope.launch { arenaRepo.completeIfExpired(retryPausedQueue = true) }
+    }
+
+    private val fightMsCache = HashMap<String, Long?>()
+
+    /** The estimate is seeded, so it only changes with the team; cached since the player flow emits often. */
+    private fun fightMs(key: String, flags: PlayerFlags, owned: List<OwnedPet>): Long? {
+        val xp = owned.associate { it.id to it.xp }
+        val cacheKey = "$key|${flags.petTeam.map { "$it=${xp[it]}" }}|${flags.petChallengeTeam.map { "$it=${xp[it]}" }}"
+        fightMsCache[cacheKey]?.let { return it }
+        if (fightMsCache.size > 64) fightMsCache.clear()
+        return arenaRepo.estimateFightMs(key, flags, owned).also { fightMsCache[cacheKey] = it }
     }
 
     private fun queuedUi(ctx: Context, key: String): ArenaQueuedUi {
@@ -313,9 +340,9 @@ class PetArenaViewModel @Inject constructor(
         viewModelScope.launch { arenaRepo.completeIfExpired() }
     }
 
-    private fun start(activityKey: String) {
+    private fun start(activityKey: String, count: Int = 1) {
         viewModelScope.launch {
-            val start = arenaRepo.start(activityKey)
+            val start = arenaRepo.start(activityKey, count = count)
             petArenaStartMessage(context.withAppLocale(), start, PetArenaRepository.ultimateIdOf(activityKey) != null)?.let(::message)
         }
     }
@@ -338,7 +365,7 @@ class PetArenaViewModel @Inject constructor(
         gameData.petArena.ultimate?.let { start(PetArenaRepository.ultimateKey(it.id)) }
     }
 
-    fun startTrainer(trainerId: String) = start(PetArenaRepository.trainerKey(trainerId))
+    fun startTrainer(trainerId: String, count: Int = 1) = start(PetArenaRepository.trainerKey(trainerId), count)
 
     /** The results dialog's Battle again: the same zone, trainer or Ultimate as [activityKey]. */
     fun battleAgain(activityKey: String) {
@@ -346,9 +373,9 @@ class PetArenaViewModel @Inject constructor(
         start(activityKey)
     }
 
-    fun queue(activityKey: String) {
+    fun queue(activityKey: String, count: Int = 1) {
         viewModelScope.launch {
-            if (!arenaRepo.enqueue(activityKey)) {
+            if (!arenaRepo.enqueue(activityKey, count)) {
                 val s = uiState.value
                 message(str(R.string.pet_arena_queue_full, s.queue.size, s.queueMax))
             }
@@ -357,6 +384,14 @@ class PetArenaViewModel @Inject constructor(
 
     fun removeQueued(index: Int) {
         viewModelScope.launch { arenaRepo.removeQueued(index) }
+    }
+
+    fun endRun() {
+        viewModelScope.launch { arenaRepo.endRun() }
+    }
+
+    fun abandon() {
+        viewModelScope.launch { arenaRepo.abandon() }
     }
 
     fun setAutoFeed(on: Boolean) {
