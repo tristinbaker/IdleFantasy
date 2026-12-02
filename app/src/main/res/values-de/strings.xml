@@ -846,7 +846,7 @@
     <string name="onboarding_progress_title">Arbeitet Euch hoch</string>
     <string name="onboarding_progress_desc">Schürft Erz, um es zu Barren zu schmelzen. Stellt daraus anschließend Waffen und Rüstungen her. Verwendet bessere Ausrüstung, um gefährlichere Verliese und Endgegner zu bezwingen. Verbesserte Werkzeuge beschleunigen das Sammeln. Hochwertige Ausrüstung erlaubt es Euch, eigentlich tödliche Abenteuer zu bestreiten.</string>
     <string name="onboarding_quests_title">Missionen &amp; Haustiere</string>
-    <string name="onboarding_quests_desc">Beendet Missionen, um EP zu erhalten. Seltenere Haustiere finden manchmal während Eurer Aktivitäten Beute und gewähren außerdem dauerhaft einen Bonus auf die zukünftigen Erfahrungspunkte.</string>
+    <string name="onboarding_quests_desc">Beendet Missionen, um EP zu erhalten. Seltene Haustiere können manchmal während Eurer Aktivitäten gefunden werden. Sie gewähren dann dauerhaft einen Bonus auf die zukünftigen Erfahrungspunkte.</string>
     <string name="onboarding_welcome_desc">Ein von klassischen MMORPGs inspiriertes Idle-RPG. Trainiert Fähigkeiten, kämpft in Verliesen und stellt Ausrüstung her. Komplett offline, ohne Accounts und ohne Werbung.</string>
 
     <!-- Quantity picker quick buttons -->
@@ -1478,7 +1478,7 @@
     <string name="crafting_cat_super_potion">Super-Trank</string>
     <string name="crafting_cat_ranged_armour">Fernkampf-Rüstung</string>
     <string name="crafting_cat_magic_armour">Magische Rüstung</string>
-    <string name="crafting_cat_material">Material</string> <!-- untranslated -->
+    <string name="crafting_cat_material">Material</string>
 
     <!-- Crafting tier filter chips -->
     <string name="crafting_tier_adamantite">Adamantit</string>
@@ -1754,7 +1754,7 @@
     <string name="item_mythrite_ore_desc">Silvery isle ore. Smelts into Mythrite Bars, the base metal of the Coastal armor tier.</string> <!-- untranslated -->
     <string name="item_abyssal_ore_desc">Dark isle ore laced with pressure-cracked veins. Smelts into Abyssal Bars for Grove-tier gear.</string> <!-- untranslated -->
     <string name="item_voidsteel_ore_desc">Isle ore that hums faintly under pressure. Smelts into Voidsteel Bars for Volcanic-tier gear.</string> <!-- untranslated -->
-    <string name="item_starforged_ore_desc">The isle\'s rarest ore, said to be shed from the seal itself. Smelts into Starforged Bars for the Elder set.</string> <!-- untranslated -->
+    <string name="item_starforged_ore_desc">Das seltenste Erz der Insel, said to be shed from the seal itself. Smelts into Starforged Bars for the Elder set.</string>
     <string name="town_chronos_spire_no_bonus">Verbessere, um die Dauer der Spieler-Aktivitäten zu verringern</string>
     <string name="town_chronos_spire_active_bonus">%1$d%% Verringerung der Dauer der Spieler-Aktivitäten</string>
 
