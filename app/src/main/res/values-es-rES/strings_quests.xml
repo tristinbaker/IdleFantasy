@@ -126,17 +126,17 @@
     <string name="quest_prayer_6_objective">Enterra 3650 huesos</string>
 
     <!-- Slayer -->
-    <string name="quest_combat_kills_1_name">Slayer I</string>
+    <string name="quest_combat_kills_1_name">Cazador de Monstruos I</string>
     <string name="quest_combat_kills_1_objective">Derrota 100 enemigos</string>
-    <string name="quest_combat_kills_2_name">Slayer II</string>
+    <string name="quest_combat_kills_2_name">Cazador de Monstruos II</string>
     <string name="quest_combat_kills_2_objective">Derrota 150 enemigos</string>
-    <string name="quest_combat_kills_3_name">Slayer III</string>
+    <string name="quest_combat_kills_3_name">Cazador de Monstruos III</string>
     <string name="quest_combat_kills_3_objective">Derrota 200 enemigos</string>
-    <string name="quest_combat_kills_4_name">Slayer IV</string>
+    <string name="quest_combat_kills_4_name">Cazador de Monstruos IV</string>
     <string name="quest_combat_kills_4_objective">Derrota 300 enemigos</string>
-    <string name="quest_combat_kills_5_name">Slayer V</string>
+    <string name="quest_combat_kills_5_name">Cazador de Monstruos V</string>
     <string name="quest_combat_kills_5_objective">Derrota 450 enemigos</string>
-    <string name="quest_combat_kills_6_name">Slayer VI</string>
+    <string name="quest_combat_kills_6_name">Cazador de Monstruos VI</string>
     <string name="quest_combat_kills_6_objective">Derrota 650 enemigos</string>
     <string name="quest_slayer_1_name">Slayer I</string>
     <string name="quest_slayer_1_objective">Completa 5 tareas de Slayer</string>
@@ -173,17 +173,17 @@
 
     <!-- Crafting -->
     <string name="quest_crafting_1_name">Artesanía I</string>
-    <string name="quest_crafting_1_objective">Craft 100 Anillos de Plata</string>
+    <string name="quest_crafting_1_objective">Fabrica 100 Anillos de Plata</string>
     <string name="quest_crafting_2_name">Artesanía II</string>
-    <string name="quest_crafting_2_objective">Craft 250 Anillos de Oro</string>
+    <string name="quest_crafting_2_objective">Fabrica 250 Anillos de Oro</string>
     <string name="quest_crafting_3_name">Artesanía III</string>
-    <string name="quest_crafting_3_objective">Craft 500 Anillos de Platino</string>
+    <string name="quest_crafting_3_objective">Fabrica 500 Anillos de Platino</string>
     <string name="quest_crafting_4_name">Artesanía IV</string>
-    <string name="quest_crafting_4_objective">Craft 750 Anillos de Plata con Zafiro</string>
+    <string name="quest_crafting_4_objective">Fabrica 750 Anillos de Plata con Zafiro</string>
     <string name="quest_crafting_5_name">Artesanía V</string>
-    <string name="quest_crafting_5_objective">Craft 1000 Anillos de Oro con Zafiro</string>
+    <string name="quest_crafting_5_objective">Fabrica 1000 Anillos de Oro con Zafiro</string>
     <string name="quest_crafting_6_name">Artesanía VI</string>
-    <string name="quest_crafting_6_objective">Craft 1500 Anillos de Platino con Diamante</string>
+    <string name="quest_crafting_6_objective">Fabrica 1500 Anillos de Platino con Diamante</string>
 
     <!-- Monster slayer chains -->
     <string name="quest_goblin_slayer_1_name">Cazador de Goblins I</string>
@@ -330,17 +330,17 @@
     <string name="quest_thieving_5_objective">Roba a 50 Sumos Sacerdotes</string>
 
     <!-- Slayer extended -->
-    <string name="quest_combat_kills_7_name">Slayer VII</string>
+    <string name="quest_combat_kills_7_name">Cazador de Monstruos VII</string>
     <string name="quest_combat_kills_7_objective">Derrota 1000 enemigos</string>
-    <string name="quest_combat_kills_8_name">Slayer VIII</string>
+    <string name="quest_combat_kills_8_name">Cazador de Monstruos VIII</string>
     <string name="quest_combat_kills_8_objective">Derrota 1500 enemigos</string>
-    <string name="quest_combat_kills_9_name">Slayer IX</string>
+    <string name="quest_combat_kills_9_name">Cazador de Monstruos IX</string>
     <string name="quest_combat_kills_9_objective">Derrota 2250 enemigos</string>
-    <string name="quest_combat_kills_10_name">Slayer X</string>
+    <string name="quest_combat_kills_10_name">Cazador de Monstruos X</string>
     <string name="quest_combat_kills_10_objective">Derrota 3400 enemigos</string>
-    <string name="quest_combat_kills_11_name">Slayer XI</string>
+    <string name="quest_combat_kills_11_name">Cazador de Monstruos XI</string>
     <string name="quest_combat_kills_11_objective">Derrota 5100 enemigos</string>
-    <string name="quest_combat_kills_12_name">Slayer XII</string>
+    <string name="quest_combat_kills_12_name">Cazador de Monstruos XII</string>
     <string name="quest_combat_kills_12_objective">Derrota 7650 enemigos</string>
 
     <!-- New monster slayer chains -->
@@ -522,7 +522,7 @@
     <string name="quest_obj_dungeon_magic_only">Completa %1$s usando solo magia</string>
     <string name="quest_obj_dungeon_no_food">Completa %1$s sin usar comida</string>
     <string name="quest_obj_collect">Recoge %1$d %2$s en combate</string>
-    <string name="quest_obj_slayer_task">Completa %1$d tareas del Cazador</string>
+    <string name="quest_obj_slayer_task">Completa %1$d tareas de Slayer</string>
 
     <string name="skilling_dungeon_shattered_spire_note_1">Piedra carbonizada y vidrio fundido en cien metros a la redonda. Lo que haya ocurrido aquí fue catastrófico.</string>
     <string name="skilling_dungeon_shattered_spire_note_2">Una página arrancada de un diario de investigación: «El experimento de convergencia supera todas las previsiones. Debemos seguir adelante».</string>

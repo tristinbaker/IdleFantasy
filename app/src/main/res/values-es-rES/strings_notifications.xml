@@ -9,7 +9,7 @@
     <!-- ===== Session complete ===== -->
     <string name="notif_session_complete_title">Actividad Completa!</string>
     <!-- Translator note: %1$s = localised skill name (e.g. "Mining") -->
-    <string name="notif_session_complete_body">La actividad de %1$s ha finalizado. Reclama las recompensas.”</string>
+    <string name="notif_session_complete_body">La actividad de %1$s ha finalizado. Reclama las recompensas.</string>
 
     <!-- ===== Buff alerts ===== -->
     <string name="notif_channel_buffs_name">Alerta de Bonificaciones</string>

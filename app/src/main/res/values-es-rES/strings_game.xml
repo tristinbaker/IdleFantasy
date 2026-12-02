@@ -60,9 +60,9 @@
 
     <!-- ===== Quest messages ===== -->
     <!-- Translator note: %1$s = quest display name -->
-    <string name="game_quest_started">Quest Iniciada: %1$s</string>
-    <string name="game_quest_completed">Quest completada: %1$s</string>
-    <string name="game_quest_abandoned">Quest abandonada.</string>
+    <string name="game_quest_started">Misión iniciada: %1$s</string>
+    <string name="game_quest_completed">Misión completada: %1$s</string>
+    <string name="game_quest_abandoned">Misión abandonada.</string>
     <!-- Translator note: %1$d = current progress, %2$d = target amount -->
     <string name="game_quest_progress">Progreso: %1$d / %2$d</string>
 
