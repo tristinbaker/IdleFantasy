@@ -133,8 +133,8 @@
     <string name="item_raw_chicken_desc">Pollo crudo. Cocinar antes de consumir.</string>
     <string name="item_raw_mutton_name">Cordero crudo</string>
     <string name="item_raw_mutton_desc">Cordero crudo. Cocinar antes de consumir.</string>
-    <string name="item_raw_beef_name">Carne cruda</string>
-    <string name="item_raw_beef_desc">Carne cruda. Cocinar antes de consumir.</string>
+    <string name="item_raw_beef_name">Carne de vaca cruda</string>
+    <string name="item_raw_beef_desc">Carne de vaca cruda. Cocinar antes de consumir.</string>
     <string name="item_raw_meat_name">Carne cruda</string>
     <string name="item_raw_meat_desc">Carne cruda no identificada. Cocinar antes de consumir.</string>
 
@@ -149,79 +149,79 @@
     <string name="item_cooked_beef_desc">Carne de res cocida. Restaura los puntos de vida al consumirla.</string>
 
     <!-- ===== Melee weapons — bronze ===== -->
-    <string name="item_bronze_sword_name">Espada de Bronce</string>
+    <string name="item_bronze_sword_name">Espada de bronce</string>
     <string name="item_bronze_sword_desc">Una hoja básica de bronce para usar con una sola mano.</string>
-    <string name="item_bronze_scimitar_name">Cimitarra de Bronce</string>
+    <string name="item_bronze_scimitar_name">Cimitarra de bronce</string>
     <string name="item_bronze_scimitar_desc">Una hoja curva de bronce para una sola mano con una buena bonificación de resistencia.</string>
-    <string name="item_bronze_2h_sword_name">Espada de Bronce 2M</string>
+    <string name="item_bronze_2h_sword_name">Espada de bronce 2M</string>
     <string name="item_bronze_2h_sword_desc">Una espada de bronce a dos manos. Gran daño, velocidad lenta.</string>
-    <string name="item_bronze_warhammer_name">Martillo de guerra de Bronce</string>
+    <string name="item_bronze_warhammer_name">Martillo de guerra de bronce</string>
     <string name="item_bronze_warhammer_desc">Un pesado martillo de bronce que se usa con una sola mano.</string>
-    <string name="item_bronze_battleaxe_name">Hacha de batalla de Bronce</string>
+    <string name="item_bronze_battleaxe_name">Hacha de batalla de bronce</string>
     <string name="item_bronze_battleaxe_desc">Un temible hacha de bronce que se puede usar con una sola mano.</string>
-    <string name="item_bronze_dagger_name">Daga de Bronce</string>
+    <string name="item_bronze_dagger_name">Daga de bronce</string>
     <string name="item_bronze_dagger_desc">Una daga de bronce rápida y ligera.</string>
 
     <!-- Melee weapons — iron -->
-    <string name="item_iron_sword_name">Espada de Hierro</string>
+    <string name="item_iron_sword_name">Espada de hierro</string>
     <string name="item_iron_sword_desc">Una hoja de hierro que se puede usar con una sola mano.</string>
-    <string name="item_iron_scimitar_name">Cimitarra de Hierro</string>
+    <string name="item_iron_scimitar_name">Cimitarra de hierro</string>
     <string name="item_iron_scimitar_desc">Una hoja de hierro curva de una sola mano con una buena bonificación de resistencia.</string>
-    <string name="item_iron_2h_sword_name">Espada de Hierro 2M</string>
+    <string name="item_iron_2h_sword_name">Espada de hierro 2M</string>
     <string name="item_iron_2h_sword_desc">Una espada de hierro de dos manos.</string>
-    <string name="item_iron_warhammer_name">Martillo de guerra de Hierro</string>
+    <string name="item_iron_warhammer_name">Martillo de guerra de hierro</string>
     <string name="item_iron_warhammer_desc">Un pesado martillo de hierro que se usa con una sola mano.</string>
-    <string name="item_iron_battleaxe_name">Hacha de batalla de Hierro</string>
+    <string name="item_iron_battleaxe_name">Hacha de batalla de hierro</string>
     <string name="item_iron_battleaxe_desc">Un temible hacha de hierro de una sola mano.</string>
-    <string name="item_iron_dagger_name">Daga de Hierro</string>
+    <string name="item_iron_dagger_name">Daga de hierro</string>
     <string name="item_iron_dagger_desc">Una daga de hierro rápida y ligera.</string>
 
     <!-- Melee weapons — steel -->
-    <string name="item_steel_sword_name">Espada de Acero</string>
+    <string name="item_steel_sword_name">Espada de acero</string>
     <string name="item_steel_sword_desc">Una hoja de acero que se puede usar con una sola mano.</string>
-    <string name="item_steel_scimitar_name">Cimitarra de Acero</string>
+    <string name="item_steel_scimitar_name">Cimitarra de acero</string>
     <string name="item_steel_scimitar_desc">Una hoja de acero curva para usar con una sola mano, con una buena bonificación de resistencia.</string>
-    <string name="item_steel_2h_sword_name">Espada de Acero 2M</string>
+    <string name="item_steel_2h_sword_name">Espada de acero 2M</string>
     <string name="item_steel_2h_sword_desc">Una espada de acero de dos manos.</string>
-    <string name="item_steel_warhammer_name">Martillo de guerra de Acero</string>
+    <string name="item_steel_warhammer_name">Martillo de guerra de acero</string>
     <string name="item_steel_warhammer_desc">Un martillo de acero pesado que se usa con una sola mano.</string>
-    <string name="item_steel_battleaxe_name">Hacha de batalla de Acero</string>
+    <string name="item_steel_battleaxe_name">Hacha de batalla de acero</string>
     <string name="item_steel_battleaxe_desc">Un temible hacha de acero que se maneja con una sola mano.</string>
 
     <!-- Melee weapons — mithril -->
-    <string name="item_mithril_sword_name">Espada de Mithril</string>
+    <string name="item_mithril_sword_name">Espada de mithril</string>
     <string name="item_mithril_sword_desc">Una espada mágica ligera que se puede usar con una sola mano.</string>
-    <string name="item_mithril_scimitar_name">Cimitarra de Mithril</string>
+    <string name="item_mithril_scimitar_name">Cimitarra de mithril</string>
     <string name="item_mithril_scimitar_desc">Una hoja curva de mithril, de un filo sobrenatural.</string>
-    <string name="item_mithril_2h_sword_name">Espada de Mithril 2M</string>
+    <string name="item_mithril_2h_sword_name">Espada de mithril 2M</string>
     <string name="item_mithril_2h_sword_desc">Una espada de mithril a dos manos.</string>
-    <string name="item_mithril_warhammer_name">Martillo de guerra de Mithril</string>
+    <string name="item_mithril_warhammer_name">Martillo de guerra de mithril</string>
     <string name="item_mithril_warhammer_desc">Un martillo de guerra mágico y ligero.</string>
-    <string name="item_mithril_battleaxe_name">Hacha de batalla de Mithril</string>
+    <string name="item_mithril_battleaxe_name">Hacha de batalla de mithril</string>
     <string name="item_mithril_battleaxe_desc">Un hacha de batalla de mithril de calidad excepcional.</string>
 
     <!-- Melee weapons — adamantite -->
-    <string name="item_adamantite_sword_name">Espada de Adamantita</string>
+    <string name="item_adamantite_sword_name">Espada de adamantita</string>
     <string name="item_adamantite_sword_desc">Una espada de una mano extraordinariamente dura.</string>
-    <string name="item_adamantite_scimitar_name">Cimitarra de Adamantita</string>
+    <string name="item_adamantite_scimitar_name">Cimitarra de adamantita</string>
     <string name="item_adamantite_scimitar_desc">Una hoja curva increíblemente dura con una excelente bonificación de resistencia.</string>
-    <string name="item_adamantite_2h_sword_name">Espada de Adamantita 2M</string>
+    <string name="item_adamantite_2h_sword_name">Espada de adamantita 2M</string>
     <string name="item_adamantite_2h_sword_desc">Una espada a dos manos forjada en adamantita.</string>
-    <string name="item_adamantite_warhammer_name">Martillo de guerra de Adamantita</string>
+    <string name="item_adamantite_warhammer_name">Martillo de guerra de adamantita</string>
     <string name="item_adamantite_warhammer_desc">Un martillo de guerra extraordinariamente pesado y duro.</string>
-    <string name="item_adamantite_battleaxe_name">Hacha de batalla de Adamantita</string>
+    <string name="item_adamantite_battleaxe_name">Hacha de batalla de adamantita</string>
     <string name="item_adamantite_battleaxe_desc">Un hacha de batalla de adamantita devastadora.</string>
 
     <!-- Melee weapons — runite -->
-    <string name="item_runite_sword_name">Espada de Runite</string>
+    <string name="item_runite_sword_name">Espada de runite</string>
     <string name="item_runite_sword_desc">La mejor espada de una mano disponible.</string>
-    <string name="item_runite_scimitar_name">Cimitarra de Runite</string>
+    <string name="item_runite_scimitar_name">Cimitarra de runite</string>
     <string name="item_runite_scimitar_desc">La mejor cimitarra disponible, con una bonificación de fuerza excepcional.</string>
-    <string name="item_runite_2h_sword_name">Espada de Runite 2M</string>
+    <string name="item_runite_2h_sword_name">Espada de runite 2M</string>
     <string name="item_runite_2h_sword_desc">La mejor espada a dos manos disponible.</string>
-    <string name="item_runite_warhammer_name">Martillo de guerra de Runite</string>
+    <string name="item_runite_warhammer_name">Martillo de guerra de runite</string>
     <string name="item_runite_warhammer_desc">El mejor martillo de guerra disponible.</string>
-    <string name="item_runite_battleaxe_name">Hacha de batalla de Runite</string>
+    <string name="item_runite_battleaxe_name">Hacha de batalla de runite</string>
     <string name="item_runite_battleaxe_desc">La mejor hacha de batalla disponible.</string>
 
     <!-- ===== Ranged weapons ===== -->
@@ -253,33 +253,33 @@
     <string name="item_staff_of_blood_desc">Un poderoso bastón alimentado por magia de sangre.</string>
 
     <!-- ===== Armour — bronze ===== -->
-    <string name="item_bronze_helmet_name">Casco de Bronce</string>
+    <string name="item_bronze_helmet_name">Casco de bronce</string>
     <string name="item_bronze_helmet_desc">Protección básica de bronce para la cabeza.</string>
-    <string name="item_bronze_platebody_name">Armadura de Bronce</string>
+    <string name="item_bronze_platebody_name">Armadura de bronce</string>
     <string name="item_bronze_platebody_desc">Armadura básica de bronce.</string>
-    <string name="item_bronze_platelegs_name">Grebas de Bronce</string>
+    <string name="item_bronze_platelegs_name">Grebas de bronce</string>
     <string name="item_bronze_platelegs_desc">Protección básica de bronce para las piernas.</string>
-    <string name="item_bronze_shield_name">Escudo de Bronce</string>
+    <string name="item_bronze_shield_name">Escudo de bronce</string>
     <string name="item_bronze_shield_desc">Un escudo básico de bronce.</string>
 
     <!-- Armour — iron -->
-    <string name="item_iron_helmet_name">Casco de Hierro</string>
+    <string name="item_iron_helmet_name">Casco de hierro</string>
     <string name="item_iron_helmet_desc">Protección de hierro para la cabeza.</string>
-    <string name="item_iron_platebody_name">Armadura de Hierro</string>
+    <string name="item_iron_platebody_name">Armadura de hierro</string>
     <string name="item_iron_platebody_desc">Armadura de hierro.</string>
-    <string name="item_iron_platelegs_name">Grebas de Hierro</string>
+    <string name="item_iron_platelegs_name">Grebas de hierro</string>
     <string name="item_iron_platelegs_desc">Protección de hierro para las piernas.</string>
-    <string name="item_iron_shield_name">Escudo de Hierro</string>
+    <string name="item_iron_shield_name">Escudo de hierro</string>
     <string name="item_iron_shield_desc">Un escudo de hierro.</string>
 
     <!-- Armour — steel -->
-    <string name="item_steel_helmet_name">Casco de Acero</string>
+    <string name="item_steel_helmet_name">Casco de acero</string>
     <string name="item_steel_helmet_desc">Un resistente casco de acero que protege la cabeza en combate.</string>
-    <string name="item_steel_platebody_name">Armadura de Acero</string>
+    <string name="item_steel_platebody_name">Armadura de acero</string>
     <string name="item_steel_platebody_desc">Una sólida armadura de acero diseñada para soportar fuertes golpes.</string>
-    <string name="item_steel_platelegs_name">Grebas de Acero.</string>
+    <string name="item_steel_platelegs_name">Grebas de acero</string>
     <string name="item_steel_platelegs_desc">Protección de acero reforzada para las piernas.</string>
-    <string name="item_steel_shield_name">Escudo de Acero</string>
+    <string name="item_steel_shield_name">Escudo de acero</string>
     <string name="item_steel_shield_desc">Un escudo de acero</string>
 
     <!-- Armour — mithril -->
@@ -299,17 +299,17 @@
     <string name="item_adamantite_platebody_desc">Una pesada armadura de adamantita forjada para soportar ataques devastadores.</string>
     <string name="item_adamantite_platelegs_name">Grebas de Adamantita</string>
     <string name="item_adamantite_platelegs_desc">Grebas de adamantita extremadamente duraderas que protegen las piernas en combate.</string>
-    <string name="item_adamantite_shield_name">Escudo de Adamantite</string>
+    <string name="item_adamantite_shield_name">Escudo de adamantita</string>
     <string name="item_adamantite_shield_desc">Un escudo de adamantita capaz de resistir incluso los golpes más brutales.</string>
 
     <!-- Armour — runite -->
-    <string name="item_runite_helmet_name">Casco de Runite</string>
+    <string name="item_runite_helmet_name">Casco de runite</string>
     <string name="item_runite_helmet_desc">Un legendario casco de runite forjado para los guerreros más poderosos.</string>
-    <string name="item_runite_platebody_name">Armadura de Runite</string>
+    <string name="item_runite_platebody_name">Armadura de runite</string>
     <string name="item_runite_platebody_desc">La mejor armadura de runite, creada para resistir los combates más mortales.</string>
-    <string name="item_runite_platelegs_name">Grebas de Runite</string>
+    <string name="item_runite_platelegs_name">Grebas de runite</string>
     <string name="item_runite_platelegs_desc">Grebas de runite de calidad excepcional que ofrecen una protección incomparable.</string>
-    <string name="item_runite_shield_name">Escudo de Runite</string>
+    <string name="item_runite_shield_name">Escudo de runite</string>
     <string name="item_runite_shield_desc">Un imponente escudo de runite capaz de detener ataques devastadores.</string>
 
     <!-- Slayer gear item names/descs (used by Shop + Slayer screen) -->
@@ -325,49 +325,49 @@
     <string name="item_slayer_plateskirt_desc">Faldar protector para largas incursiones en mazmorras.</string>
 
     <!-- ===== Tools — pickaxes ===== -->
-    <string name="item_bronze_pickaxe_name">Pico de Bronce</string>
+    <string name="item_bronze_pickaxe_name">Pico de bronce</string>
     <string name="item_bronze_pickaxe_desc">Un pico básico para minería.</string>
-    <string name="item_iron_pickaxe_name">Pico de Hierro</string>
+    <string name="item_iron_pickaxe_name">Pico de hierro</string>
     <string name="item_iron_pickaxe_desc">Un pico confiable para minería.</string>
-    <string name="item_steel_pickaxe_name">Pico de Acero</string>
+    <string name="item_steel_pickaxe_name">Pico de acero</string>
     <string name="item_steel_pickaxe_desc">Un resistente pico de acero para minería.</string>
-    <string name="item_mithril_pickaxe_name">Pico de Mithril</string>
-    <string name="item_mithril_pickaxe_desc">Un ligero pico de Mithril imbuido con energía mágica.</string>
+    <string name="item_mithril_pickaxe_name">Pico de mithril</string>
+    <string name="item_mithril_pickaxe_desc">Un ligero pico de mithril imbuido con energía mágica.</string>
     <string name="item_adamantite_pickaxe_name">Pico de Adamantita</string>
     <string name="item_adamantite_pickaxe_desc">Un pico de adamantita extremadamente resistente.</string>
-    <string name="item_runite_pickaxe_name">Pico de Runite</string>
+    <string name="item_runite_pickaxe_name">Pico de runite</string>
     <string name="item_runite_pickaxe_desc">El mejor pico disponible, utilizado por los mineros más experimentados.</string>
     <string name="item_divine_pickaxe_name">Pico Divino</string>
     <string name="item_divine_pickaxe_desc">Un pico tocado por la luz divina. La piedra se abre ante él como el agua.</string>
 
     <!-- Tools — axes -->
-    <string name="item_bronze_axe_name">Hacha de Bronce</string>
+    <string name="item_bronze_axe_name">Hacha de bronce</string>
     <string name="item_bronze_axe_desc">Un hacha básica para tala.</string>
-    <string name="item_iron_axe_name">Hacha de Hierro</string>
+    <string name="item_iron_axe_name">Hacha de hierro</string>
     <string name="item_iron_axe_desc">Un hacha confiable para tala.</string>
-    <string name="item_steel_axe_name">Hacha de Acero</string>
+    <string name="item_steel_axe_name">Hacha de acero</string>
     <string name="item_steel_axe_desc">Una resistente hacha de acero para tala.</string>
-    <string name="item_mithril_axe_name">Hacha de Mithril</string>
-    <string name="item_mithril_axe_desc">Una ligera hacha de Mithril imbuida con energía mágica.</string>
+    <string name="item_mithril_axe_name">Hacha de mithril</string>
+    <string name="item_mithril_axe_desc">Una ligera hacha de mithril imbuida con energía mágica.</string>
     <string name="item_adamantite_axe_name">Hacha de Adamantita</string>
     <string name="item_adamantite_axe_desc">Un hacha de adamantita extremadamente resistente.</string>
-    <string name="item_runite_axe_name">Hacha de Runite</string>
+    <string name="item_runite_axe_name">Hacha de runite</string>
     <string name="item_runite_axe_desc">La mejor hacha disponible, utilizada por los leñadores más experimentados.</string>
     <string name="item_divine_axe_name">Hacha Divina</string>
     <string name="item_divine_axe_desc">Un hacha que derriba hasta los árboles más antiguos de un solo golpe.</string>
 
     <!-- Tools — fishing rods -->
-    <string name="item_bronze_fishing_rod_name">Caña de pescar de Bronce</string>
+    <string name="item_bronze_fishing_rod_name">Caña de pescar de bronce</string>
     <string name="item_bronze_fishing_rod_desc">Una caña de pescar básica.</string>
-    <string name="item_iron_fishing_rod_name">Caña de pescar de Hierro</string>
+    <string name="item_iron_fishing_rod_name">Caña de pescar de hierro</string>
     <string name="item_iron_fishing_rod_desc">Una caña de pescar fiable.</string>
-    <string name="item_steel_fishing_rod_name">Caña de pescar de Acero</string>
+    <string name="item_steel_fishing_rod_name">Caña de pescar de acero</string>
     <string name="item_steel_fishing_rod_desc">Una caña de pescar resistente.</string>
-    <string name="item_mithril_fishing_rod_name">Caña de pescar de Mithril</string>
+    <string name="item_mithril_fishing_rod_name">Caña de pescar de mithril</string>
     <string name="item_mithril_fishing_rod_desc">Una caña de pescar mágica y ligera.</string>
-    <string name="item_adamantite_fishing_rod_name">Caña de pescar de Adamantita</string>
+    <string name="item_adamantite_fishing_rod_name">Caña de pescar de adamantita</string>
     <string name="item_adamantite_fishing_rod_desc">Una caña de pescar extremadamente duradera.</string>
-    <string name="item_runite_fishing_rod_name">Caña de pescar de Runite</string>
+    <string name="item_runite_fishing_rod_name">Caña de pescar de runite</string>
     <string name="item_runite_fishing_rod_desc">La mejor caña de pescar disponible.</string>
     <string name="item_divine_fishing_rod_name">Caña de Pescar Divina</string>
     <string name="item_divine_fishing_rod_desc">Una caña bendecida por los dioses del mar. Los peces casi saltan solos al anzuelo.</string>
@@ -380,10 +380,10 @@
     <string name="item_steel_arrow_name">Flechas de acero</string>
     <string name="item_steel_arrow_desc">Flechas de acero para combate a distancia.</string>
     <string name="item_mithril_arrow_name">Flechas de mithril</string>
-    <string name="item_mithril_arrow_desc">Flechas de Mithril imbuidas con energía mágica.</string>
+    <string name="item_mithril_arrow_desc">Flechas de mithril imbuidas con energía mágica.</string>
     <string name="item_adamantite_arrow_name">Flechas de adamantita</string>
     <string name="item_adamantite_arrow_desc">Flechas de adamantita capaces de atravesar armaduras resistentes.</string>
-    <string name="item_runite_arrow_name">Flechas de Runite</string>
+    <string name="item_runite_arrow_name">Flechas de runite</string>
     <string name="item_runite_arrow_desc">Las mejores flechas disponibles, utilizadas por arqueros legendarios.</string>
 
     <!-- Arrow components -->
@@ -396,11 +396,11 @@
     <string name="item_steel_arrow_tips_name">Puntas de flecha de acero</string>
     <string name="item_steel_arrow_tips_desc">Puntas de acero utilizadas para fabricar flechas de acero.</string>
     <string name="item_mithril_arrow_tips_name">Puntas de flecha de mithril</string>
-    <string name="item_mithril_arrow_tips_desc">Puntas de Mithril utilizadas para fabricar flechas de Mithril.</string>
+    <string name="item_mithril_arrow_tips_desc">Puntas de mithril utilizadas para fabricar flechas de mithril.</string>
     <string name="item_adamantite_arrow_tips_name">Puntas de flecha de adamantita</string>
     <string name="item_adamantite_arrow_tips_desc">Puntas de adamantita utilizadas para fabricar flechas de adamantita.</string>
     <string name="item_runite_arrow_tips_name">Puntas de flecha de runite</string>
-    <string name="item_runite_arrow_tips_desc">Puntas de Runite utilizadas para fabricar flechas de Runite.</string>
+    <string name="item_runite_arrow_tips_desc">Puntas de runite utilizadas para fabricar flechas de runite.</string>
 
     <!-- ===== Jewellery — plain ===== -->
     <string name="item_silver_ring_name">Anillo de plata</string>
@@ -615,12 +615,12 @@
     <string name="spell_blood_wave_name">Ola de sangre</string>
 
     <!-- ===== Hoes ===== -->
-    <string name="item_bronze_hoe_name">Azada de Bronce</string>
-    <string name="item_iron_hoe_name">Azada de Hierro</string>
-    <string name="item_steel_hoe_name">Azada de Acero</string>
-    <string name="item_mithril_hoe_name">Azada de Mithril</string>
-    <string name="item_adamantite_hoe_name">Azada de Adamantita</string>
-    <string name="item_runite_hoe_name">Azada de Runite</string>
+    <string name="item_bronze_hoe_name">Azada de bronce</string>
+    <string name="item_iron_hoe_name">Azada de hierro</string>
+    <string name="item_steel_hoe_name">Azada de acero</string>
+    <string name="item_mithril_hoe_name">Azada de mithril</string>
+    <string name="item_adamantite_hoe_name">Azada de adamantita</string>
+    <string name="item_runite_hoe_name">Azada de runite</string>
 
     <!-- ===== Lockpicks ===== -->
     <string name="item_bronze_lockpick_name">Ganzúa de Bronce</string>
@@ -1295,163 +1295,163 @@
     <string name="crop_magic_bean_name">Haba mágica</string>
 
     <!-- Seasonal rotation gear -->
-    <string name="item_sunstone_ring_desc">A ring set with a shard of solstice sunlight. Warm to the touch, even in winter.</string> <!-- untranslated -->
-    <string name="item_sunforged_sabre_desc">Forged in the heart of the Sunspire bonfire. Its edge never quite cools.</string> <!-- untranslated -->
-    <string name="item_sunweave_cape_desc">Woven from midsummer light at the Night Market. Only sold during the Sunspire Solstice.</string> <!-- untranslated -->
-    <string name="item_frostbound_ring_desc">A band of ice that never melts. Steadies the bow arm on the coldest nights.</string> <!-- untranslated -->
-    <string name="item_glacial_longbow_desc">Carved from glacier ice that never thaws. Awarded to the Frostfall\'s most tireless defenders.</string> <!-- untranslated -->
-    <string name="item_frostweave_cape_desc">Spun from snowdrift and starlight at the Night Market. Only sold during the Frostfall.</string> <!-- untranslated -->
-    <string name="item_seedheart_ring_desc">A living seed sealed in silver. It hums with the patience of growing things.</string> <!-- untranslated -->
-    <string name="item_bloomwood_staff_desc">A flowering branch from the Wildgrove that never wilts. Spells bloom from its tip.</string> <!-- untranslated -->
-    <string name="item_petalweave_cape_desc">Stitched from a thousand spring petals at the Night Market. Only sold during the Bloomtide.</string> <!-- untranslated -->
+    <string name="item_sunstone_ring_desc">Un anillo engastado con un fragmento de luz de solsticio. Cálido al tacto, incluso en invierno.</string>
+    <string name="item_sunforged_sabre_desc">Forjado en el corazón de la hoguera del Chapitel Solar. Su filo nunca acaba de enfriarse.</string>
+    <string name="item_sunweave_cape_desc">Tejida con la luz del pleno verano en el Mercado Nocturno. Solo se vende durante el Solsticio del Chapitel.</string>
+    <string name="item_frostbound_ring_desc">Un anillo de hielo que nunca se derrite. Da firmeza al brazo del arco en las noches más frías.</string>
+    <string name="item_glacial_longbow_desc">Tallado en hielo glaciar que nunca se derrite. Otorgado a los defensores más incansables de la Caída de Escarcha.</string>
+    <string name="item_frostweave_cape_desc">Hilada con ventisca y luz de estrellas en el Mercado Nocturno. Solo se vende durante la Caída de Escarcha.</string>
+    <string name="item_seedheart_ring_desc">Una semilla viva sellada en plata. Zumba con la paciencia de las cosas que crecen.</string>
+    <string name="item_bloomwood_staff_desc">Una rama florida de la Arboleda Salvaje que nunca se marchita. De su punta brotan los hechizos.</string>
+    <string name="item_petalweave_cape_desc">Cosida con mil pétalos de primavera en el Mercado Nocturno. Solo se vende durante la Marea Florida.</string>
 
     <!-- Main story keepsakes (v2.0.0) -->
-    <string name="item_keepsake_obsidian_key_name">Obsidian Key</string> <!-- untranslated -->
-    <string name="item_keepsake_obsidian_key_desc">An ornate key of black stone from the bandit leader’s lockbox, with an empty slot shaped for a gem.</string> <!-- untranslated -->
-    <string name="item_keepsake_mountain_heart_name">Essence of the Mountain</string> <!-- untranslated -->
-    <string name="item_keepsake_mountain_heart_desc">An impossibly heavy, ruby-like gem of elemental fire from the heart of the volcano.</string> <!-- untranslated -->
-    <string name="item_keepsake_dragon_molt_name">Dragon’s Molt</string> <!-- untranslated -->
-    <string name="item_keepsake_dragon_molt_desc">Discarded scales of the black king dragon, still heavy with primal magic.</string> <!-- untranslated -->
-    <string name="item_keepsake_eye_of_chaos_name">Eye of Chaos</string> <!-- untranslated -->
-    <string name="item_keepsake_eye_of_chaos_desc">A rough, pearl-like gem from the Realm of Chaos. It fits the Obsidian Key’s empty slot.</string> <!-- untranslated -->
+    <string name="item_keepsake_obsidian_key_name">Llave de Obsidiana</string>
+    <string name="item_keepsake_obsidian_key_desc">Una llave ornamentada de piedra negra del cofre del líder de los bandidos, con una ranura vacía con forma de gema.</string>
+    <string name="item_keepsake_mountain_heart_name">Esencia de la Montaña</string>
+    <string name="item_keepsake_mountain_heart_desc">Una gema de fuego elemental parecida a un rubí, imposiblemente pesada, extraída del corazón del volcán.</string>
+    <string name="item_keepsake_dragon_molt_name">Muda del Dragón</string>
+    <string name="item_keepsake_dragon_molt_desc">Escamas desprendidas del rey dragón negro, todavía cargadas de magia primigenia.</string>
+    <string name="item_keepsake_eye_of_chaos_name">Ojo del Caos</string>
+    <string name="item_keepsake_eye_of_chaos_desc">Una gema áspera, parecida a una perla, del Reino del Caos. Encaja en la ranura vacía de la Llave de Obsidiana.</string>
     <!-- Ranged and magic armour (2.1.0) -->
-    <string name="item_troll_hide_name">Troll Hide</string> <!-- untranslated -->
-    <string name="item_troll_hide_desc">Thick, warty hide from a troll. Crafted into ranged armour.</string> <!-- untranslated -->
-    <string name="item_hellhound_hide_name">Hellhound Hide</string> <!-- untranslated -->
-    <string name="item_hellhound_hide_desc">Scorched hide from a hellhound. Crafted into ranged armour.</string> <!-- untranslated -->
-    <string name="item_dragon_hide_name">Dragon Hide</string> <!-- untranslated -->
-    <string name="item_dragon_hide_desc">Tough hide from a dragon. Crafted into ranged armour.</string> <!-- untranslated -->
-    <string name="item_serpent_hide_name">Serpent Hide</string> <!-- untranslated -->
-    <string name="item_serpent_hide_desc">Supple, storm-blue hide from a sky serpent. Crafted into ranged armour.</string> <!-- untranslated -->
-    <string name="item_wyvern_hide_name">Wyvern Hide</string> <!-- untranslated -->
-    <string name="item_wyvern_hide_desc">Frost-hardened hide from a frost wyvern. Crafted into ranged armour.</string> <!-- untranslated -->
-    <string name="item_shadow_silk_name">Shadow Silk</string> <!-- untranslated -->
-    <string name="item_shadow_silk_desc">Silk spun from living shadow. Woven into magic robes.</string> <!-- untranslated -->
-    <string name="item_cloth_name">Cloth</string> <!-- untranslated -->
-    <string name="item_cloth_desc">Plain cloth spun from wool. Sewn into magic robes.</string> <!-- untranslated -->
-    <string name="item_silk_cloth_name">Silk Cloth</string> <!-- untranslated -->
-    <string name="item_silk_cloth_desc">Fine cloth spun from spider silk. Sewn into magic robes.</string> <!-- untranslated -->
-    <string name="item_leather_coif_name">Leather Coif</string> <!-- untranslated -->
-    <string name="item_leather_coif_desc">Light ranged armour made from leather.</string> <!-- untranslated -->
-    <string name="item_leather_body_name">Leather Body</string> <!-- untranslated -->
-    <string name="item_leather_body_desc">Light ranged armour made from leather.</string> <!-- untranslated -->
-    <string name="item_leather_chaps_name">Leather Chaps</string> <!-- untranslated -->
-    <string name="item_leather_chaps_desc">Light ranged armour made from leather.</string> <!-- untranslated -->
-    <string name="item_leather_boots_name">Leather Boots</string> <!-- untranslated -->
-    <string name="item_leather_boots_desc">Light ranged armour made from leather.</string> <!-- untranslated -->
-    <string name="item_hardleather_coif_name">Hard Leather Coif</string> <!-- untranslated -->
-    <string name="item_hardleather_coif_desc">Light ranged armour made from hard leather.</string> <!-- untranslated -->
-    <string name="item_hardleather_body_name">Hard Leather Body</string> <!-- untranslated -->
-    <string name="item_hardleather_body_desc">Light ranged armour made from hard leather.</string> <!-- untranslated -->
-    <string name="item_hardleather_chaps_name">Hard Leather Chaps</string> <!-- untranslated -->
-    <string name="item_hardleather_chaps_desc">Light ranged armour made from hard leather.</string> <!-- untranslated -->
-    <string name="item_hardleather_boots_name">Hard Leather Boots</string> <!-- untranslated -->
-    <string name="item_hardleather_boots_desc">Light ranged armour made from hard leather.</string> <!-- untranslated -->
-    <string name="item_trollhide_coif_name">Troll Hide Coif</string> <!-- untranslated -->
-    <string name="item_trollhide_coif_desc">Light ranged armour made from troll hide.</string> <!-- untranslated -->
-    <string name="item_trollhide_body_name">Troll Hide Body</string> <!-- untranslated -->
-    <string name="item_trollhide_body_desc">Light ranged armour made from troll hide.</string> <!-- untranslated -->
-    <string name="item_trollhide_chaps_name">Troll Hide Chaps</string> <!-- untranslated -->
-    <string name="item_trollhide_chaps_desc">Light ranged armour made from troll hide.</string> <!-- untranslated -->
-    <string name="item_trollhide_boots_name">Troll Hide Boots</string> <!-- untranslated -->
-    <string name="item_trollhide_boots_desc">Light ranged armour made from troll hide.</string> <!-- untranslated -->
-    <string name="item_hellhound_coif_name">Hellhound Hide Coif</string> <!-- untranslated -->
-    <string name="item_hellhound_coif_desc">Light ranged armour made from hellhound hide.</string> <!-- untranslated -->
-    <string name="item_hellhound_body_name">Hellhound Hide Body</string> <!-- untranslated -->
-    <string name="item_hellhound_body_desc">Light ranged armour made from hellhound hide.</string> <!-- untranslated -->
-    <string name="item_hellhound_chaps_name">Hellhound Hide Chaps</string> <!-- untranslated -->
-    <string name="item_hellhound_chaps_desc">Light ranged armour made from hellhound hide.</string> <!-- untranslated -->
-    <string name="item_hellhound_boots_name">Hellhound Hide Boots</string> <!-- untranslated -->
-    <string name="item_hellhound_boots_desc">Light ranged armour made from hellhound hide.</string> <!-- untranslated -->
-    <string name="item_dragonhide_coif_name">Dragonhide Coif</string> <!-- untranslated -->
-    <string name="item_dragonhide_coif_desc">Light ranged armour made from dragonhide.</string> <!-- untranslated -->
-    <string name="item_dragonhide_body_name">Dragonhide Body</string> <!-- untranslated -->
-    <string name="item_dragonhide_body_desc">Light ranged armour made from dragonhide.</string> <!-- untranslated -->
-    <string name="item_dragonhide_chaps_name">Dragonhide Chaps</string> <!-- untranslated -->
-    <string name="item_dragonhide_chaps_desc">Light ranged armour made from dragonhide.</string> <!-- untranslated -->
-    <string name="item_dragonhide_boots_name">Dragonhide Boots</string> <!-- untranslated -->
-    <string name="item_dragonhide_boots_desc">Light ranged armour made from dragonhide.</string> <!-- untranslated -->
-    <string name="item_serpentskin_coif_name">Serpentskin Coif</string> <!-- untranslated -->
-    <string name="item_serpentskin_coif_desc">Light ranged armour made from serpentskin.</string> <!-- untranslated -->
-    <string name="item_serpentskin_body_name">Serpentskin Body</string> <!-- untranslated -->
-    <string name="item_serpentskin_body_desc">Light ranged armour made from serpentskin.</string> <!-- untranslated -->
-    <string name="item_serpentskin_chaps_name">Serpentskin Chaps</string> <!-- untranslated -->
-    <string name="item_serpentskin_chaps_desc">Light ranged armour made from serpentskin.</string> <!-- untranslated -->
-    <string name="item_serpentskin_boots_name">Serpentskin Boots</string> <!-- untranslated -->
-    <string name="item_serpentskin_boots_desc">Light ranged armour made from serpentskin.</string> <!-- untranslated -->
-    <string name="item_wyvernhide_coif_name">Wyvernhide Coif</string> <!-- untranslated -->
-    <string name="item_wyvernhide_coif_desc">Light ranged armour made from wyvernhide.</string> <!-- untranslated -->
-    <string name="item_wyvernhide_body_name">Wyvernhide Body</string> <!-- untranslated -->
-    <string name="item_wyvernhide_body_desc">Light ranged armour made from wyvernhide.</string> <!-- untranslated -->
-    <string name="item_wyvernhide_chaps_name">Wyvernhide Chaps</string> <!-- untranslated -->
-    <string name="item_wyvernhide_chaps_desc">Light ranged armour made from wyvernhide.</string> <!-- untranslated -->
-    <string name="item_wyvernhide_boots_name">Wyvernhide Boots</string> <!-- untranslated -->
-    <string name="item_wyvernhide_boots_desc">Light ranged armour made from wyvernhide.</string> <!-- untranslated -->
-    <string name="item_wool_hat_name">Wool Hat</string> <!-- untranslated -->
-    <string name="item_wool_hat_desc">A wool robe piece woven from cloth.</string> <!-- untranslated -->
-    <string name="item_wool_robe_top_name">Wool Robe Top</string> <!-- untranslated -->
-    <string name="item_wool_robe_top_desc">A wool robe piece woven from cloth.</string> <!-- untranslated -->
-    <string name="item_wool_robe_bottom_name">Wool Robe Bottom</string> <!-- untranslated -->
-    <string name="item_wool_robe_bottom_desc">A wool robe piece woven from cloth.</string> <!-- untranslated -->
-    <string name="item_wool_boots_name">Wool Boots</string> <!-- untranslated -->
-    <string name="item_wool_boots_desc">A wool robe piece woven from cloth.</string> <!-- untranslated -->
-    <string name="item_apprentice_hat_name">Apprentice Hat</string> <!-- untranslated -->
-    <string name="item_apprentice_hat_desc">A apprentice robe piece woven from cloth and earth runes.</string> <!-- untranslated -->
-    <string name="item_apprentice_robe_top_name">Apprentice Robe Top</string> <!-- untranslated -->
-    <string name="item_apprentice_robe_top_desc">A apprentice robe piece woven from cloth and earth runes.</string> <!-- untranslated -->
-    <string name="item_apprentice_robe_bottom_name">Apprentice Robe Bottom</string> <!-- untranslated -->
-    <string name="item_apprentice_robe_bottom_desc">A apprentice robe piece woven from cloth and earth runes.</string> <!-- untranslated -->
-    <string name="item_apprentice_boots_name">Apprentice Boots</string> <!-- untranslated -->
-    <string name="item_apprentice_boots_desc">A apprentice robe piece woven from cloth and earth runes.</string> <!-- untranslated -->
-    <string name="item_silk_hat_name">Silk Hat</string> <!-- untranslated -->
-    <string name="item_silk_hat_desc">A silk robe piece woven from silk cloth and fire runes.</string> <!-- untranslated -->
-    <string name="item_silk_robe_top_name">Silk Robe Top</string> <!-- untranslated -->
-    <string name="item_silk_robe_top_desc">A silk robe piece woven from silk cloth and fire runes.</string> <!-- untranslated -->
-    <string name="item_silk_robe_bottom_name">Silk Robe Bottom</string> <!-- untranslated -->
-    <string name="item_silk_robe_bottom_desc">A silk robe piece woven from silk cloth and fire runes.</string> <!-- untranslated -->
-    <string name="item_silk_boots_name">Silk Boots</string> <!-- untranslated -->
-    <string name="item_silk_boots_desc">A silk robe piece woven from silk cloth and fire runes.</string> <!-- untranslated -->
-    <string name="item_mystic_hat_name">Mystic Hat</string> <!-- untranslated -->
-    <string name="item_mystic_hat_desc">A mystic robe piece woven from silk cloth and mind runes.</string> <!-- untranslated -->
-    <string name="item_mystic_robe_top_name">Mystic Robe Top</string> <!-- untranslated -->
-    <string name="item_mystic_robe_top_desc">A mystic robe piece woven from silk cloth and mind runes.</string> <!-- untranslated -->
-    <string name="item_mystic_robe_bottom_name">Mystic Robe Bottom</string> <!-- untranslated -->
-    <string name="item_mystic_robe_bottom_desc">A mystic robe piece woven from silk cloth and mind runes.</string> <!-- untranslated -->
-    <string name="item_mystic_boots_name">Mystic Boots</string> <!-- untranslated -->
-    <string name="item_mystic_boots_desc">A mystic robe piece woven from silk cloth and mind runes.</string> <!-- untranslated -->
-    <string name="item_warlock_hat_name">Warlock Hat</string> <!-- untranslated -->
-    <string name="item_warlock_hat_desc">A warlock robe piece woven from silk cloth and chaos runes.</string> <!-- untranslated -->
-    <string name="item_warlock_robe_top_name">Warlock Robe Top</string> <!-- untranslated -->
-    <string name="item_warlock_robe_top_desc">A warlock robe piece woven from silk cloth and chaos runes.</string> <!-- untranslated -->
-    <string name="item_warlock_robe_bottom_name">Warlock Robe Bottom</string> <!-- untranslated -->
-    <string name="item_warlock_robe_bottom_desc">A warlock robe piece woven from silk cloth and chaos runes.</string> <!-- untranslated -->
-    <string name="item_warlock_boots_name">Warlock Boots</string> <!-- untranslated -->
-    <string name="item_warlock_boots_desc">A warlock robe piece woven from silk cloth and chaos runes.</string> <!-- untranslated -->
-    <string name="item_arcane_hat_name">Arcane Hat</string> <!-- untranslated -->
-    <string name="item_arcane_hat_desc">A arcane robe piece woven from shadow silk and death runes.</string> <!-- untranslated -->
-    <string name="item_arcane_robe_top_name">Arcane Robe Top</string> <!-- untranslated -->
-    <string name="item_arcane_robe_top_desc">A arcane robe piece woven from shadow silk and death runes.</string> <!-- untranslated -->
-    <string name="item_arcane_robe_bottom_name">Arcane Robe Bottom</string> <!-- untranslated -->
-    <string name="item_arcane_robe_bottom_desc">A arcane robe piece woven from shadow silk and death runes.</string> <!-- untranslated -->
-    <string name="item_arcane_boots_name">Arcane Boots</string> <!-- untranslated -->
-    <string name="item_arcane_boots_desc">A arcane robe piece woven from shadow silk and death runes.</string> <!-- untranslated -->
-    <string name="item_celestial_hat_name">Celestial Hat</string> <!-- untranslated -->
-    <string name="item_celestial_hat_desc">A celestial robe piece woven from shadow silk and blood runes.</string> <!-- untranslated -->
-    <string name="item_celestial_robe_top_name">Celestial Robe Top</string> <!-- untranslated -->
-    <string name="item_celestial_robe_top_desc">A celestial robe piece woven from shadow silk and blood runes.</string> <!-- untranslated -->
-    <string name="item_celestial_robe_bottom_name">Celestial Robe Bottom</string> <!-- untranslated -->
-    <string name="item_celestial_robe_bottom_desc">A celestial robe piece woven from shadow silk and blood runes.</string> <!-- untranslated -->
-    <string name="item_celestial_boots_name">Celestial Boots</string> <!-- untranslated -->
-    <string name="item_celestial_boots_desc">A celestial robe piece woven from shadow silk and blood runes.</string> <!-- untranslated -->
+    <string name="item_troll_hide_name">Piel de troll</string>
+    <string name="item_troll_hide_desc">Piel gruesa y verrugosa de un troll. Se usa para fabricar armadura a distancia.</string>
+    <string name="item_hellhound_hide_name">Piel de sabueso infernal</string>
+    <string name="item_hellhound_hide_desc">Piel chamuscada de un sabueso infernal. Se usa para fabricar armadura a distancia.</string>
+    <string name="item_dragon_hide_name">Piel de dragón</string>
+    <string name="item_dragon_hide_desc">Piel resistente de un dragón. Se usa para fabricar armadura a distancia.</string>
+    <string name="item_serpent_hide_name">Piel de serpiente</string>
+    <string name="item_serpent_hide_desc">Piel flexible y azul tormenta de una serpiente celeste. Se usa para fabricar armadura a distancia.</string>
+    <string name="item_wyvern_hide_name">Piel de guiverno</string>
+    <string name="item_wyvern_hide_desc">Piel endurecida por el hielo de un guiverno de escarcha. Se usa para fabricar armadura a distancia.</string>
+    <string name="item_shadow_silk_name">Seda de sombra</string>
+    <string name="item_shadow_silk_desc">Seda hilada de sombra viva. Se teje para hacer túnicas mágicas.</string>
+    <string name="item_cloth_name">Tela</string>
+    <string name="item_cloth_desc">Tela sencilla hilada de lana. Se cose para hacer túnicas mágicas.</string>
+    <string name="item_silk_cloth_name">Tela de seda</string>
+    <string name="item_silk_cloth_desc">Tela fina hilada de seda de araña. Se cose para hacer túnicas mágicas.</string>
+    <string name="item_leather_coif_name">Capucha de cuero</string>
+    <string name="item_leather_coif_desc">Armadura ligera a distancia fabricada con cuero.</string>
+    <string name="item_leather_body_name">Cuerpo de cuero</string>
+    <string name="item_leather_body_desc">Armadura ligera a distancia fabricada con cuero.</string>
+    <string name="item_leather_chaps_name">Perneras de cuero</string>
+    <string name="item_leather_chaps_desc">Armadura ligera a distancia fabricada con cuero.</string>
+    <string name="item_leather_boots_name">Botas de cuero</string>
+    <string name="item_leather_boots_desc">Armadura ligera a distancia fabricada con cuero.</string>
+    <string name="item_hardleather_coif_name">Capucha de cuero endurecido</string>
+    <string name="item_hardleather_coif_desc">Armadura ligera a distancia fabricada con cuero endurecido.</string>
+    <string name="item_hardleather_body_name">Cuerpo de cuero endurecido</string>
+    <string name="item_hardleather_body_desc">Armadura ligera a distancia fabricada con cuero endurecido.</string>
+    <string name="item_hardleather_chaps_name">Perneras de cuero endurecido</string>
+    <string name="item_hardleather_chaps_desc">Armadura ligera a distancia fabricada con cuero endurecido.</string>
+    <string name="item_hardleather_boots_name">Botas de cuero endurecido</string>
+    <string name="item_hardleather_boots_desc">Armadura ligera a distancia fabricada con cuero endurecido.</string>
+    <string name="item_trollhide_coif_name">Capucha de piel de troll</string>
+    <string name="item_trollhide_coif_desc">Armadura ligera a distancia fabricada con piel de troll.</string>
+    <string name="item_trollhide_body_name">Cuerpo de piel de troll</string>
+    <string name="item_trollhide_body_desc">Armadura ligera a distancia fabricada con piel de troll.</string>
+    <string name="item_trollhide_chaps_name">Perneras de piel de troll</string>
+    <string name="item_trollhide_chaps_desc">Armadura ligera a distancia fabricada con piel de troll.</string>
+    <string name="item_trollhide_boots_name">Botas de piel de troll</string>
+    <string name="item_trollhide_boots_desc">Armadura ligera a distancia fabricada con piel de troll.</string>
+    <string name="item_hellhound_coif_name">Capucha de piel de sabueso infernal</string>
+    <string name="item_hellhound_coif_desc">Armadura ligera a distancia fabricada con piel de sabueso infernal.</string>
+    <string name="item_hellhound_body_name">Cuerpo de piel de sabueso infernal</string>
+    <string name="item_hellhound_body_desc">Armadura ligera a distancia fabricada con piel de sabueso infernal.</string>
+    <string name="item_hellhound_chaps_name">Perneras de piel de sabueso infernal</string>
+    <string name="item_hellhound_chaps_desc">Armadura ligera a distancia fabricada con piel de sabueso infernal.</string>
+    <string name="item_hellhound_boots_name">Botas de piel de sabueso infernal</string>
+    <string name="item_hellhound_boots_desc">Armadura ligera a distancia fabricada con piel de sabueso infernal.</string>
+    <string name="item_dragonhide_coif_name">Capucha de piel de dragón</string>
+    <string name="item_dragonhide_coif_desc">Armadura ligera a distancia fabricada con piel de dragón.</string>
+    <string name="item_dragonhide_body_name">Cuerpo de piel de dragón</string>
+    <string name="item_dragonhide_body_desc">Armadura ligera a distancia fabricada con piel de dragón.</string>
+    <string name="item_dragonhide_chaps_name">Perneras de piel de dragón</string>
+    <string name="item_dragonhide_chaps_desc">Armadura ligera a distancia fabricada con piel de dragón.</string>
+    <string name="item_dragonhide_boots_name">Botas de piel de dragón</string>
+    <string name="item_dragonhide_boots_desc">Armadura ligera a distancia fabricada con piel de dragón.</string>
+    <string name="item_serpentskin_coif_name">Capucha de piel de serpiente</string>
+    <string name="item_serpentskin_coif_desc">Armadura ligera a distancia fabricada con piel de serpiente.</string>
+    <string name="item_serpentskin_body_name">Cuerpo de piel de serpiente</string>
+    <string name="item_serpentskin_body_desc">Armadura ligera a distancia fabricada con piel de serpiente.</string>
+    <string name="item_serpentskin_chaps_name">Perneras de piel de serpiente</string>
+    <string name="item_serpentskin_chaps_desc">Armadura ligera a distancia fabricada con piel de serpiente.</string>
+    <string name="item_serpentskin_boots_name">Botas de piel de serpiente</string>
+    <string name="item_serpentskin_boots_desc">Armadura ligera a distancia fabricada con piel de serpiente.</string>
+    <string name="item_wyvernhide_coif_name">Capucha de piel de guiverno</string>
+    <string name="item_wyvernhide_coif_desc">Armadura ligera a distancia fabricada con piel de guiverno.</string>
+    <string name="item_wyvernhide_body_name">Cuerpo de piel de guiverno</string>
+    <string name="item_wyvernhide_body_desc">Armadura ligera a distancia fabricada con piel de guiverno.</string>
+    <string name="item_wyvernhide_chaps_name">Perneras de piel de guiverno</string>
+    <string name="item_wyvernhide_chaps_desc">Armadura ligera a distancia fabricada con piel de guiverno.</string>
+    <string name="item_wyvernhide_boots_name">Botas de piel de guiverno</string>
+    <string name="item_wyvernhide_boots_desc">Armadura ligera a distancia fabricada con piel de guiverno.</string>
+    <string name="item_wool_hat_name">Sombrero de lana</string>
+    <string name="item_wool_hat_desc">Una pieza de túnica de lana tejida con tela.</string>
+    <string name="item_wool_robe_top_name">Túnica de lana</string>
+    <string name="item_wool_robe_top_desc">Una pieza de túnica de lana tejida con tela.</string>
+    <string name="item_wool_robe_bottom_name">Falda de lana</string>
+    <string name="item_wool_robe_bottom_desc">Una pieza de túnica de lana tejida con tela.</string>
+    <string name="item_wool_boots_name">Botas de lana</string>
+    <string name="item_wool_boots_desc">Una pieza de túnica de lana tejida con tela.</string>
+    <string name="item_apprentice_hat_name">Sombrero de aprendiz</string>
+    <string name="item_apprentice_hat_desc">Una pieza de túnica de aprendiz tejida con tela y runas de tierra.</string>
+    <string name="item_apprentice_robe_top_name">Túnica de aprendiz</string>
+    <string name="item_apprentice_robe_top_desc">Una pieza de túnica de aprendiz tejida con tela y runas de tierra.</string>
+    <string name="item_apprentice_robe_bottom_name">Falda de aprendiz</string>
+    <string name="item_apprentice_robe_bottom_desc">Una pieza de túnica de aprendiz tejida con tela y runas de tierra.</string>
+    <string name="item_apprentice_boots_name">Botas de aprendiz</string>
+    <string name="item_apprentice_boots_desc">Una pieza de túnica de aprendiz tejida con tela y runas de tierra.</string>
+    <string name="item_silk_hat_name">Sombrero de seda</string>
+    <string name="item_silk_hat_desc">Una pieza de túnica de seda tejida con tela de seda y runas de fuego.</string>
+    <string name="item_silk_robe_top_name">Túnica de seda</string>
+    <string name="item_silk_robe_top_desc">Una pieza de túnica de seda tejida con tela de seda y runas de fuego.</string>
+    <string name="item_silk_robe_bottom_name">Falda de seda</string>
+    <string name="item_silk_robe_bottom_desc">Una pieza de túnica de seda tejida con tela de seda y runas de fuego.</string>
+    <string name="item_silk_boots_name">Botas de seda</string>
+    <string name="item_silk_boots_desc">Una pieza de túnica de seda tejida con tela de seda y runas de fuego.</string>
+    <string name="item_mystic_hat_name">Sombrero Místico</string>
+    <string name="item_mystic_hat_desc">Una pieza de túnica mística tejida con tela de seda y runas psíquicas.</string>
+    <string name="item_mystic_robe_top_name">Túnica Mística</string>
+    <string name="item_mystic_robe_top_desc">Una pieza de túnica mística tejida con tela de seda y runas psíquicas.</string>
+    <string name="item_mystic_robe_bottom_name">Falda Mística</string>
+    <string name="item_mystic_robe_bottom_desc">Una pieza de túnica mística tejida con tela de seda y runas psíquicas.</string>
+    <string name="item_mystic_boots_name">Botas Místicas</string>
+    <string name="item_mystic_boots_desc">Una pieza de túnica mística tejida con tela de seda y runas psíquicas.</string>
+    <string name="item_warlock_hat_name">Sombrero de Brujo</string>
+    <string name="item_warlock_hat_desc">Una pieza de túnica de brujo tejida con tela de seda y runas del caos.</string>
+    <string name="item_warlock_robe_top_name">Túnica de Brujo</string>
+    <string name="item_warlock_robe_top_desc">Una pieza de túnica de brujo tejida con tela de seda y runas del caos.</string>
+    <string name="item_warlock_robe_bottom_name">Falda de Brujo</string>
+    <string name="item_warlock_robe_bottom_desc">Una pieza de túnica de brujo tejida con tela de seda y runas del caos.</string>
+    <string name="item_warlock_boots_name">Botas de Brujo</string>
+    <string name="item_warlock_boots_desc">Una pieza de túnica de brujo tejida con tela de seda y runas del caos.</string>
+    <string name="item_arcane_hat_name">Sombrero Arcano</string>
+    <string name="item_arcane_hat_desc">Una pieza de túnica arcana tejida con seda de sombra y runas de la muerte.</string>
+    <string name="item_arcane_robe_top_name">Túnica Arcana</string>
+    <string name="item_arcane_robe_top_desc">Una pieza de túnica arcana tejida con seda de sombra y runas de la muerte.</string>
+    <string name="item_arcane_robe_bottom_name">Falda Arcana</string>
+    <string name="item_arcane_robe_bottom_desc">Una pieza de túnica arcana tejida con seda de sombra y runas de la muerte.</string>
+    <string name="item_arcane_boots_name">Botas Arcanas</string>
+    <string name="item_arcane_boots_desc">Una pieza de túnica arcana tejida con seda de sombra y runas de la muerte.</string>
+    <string name="item_celestial_hat_name">Sombrero Celestial</string>
+    <string name="item_celestial_hat_desc">Una pieza de túnica celestial tejida con seda de sombra y runas de sangre.</string>
+    <string name="item_celestial_robe_top_name">Túnica Celestial</string>
+    <string name="item_celestial_robe_top_desc">Una pieza de túnica celestial tejida con seda de sombra y runas de sangre.</string>
+    <string name="item_celestial_robe_bottom_name">Falda Celestial</string>
+    <string name="item_celestial_robe_bottom_desc">Una pieza de túnica celestial tejida con seda de sombra y runas de sangre.</string>
+    <string name="item_celestial_boots_name">Botas Celestiales</string>
+    <string name="item_celestial_boots_desc">Una pieza de túnica celestial tejida con seda de sombra y runas de sangre.</string>
     <!-- Pet treats (2.1.0) -->
-    <string name="item_carrot_treat_name">Carrot Treat</string> <!-- untranslated -->
-    <string name="item_carrot_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 15% of its HP and make it Well Fed (+3% attack and defense) for its next battle.</string> <!-- untranslated -->
-    <string name="item_pumpkin_treat_name">Pumpkin Treat</string> <!-- untranslated -->
-    <string name="item_pumpkin_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 25% of its HP and make it Well Fed (+5% attack and defense) for its next battle.</string> <!-- untranslated -->
-    <string name="item_strawberry_treat_name">Strawberry Treat</string> <!-- untranslated -->
-    <string name="item_strawberry_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 35% of its HP and make it Well Fed (+7% attack and defense) for its next battle.</string> <!-- untranslated -->
-    <string name="item_dragon_fruit_treat_name">Dragon Fruit Treat</string> <!-- untranslated -->
-    <string name="item_dragon_fruit_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 45% of its HP and make it Well Fed (+10% attack and defense) for its next battle.</string> <!-- untranslated -->
-    <string name="item_starfruit_treat_name">Starfruit Treat</string> <!-- untranslated -->
-    <string name="item_starfruit_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 60% of its HP and make it Well Fed (+15% attack and defense) for its next battle.</string> <!-- untranslated -->
+    <string name="item_carrot_treat_name">Golosina de zanahoria</string>
+    <string name="item_carrot_treat_desc" formatted="false">Una golosina cocinada para mascotas. Dásela a una mascota en la Arena de Mascotas para curarle un 15% de HP y dejarla en estado Bien Alimentado (+3% de ataque y defensa) para su próximo combate.</string>
+    <string name="item_pumpkin_treat_name">Golosina de calabaza</string>
+    <string name="item_pumpkin_treat_desc" formatted="false">Una golosina cocinada para mascotas. Dásela a una mascota en la Arena de Mascotas para curarle un 25% de HP y dejarla en estado Bien Alimentado (+5% de ataque y defensa) para su próximo combate.</string>
+    <string name="item_strawberry_treat_name">Golosina de fresa</string>
+    <string name="item_strawberry_treat_desc" formatted="false">Una golosina cocinada para mascotas. Dásela a una mascota en la Arena de Mascotas para curarle un 35% de HP y dejarla en estado Bien Alimentado (+7% de ataque y defensa) para su próximo combate.</string>
+    <string name="item_dragon_fruit_treat_name">Golosina de fruta del dragón</string>
+    <string name="item_dragon_fruit_treat_desc" formatted="false">Una golosina cocinada para mascotas. Dásela a una mascota en la Arena de Mascotas para curarle un 45% de HP y dejarla en estado Bien Alimentado (+10% de ataque y defensa) para su próximo combate.</string>
+    <string name="item_starfruit_treat_name">Golosina de carambola</string>
+    <string name="item_starfruit_treat_desc" formatted="false">Una golosina cocinada para mascotas. Dásela a una mascota en la Arena de Mascotas para curarle un 60% de HP y dejarla en estado Bien Alimentado (+15% de ataque y defensa) para su próximo combate.</string>
 </resources>
