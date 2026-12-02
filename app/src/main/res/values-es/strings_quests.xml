@@ -173,17 +173,17 @@
 
     <!-- Crafting -->
     <string name="quest_crafting_1_name">Artesanía I</string>
-    <string name="quest_crafting_1_objective">Craft 100 Anillos de Plata</string>
+    <string name="quest_crafting_1_objective">Fabrica 100 Anillos de Plata</string>
     <string name="quest_crafting_2_name">Artesanía II</string>
-    <string name="quest_crafting_2_objective">Craft 250 Anillos de Oro</string>
+    <string name="quest_crafting_2_objective">Fabrica 250 Anillos de Oro</string>
     <string name="quest_crafting_3_name">Artesanía III</string>
-    <string name="quest_crafting_3_objective">Craft 500 Anillos de Platino</string>
+    <string name="quest_crafting_3_objective">Fabrica 500 Anillos de Platino</string>
     <string name="quest_crafting_4_name">Artesanía IV</string>
-    <string name="quest_crafting_4_objective">Craft 750 Anillos de Plata con Zafiro</string>
+    <string name="quest_crafting_4_objective">Fabrica 750 Anillos de Plata con Zafiro</string>
     <string name="quest_crafting_5_name">Artesanía V</string>
-    <string name="quest_crafting_5_objective">Craft 1000 Anillos de Oro con Zafiro</string>
+    <string name="quest_crafting_5_objective">Fabrica 1000 Anillos de Oro con Zafiro</string>
     <string name="quest_crafting_6_name">Artesanía VI</string>
-    <string name="quest_crafting_6_objective">Craft 1500 Anillos de Platino con Diamante</string>
+    <string name="quest_crafting_6_objective">Fabrica 1500 Anillos de Platino con Diamante</string>
 
     <!-- Monster slayer chains -->
     <string name="quest_goblin_slayer_1_name">Cazador de Goblins I</string>
@@ -522,7 +522,7 @@
     <string name="quest_obj_dungeon_magic_only">Completa %1$s usando solo magia</string>
     <string name="quest_obj_dungeon_no_food">Completa %1$s sin usar comida</string>
     <string name="quest_obj_collect">Recoge %1$d %2$s en combate</string>
-    <string name="quest_obj_slayer_task">Completa %1$d tareas del Cazador</string>
+    <string name="quest_obj_slayer_task">Completa %1$d tareas de Slayer</string>
 
     <string name="skilling_dungeon_shattered_spire_note_1">Piedra carbonizada y vidrio fundido en cien metros a la redonda. Lo que haya ocurrido aquí fue catastrófico.</string>
     <string name="skilling_dungeon_shattered_spire_note_2">Una página arrancada de un diario de investigación: «El experimento de convergencia supera todas las previsiones. Debemos seguir adelante».</string>

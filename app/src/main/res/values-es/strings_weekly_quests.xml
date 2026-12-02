@@ -22,11 +22,11 @@
     <string name="quest_weekly_shark_hunter_name">Cazador de Tiburones</string>
     <string name="quest_weekly_shark_hunter_desc">Pesca 150 tiburones crudos esta semana.</string>
     <string name="quest_weekly_steel_smith_name">Forjador de Acero</string>
-    <string name="quest_weekly_steel_smith_desc">Forja 300 barras de acero esta semana.</string>
+    <string name="quest_weekly_steel_smith_desc">Funde 300 barras de acero esta semana.</string>
     <string name="quest_weekly_mithril_smith_name">Fundidor de Mithril</string>
-    <string name="quest_weekly_mithril_smith_desc">Forja 150 barras de mithril esta semana.</string>
+    <string name="quest_weekly_mithril_smith_desc">Funde 150 barras de mithril esta semana.</string>
     <string name="quest_weekly_runite_smith_name">Maestro Fundidor</string>
-    <string name="quest_weekly_runite_smith_desc">Forja 75 barras de runite esta semana.</string>
+    <string name="quest_weekly_runite_smith_desc">Funde 75 barras de runite esta semana.</string>
     <string name="quest_weekly_cook_trout_name">Cocinero de Campamento</string>
     <string name="quest_weekly_cook_trout_desc">Cocina 300 truchas esta semana.</string>
     <string name="quest_weekly_cook_lobster_name">Chef del Puerto</string>
@@ -52,9 +52,9 @@
     <string name="quest_weekly_void_champion_name">Campeón del Vacío</string>
     <string name="quest_weekly_void_champion_desc">Derrota al Soberano del Vacío 5 veces.</string>
     <string name="quest_weekly_slayer_novice_name">Tomador de Tareas</string>
-    <string name="quest_weekly_slayer_novice_desc">Completa 15 tareas del Cazador esta semana.</string>
-    <string name="quest_weekly_slayer_master_name">Campeón del Cazador</string>
-    <string name="quest_weekly_slayer_master_desc">Completa 30 tareas del Cazador esta semana.</string>
+    <string name="quest_weekly_slayer_novice_desc">Completa 15 tareas de Slayer esta semana.</string>
+    <string name="quest_weekly_slayer_master_name">Campeón de Slayer</string>
+    <string name="quest_weekly_slayer_master_desc">Completa 30 tareas de Slayer esta semana.</string>
     <string name="quest_weekly_devout_name">Devoto</string>
     <string name="quest_weekly_devout_desc">Entierra 450 huesos esta semana.</string>
     <string name="quest_weekly_farmer_name">Cosecha de Temporada</string>
