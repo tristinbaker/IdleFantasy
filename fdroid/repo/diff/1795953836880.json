@@ -1,0 +1,65 @@
+{
+  "repo": {
+    "timestamp": 1796214718331
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1796214671365
+      },
+      "versions": {
+        "eced1fded358dcb477a41f4c7e8468e45b6b5f13019b7e7a61bdd20ff6d9f626": null,
+        "ab9ded999a5b31861af6b112b21cc0566fbe7c1d7a637b907f921b33dfdaaa8a": {
+          "added": 1796214671365,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_212000.apk",
+            "sha256": "ab9ded999a5b31861af6b112b21cc0566fbe7c1d7a637b907f921b33dfdaaa8a",
+            "size": 12673311
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.1.2",
+            "versionCode": 212000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• The Bone Dry hidden achievement now counts any boss with a pet, so 500 dry wins on Balrog or Void Sovereign unlock it too\n• Lower battery use in the background: on-screen timers pause while the app isn't visible\n• Updated French, German, Italian, Russian and Spanish translations\n• Elder Isle survival predictions and queued isle fights now use your isle levels for heirloom gear and combat stats, matching a direct isle start\n• Pet Arena trainers can now be challenged ×1 to ×100 times in a row, l"
+          }
+        }
+      }
+    }
+  }
+}

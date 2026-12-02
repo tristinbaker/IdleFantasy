@@ -14,7 +14,7 @@
       }
     },
     "address": "https://idlefantasy.tristinbaker.xyz/fdroid/repo",
-    "timestamp": 1795953836880,
+    "timestamp": 1796214718331,
     "categories": {
       "Games": {
         "name": {
@@ -31,7 +31,7 @@
           "Games"
         ],
         "issueTracker": "https://github.com/tristinbaker/IdleFantasy/issues",
-        "lastUpdated": 1795953789439,
+        "lastUpdated": 1796214671365,
         "license": "GPL-3.0-only",
         "sourceCode": "https://github.com/tristinbaker/IdleFantasy",
         "screenshots": {
@@ -140,12 +140,12 @@
         "preferredSigner": "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
       },
       "versions": {
-        "eced1fded358dcb477a41f4c7e8468e45b6b5f13019b7e7a61bdd20ff6d9f626": {
-          "added": 1795953789439,
+        "ab9ded999a5b31861af6b112b21cc0566fbe7c1d7a637b907f921b33dfdaaa8a": {
+          "added": 1796214671365,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_211000.apk",
-            "sha256": "eced1fded358dcb477a41f4c7e8468e45b6b5f13019b7e7a61bdd20ff6d9f626",
-            "size": 12452639
+            "name": "/com.tristinbaker.idlefantasy_212000.apk",
+            "sha256": "ab9ded999a5b31861af6b112b21cc0566fbe7c1d7a637b907f921b33dfdaaa8a",
+            "size": 12673311
           },
           "manifest": {
             "nativecode": [
@@ -154,8 +154,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.1.1",
-            "versionCode": 211000,
+            "versionName": "2.1.2",
+            "versionCode": 212000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -187,7 +187,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Bones buried in Prayer sessions now count toward the Ossuary achievement, not just bones buried at the Bone Altar\n• A running Pet Arena battle is no longer lost when you switch to another character and back\n• Added a Pet Arena queue: line up fights and they run one after another, with one combined results screen\n• Added Auto-feed to the Pet Arena: before each battle, hurt pets eat your best treats until they're full\n• Added Battle again to the Pet Arena results screen\n• Pet treats no longer sh"
+            "en-US": "• The Bone Dry hidden achievement now counts any boss with a pet, so 500 dry wins on Balrog or Void Sovereign unlock it too\n• Lower battery use in the background: on-screen timers pause while the app isn't visible\n• Updated French, German, Italian, Russian and Spanish translations\n• Elder Isle survival predictions and queued isle fights now use your isle levels for heirloom gear and combat stats, matching a direct isle start\n• Pet Arena trainers can now be challenged ×1 to ×100 times in a row, l"
           }
         },
         "df60f1f69dd5a3a1d2fff1cedbcd74ee8f43705dc76cf676f7ee9a8cceaa7a33": {
