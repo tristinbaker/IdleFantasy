@@ -14,7 +14,7 @@
       }
     },
     "address": "https://idlefantasy.tristinbaker.xyz/fdroid/repo",
-    "timestamp": 1796214718331,
+    "timestamp": 1796255864549,
     "categories": {
       "Games": {
         "name": {
@@ -31,7 +31,7 @@
           "Games"
         ],
         "issueTracker": "https://github.com/tristinbaker/IdleFantasy/issues",
-        "lastUpdated": 1796214671365,
+        "lastUpdated": 1796255816902,
         "license": "GPL-3.0-only",
         "sourceCode": "https://github.com/tristinbaker/IdleFantasy",
         "screenshots": {
@@ -140,12 +140,12 @@
         "preferredSigner": "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
       },
       "versions": {
-        "ab9ded999a5b31861af6b112b21cc0566fbe7c1d7a637b907f921b33dfdaaa8a": {
-          "added": 1796214671365,
+        "494d115f7e0426a893b33d6ab036904203f996b8a4c3f3030a619932c15220f6": {
+          "added": 1796255816902,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_212000.apk",
-            "sha256": "ab9ded999a5b31861af6b112b21cc0566fbe7c1d7a637b907f921b33dfdaaa8a",
-            "size": 12673311
+            "name": "/com.tristinbaker.idlefantasy_213000.apk",
+            "sha256": "494d115f7e0426a893b33d6ab036904203f996b8a4c3f3030a619932c15220f6",
+            "size": 12772515
           },
           "manifest": {
             "nativecode": [
@@ -154,8 +154,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.1.2",
-            "versionCode": 212000,
+            "versionName": "2.1.3",
+            "versionCode": 213000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -166,6 +166,9 @@
               ]
             },
             "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
               {
                 "name": "android.permission.POST_NOTIFICATIONS"
               },
@@ -187,7 +190,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• The Bone Dry hidden achievement now counts any boss with a pet, so 500 dry wins on Balrog or Void Sovereign unlock it too\n• Lower battery use in the background: on-screen timers pause while the app isn't visible\n• Updated French, German, Italian, Russian and Spanish translations\n• Elder Isle survival predictions and queued isle fights now use your isle levels for heirloom gear and combat stats, matching a direct isle start\n• Pet Arena trainers can now be challenged ×1 to ×100 times in a row, l"
+            "en-US": "• Cloud save sync: keep all three save slots in sync between your phone and PC. Off until you turn it on in Settings, and you can use your own server\n• A Pet Arena queue keeps going while you play another character or while the app is closed, and catches up on any fights it missed\n• Added a Combat Basics page to the wiki: a plain overview of combat for new players\n"
           }
         },
         "df60f1f69dd5a3a1d2fff1cedbcd74ee8f43705dc76cf676f7ee9a8cceaa7a33": {

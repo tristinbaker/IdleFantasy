@@ -1,23 +1,23 @@
 {
   "repo": {
-    "timestamp": 1796214718331
+    "timestamp": 1796255864549
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1796214671365,
+        "lastUpdated": 1796255816902,
         "description": {
           "en-US": "Idle Fantasy is a free and open source offline idle RPG inspired by classic MMORPGs. Train skills, fight in dungeons, craft gear, and complete quests. No internet connection, account, or ads required.\n\n<b>Features</b>\n\n• <b>23 trainable skills</b>: Mining, Fishing, Woodcutting, Farming, Thieving, Smithing, Cooking, Fletching, Crafting, Firemaking, Runecrafting, Herblore, Construction, Prayer, Mercantile, Agility, Slayer, Attack, Strength, Defense, Ranged, Magic, and Hitpoints\n\n• <b>Session-based training</b>: Start a session and close the app. Come back up to an hour later to collect your loot and XP. Agility reduces session time.\n\n• <b>37 dungeons</b>: Fight solo bosses and enemies to earn combat XP, coins, and rare drops. Equip weapons and armour to deal more damage.\n\n• <b>Crafting system</b>: Smelt bars, cook fish, fletch bows and arrows, craft jewellery. Consume gathered materials and earn XP and items.\n\n• <b>Prayer</b>: Bury bones collected from combat to earn Prayer XP.\n\n• <b>Equipment system</b>: Equip weapons, armour, tools, and jewellery to boost stats and skill efficiency.\n\n• <b>Quest system</b>: 189 quests spanning all skills. Earn XP rewards on completion.\n\n• <b>Pet system</b>: Rare pets can drop while training skills. Each pet provides a permanent XP boost to their linked skill.\n\n• <b>Achievements</b>: Track milestones across levelling, combat, quests, and collections.\n\n• <b>NPC Shop</b>: Buy supplies and sell your gathered resources for coins.\n\n• <b>No ads. No accounts. No internet required.</b> Your save data stays on your device.\n\n• <b>Translations</b>: Partial and full translations available for 23 languages.\n\nIdle Fantasy is free software released under the GPL-3.0 licence. Source code is available on the project repository.\n\n<b>Get updates faster</b>\n\nAdd the official Idle Fantasy repository to F-Droid to receive updates as soon as they are released, instead of waiting for the main F-Droid index to catch up.\n\n1. Open F-Droid and go to Settings → Repositories\n2. Tap + and paste: https://idlefantasy.tristinbaker.xyz/fdroid/repo\n3. Search for Idle Fantasy, open the app page, and under Repositories set Idle Fantasy as the preferred source.\n"
         }
       },
       "versions": {
         "6ad0fd88771c605d605b4306b75fe98248d3bdc12c9dd0fef9d92d35d43965b5": null,
-        "ab9ded999a5b31861af6b112b21cc0566fbe7c1d7a637b907f921b33dfdaaa8a": {
-          "added": 1796214671365,
+        "494d115f7e0426a893b33d6ab036904203f996b8a4c3f3030a619932c15220f6": {
+          "added": 1796255816902,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_212000.apk",
-            "sha256": "ab9ded999a5b31861af6b112b21cc0566fbe7c1d7a637b907f921b33dfdaaa8a",
-            "size": 12673311
+            "name": "/com.tristinbaker.idlefantasy_213000.apk",
+            "sha256": "494d115f7e0426a893b33d6ab036904203f996b8a4c3f3030a619932c15220f6",
+            "size": 12772515
           },
           "manifest": {
             "nativecode": [
@@ -26,8 +26,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.1.2",
-            "versionCode": 212000,
+            "versionName": "2.1.3",
+            "versionCode": 213000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -38,6 +38,9 @@
               ]
             },
             "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
               {
                 "name": "android.permission.POST_NOTIFICATIONS"
               },
@@ -59,7 +62,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• The Bone Dry hidden achievement now counts any boss with a pet, so 500 dry wins on Balrog or Void Sovereign unlock it too\n• Lower battery use in the background: on-screen timers pause while the app isn't visible\n• Updated French, German, Italian, Russian and Spanish translations\n• Elder Isle survival predictions and queued isle fights now use your isle levels for heirloom gear and combat stats, matching a direct isle start\n• Pet Arena trainers can now be challenged ×1 to ×100 times in a row, l"
+            "en-US": "• Cloud save sync: keep all three save slots in sync between your phone and PC. Off until you turn it on in Settings, and you can use your own server\n• A Pet Arena queue keeps going while you play another character or while the app is closed, and catches up on any fights it missed\n• Added a Combat Basics page to the wiki: a plain overview of combat for new players\n"
           }
         }
       }
