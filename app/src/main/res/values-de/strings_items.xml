@@ -1445,13 +1445,13 @@
     <string name="item_celestial_boots_desc">A celestial robe piece woven from shadow silk and blood runes.</string> <!-- untranslated -->
     <!-- Pet treats (2.1.0) -->
     <string name="item_carrot_treat_name">Karrotten-Leckerli</string>
-    <string name="item_carrot_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 15% of its HP and make it Well Fed (+3% attack and defense) for its next battle.</string> <!-- untranslated -->
+    <string name="item_carrot_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 15% seiner LP zu heilen und mache es satt (+3% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
     <string name="item_pumpkin_treat_name">Kürbis-Leckerli</string>
-    <string name="item_pumpkin_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 25% of its HP and make it Well Fed (+5% attack and defense) for its next battle.</string> <!-- untranslated -->
+    <string name="item_pumpkin_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 25% seiner LP zu heilen und make es satt (+5% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
     <string name="item_strawberry_treat_name">Erdbeer-Leckerli</string>
-    <string name="item_strawberry_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 35% of its HP and make it Well Fed (+7% attack and defense) for its next battle.</string> <!-- untranslated -->
+    <string name="item_strawberry_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 35% seiner LP zu heilen und mache es satt (+7% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
     <string name="item_dragon_fruit_treat_name">Drachenfrucht-Leckerli</string>
-    <string name="item_dragon_fruit_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 45% of its HP and make it Well Fed (+10% attack and defense) for its next battle.</string> <!-- untranslated -->
+    <string name="item_dragon_fruit_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 45% seiner LP zu heilen und mache es satt (+10% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
     <string name="item_starfruit_treat_name">Sternfrucht-Leckerli</string>
-    <string name="item_starfruit_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 60% of its HP and make it Well Fed (+15% attack and defense) for its next battle.</string> <!-- untranslated -->
+    <string name="item_starfruit_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 60% seiner LP zu heilen und mache es satt (+15% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
 </resources>
