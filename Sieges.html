@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Town Sieges — Idle Fantasy Wiki</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+  <script data-goatcounter="https://idlefantasy.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (function() {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+    <a class="site-title" href="index.html">
+      <span class="site-icon">&#9876;&#65039;</span>
+      Idle Fantasy Wiki
+    </a>
+    <span class="site-tagline">Community reference for all skills, combat, and crafting</span>
+    <div id="search" class="search">
+      <input id="search-input" class="search-input" type="search" placeholder="Search…"
+             autocomplete="off" spellcheck="false" aria-label="Search the wiki">
+      <ul id="search-results" class="search-results" hidden></ul>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+  </header>
+
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Wiki navigation">
+      <ul>
+<li><a href="Home.html">Home</a></li>
+<li class="nav-section"><span class="nav-label">Contributing</span><ul>
+<li><a href="getting_started_game.html">Getting Started - Game Contributions</a></li>
+<li><a href="getting_started_wiki.html">Getting Started - Wiki Contributions</a></li>
+<li><a href="wiki_page_types.html">Types of Wiki Pages</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Skills</span><ul>
+<li><a href="Skills.html">Skills</a></li>
+<li><a href="QuestIcons.html">Quest Icons</a></li>
+<li class="nav-section"><span class="nav-label">Gathering</span><ul>
+<li><a href="Mining.html">Mining</a></li>
+<li><a href="Fishing.html">Fishing</a></li>
+<li><a href="Woodcutting.html">Woodcutting</a></li>
+<li><a href="Farming.html">Farming</a></li>
+<li><a href="Thieving.html">Thieving</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Crafting</span><ul>
+<li><a href="Smithing.html">Smithing</a></li>
+<li><a href="Cooking.html">Cooking</a></li>
+<li><a href="Fletching.html">Fletching</a></li>
+<li><a href="Crafting.html">Crafting</a></li>
+<li><a href="Firemaking.html">Firemaking</a></li>
+<li><a href="Runecrafting.html">Runecrafting</a></li>
+<li><a href="Herblore.html">Herblore</a></li>
+<li><a href="Construction.html">Construction</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Support</span><ul>
+<li><a href="Prayer.html">Prayer</a></li>
+<li><a href="Mercantile.html">Mercantile</a></li>
+<li><a href="Agility.html">Agility</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="Slayer.html">Slayer</a></li>
+</ul></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Inventory</span><ul>
+<li><a href="Equipment.html">Equipment</a></li>
+<li><a href="Heirlooms.html">Heirlooms</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="CombatBasics.html">Combat Basics</a></li>
+<li><a href="Combat.html">Combat</a></li>
+<li><a href="Bosses.html">Bosses</a></li>
+<li><a href="Dungeons.html">Dungeons</a></li>
+<li><a href="Enemies.html">Enemies</a></li>
+<li><a href="Spells.html">Spells</a></li>
+<li><a href="Mercenaries.html">Mercenary Camp</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Town</span><ul>
+<li><a href="Shop.html">Shop</a></li>
+<li><a href="Workers.html">Workers</a></li>
+<li><a href="Guilds.html">Guilds</a></li>
+<li><a href="Buildings.html">Buildings</a></li>
+<li><a href="Carnival.html">Carnival</a></li>
+<li><a href="Sieges.html" class="active">Town Sieges</a></li>
+<li><a href="Housing.html">Housing</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Elder Isle</span><ul>
+<li><a href="ElderIsleOverview.html">Overview</a></li>
+<li><a href="ElderSkills.html">Elder Skills</a></li>
+<li><a href="SigilStones.html">Sigil Stones</a></li>
+<li><a href="ElderArmor.html">Elder Armor Set</a></li>
+<li><a href="ElderStory.html">Story & Lore</a></li>
+<li><a href="ElderDungeons.html">Isle Dungeons & Bosses</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Miscellaneous</span><ul>
+<li><a href="Expeditions.html">Expeditions</a></li>
+<li><a href="Pets.html">Pets</a></li>
+<li><a href="Quests.html">Quests</a></li>
+<li><a href="MainStory.html">Main Story</a></li>
+<li><a href="Titles.html">Titles</a></li>
+<li><a href="SeasonalEvents.html">Seasonal Events</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Guides</span><ul>
+<li><a href="how_to_make_guides.html">How to add strategy guides to the wiki</a></li>
+<li><a href="guide_the_infinite_tower.html">The Infinite Tower</a></li>
+</ul></li>
+</ul>
+    </nav>
+
+    <main class="content">
+      <h1 id="town-sieges">Town Sieges</h1>
+<p>Town Sieges are optional. Build the <strong>Palisade</strong> at the Builder's Workshop (<a href="Construction.html#">Construction</a> 20) and a warband is sighted marching on your town once a day, at your daily reset. It reaches the walls 8 hours later, or sooner if you choose to meet it early. The siege then plays out on its own and you can watch it live from the Defenses card in town.</p>
+<p>Hold the walls and you keep everything the attackers drop and open a victory chest, and the next warband comes stronger: 3 threat levels if 75% or more of the wall still stood, 2 if 40% or more did, 1 otherwise, so a strong town climbs past easy warbands quickly. If the walls are breached you keep half the loot, there is no chest, and the next warband is one level weaker. The last siege can be rewatched from the History tab. Nothing in the town is ever destroyed. Only one warband exists at a time, so time away never piles up sieges, and the clock stops while you are on Elder Isle. Sieges can be turned off in Settings; your threat level is kept.</p>
+<p>Sieges give no skill XP. The town spends only the supplies a siege actually uses, taken from your inventory when the warband reaches the walls, and each defense stocks at most its tier's cap for one siege.</p>
+<h2 id="defenses">Defenses</h2>
+<h3 id="town-walls">Town Walls</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Construction Level</th>
+<th>Coin Cost</th>
+<th>Materials</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="1">
+<td>1</td>
+<td>20</td>
+<td>20,000</td>
+<td>100× <a href="Fletching.html#plank">Plank</a>, 300× <a href="Smithing.html#iron_nail">Iron Nail</a></td>
+<td>Palisade: 500 HP, up to 2 repairs between waves</td>
+</tr>
+<tr id="2">
+<td>2</td>
+<td>40</td>
+<td>150,000</td>
+<td>400× Carved Stone, 200× <a href="Fletching.html#oak_plank">Oak Plank</a>, 600× <a href="Smithing.html#steel_nail">Steel Nail</a></td>
+<td>Stone Wall: 1500 HP, up to 3 repairs between waves</td>
+</tr>
+<tr id="3">
+<td>3</td>
+<td>60</td>
+<td>600,000</td>
+<td>800× Stone Block, 300× <a href="Fletching.html#maple_plank">Maple Plank</a>, 1,500× <a href="Smithing.html#mithril_nail">Mithril Nail</a></td>
+<td>Fortified Wall: 3500 HP, up to 4 repairs between waves</td>
+</tr>
+<tr id="4">
+<td>4</td>
+<td>80</td>
+<td>2,500,000</td>
+<td>2,000× Stone Block, 800× <a href="Fletching.html#yew_plank">Yew Plank</a>, 2,000× <a href="Smithing.html#runite_nail">Runite Nail</a></td>
+<td>Bastion: 9000 HP, up to 6 repairs between waves</td>
+</tr>
+</tbody>
+</table>
+<h3 id="barracks">Barracks</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Construction Level</th>
+<th>Coin Cost</th>
+<th>Materials</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="0">
+<td>0</td>
+<td>Start</td>
+<td>Free</td>
+<td>None</td>
+<td>The town watch: 2 defenders at the gate, 20 food per siege</td>
+</tr>
+<tr id="1">
+<td>1</td>
+<td>25</td>
+<td>40,000</td>
+<td>150× <a href="Fletching.html#oak_plank">Oak Plank</a>, 400× <a href="Smithing.html#iron_nail">Iron Nail</a></td>
+<td>4 defenders at the gate, 40 food per siege</td>
+</tr>
+<tr id="2">
+<td>2</td>
+<td>50</td>
+<td>300,000</td>
+<td>400× <a href="Fletching.html#willow_plank">Willow Plank</a>, 1,000× <a href="Smithing.html#steel_nail">Steel Nail</a></td>
+<td>6 defenders at the gate, 80 food per siege</td>
+</tr>
+<tr id="3">
+<td>3</td>
+<td>75</td>
+<td>1,500,000</td>
+<td>600× <a href="Fletching.html#yew_plank">Yew Plank</a>, 2,500× <a href="Smithing.html#mithril_nail">Mithril Nail</a></td>
+<td>8 defenders at the gate, 120 food per siege</td>
+</tr>
+</tbody>
+</table>
+<h3 id="archer-tower">Archer Tower</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Construction Level</th>
+<th>Coin Cost</th>
+<th>Materials</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="1">
+<td>1</td>
+<td>30</td>
+<td>60,000</td>
+<td>200× <a href="Fletching.html#oak_plank">Oak Plank</a>, 100× Carved Stone, 400× <a href="Smithing.html#steel_nail">Steel Nail</a></td>
+<td>Shots per round: 1, accuracy +10, arrow strength +8, 250 arrows per siege</td>
+</tr>
+<tr id="2">
+<td>2</td>
+<td>55</td>
+<td>400,000</td>
+<td>300× <a href="Fletching.html#maple_plank">Maple Plank</a>, 300× Stone Block, 1,200× <a href="Smithing.html#steel_nail">Steel Nail</a></td>
+<td>Shots per round: 2, accuracy +20, arrow strength +16, 500 arrows per siege</td>
+</tr>
+<tr id="3">
+<td>3</td>
+<td>80</td>
+<td>2,000,000</td>
+<td>700× <a href="Fletching.html#yew_plank">Yew Plank</a>, 900× Stone Block, 2,500× <a href="Smithing.html#mithril_nail">Mithril Nail</a></td>
+<td>Shots per round: 3, accuracy +30, arrow strength +24, 900 arrows per siege</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oil-cauldron">Oil Cauldron</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Construction Level</th>
+<th>Coin Cost</th>
+<th>Materials</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="1">
+<td>1</td>
+<td>35</td>
+<td>80,000</td>
+<td>200× Carved Stone, 100× <a href="Smithing.html#iron_bar">Iron Bar</a>, 300× <a href="Smithing.html#steel_nail">Steel Nail</a></td>
+<td>Logs per pour: 1, every 3 rounds, 100% burn damage, 40 logs per siege</td>
+</tr>
+<tr id="2">
+<td>2</td>
+<td>60</td>
+<td>500,000</td>
+<td>400× Stone Block, 200× <a href="Smithing.html#steel_bar">Steel Bar</a>, 800× <a href="Smithing.html#mithril_nail">Mithril Nail</a></td>
+<td>Logs per pour: 2, every 3 rounds, 150% burn damage, 90 logs per siege</td>
+</tr>
+<tr id="3">
+<td>3</td>
+<td>85</td>
+<td>2,500,000</td>
+<td>1,000× Stone Block, 200× <a href="Smithing.html#mithril_bar">Mithril Bar</a>, 1,500× <a href="Smithing.html#runite_nail">Runite Nail</a></td>
+<td>Logs per pour: 3, every 3 rounds, 200% burn damage, 160 logs per siege</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spike-pit">Spike Pit</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Construction Level</th>
+<th>Coin Cost</th>
+<th>Materials</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="1">
+<td>1</td>
+<td>40</td>
+<td>120,000</td>
+<td>300× Carved Stone, 150× <a href="Smithing.html#iron_bar">Iron Bar</a>, 500× <a href="Smithing.html#steel_nail">Steel Nail</a></td>
+<td>2 spike traps each wave</td>
+</tr>
+<tr id="2">
+<td>2</td>
+<td>70</td>
+<td>900,000</td>
+<td>600× Stone Block, 150× <a href="Smithing.html#adamantite_bar">Adamantite Bar</a>, 1,500× <a href="Smithing.html#mithril_nail">Mithril Nail</a></td>
+<td>4 spike traps each wave</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mage-tower">Mage Tower</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Construction Level</th>
+<th>Coin Cost</th>
+<th>Materials</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr id="1">
+<td>1</td>
+<td>45</td>
+<td>200,000</td>
+<td>300× <a href="Fletching.html#willow_plank">Willow Plank</a>, 200× Stone Block, 800× <a href="Smithing.html#steel_nail">Steel Nail</a></td>
+<td>Spells per round: 1, accuracy +10, 300 runes per siege</td>
+</tr>
+<tr id="2">
+<td>2</td>
+<td>70</td>
+<td>900,000</td>
+<td>500× <a href="Fletching.html#yew_plank">Yew Plank</a>, 600× Stone Block, 2,000× <a href="Smithing.html#mithril_nail">Mithril Nail</a></td>
+<td>Spells per round: 2, accuracy +20, 700 runes per siege</td>
+</tr>
+<tr id="3">
+<td>3</td>
+<td>90</td>
+<td>3,500,000</td>
+<td>800× <a href="Fletching.html#magic_plank">Magic Plank</a>, 1,500× Stone Block, 3,000× <a href="Smithing.html#runite_nail">Runite Nail</a></td>
+<td>Spells per round: 3, accuracy +30, 1,300 runes per siege</td>
+</tr>
+</tbody>
+</table>
+<h2 id="your-levels">Your levels</h2>
+<ul>
+<li><strong>Ranged</strong> aims the Archer Tower.</li>
+<li><strong>Magic</strong> decides which spell the Mage Tower can cast with your chosen runes.</li>
+<li><strong>Firemaking</strong> decides which logs the Oil Cauldron can burn.</li>
+<li><strong>Construction</strong> makes every repair restore more wall HP (+1% per level).</li>
+<li><strong>Attack, Strength and Defence</strong> train the town guards.</li>
+</ul>
+<h2 id="garrison">Garrison</h2>
+<p>The defenders at the gate are your active <a href="Mercenaries.html#">Mercenary Camp</a> contracts first, then one guard pet of your choice (using its Pet Arena stats), then town guards fill the rest of the Barracks. Each defender holds one attacker; anyone left over batters the wall. Between waves the garrison eats from your chosen food.</p>
+<h2 id="warbands">Warbands</h2>
+<p>Attackers are real enemies from the mainland dungeons with their usual stats and drop tables, growing stronger with every threat level above where their warband starts. Their defenses decide what works best against them, and the sighting tells you their weak point. Every fifth threat level a warlord leads the last wave.</p>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Warband</th>
+<th>Soldiers</th>
+<th>Warlord</th>
+</tr>
+</thead>
+<tbody>
+<tr id="1_to_5">
+<td>1 to 5</td>
+<td>👺 Goblin Raiders</td>
+<td>Goblin, Giant Rat</td>
+<td>Goblin Warchief</td>
+</tr>
+<tr id="6_to_10">
+<td>6 to 10</td>
+<td>💀 The Restless Dead</td>
+<td>Skeleton, Zombie</td>
+<td>Bone Marshal</td>
+</tr>
+<tr id="11_to_15">
+<td>11 to 15</td>
+<td>🗡️ Bandit Gang</td>
+<td>Bandit, Rogue, Cutpurse</td>
+<td>Bandit King</td>
+</tr>
+<tr id="16_to_20">
+<td>16 to 20</td>
+<td>🛡️ The Dark Order</td>
+<td>Guard, Knight, Dark Wizard</td>
+<td>Black Knight Commander</td>
+</tr>
+<tr id="21_to_30">
+<td>21 to 30</td>
+<td>🪓 Orc Horde</td>
+<td>Orc Warrior, Mountain Troll</td>
+<td>Orc Warlord</td>
+</tr>
+<tr id="31_to_45">
+<td>31 to 45</td>
+<td>🔥 Infernal Host</td>
+<td>Hellhound, Lesser Demon, Fire Giant</td>
+<td>Pit Lord</td>
+</tr>
+<tr id="46_to_65">
+<td>46 to 65</td>
+<td>🐉 Ancient Wrath</td>
+<td>Green Dragon, Lich, Ancient Guardian</td>
+<td>Elder Wyrm</td>
+</tr>
+<tr id="66">
+<td>66+</td>
+<td>🌀 Void Legion</td>
+<td>Void Stalker, Rift Guardian, Chaos Elemental</td>
+<td>Void Herald</td>
+</tr>
+</tbody>
+</table>
+<h2 id="supplies">Supplies</h2>
+<h3 id="spike-traps">Spike traps</h3>
+<table>
+<thead>
+<tr>
+<th>Spikes</th>
+<th>Max damage</th>
+</tr>
+</thead>
+<tbody>
+<tr id="bronze_spikes">
+<td><a href="Smithing.html#bronze_spikes">Bronze Spikes</a></td>
+<td>10</td>
+</tr>
+<tr id="iron_spikes">
+<td><a href="Smithing.html#iron_spikes">Iron Spikes</a></td>
+<td>15</td>
+</tr>
+<tr id="steel_spikes">
+<td><a href="Smithing.html#steel_spikes">Steel Spikes</a></td>
+<td>22</td>
+</tr>
+<tr id="mithril_spikes">
+<td><a href="Smithing.html#mithril_spikes">Mithril Spikes</a></td>
+<td>32</td>
+</tr>
+<tr id="adamantite_spikes">
+<td><a href="Smithing.html#adamantite_spikes">Adamantite Spikes</a></td>
+<td>45</td>
+</tr>
+<tr id="runite_spikes">
+<td><a href="Smithing.html#runite_spikes">Runite Spikes</a></td>
+<td>62</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oil-cauldron-logs">Oil Cauldron logs</h3>
+<table>
+<thead>
+<tr>
+<th>Log</th>
+<th>Max burn</th>
+</tr>
+</thead>
+<tbody>
+<tr id="logs">
+<td><a href="Woodcutting.html#logs">Logs</a></td>
+<td>6</td>
+</tr>
+<tr id="oak_logs">
+<td><a href="Woodcutting.html#oak_logs">Oak Logs</a></td>
+<td>9</td>
+</tr>
+<tr id="willow_logs">
+<td><a href="Woodcutting.html#willow_logs">Willow Logs</a></td>
+<td>12</td>
+</tr>
+<tr id="maple_logs">
+<td><a href="Woodcutting.html#maple_logs">Maple Logs</a></td>
+<td>16</td>
+</tr>
+<tr id="yew_logs">
+<td><a href="Woodcutting.html#yew_logs">Yew Logs</a></td>
+<td>21</td>
+</tr>
+<tr id="magic_logs">
+<td><a href="Woodcutting.html#magic_logs">Magic Logs</a></td>
+<td>27</td>
+</tr>
+<tr id="redwood_logs">
+<td><a href="Woodcutting.html#redwood_logs">Redwood Logs</a></td>
+<td>34</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wall-repairs">Wall repairs</h3>
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Wall HP per item (before Construction)</th>
+</tr>
+</thead>
+<tbody>
+<tr id="plank">
+<td><a href="Fletching.html#plank">Plank</a></td>
+<td>15</td>
+</tr>
+<tr id="oak_plank">
+<td><a href="Fletching.html#oak_plank">Oak Plank</a></td>
+<td>25</td>
+</tr>
+<tr id="willow_plank">
+<td><a href="Fletching.html#willow_plank">Willow Plank</a></td>
+<td>35</td>
+</tr>
+<tr id="maple_plank">
+<td><a href="Fletching.html#maple_plank">Maple Plank</a></td>
+<td>50</td>
+</tr>
+<tr id="yew_plank">
+<td><a href="Fletching.html#yew_plank">Yew Plank</a></td>
+<td>70</td>
+</tr>
+<tr id="magic_plank">
+<td><a href="Fletching.html#magic_plank">Magic Plank</a></td>
+<td>95</td>
+</tr>
+<tr id="redwood_plank">
+<td><a href="Fletching.html#redwood_plank">Redwood Plank</a></td>
+<td>130</td>
+</tr>
+<tr id="carved_stone">
+<td>Carved Stone</td>
+<td>30</td>
+</tr>
+<tr id="stone_block">
+<td>Stone Block</td>
+<td>70</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rewards">Rewards</h2>
+<ul>
+<li>Every slain attacker drops its bones and rolls its drop table at half the usual chance.</li>
+<li>Holding the walls opens a victory chest of coins and extra rolls on the warband's drop tables, bigger with each threat level and doubled when a warlord falls.</li>
+<li>Warlords drop their own loot and have a 1 in 40 chance to drop the <a href="Pets.html#warhound">Warhound</a> pet.</li>
+<li>Slaying the <strong>Void Herald</strong>, the Void Legion's warlord (first seen at threat 70), earns the <strong>Guardian armor set</strong>: helm, platebody, platelegs, boots and shield, just below Elder armor in defense (Defence 90 to wear). Later Void Herald kills replace any piece you have lost or sold.</li>
+<li>Titles for the highest threat held: Watchman (threat 10), Warden (threat 25), Bulwark (threat 50), Lord Protector (threat 90).</li>
+</ul>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>All data is auto-generated from game files and stays up to date with the latest release.</span>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy/issues" target="_blank" rel="noopener">Report an issue</a>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="assets/search-index.js"></script>
+  <script>
+    (function() {
+      // ---- Dark mode ----
+      var themeBtn = document.getElementById('theme-toggle');
+      function updateThemeIcon() {
+        themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      }
+      updateThemeIcon();
+      themeBtn.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateThemeIcon();
+      });
+
+      // ---- Hamburger nav ----
+      var navToggle = document.getElementById('nav-toggle');
+      var sidebar   = document.getElementById('sidebar');
+      var backdrop  = document.getElementById('nav-backdrop');
+      function openNav() {
+        sidebar.classList.add('open');
+        backdrop.classList.add('visible');
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeNav() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('visible');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      navToggle.addEventListener('click', function() {
+        sidebar.classList.contains('open') ? closeNav() : openNav();
+      });
+      backdrop.addEventListener('click', closeNav);
+      sidebar.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A') closeNav();
+      });
+
+      // ---- Search ----
+      var searchBox     = document.getElementById('search');
+      var searchInput   = document.getElementById('search-input');
+      var searchResults = document.getElementById('search-results');
+      var searchIndex   = window.WIKI_SEARCH_INDEX || [];
+      var MAX_RESULTS   = 10;
+      var selected      = -1;
+
+      function hideResults() {
+        searchResults.hidden = true;
+        searchResults.innerHTML = '';
+        selected = -1;
+      }
+
+      // Lower score = better match. -1 = no match.
+      function scoreEntry(entry, query) {
+        var name = entry.n.toLowerCase();
+        if (name === query) return 0;
+        if (name.lastIndexOf(query, 0) === 0) return 1;
+        if (name.indexOf(' ' + query) !== -1) return 2;
+        if (name.indexOf(query) !== -1) return 3;
+        return -1;
+      }
+
+      function updateSelection() {
+        var items = searchResults.children;
+        for (var i = 0; i < items.length; i++)
+          items[i].classList.toggle('selected', i === selected);
+        if (selected >= 0 && items[selected])
+          items[selected].scrollIntoView({ block: 'nearest' });
+      }
+
+      function runSearch() {
+        var query = searchInput.value.trim().toLowerCase();
+        if (query.length < 2) { hideResults(); return; }
+        var matches = [];
+        for (var i = 0; i < searchIndex.length; i++) {
+          var s = scoreEntry(searchIndex[i], query);
+          if (s >= 0) matches.push([s, searchIndex[i]]);
+        }
+        matches.sort(function(a, b) {
+          return (a[0] - b[0])                       // better score first
+              || ((b[1].t || 0) - (a[1].t || 0))     // pages before item rows
+              || (a[1].n.length - b[1].n.length)     // shorter names first
+              || a[1].n.localeCompare(b[1].n);
+        });
+        searchResults.innerHTML = '';
+        if (!matches.length) {
+          var empty = document.createElement('li');
+          empty.className = 'search-empty';
+          empty.textContent = 'No results';
+          searchResults.appendChild(empty);
+        }
+        for (var j = 0; j < matches.length && j < MAX_RESULTS; j++) {
+          var entry = matches[j][1];
+          var li = document.createElement('li');
+          var a  = document.createElement('a');
+          a.href = entry.u;
+          var name = document.createElement('span');
+          name.textContent = entry.n;
+          a.appendChild(name);
+          if (entry.p) {
+            var context = document.createElement('span');
+            context.className = 'search-context';
+            context.textContent = entry.p;
+            a.appendChild(context);
+          }
+          li.appendChild(a);
+          searchResults.appendChild(li);
+        }
+        selected = -1;
+        searchResults.hidden = false;
+      }
+
+      searchInput.addEventListener('input', runSearch);
+      searchInput.addEventListener('focus', function() {
+        if (searchInput.value.trim().length >= 2) runSearch();
+      });
+
+      searchInput.addEventListener('keydown', function(e) {
+        var links = searchResults.querySelectorAll('li > a');
+        if (e.key === 'ArrowDown' && links.length) {
+          e.preventDefault();
+          selected = (selected + 1) % links.length;
+          updateSelection();
+        } else if (e.key === 'ArrowUp' && links.length) {
+          e.preventDefault();
+          selected = (selected - 1 + links.length) % links.length;
+          updateSelection();
+        } else if (e.key === 'Enter' && links.length) {
+          e.preventDefault();
+          links[selected >= 0 ? selected : 0].click();
+        } else if (e.key === 'Escape') {
+          hideResults();
+          searchInput.blur();
+        }
+      });
+
+      // Navigating to a row on the current page: hash change alone won't rerun
+      // :target styling reliably in every browser, so just close the dropdown.
+      searchResults.addEventListener('click', function(e) {
+        if (e.target.closest('a')) hideResults();
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!searchBox.contains(e.target)) hideResults();
+      });
+
+      // Press "/" anywhere to focus search
+      document.addEventListener('keydown', function(e) {
+        if (e.key === '/' && document.activeElement !== searchInput &&
+            !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
