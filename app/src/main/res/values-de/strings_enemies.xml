@@ -47,10 +47,10 @@
     <string name="enemy_storm_imp_name">Sturmwicht</string>
     <string name="enemy_sky_serpent_name">Himmelsschlange</string>
     <string name="enemy_cloud_giant_name">Wolkenriese</string>
-    <string name="enemy_sun_wisp_name">Sonnenfaden</string>
+    <string name="enemy_sun_wisp_name">Sonnenirrlicht</string>
     <string name="enemy_ember_hound_name">Gluthund</string>
     <string name="enemy_cinder_colossus_name">Aschekoloss</string>
-    <string name="enemy_will_o_wisp_name">Will-o\'-Wisp</string> <!-- untranslated -->
+    <string name="enemy_will_o_wisp_name">Irrwisch</string>
     <string name="enemy_grave_ghoul_name">Grabghul</string>
     <string name="enemy_husk_horror_name">Husk Horror</string> <!-- untranslated -->
     <string name="enemy_barrow_wight_name">Barrow Wight</string> <!-- untranslated -->
