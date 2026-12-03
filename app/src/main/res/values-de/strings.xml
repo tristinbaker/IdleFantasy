@@ -3293,12 +3293,12 @@
     <string name="title_duster_name">Duster</string> <!-- untranslated -->
     <string name="title_duster_requirement">Finish Landfall in the main story</string> <!-- untranslated -->
     <string name="title_bane_of_kurzul_name">Bane of Kur’zul</string> <!-- untranslated -->
-    <string name="title_bane_of_kurzul_requirement">Finish the main story</string> <!-- untranslated -->
+    <string name="title_bane_of_kurzul_requirement">Beende die Hauptgeschichte</string>
     <string name="story_chapter_kurzul">Kur’zul</string> <!-- untranslated -->
-    <string name="story_obj_defeat_kurzul">Defeat Kur’zul</string> <!-- untranslated -->
+    <string name="story_obj_defeat_kurzul">Besiege Kur’zul</string>
     <string name="story_reward_title">Belohnung: Der Titel %1$s</string>
     <string name="story_island_dialog_title">Benenne deine Insel</string>
-    <string name="story_island_dialog_body">Thaddius suggests you name the island yourself. Perhaps one day the Triptych will use the name you give it.</string> <!-- untranslated -->
+    <string name="story_island_dialog_body">Thaddius schlägt vor, daß du der Insel einen Namen gibst. Vielleicht wird der Triptych eines Tages diesen Namen benutzen.</string>
     <string name="story_island_hint">Inselname</string>
     <string name="story_island_save">Vergib den Namen</string>
     <string name="story_island_skip">Überspringen</string>
