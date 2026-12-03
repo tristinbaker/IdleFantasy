@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1796331681307
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1796331629866
+      },
+      "versions": {
+        "494d115f7e0426a893b33d6ab036904203f996b8a4c3f3030a619932c15220f6": null,
+        "0ff9b7140079d282d6a02234d9589898ec27e54995b48ec88a5b3f92577f8721": {
+          "added": 1796331629866,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_220000.apk",
+            "sha256": "0ff9b7140079d282d6a02234d9589898ec27e54995b48ec88a5b3f92577f8721",
+            "size": 13065355
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.2.0",
+            "versionCode": 220000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Town Sieges: build the Palisade and a warband marches on your town each day. Hold the walls for loot and a tougher warband next time\n• Six siege defenses to build, each spending the arrows, runes, logs, food, spikes or planks you choose\n• Watch sieges live on the battlefield, or rewatch the last one from History\n• Clean holds climb up to 3 threat levels at once. Every fifth level a warlord leads the attack and may drop the new Warhound pet\n• Slay the Void Herald to earn the Guardian armor set,"
+          }
+        }
+      }
+    }
+  }
+}
