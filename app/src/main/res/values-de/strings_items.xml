@@ -1447,7 +1447,7 @@
     <string name="item_carrot_treat_name">Karrotten-Leckerli</string>
     <string name="item_carrot_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 15% seiner LP zu heilen und mache es satt (+3% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
     <string name="item_pumpkin_treat_name">Kürbis-Leckerli</string>
-    <string name="item_pumpkin_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 25% seiner LP zu heilen und make es satt (+5% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
+    <string name="item_pumpkin_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 25% seiner LP zu heilen und mache es satt (+5% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
     <string name="item_strawberry_treat_name">Erdbeer-Leckerli</string>
     <string name="item_strawberry_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 35% seiner LP zu heilen und mache es satt (+7% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
     <string name="item_dragon_fruit_treat_name">Drachenfrucht-Leckerli</string>
