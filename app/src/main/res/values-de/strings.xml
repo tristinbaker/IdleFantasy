@@ -1806,7 +1806,7 @@
     <string name="item_tidal_sprite_name">Tidenkobold</string>
     <string name="item_grove_fawn_name">Hainkitz</string>
     <string name="item_magma_salamander_name">Magmasalamander</string>
-    <string name="item_abyss_wisp_name">Abyss Wisp</string> <!-- untranslated -->
+    <string name="item_abyss_wisp_name">Abyss Irrlicht</string>
     <string name="item_ancient_turtle_name">Uralte Schildkröte</string>
     <string name="item_cinder_hawk_name">Cinder Hawk</string> <!-- untranslated -->
     <string name="item_deepwater_serpent_name">Tiefwasserschlange</string>
@@ -2056,8 +2056,8 @@
     <string name="pet_shadow_fox_stage3_name">Umbral Fox</string> <!-- untranslated -->
     <string name="pet_ember_moth_stage2_name">Blaze Moth</string> <!-- untranslated -->
     <string name="pet_ember_moth_stage3_name">Phoenix Moth</string> <!-- untranslated -->
-    <string name="pet_herb_wisp_stage2_name">Bloom Wisp</string> <!-- untranslated -->
-    <string name="pet_herb_wisp_stage3_name">Verdant Spirit</string> <!-- untranslated -->
+    <string name="pet_herb_wisp_stage2_name">Blütenirrlicht</string>
+    <string name="pet_herb_wisp_stage3_name">Verdant Irrlicht</string>
     <string name="pet_rune_sprite_stage2_name">Rune Weaver</string> <!-- untranslated -->
     <string name="pet_rune_sprite_stage3_name">Rune Sage</string> <!-- untranslated -->
     <string name="pet_gem_golem_stage2_name">Crystal Golem</string> <!-- untranslated -->
@@ -2113,7 +2113,7 @@
     <string name="arena_creature_puff_sprite_name">Puff Sprite</string> <!-- untranslated -->
     <string name="arena_creature_bramble_boar_name">Bramble Boar</string> <!-- untranslated -->
     <string name="arena_creature_quill_hog_name">Quill Hog</string> <!-- untranslated -->
-    <string name="arena_creature_glade_wisp_name">Glade Wisp</string> <!-- untranslated -->
+    <string name="arena_creature_glade_wisp_name">Lichtungsirrlicht</string>
     <string name="arena_creature_crystal_crawler_name">Crystal Crawler</string> <!-- untranslated -->
     <string name="arena_creature_cave_screecher_name">Cave Screecher</string> <!-- untranslated -->
     <string name="arena_creature_glimmer_shade_name">Glimmer Shade</string> <!-- untranslated -->
@@ -2678,7 +2678,7 @@
     <string name="seasonal_bounty_gloom_bars_hint">Schmieden</string>
     <string name="seasonal_bounty_gloom_runes_name">Fertigt Todesrunen, um die Geister zu besänftigen</string>
     <string name="seasonal_bounty_gloom_runes_hint">Runenfertigung</string>
-    <string name="seasonal_bounty_gloom_wisps_name">Löscht die Irrlichter aus</string>
+    <string name="seasonal_bounty_gloom_wisps_name">Löscht die Irrwische aus</string>
     <string name="seasonal_bounty_gloom_wisps_hint">Nur in der Hollowfen-Expedition zu finden</string>
     <string name="seasonal_bounty_gloom_ghouls_name">Erlegt die Grabghule</string>
     <string name="seasonal_bounty_gloom_ghouls_hint">Nur in der Hollowfen-Expedition zu finden</string>
@@ -2786,7 +2786,7 @@
     <string name="pet_tangleroot_desc">Ein magisches Pflanzenwesen, das Eure Landwirtschafts-Erfahrungspunkte erhöht.</string>
     <string name="pet_baby_balrog_name">Gothische Glühling</string>
     <string name="pet_baby_balrog_desc">Ein kleiner Dämon aus Feuer und Schatten, der deine Magie verstärkt.</string>
-    <string name="pet_void_wisp_name">Leerengeist</string>
+    <string name="pet_void_wisp_name">Leeren</string>
     <string name="pet_void_wisp_desc">Ein Fragment der Essenz des Leerenbotschafters, an jene gebunden, die seinen Meister besiegten. Vermehrt Kampf-Erfahrung.</string>
     <string name="pet_graceling_sprite_name">Graceling Sprite</string> <!-- untranslated -->
     <string name="pet_graceling_sprite_desc">Eine flinke, aus tausenden in Stille gelaufenen Runden geborene Fee. Leitet deine Füße mit unheimlicher Gnade.</string>
@@ -2828,7 +2828,7 @@
     <string name="pet_grove_fawn_desc">Eine junge Waldkreatur mit runengemustertem Fell, gefunden zwischen den Urwaldbäumen.</string>
     <string name="pet_magma_salamander_name">Magmasalamander</string>
     <string name="pet_magma_salamander_desc">A heat-forged lizard that thrives in Volcano Peak\'s cracks. Its skin is always faintly warm.</string> <!-- untranslated -->
-    <string name="pet_abyss_wisp_name">Abyss Wisp</string> <!-- untranslated -->
+    <string name="pet_abyss_wisp_name">Abyss Irrlicht</string>
     <string name="pet_abyss_wisp_desc">A cold silver light that drifted up from the Abyssal Depths and refused to sink back.</string> <!-- untranslated -->
     <string name="pet_ancient_turtle_name">Uralte Schildkröte</string>
     <string name="pet_ancient_turtle_desc">Eine winzige Schildkröte, deren Panzer dieselben Runen trägt wie das Siegel der Insel. Älter, als sie aussieht.</string>
