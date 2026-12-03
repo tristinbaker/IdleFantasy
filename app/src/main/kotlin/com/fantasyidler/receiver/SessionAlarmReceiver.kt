@@ -11,6 +11,7 @@ import com.fantasyidler.util.GameStrings
 import com.fantasyidler.repository.QueuedSessionStarter
 import com.fantasyidler.repository.SessionRepository
 import com.fantasyidler.repository.PetArenaRepository
+import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.repository.WorkerQueuedSessionStarter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -26,6 +27,7 @@ class SessionAlarmReceiver : BroadcastReceiver() {
     @Inject lateinit var queuedSessionStarter: QueuedSessionStarter
     @Inject lateinit var workerQueuedSessionStarter: WorkerQueuedSessionStarter
     @Inject lateinit var petArenaRepository: PetArenaRepository
+    @Inject lateinit var siegeRepository: SiegeRepository
 
     override fun onReceive(context: Context, intent: Intent) {
         // Acquire a partial wake lock so the CPU stays awake after onReceive() returns.
@@ -62,7 +64,9 @@ class SessionAlarmReceiver : BroadcastReceiver() {
         // Compute how late the alarm fired so the next session can be backdated.
         val now = System.currentTimeMillis()
         val backdateMs = maxOf(0L, now - session.endsAt)
-        if (session.workerSlot == PetArenaRepository.PET_ARENA_SLOT) {
+        if (session.workerSlot == SiegeRepository.SIEGE_SLOT) {
+            notificationManager.showSiegeOver(siegeRepository.outcomeOf(session)?.held ?: true)
+        } else if (session.workerSlot == PetArenaRepository.PET_ARENA_SLOT) {
             val arenaStarted = try { petArenaRepository.advanceQueue() } catch (_: Exception) { false }
             if (!arenaStarted) notificationManager.showSessionComplete(notifName)
         } else if (session.isWorkerSession) {
@@ -90,6 +94,7 @@ class SessionAlarmReceiver : BroadcastReceiver() {
             "tower"      -> lc.getString(R.string.tower_title)
             "carnival"   -> lc.getString(R.string.carnival_title)
             PetArenaRepository.SKILL_NAME -> lc.getString(R.string.pet_arena_title)
+            SiegeRepository.SKILL_NAME    -> lc.getString(R.string.siege_title)
             else         -> GameStrings.skillName(lc, session.skillName)
         }
     }

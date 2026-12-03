@@ -344,7 +344,7 @@ class SeasonalEventRepository @Inject constructor(
         if (tier.coins > 0) playerRepo.addCoinsUnlocked(tier.coins)
         if (tier.items.isNotEmpty()) playerRepo.addItemsUnlocked(tier.items)
         tier.petId?.let { petId ->
-            playerRepo.addPetIfNewUnlocked(petId, gameData.pets[petId]?.boostPercent ?: 0)
+            playerRepo.awardPetUnlocked(petId, gameData.pets[petId]?.boostPercent ?: 0)
         }
         // Ironman characters never receive the XP boost component (boosts are inert for them);
         // the tier's other rewards are still granted.

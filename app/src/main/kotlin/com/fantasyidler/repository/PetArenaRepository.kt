@@ -170,13 +170,13 @@ class PetArenaRepository @Inject constructor(
             val pet = owned[id] ?: return@mapNotNull null
             val data = gameData.pets[id] ?: return@mapNotNull null
             val fraction = PetBattle.restedFraction(pet.hpFraction, pet.hpAt, now)
-            val fighter = PetBattle.petFighter(data, pet.xp, if (wellFed) pet.wellFed else 0)
+            val fighter = PetBattle.petFighter(data, pet.xp, if (wellFed) pet.wellFed else 0, pet.ascension)
             Entrant(fighter, (fraction * fighter.maxHp).toInt(), fraction)
         }
         return if (team.isEmpty()) null else team.filter { it.hp > 0 }
     }
 
-    /** With auto-feed on, heals the team about to fight (best treats first); returns the treats eaten. */
+    /** With auto-feed on, heals the team about to fight (the player's treats, in their order); returns the treats eaten. */
     private suspend fun autoFeed(ultimate: Boolean, now: Long): Map<String, Int> {
         val flags = playerRepo.getFlags()
         if (!flags.petAutoFeed) return emptyMap()
@@ -274,6 +274,13 @@ class PetArenaRepository @Inject constructor(
     }
 
     suspend fun setAutoFeed(on: Boolean) = playerRepo.updateFlagsAtomically { it.copy(petAutoFeed = on) }
+
+    /** Lets auto-feed use [treatKey] again ([use]) or leaves it alone. */
+    suspend fun setTreatUsed(treatKey: String, use: Boolean) = playerRepo.updateFlagsAtomically {
+        it.copy(petTreatsExcluded = if (use) it.petTreatsExcluded - treatKey else it.petTreatsExcluded + treatKey)
+    }
+
+    suspend fun setTreatOrder(order: String) = playerRepo.updateFlagsAtomically { it.copy(petTreatOrder = order) }
 
     /** Adds [count] fights of [activityKey] to the end of the arena queue as one entry; false when the queue is full. */
     suspend fun enqueue(activityKey: String, count: Int = 1): Boolean {
@@ -427,7 +434,7 @@ class PetArenaRepository @Inject constructor(
         val owned = pets.associateBy { it.id }
         val team = (if (ultimate != null) flags.petChallengeTeam else flags.petTeam).mapNotNull { id ->
             val pet = owned[id] ?: return@mapNotNull null
-            gameData.pets[id]?.let { PetBattle.petFighter(it, pet.xp) }
+            gameData.pets[id]?.let { PetBattle.petFighter(it, pet.xp, ascension = pet.ascension) }
         }
         if (team.isEmpty()) return null
         val minutes = (1..ESTIMATE_RUNS).map { seed ->

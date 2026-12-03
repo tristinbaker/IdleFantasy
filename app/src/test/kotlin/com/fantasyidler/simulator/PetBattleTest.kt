@@ -196,7 +196,7 @@ class PetBattleTest {
 
     @Test
     fun `every pet has battle stats`() {
-        assertEquals(39, pets.size)
+        assertEquals(40, pets.size)
         for (p in pets.values) {
             assertTrue(p.id, p.battleType in PetBattle.TYPES)
             assertTrue(p.id, p.rarity in setOf("common", "uncommon", "rare", "epic", "legendary", "mythic"))
@@ -274,6 +274,45 @@ class PetBattleTest {
         assertEquals(0.3, short.fraction, 1e-9)
         assertTrue(PetBattle.autoFeed(1.0, 0, arena.treats, mapOf("starfruit_treat" to 3)).eaten.isEmpty())
         assertTrue(PetBattle.autoFeed(0.4, 0, arena.treats, emptyMap()).eaten.isEmpty())
+    }
+
+    @Test
+    fun `auto-feed can eat the weakest or fewest treats first and skip turned-off ones`() {
+        val stock = mapOf("starfruit_treat" to 9, "pumpkin_treat" to 9, "carrot_treat" to 2)
+        assertEquals(mapOf("carrot_treat" to 2, "pumpkin_treat" to 3), PetBattle.autoFeed(0.1, 0, arena.treats, stock, order = "ascending").eaten)
+        assertEquals(mapOf("carrot_treat" to 2, "starfruit_treat" to 1), PetBattle.autoFeed(0.1, 0, arena.treats, stock, order = "least_quantity").eaten)
+        val noStarfruit = PetBattle.autoFeed(0.1, 0, arena.treats, stock, excluded = setOf("starfruit_treat"))
+        assertEquals(mapOf("pumpkin_treat" to 4), noStarfruit.eaten)
+        assertEquals(arena.treats.getValue("pumpkin_treat").wellFed, noStarfruit.wellFed)
+        assertTrue(PetBattle.autoFeed(0.1, 0, arena.treats, stock, excluded = arena.treats.keys).eaten.isEmpty())
+    }
+
+    @Test
+    fun `duplicates climb the rarity ladder up to legendary`() {
+        val golem = pets.getValue("rock_golem")
+        assertEquals(4, PetBattle.maxAscension(golem))
+        assertEquals("common", PetBattle.battleRarity(golem, 0))
+        assertEquals("rare", PetBattle.battleRarity(golem, 2))
+        assertEquals("legendary", PetBattle.battleRarity(golem, 9))
+        assertEquals(1, PetBattle.maxAscension(pets.getValue("baby_balrog")))
+        assertEquals(0, PetBattle.maxAscension(pets.getValue("elder_familiar")))
+        assertEquals("mythic", PetBattle.battleRarity(pets.getValue("aether_hatchling"), 3))
+
+        val ascended = PetBattle.petFighter(golem, xpAt(60), ascension = 4)
+        val legendary = PetBattle.fighter(golem.id, golem.battleType, 60, golem.baseAttack, golem.baseDefense, golem.baseHp, PetBattle.rarityMultiplier("legendary"))
+        assertEquals(legendary.attack, ascended.attack)
+        assertEquals(legendary.maxHp, ascended.maxHp)
+        assertTrue(ascended.attack > PetBattle.petFighter(golem, xpAt(60)).attack)
+    }
+
+    @Test
+    fun `pets that only come once fight at legendary strength`() {
+        val once = pets.values.filter { it.singleSource }.map { it.id }.toSet()
+        assertEquals(setOf("golden_goose", "tower_pet", "grave_sprout", "sunbird_chick", "snowhare", "bumblebee"), once)
+        for (id in once) {
+            assertEquals(id, 0, PetBattle.maxAscension(pets.getValue(id)))
+            assertEquals(id, "legendary", PetBattle.battleRarity(pets.getValue(id), 0))
+        }
     }
 
     @Test

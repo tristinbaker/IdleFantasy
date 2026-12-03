@@ -385,8 +385,12 @@ data class PlayerFlags(
     /** The 8-pet team for the Ultimate Challenge (separate from [petTeam]). */
     @SerialName("pet_challenge_team") val petChallengeTeam: List<String> = emptyList(),
     @SerialName("pet_ultimate_wins") val petUltimateWins: Int = 0,
-    /** Pet Arena: heal the team with treats (best first) right before each battle starts. */
+    /** Pet Arena: heal the team with treats right before each battle starts. */
     @SerialName("pet_auto_feed") val petAutoFeed: Boolean = false,
+    /** Treats auto-feed leaves alone; stored as exclusions so treats added later are used by default. */
+    @SerialName("pet_treats_excluded") val petTreatsExcluded: Set<String> = emptySet(),
+    /** Auto-feed's eating order, the same keys as [foodEatOrder]: "descending", "ascending" or "least_quantity". */
+    @SerialName("pet_treat_order") val petTreatOrder: String = "descending",
     /** Pet Arena fights waiting to start, as activity keys (zone:, trainer:, ultimate:); a trainer run of N carries "#N". */
     @SerialName("pet_arena_queue") val petArenaQueue: List<String> = emptyList(),
     /** Trainer run in progress: the trainer's activity key and how many of its fights are still to start. */
@@ -394,6 +398,71 @@ data class PlayerFlags(
     @SerialName("pet_arena_run_left") val petArenaRunLeft: Int = 0,
     /** Queued fights already collected in the background, shown on the player's next collect. */
     @SerialName("pet_arena_banked") val petArenaBanked: PetArenaBanked? = null,
+    /** Town Sieges (2.2.0): the player turned sieges off; no new warbands until they turn them back on. */
+    @SerialName("sieges_off") val siegesOff: Boolean = false,
+    /** The next warband's threat level: up 1 for every siege held, down 1 for every breach (never below 1). */
+    @SerialName("siege_threat") val siegeThreat: Int = 1,
+    /** Highest threat level held (titles and achievements). */
+    @SerialName("siege_best_threat") val siegeBestThreat: Int = 0,
+    /** The warband marching on the town, from sighting until its siege is collected. */
+    @SerialName("siege_warband") val siegeWarband: SiegeWarband? = null,
+    /** Start (ms) of the daily-reset day the last warband was sighted in: at most one a day. */
+    @SerialName("siege_last_sighted_day") val siegeLastSightedDay: Long = 0L,
+    /** When the last siege was collected; a warband sighted later that day can't come sooner. */
+    @SerialName("siege_last_collected_at") val siegeLastCollectedAt: Long = 0L,
+    @SerialName("siege_loadout") val siegeLoadout: SiegeLoadout = SiegeLoadout(),
+    /** Owned pet standing guard at the gate (its arena stats); null = none. */
+    @SerialName("siege_guard_pet") val siegeGuardPet: String? = null,
+    @SerialName("siege_wins") val siegeWins: Int = 0,
+    @SerialName("siege_losses") val siegeLosses: Int = 0,
+    @SerialName("siege_warlords_slain") val siegeWarlordsSlain: Int = 0,
+    /** Sieges held with the wall still at half HP or more. */
+    @SerialName("siege_steady_holds") val siegeSteadyHolds: Int = 0,
+    /** The last few sieges, newest first. */
+    @SerialName("siege_history") val siegeHistory: List<SiegeRecord> = emptyList(),
+    /** The last collected siege's setup, so it can be rewatched (the fight is seeded, so this replays it exactly). */
+    @SerialName("siege_last_replay") val siegeLastReplay: com.fantasyidler.simulator.SiegeSimulator.Setup? = null,
+    /** The Void Herald has fallen at least once: the Guardian armor set is earned (see SiegeRepository.GUARDIAN_SET). */
+    @SerialName("siege_guardian_earned") val siegeGuardianEarned: Boolean = false,
+)
+
+/** A warband on its way: sighted at [sightedAt], at the walls at [arrivesAt] (pushed back while the player is on Elder Isle). */
+@Serializable
+data class SiegeWarband(
+    @SerialName("faction") val factionId: String,
+    val threat: Int,
+    val warlord: Boolean = false,
+    @SerialName("sighted_at") val sightedAt: Long,
+    @SerialName("arrives_at") val arrivesAt: Long,
+    /** Set while the player is on Elder Isle: the clock stops here and resumes on return. */
+    @SerialName("paused_at") val pausedAt: Long? = null,
+    val seed: Long = 0L,
+)
+
+/**
+ * Supplies the town may spend in a siege, one item per kind. [BEST] picks the strongest one
+ * owned when the siege starts, null spends none of that kind.
+ */
+@Serializable
+data class SiegeLoadout(
+    val arrows: String? = BEST,
+    val runes: String? = BEST,
+    val logs: String? = BEST,
+    val food: String? = BEST,
+    val spikes: String? = BEST,
+    val repair: String? = BEST,
+) {
+    companion object { const val BEST = "best" }
+}
+
+@Serializable
+data class SiegeRecord(
+    val at: Long,
+    @SerialName("faction") val factionId: String,
+    val threat: Int,
+    val held: Boolean,
+    val kills: Int,
+    val warlord: Boolean = false,
 )
 
 /**
@@ -657,6 +726,8 @@ data class OwnedPet(
     @SerialName("hp_at") val hpAt: Long = 0L,
     /** Well Fed bonus (%) for the pet's next battle session; 0 = none. */
     @SerialName("well_fed") val wellFed: Int = 0,
+    /** Duplicate drops so far; each raises the pet's battle stats one rarity tier (see PetBattle.battleRarity). */
+    @SerialName("ascension") val ascension: Int = 0,
 )
 
 /** Portable save file written by export and read by import. */

@@ -1,0 +1,471 @@
+{
+  "arrival_hours": 8,
+  "factions": [
+    {
+      "id": "goblin_raiders",
+      "emoji": "👺",
+      "threat_min": 1,
+      "enemies": [
+        "goblin",
+        "giant_rat"
+      ],
+      "warlord": "goblin_warchief"
+    },
+    {
+      "id": "restless_dead",
+      "emoji": "💀",
+      "threat_min": 6,
+      "enemies": [
+        "skeleton",
+        "zombie"
+      ],
+      "warlord": "bone_marshal"
+    },
+    {
+      "id": "bandit_gang",
+      "emoji": "🗡️",
+      "threat_min": 11,
+      "enemies": [
+        "bandit",
+        "rogue",
+        "cutpurse"
+      ],
+      "warlord": "bandit_king"
+    },
+    {
+      "id": "dark_order",
+      "emoji": "🛡️",
+      "threat_min": 16,
+      "enemies": [
+        "guard",
+        "knight",
+        "dark_wizard"
+      ],
+      "warlord": "black_knight"
+    },
+    {
+      "id": "orc_horde",
+      "emoji": "🪓",
+      "threat_min": 21,
+      "enemies": [
+        "orc_warrior",
+        "troll"
+      ],
+      "warlord": "orc_warlord"
+    },
+    {
+      "id": "infernal_host",
+      "emoji": "🔥",
+      "threat_min": 31,
+      "enemies": [
+        "hellhound",
+        "demon",
+        "fire_giant"
+      ],
+      "warlord": "pit_lord"
+    },
+    {
+      "id": "ancient_wrath",
+      "emoji": "🐉",
+      "threat_min": 46,
+      "enemies": [
+        "dragon",
+        "lich",
+        "ancient_guardian"
+      ],
+      "warlord": "elder_wyrm"
+    },
+    {
+      "id": "void_legion",
+      "emoji": "🌀",
+      "threat_min": 66,
+      "enemies": [
+        "void_stalker",
+        "rift_guardian",
+        "chaos_elemental"
+      ],
+      "warlord": "void_herald",
+      "scale_per_threat": 0.03
+    }
+  ],
+  "warlords": {
+    "goblin_warchief": {
+      "emoji": "👹",
+      "hp": 120,
+      "attack": 15,
+      "max_hit": 4,
+      "melee_defense": 12,
+      "ranged_defense": 8,
+      "magic_defense": 6,
+      "drops": [
+        {
+          "item": "coins",
+          "chance": 1.0,
+          "quantity_min": 800,
+          "quantity_max": 2000
+        },
+        {
+          "item": "iron_bar",
+          "chance": 0.6,
+          "quantity_min": 5,
+          "quantity_max": 15
+        },
+        {
+          "item": "sapphire",
+          "chance": 0.25,
+          "quantity_min": 1,
+          "quantity_max": 2
+        }
+      ]
+    },
+    "bone_marshal": {
+      "emoji": "☠️",
+      "hp": 220,
+      "attack": 25,
+      "max_hit": 6,
+      "melee_defense": 18,
+      "ranged_defense": 14,
+      "magic_defense": 10,
+      "drops": [
+        {
+          "item": "coins",
+          "chance": 1.0,
+          "quantity_min": 2000,
+          "quantity_max": 5000
+        },
+        {
+          "item": "big_bones",
+          "chance": 1.0,
+          "quantity_min": 10,
+          "quantity_max": 25
+        },
+        {
+          "item": "emerald",
+          "chance": 0.25,
+          "quantity_min": 1,
+          "quantity_max": 2
+        }
+      ]
+    },
+    "bandit_king": {
+      "emoji": "🤴",
+      "hp": 300,
+      "attack": 40,
+      "max_hit": 8,
+      "melee_defense": 25,
+      "ranged_defense": 22,
+      "magic_defense": 15,
+      "drops": [
+        {
+          "item": "coins",
+          "chance": 1.0,
+          "quantity_min": 5000,
+          "quantity_max": 12000
+        },
+        {
+          "item": "steel_bar",
+          "chance": 0.6,
+          "quantity_min": 10,
+          "quantity_max": 25
+        },
+        {
+          "item": "ruby",
+          "chance": 0.25,
+          "quantity_min": 1,
+          "quantity_max": 2
+        }
+      ]
+    },
+    "black_knight": {
+      "emoji": "⚔️",
+      "hp": 450,
+      "attack": 60,
+      "max_hit": 10,
+      "melee_defense": 50,
+      "ranged_defense": 45,
+      "magic_defense": 30,
+      "drops": [
+        {
+          "item": "coins",
+          "chance": 1.0,
+          "quantity_min": 10000,
+          "quantity_max": 25000
+        },
+        {
+          "item": "mithril_bar",
+          "chance": 0.6,
+          "quantity_min": 10,
+          "quantity_max": 25
+        },
+        {
+          "item": "diamond",
+          "chance": 0.2,
+          "quantity_min": 1,
+          "quantity_max": 2
+        }
+      ]
+    },
+    "orc_warlord": {
+      "emoji": "👿",
+      "hp": 600,
+      "attack": 70,
+      "max_hit": 16,
+      "melee_defense": 45,
+      "ranged_defense": 30,
+      "magic_defense": 25,
+      "drops": [
+        {
+          "item": "coins",
+          "chance": 1.0,
+          "quantity_min": 20000,
+          "quantity_max": 45000
+        },
+        {
+          "item": "giant_bones",
+          "chance": 1.0,
+          "quantity_min": 15,
+          "quantity_max": 30
+        },
+        {
+          "item": "adamantite_bar",
+          "chance": 0.5,
+          "quantity_min": 10,
+          "quantity_max": 20
+        }
+      ]
+    },
+    "pit_lord": {
+      "emoji": "😈",
+      "hp": 900,
+      "attack": 100,
+      "max_hit": 28,
+      "melee_defense": 70,
+      "ranged_defense": 55,
+      "magic_defense": 60,
+      "drops": [
+        {
+          "item": "coins",
+          "chance": 1.0,
+          "quantity_min": 40000,
+          "quantity_max": 90000
+        },
+        {
+          "item": "dragon_bone",
+          "chance": 1.0,
+          "quantity_min": 10,
+          "quantity_max": 20
+        },
+        {
+          "item": "demon_horn",
+          "chance": 0.6,
+          "quantity_min": 3,
+          "quantity_max": 8
+        }
+      ]
+    },
+    "elder_wyrm": {
+      "emoji": "🐲",
+      "hp": 1300,
+      "attack": 125,
+      "max_hit": 32,
+      "melee_defense": 85,
+      "ranged_defense": 70,
+      "magic_defense": 80,
+      "drops": [
+        {
+          "item": "coins",
+          "chance": 1.0,
+          "quantity_min": 80000,
+          "quantity_max": 160000
+        },
+        {
+          "item": "dragon_scale",
+          "chance": 0.8,
+          "quantity_min": 3,
+          "quantity_max": 8
+        },
+        {
+          "item": "runite_bar",
+          "chance": 0.5,
+          "quantity_min": 10,
+          "quantity_max": 20
+        }
+      ]
+    },
+    "void_herald": {
+      "emoji": "👁️",
+      "hp": 1800,
+      "attack": 150,
+      "max_hit": 45,
+      "melee_defense": 100,
+      "ranged_defense": 80,
+      "magic_defense": 90,
+      "drops": [
+        {
+          "item": "coins",
+          "chance": 1.0,
+          "quantity_min": 150000,
+          "quantity_max": 300000
+        },
+        {
+          "item": "diamond",
+          "chance": 0.8,
+          "quantity_min": 3,
+          "quantity_max": 6
+        },
+        {
+          "item": "blood_rune",
+          "chance": 0.8,
+          "quantity_min": 100,
+          "quantity_max": 300
+        }
+      ]
+    }
+  },
+  "walls": [
+    {
+      "hp": 500,
+      "repairs_per_break": 2
+    },
+    {
+      "hp": 1500,
+      "repairs_per_break": 3
+    },
+    {
+      "hp": 3500,
+      "repairs_per_break": 4
+    },
+    {
+      "hp": 9000,
+      "repairs_per_break": 6
+    }
+  ],
+  "archer_tower": [
+    {
+      "attacks": 1,
+      "accuracy_bonus": 10,
+      "strength_bonus": 8,
+      "supply_cap": 250
+    },
+    {
+      "attacks": 2,
+      "accuracy_bonus": 20,
+      "strength_bonus": 16,
+      "supply_cap": 500
+    },
+    {
+      "attacks": 3,
+      "accuracy_bonus": 30,
+      "strength_bonus": 24,
+      "supply_cap": 900
+    }
+  ],
+  "mage_tower": [
+    {
+      "attacks": 1,
+      "accuracy_bonus": 10,
+      "supply_cap": 300
+    },
+    {
+      "attacks": 2,
+      "accuracy_bonus": 20,
+      "supply_cap": 700
+    },
+    {
+      "attacks": 3,
+      "accuracy_bonus": 30,
+      "supply_cap": 1300
+    }
+  ],
+  "oil_cauldron": [
+    {
+      "logs_per_pour": 1,
+      "damage_mult": 1.0,
+      "supply_cap": 40
+    },
+    {
+      "logs_per_pour": 2,
+      "damage_mult": 1.5,
+      "supply_cap": 90
+    },
+    {
+      "logs_per_pour": 3,
+      "damage_mult": 2.0,
+      "supply_cap": 160
+    }
+  ],
+  "spike_pit": [
+    {
+      "traps": 2
+    },
+    {
+      "traps": 4
+    }
+  ],
+  "barracks": [
+    {
+      "slots": 2,
+      "guard_attack": 12,
+      "guard_max_hit": 2,
+      "guard_defense": 8,
+      "guard_hp": 100,
+      "food_cap": 20
+    },
+    {
+      "slots": 4,
+      "guard_attack": 35,
+      "guard_max_hit": 6,
+      "guard_defense": 30,
+      "guard_hp": 300,
+      "food_cap": 40
+    },
+    {
+      "slots": 6,
+      "guard_attack": 60,
+      "guard_max_hit": 11,
+      "guard_defense": 55,
+      "guard_hp": 550,
+      "food_cap": 80
+    },
+    {
+      "slots": 8,
+      "guard_attack": 85,
+      "guard_max_hit": 18,
+      "guard_defense": 85,
+      "guard_hp": 900,
+      "food_cap": 120
+    }
+  ],
+  "cauldron_logs": {
+    "log": 6,
+    "oak_log": 9,
+    "willow_log": 12,
+    "maple_log": 16,
+    "yew_log": 21,
+    "magic_log": 27,
+    "redwood_log": 34
+  },
+  "spikes": {
+    "bronze_spikes": 10,
+    "iron_spikes": 15,
+    "steel_spikes": 22,
+    "mithril_spikes": 32,
+    "adamantite_spikes": 45,
+    "runite_spikes": 62
+  },
+  "repairs": {
+    "plank": 15,
+    "oak_plank": 25,
+    "willow_plank": 35,
+    "maple_plank": 50,
+    "yew_plank": 70,
+    "magic_plank": 95,
+    "redwood_plank": 130,
+    "carved_stone": 30,
+    "stone_block": 70
+  },
+  "warlord_pet": "warhound",
+  "warlord_pet_chance": 0.025,
+  "food_heal_mult": 5,
+  "meals_per_break": 3
+}

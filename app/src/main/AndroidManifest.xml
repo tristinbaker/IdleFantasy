@@ -60,6 +60,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".receiver.SiegeAlarmReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".receiver.BootReceiver"
             android:exported="true">
             <intent-filter>

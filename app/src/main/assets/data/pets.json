@@ -312,7 +312,8 @@
     "rarity": "uncommon",
     "base_attack": 54,
     "base_defense": 74,
-    "base_hp": 64
+    "base_hp": 64,
+    "single_source": true
   },
   "solstice_sprite": {
     "id": "solstice_sprite",
@@ -357,7 +358,8 @@
     "rarity": "uncommon",
     "base_attack": 58,
     "base_defense": 62,
-    "base_hp": 72
+    "base_hp": 72,
+    "single_source": true
   },
   "golden_goose": {
     "id": "golden_goose",
@@ -372,7 +374,8 @@
     "rarity": "uncommon",
     "base_attack": 64,
     "base_defense": 64,
-    "base_hp": 64
+    "base_hp": 64,
+    "single_source": true
   },
   "tidal_sprite":       {"id":"tidal_sprite",       "display_name":"Tidal Sprite",       "emoji":"🌊", "description":"A shy tide-spirit that follows the isle's cooler currents.",           "source":"Beach elder-tier drop",              "effect_type":"xp_boost", "boosted_skill":"fishing",     "boost_percent":10,"battle_type":"ranged","rarity":"rare","base_attack":64,"base_defense":64,"base_hp":64},
   "grove_fawn":         {"id":"grove_fawn",         "display_name":"Grove Fawn",         "emoji":"🦌", "description":"A silent fawn of the abyssal grove. Softens every axe fall.",            "source":"Ancient Forest elder-tier drop",     "effect_type":"xp_boost", "boosted_skill":"woodcutting", "boost_percent":10,"battle_type":"melee","rarity":"rare","base_attack":72,"base_defense":58,"base_hp":62},
@@ -395,7 +398,8 @@
     "rarity": "uncommon",
     "base_attack": 78,
     "base_defense": 52,
-    "base_hp": 62
+    "base_hp": 62,
+    "single_source": true
   },
   "frost_wyrmling": {
     "id": "frost_wyrmling",
@@ -425,7 +429,8 @@
     "rarity": "uncommon",
     "base_attack": 78,
     "base_defense": 52,
-    "base_hp": 62
+    "base_hp": 62,
+    "single_source": true
   },
   "petal_sprite": {
     "id": "petal_sprite",
@@ -455,7 +460,8 @@
     "rarity": "uncommon",
     "base_attack": 72,
     "base_defense": 58,
-    "base_hp": 62
+    "base_hp": 62,
+    "single_source": true
   },
   "aether_hatchling": {
     "id": "aether_hatchling",
@@ -471,5 +477,20 @@
     "base_attack": 72,
     "base_defense": 70,
     "base_hp": 70
+  },
+  "warhound": {
+    "id": "warhound",
+    "display_name": "Warhound",
+    "emoji": "🐕",
+    "description": "A scarred war dog that followed a fallen warlord home. It never leaves the gate.",
+    "source": "Siege warlords (1/40 per warlord slain)",
+    "effect_type": "xp_boost",
+    "boosted_skill": "combat",
+    "boost_percent": 5,
+    "battle_type": "melee",
+    "rarity": "rare",
+    "base_attack": 76,
+    "base_defense": 64,
+    "base_hp": 60
   }
 }

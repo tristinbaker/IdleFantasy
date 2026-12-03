@@ -5,6 +5,7 @@ import com.fantasyidler.data.json.BlessingData
 import com.fantasyidler.data.model.MainStory
 import com.fantasyidler.data.json.BoneData
 import com.fantasyidler.data.json.PetArenaData
+import com.fantasyidler.data.json.SiegeData
 import com.fantasyidler.data.json.SlayerTaskData
 import com.fantasyidler.data.json.CropData
 import com.fantasyidler.data.json.BossData
@@ -180,6 +181,12 @@ class GameDataRepository @Inject constructor(
 
     val petArena: PetArenaData by lazy {
         asset("data/pet_arena.json")
+    }
+
+    // ------------------------------------------------------------------ town sieges
+
+    val siege: SiegeData by lazy {
+        asset("data/siege.json")
     }
 
     // ------------------------------------------------------------------ bosses

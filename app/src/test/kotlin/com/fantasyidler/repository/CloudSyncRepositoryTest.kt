@@ -102,6 +102,7 @@ class CloudSyncRepositoryTest {
             GuildRepository(playerRepo, db.questProgressDao(), gameData, Provider { townRepo }),
             globalStateRepo, queuedSessionStarter, WorkerQueuedSessionStarter(boostRepo, playerRepo, sessionRepo, gameData, json),
             BackupScheduler(context, sessionRepo, globalStateRepo), buffNotifScheduler, json, PetArenaRepository(playerRepo, sessionRepo, gameData, json),
+            SiegeRepository(playerRepo, sessionRepo, gameData, MercenaryRepository(playerRepo, gameData), SiegeAlarmScheduler(context), json),
         )
         server = FakeServer()
         sync = CloudSyncRepository(context, server, saveSlots, globalStateRepo, json)

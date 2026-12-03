@@ -18,6 +18,7 @@ import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.QuestRepository
 import com.fantasyidler.repository.SaveSlotRepository
 import com.fantasyidler.repository.SessionRepository
+import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.repository.StoryRepository
 import com.fantasyidler.repository.ThemeRepository
 import com.fantasyidler.repository.WeeklyQuestRepository
@@ -54,6 +55,7 @@ class SettingsViewModel @Inject constructor(
     private val weeklyQuestRepo: WeeklyQuestRepository,
     private val guildRepo: GuildRepository,
     private val storyRepo: StoryRepository,
+    private val siegeRepo: SiegeRepository,
     private val json: Json,
 ) : ViewModel() {
 
@@ -211,6 +213,19 @@ class SettingsViewModel @Inject constructor(
             catch (_: Exception) { true }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
+    /** Town sieges on (the default); off stops new warbands. */
+    val siegesOn: StateFlow<Boolean> = playerRepo.playerFlow
+        .map { player ->
+            if (player == null) return@map true
+            try { !json.decodeFromString<PlayerFlags>(player.flags).siegesOff }
+            catch (_: Exception) { true }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
+    fun setSiegesOn(on: Boolean) {
+        viewModelScope.launch { siegeRepo.setSiegesOff(!on) }
+    }
 
     val showSeasonalEvents: StateFlow<Boolean> = playerRepo.playerFlow
         .map { player ->

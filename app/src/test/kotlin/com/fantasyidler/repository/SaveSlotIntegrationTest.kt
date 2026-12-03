@@ -82,6 +82,7 @@ class SaveSlotIntegrationTest {
             context, playerRepo, sessionRepo, questRepo, farmingRepo, guildRepo,
             globalStateRepo, queuedSessionStarter, workerStarter, backupScheduler,
             buffNotifScheduler, json, PetArenaRepository(playerRepo, sessionRepo, gameData, json).also { arenaRepo = it },
+            SiegeRepository(playerRepo, sessionRepo, gameData, MercenaryRepository(playerRepo, gameData), SiegeAlarmScheduler(context), json),
         )
         slotsDir().listFiles()?.forEach { it.delete() }
     }

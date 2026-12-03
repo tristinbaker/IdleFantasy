@@ -393,8 +393,11 @@ class SessionRepository @Inject constructor(
     }
 
     /** Pet Arena slot after a reboot or slot switch: re-arm the alarm, or finish it if overdue. No queue. */
-    suspend fun recoverPetArenaSession() {
-        val session = try { getActiveWorkerSession(PetArenaRepository.PET_ARENA_SLOT) } catch (_: Exception) { null } ?: return
+    suspend fun recoverPetArenaSession() = recoverQueuelessSlotSession(PetArenaRepository.PET_ARENA_SLOT)
+
+    /** A slot without a worker queue (the Pet Arena, town sieges): re-arm its alarm, or finish it if overdue. */
+    suspend fun recoverQueuelessSlotSession(slot: Int) {
+        val session = try { getActiveWorkerSession(slot) } catch (_: Exception) { null } ?: return
         if (session.completed) return
         try {
             if (System.currentTimeMillis() >= session.endsAt && hasTrustedClock(session)) markCompleted(session.sessionId)

@@ -17,7 +17,7 @@
     <string name="item_mithril_ore_desc">魔力を宿した希少な鉱石。</string>
     <string name="item_adamantite_ore_name">アダマンタイトの鉱石</string>
     <string name="item_adamantite_ore_desc">極めて硬く、非常に希少な鉱石。</string>
-    <string name="item_platinum_ore_name" translatable="false">プラチナの鉱石</string>
+    <string name="item_platinum_ore_name">プラチナの鉱石</string>
     <string name="item_platinum_ore_desc">A rare platinum ore used for platinum bars.</string> <!-- untranslated -->
     <string name="item_runite_ore_name">ルナイトの鉱石</string>
     <string name="item_runite_ore_desc">採掘可能な最も希少な鉱石。最強の装備を作るために使用される。</string>

@@ -20,4 +20,6 @@ data class PetData(
     @SerialName("base_attack")  val baseAttack: Int = 64,
     @SerialName("base_defense") val baseDefense: Int = 64,
     @SerialName("base_hp")      val baseHp: Int = 64,
+    /** Can only ever be obtained once, so it can't ascend through duplicates and fights at legendary strength instead. */
+    @SerialName("single_source") val singleSource: Boolean = false,
 )

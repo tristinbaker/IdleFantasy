@@ -1,3 +1,18 @@
+v2.2.0
+• Town Sieges: build the Palisade and a warband marches on your town each day. Hold the walls for loot and a tougher warband next time
+• Six siege defenses to build, each spending the arrows, runes, logs, food, spikes or planks you choose
+• Watch sieges live on the battlefield, or rewatch the last one from History
+• Clean holds climb up to 3 threat levels at once. Every fifth level a warlord leads the attack and may drop the new Warhound pet
+• Slay the Void Herald to earn the Guardian armor set, the best defense outside Elder Isle
+• Siege titles, achievements and a weekly quest. Sieges are optional and can be turned off in Settings
+• Smithing: spike traps from bronze to runite
+• Pet Arena auto-feed: choose which treats it uses and the order it eats them
+• Duplicate pet drops ascend a pet one tier, up to Legendary strength. Pets you can only get once start at Legendary strength
+• The Carnival's Juggling Imp can be bought again to ascend it
+• Tap a pet in the Pet Arena to see its moves, matchups and tier
+• Tap the battle message box for the full battle log
+• Two new Arena achievements for ascending pets
+
 v2.1.3
 • Cloud save sync: keep all three save slots in sync between your phone and PC. Off until you turn it on in Settings, and you can use your own server
 • A Pet Arena queue keeps going while you play another character or while the app is closed, and catches up on any fights it missed

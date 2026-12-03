@@ -95,6 +95,25 @@ object PetBattle {
         else        -> 1.0
     }
 
+    /** The tiers duplicate drops climb, one per duplicate. Mythic sits above the ladder and never changes. */
+    val RARITY_LADDER = listOf("common", "uncommon", "rare", "epic", "legendary")
+
+    /** Ascensions [pet] can still gain from duplicates: the tiers between its rarity and legendary (0 for single-source pets). */
+    fun maxAscension(pet: PetData): Int {
+        val i = RARITY_LADDER.indexOf(pet.rarity)
+        return if (i < 0 || pet.singleSource) 0 else RARITY_LADDER.lastIndex - i
+    }
+
+    /** The rarity [pet] fights at: its own raised [ascension] tiers (up to legendary); single-source pets start at legendary. */
+    fun battleRarity(pet: PetData, ascension: Int): String {
+        val i = RARITY_LADDER.indexOf(pet.rarity)
+        return when {
+            i < 0            -> pet.rarity
+            pet.singleSource -> RARITY_LADDER.last()
+            else             -> RARITY_LADDER[(i + ascension.coerceAtLeast(0)).coerceAtMost(RARITY_LADDER.lastIndex)]
+        }
+    }
+
     /** A pet's skill boost grows with its arena level: the base at level 1, double at 99. */
     fun boostPercent(base: Int, xp: Long): Int =
         if (base <= 0) base else base * (MAX_LEVEL - 2 + level(xp)) / (MAX_LEVEL - 1)
@@ -132,8 +151,8 @@ object PetBattle {
         )
     }
 
-    fun petFighter(pet: PetData, xp: Long, wellFed: Int = 0): Fighter {
-        val f = fighter(pet.id, pet.battleType, level(xp), pet.baseAttack, pet.baseDefense, pet.baseHp, rarityMultiplier(pet.rarity))
+    fun petFighter(pet: PetData, xp: Long, wellFed: Int = 0, ascension: Int = 0): Fighter {
+        val f = fighter(pet.id, pet.battleType, level(xp), pet.baseAttack, pet.baseDefense, pet.baseHp, rarityMultiplier(battleRarity(pet, ascension)))
         if (wellFed <= 0) return f
         val m = 1 + wellFed / 100.0
         return f.copy(attack = (f.attack * m).roundToInt(), defense = (f.defense * m).roundToInt(), wellFed = wellFed)
@@ -160,12 +179,29 @@ object PetBattle {
     /** One pet's auto-feed: the treats it ate and its HP share and Well Fed afterwards. */
     data class AutoFeed(val eaten: Map<String, Int>, val fraction: Double, val wellFed: Int)
 
-    /** Auto-feed for a pet at [fraction] HP: [treats] best healer first, until it is full or [stock] runs out. */
-    fun autoFeed(fraction: Double, wellFed: Int, treats: Map<String, ArenaTreat>, stock: Map<String, Int>): AutoFeed {
+    /**
+     * Auto-feed for a pet at [fraction] HP: [treats] in [order] (the combat food order keys: best healer
+     * first by default, weakest first, or fewest owned first), skipping [excluded], until it is full or
+     * [stock] runs out.
+     */
+    fun autoFeed(
+        fraction: Double,
+        wellFed: Int,
+        treats: Map<String, ArenaTreat>,
+        stock: Map<String, Int>,
+        excluded: Set<String> = emptySet(),
+        order: String = "descending",
+    ): AutoFeed {
         var hp = fraction
         var fed = wellFed
         val eaten = linkedMapOf<String, Int>()
-        for ((key, treat) in treats.entries.sortedByDescending { it.value.heal }) {
+        val allowed = treats.entries.filter { it.key !in excluded }
+        val ordered = when (order) {
+            "ascending"      -> allowed.sortedBy { it.value.heal }
+            "least_quantity" -> allowed.sortedWith(compareBy<Map.Entry<String, ArenaTreat>> { stock[it.key] ?: 0 }.thenByDescending { it.value.heal })
+            else             -> allowed.sortedByDescending { it.value.heal }
+        }
+        for ((key, treat) in ordered) {
             if (hp >= 1.0 - 1e-9) break
             val qty = minOf(stock[key] ?: 0, treatsToHeal(hp, treat))
             if (qty <= 0) continue
@@ -207,6 +243,12 @@ object PetBattle {
 
     fun moveFor(f: Fighter): String = MOVES[f.type]?.getOrNull(stage(f.level) - 1) ?: "tackle"
     fun specialFor(f: Fighter): String = SPECIALS[f.type] ?: "iron_guard"
+    /** [type]'s regular moves, one per evolution stage (for the pet details sheet). */
+    fun movesOf(type: String): List<String> = MOVES[type] ?: MOVES.getValue("melee")
+    fun specialOf(type: String): String = SPECIALS[type] ?: "iron_guard"
+    /** The type [type] beats, and the one that beats it. */
+    fun strongAgainst(type: String): String = BEATS[type] ?: "ranged"
+    fun weakAgainst(type: String): String = BEATS.entries.firstOrNull { it.value == type }?.key ?: "magic"
     /** Special moves unlock with the first evolution. */
     fun hasSpecial(f: Fighter): Boolean = stage(f.level) >= 2
 

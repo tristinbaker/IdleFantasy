@@ -95,6 +95,13 @@ object GameStrings {
     fun arenaCreatureName(context: Context, key: String): String =
         context.stringByName("arena_creature_${key}_name") ?: key.toTitleCase()
 
+    /** Town siege warband ("Goblin Raiders"). */
+    fun siegeFactionName(context: Context, key: String): String =
+        context.stringByName("siege_faction_${key}_name") ?: key.toTitleCase()
+
+    fun siegeWarlordName(context: Context, key: String): String =
+        context.stringByName("siege_warlord_${key}_name") ?: key.toTitleCase()
+
     fun arenaZoneName(context: Context, key: String): String =
         context.stringByName("arena_zone_${key}_name") ?: key.toTitleCase()
 

@@ -6048,5 +6048,70 @@
       "magic": 70,
       "defense": 35
     }
+  },
+  "guardian_helm": {
+    "name": "guardian_helm",
+    "display_name": "Guardian Helm",
+    "slot": "head",
+    "combat_style": null,
+    "description": "Forged from the Void Herald's fallen standard. The town's last line of defense.",
+    "attack_bonus": 8,
+    "strength_bonus": 12,
+    "defense_bonus": 185,
+    "requirements": {
+      "defense": 90
+    }
+  },
+  "guardian_platebody": {
+    "name": "guardian_platebody",
+    "display_name": "Guardian Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "Plate that has stood against the void and not given an inch.",
+    "attack_bonus": 9,
+    "strength_bonus": 13,
+    "defense_bonus": 325,
+    "requirements": {
+      "defense": 90
+    }
+  },
+  "guardian_platelegs": {
+    "name": "guardian_platelegs",
+    "display_name": "Guardian Platelegs",
+    "slot": "legs",
+    "combat_style": null,
+    "description": "Heavy legplates worn by those who hold the gate.",
+    "attack_bonus": 9,
+    "strength_bonus": 13,
+    "defense_bonus": 312,
+    "requirements": {
+      "defense": 90
+    }
+  },
+  "guardian_boots": {
+    "name": "guardian_boots",
+    "display_name": "Guardian Boots",
+    "slot": "boots",
+    "combat_style": null,
+    "description": "Boots that do not take a step back.",
+    "attack_bonus": 8,
+    "strength_bonus": 12,
+    "defense_bonus": 175,
+    "requirements": {
+      "defense": 90
+    }
+  },
+  "guardian_shield": {
+    "name": "guardian_shield",
+    "display_name": "Guardian Shield",
+    "slot": "shield",
+    "combat_style": null,
+    "description": "A tower shield bearing the town's crest, scarred by void fire.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 185,
+    "requirements": {
+      "defense": 90
+    }
   }
 }

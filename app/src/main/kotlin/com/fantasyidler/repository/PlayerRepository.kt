@@ -1622,19 +1622,21 @@ class PlayerRepository @Inject constructor(
     }
 
     /**
-     * Pet Arena auto-feed: heals each of [petIds] from the inventory's treats, best healer first,
-     * until it is full or the treats run out (see PetBattle.autoFeed). One write; returns the
-     * treats eaten.
+     * Pet Arena auto-feed: heals each of [petIds] from the inventory's treats, in the player's
+     * chosen order and skipping the treats they turned off, until it is full or the treats run out
+     * (see PetBattle.autoFeed). One write; returns the treats eaten.
      */
     suspend fun autoFeedPets(petIds: List<String>, treats: Map<String, ArenaTreat>, now: Long = System.currentTimeMillis()): Map<String, Int> = playerMutex.withLock {
         val player = getOrCreatePlayer()
+        val flags: PlayerFlags = json.decodeFromString(player.flags)
         val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
         val pets: MutableList<OwnedPet> = json.decodeFromString(player.pets)
         val eaten = linkedMapOf<String, Int>()
         for (id in petIds) {
             val i = pets.indexOfFirst { it.id == id }
             if (i < 0) continue
-            val fed = PetBattle.autoFeed(PetBattle.restedFraction(pets[i].hpFraction, pets[i].hpAt, now), pets[i].wellFed, treats, inventory)
+            val fed = PetBattle.autoFeed(PetBattle.restedFraction(pets[i].hpFraction, pets[i].hpAt, now), pets[i].wellFed, treats, inventory,
+                excluded = flags.petTreatsExcluded, order = flags.petTreatOrder)
             if (fed.eaten.isEmpty()) continue
             for ((key, qty) in fed.eaten) {
                 val left = (inventory[key] ?: 0) - qty
@@ -1844,21 +1846,35 @@ class PlayerRepository @Inject constructor(
         ))
     }
 
+    /** What a pet drop did: a new pet, a duplicate that raised its tier, or a duplicate with no tier left to gain. */
+    enum class PetDrop { NEW, ASCENDED, DUPLICATE }
+
     /**
-     * Adds [petId] to the player's pet list if not already owned.
-     * Returns true if the pet was newly added, false if already owned.
+     * Awards [count] drops of [petId]: the first joins the collection if it isn't owned yet, and every
+     * duplicate raises its ascension one tier until it fights at legendary strength (PetBattle.maxAscension).
+     * Returns the best thing that happened.
      */
-    suspend fun addPetIfNew(petId: String, boostPercent: Int = 0): Boolean = playerMutex.withLock {
-        addPetIfNewUnlocked(petId, boostPercent)
+    suspend fun awardPet(petId: String, boostPercent: Int = 0, count: Int = 1): PetDrop = playerMutex.withLock {
+        awardPetUnlocked(petId, boostPercent, count)
     }
 
-    internal suspend fun addPetIfNewUnlocked(petId: String, boostPercent: Int = 0): Boolean {
+    internal suspend fun awardPetUnlocked(petId: String, boostPercent: Int = 0, count: Int = 1): PetDrop {
         val player = getOrCreatePlayer()
         val pets: MutableList<OwnedPet> = json.decodeFromString(player.pets)
-        if (pets.any { it.id == petId }) return false
-        pets.add(OwnedPet(id = petId, boostPercent = boostPercent))
-        playerDao.upsert(player.copy(pets = json.encode<List<OwnedPet>>(pets)))
-        return true
+        val maxAscension = gameData.pets[petId]?.let { PetBattle.maxAscension(it) } ?: 0
+        var result = PetDrop.DUPLICATE
+        repeat(count.coerceAtLeast(1)) {
+            val i = pets.indexOfFirst { it.id == petId }
+            when {
+                i < 0 -> { pets.add(OwnedPet(id = petId, boostPercent = boostPercent)); result = PetDrop.NEW }
+                pets[i].ascension < maxAscension -> {
+                    pets[i] = pets[i].copy(ascension = pets[i].ascension + 1)
+                    if (result != PetDrop.NEW) result = PetDrop.ASCENDED
+                }
+            }
+        }
+        if (result != PetDrop.DUPLICATE) playerDao.upsert(player.copy(pets = json.encode<List<OwnedPet>>(pets)))
+        return result
     }
 
     /**
@@ -2262,6 +2278,8 @@ class PlayerRepository @Inject constructor(
             shopKeepOneOfEach         = carrySettingsFrom.shopKeepOneOfEach,
             foodEatThresholdPct       = carrySettingsFrom.foodEatThresholdPct,
             foodEatOrder              = carrySettingsFrom.foodEatOrder,
+            petTreatsExcluded         = carrySettingsFrom.petTreatsExcluded,
+            petTreatOrder             = carrySettingsFrom.petTreatOrder,
             dailyResetHour            = carrySettingsFrom.dailyResetHour,
             batteryPromptShown        = carrySettingsFrom.batteryPromptShown,
         )

@@ -128,7 +128,8 @@ class AchievementsViewModel @Inject constructor(
         )
 
         val townTiers = flags.townBuildingTiers
-        val allBuildingKeys = gameData.townBuildings.keys
+        // The siege defenses are optional, so the town's own buildings are what count here.
+        val allBuildingKeys = gameData.townBuildings.filterValues { !it.isDefense }.keys
         groups["Town"] = listOf(
             ach("town_first_upgrade", R.string.achievement_town_first_upgrade_name, R.string.achievement_town_first_upgrade_desc, "🏗️",
                 allBuildingKeys.any { (townTiers[it] ?: 0) >= 1 }),
@@ -148,6 +149,18 @@ class AchievementsViewModel @Inject constructor(
             ach("arena_all_badges", R.string.achievement_arena_all_badges_name, R.string.achievement_arena_all_badges_desc, "🏅",
                 gameData.petArena.trainers.isNotEmpty() && gameData.petArena.trainers.all { it.id in flags.petBadges }),
             ach("arena_ultimate",   R.string.achievement_arena_ultimate_name,   R.string.achievement_arena_ultimate_desc,   "🐲", flags.petUltimateWins > 0),
+            ach("arena_ascend",     R.string.achievement_arena_ascend_name,     R.string.achievement_arena_ascend_desc,     "⭐", pets.any { it.ascension > 0 }),
+            ach("arena_ascend_max", R.string.achievement_arena_ascend_max_name, R.string.achievement_arena_ascend_max_desc, "🌟",
+                pets.any { p -> gameData.pets[p.id]?.let { com.fantasyidler.simulator.PetBattle.maxAscension(it) }?.let { max -> max > 0 && p.ascension >= max } == true }),
+        )
+
+        groups["Sieges"] = listOf(
+            ach("siege_first",    R.string.achievement_siege_first_name,    R.string.achievement_siege_first_desc,    "🏰", flags.siegeWins >= 1),
+            ach("siege_steady",   R.string.achievement_siege_steady_name,   R.string.achievement_siege_steady_desc,   "🧱", flags.siegeSteadyHolds >= 1),
+            ach("siege_warlord",  R.string.achievement_siege_warlord_name,  R.string.achievement_siege_warlord_desc,  "⚔️", flags.siegeWarlordsSlain >= 1),
+            ach("siege_threat_25", R.string.achievement_siege_threat_25_name, R.string.achievement_siege_threat_25_desc, "🛡️", flags.siegeBestThreat >= 25),
+            ach("siege_threat_50", R.string.achievement_siege_threat_50_name, R.string.achievement_siege_threat_50_desc, "👑", flags.siegeBestThreat >= 50),
+            ach("siege_guardian", R.string.achievement_siege_guardian_name, R.string.achievement_siege_guardian_desc, "⚜️", flags.siegeGuardianEarned),
         )
 
         groups["Tower"] = listOf(

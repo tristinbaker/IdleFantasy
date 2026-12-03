@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.fantasyidler.BuildConfig
 import com.fantasyidler.R
 import com.fantasyidler.data.json.BlessingData
+import com.fantasyidler.data.json.PetData
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.model.DungeonRunStats
 import com.fantasyidler.data.model.ElderContent
@@ -21,6 +22,8 @@ import com.fantasyidler.data.model.SkillSession
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.repository.PetArenaCollectResult
 import com.fantasyidler.repository.PetArenaRepository
+import com.fantasyidler.repository.SiegeCollectResult
+import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.repository.BoostRepository
 import com.fantasyidler.repository.ChurchRepository
 import com.fantasyidler.repository.GameDataRepository
@@ -343,6 +346,7 @@ class HomeViewModel @Inject constructor(
     private val storyRepo: StoryRepository,
     private val json: Json,
     private val arenaRepo: PetArenaRepository,
+    private val siegeRepo: SiegeRepository,
 ) : ViewModel() {
 
     private val _extra = MutableStateFlow(HomeUiState())
@@ -354,6 +358,10 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             sessionRepo.recoverPetArenaSession()
             arenaRepo.advanceQueue()
+        }
+        viewModelScope.launch {
+            sessionRepo.recoverQueuelessSlotSession(SiegeRepository.SIEGE_SLOT)
+            siegeRepo.tick()
         }
         viewModelScope.launch { playerRepo.awardMissingCapes() }
         viewModelScope.launch { playerRepo.migratePetsFromInventory(gameData.pets) }
@@ -435,6 +443,35 @@ class HomeViewModel @Inject constructor(
     fun abandonPetArena() {
         viewModelScope.launch { arenaRepo.abandon() }
     }
+
+    /** The coming warband or the siege under way, for its Home card (null = nothing to show). */
+    val siegeHome: StateFlow<SiegeHomeUi?> = combine(
+        sessionRepo.activeWorkerSessionFlow(SiegeRepository.SIEGE_SLOT),
+        playerRepo.playerFlow,
+    ) { session, player ->
+        val flags: PlayerFlags = player?.let { p -> try { json.decodeFromString<PlayerFlags>(p.flags) } catch (_: Exception) { null } } ?: return@combine null
+        val wb = flags.siegeWarband
+        if (session == null && (wb == null || !SiegeRepository.active(flags))) return@combine null
+        val factionId = wb?.factionId ?: session?.activityKey?.split(':')?.getOrNull(1) ?: return@combine null
+        SiegeHomeUi(
+            factionId = factionId,
+            emoji     = gameData.siege.factions.firstOrNull { it.id == factionId }?.emoji ?: "🏰",
+            threat    = wb?.threat ?: 0,
+            warlord   = wb?.warlord == true,
+            arrivesAt = wb?.arrivesAt ?: 0L,
+            paused    = flags.onElderIsle || wb?.pausedAt != null,
+            sessionId = session?.sessionId,
+            endsAt    = session?.endsAt ?: 0L,
+            completed = session?.completed == true,
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** A collected siege waiting on its results dialog. */
+    val siegeResult = MutableStateFlow<SiegeCollectResult?>(null)
+    fun siegeResultConsumed() { siegeResult.value = null }
+    fun collectSiege() { viewModelScope.launch { siegeResult.value = siegeRepo.collect() } }
+    /** The Home siege card's countdown ran out: start or finish the siege even if its alarm was late. */
+    fun onSiegeDue() { viewModelScope.launch { siegeRepo.tick() } }
 
     /** A collected arena session waiting on its results dialog. */
     val petArenaResult = MutableStateFlow<PetArenaCollectResult?>(null)
@@ -1052,10 +1089,9 @@ class HomeViewModel @Inject constructor(
             val elderLoot = elderItems.filterKeys { it !in ctx.petIds }
             if (!grantXp) elderXp.clear()
             val elderXpGranted = playerRepo.applyElderMultiSkillResults(elderXp, elderLoot, elderCoins)
-            for ((id, _) in elderPets) {
+            for ((id, qty) in elderPets) {
                 val pd = gameData.pets[id] ?: continue
-                if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                    acc.petFoundName = GameStrings.petName(context, pd.id)
+                petDropName(pd, qty)?.let { acc.petFoundName = it }
             }
             acc.bossWon = won
             if (!won) acc.bossLosses[session.activityKey] = (acc.bossLosses[session.activityKey] ?: 0) + 1
@@ -1149,10 +1185,9 @@ class HomeViewModel @Inject constructor(
         for ((r, q) in allRunesConsumed)   acc.combinedRunes[r]            = (acc.combinedRunes[r] ?: 0) + q
         for ((r, q) in bossRunesRec)       acc.combinedRunesReclaimed[r]   = (acc.combinedRunesReclaimed[r] ?: 0) + q
         if (won) {
-            for ((id, _) in pets) {
+            for ((id, qty) in pets) {
                 val pd = gameData.pets[id] ?: continue
-                if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                    acc.petFoundName = GameStrings.petName(context, pd.id)
+                petDropName(pd, qty)?.let { acc.petFoundName = it }
             }
             questRepo.recordCombat(
                 dungeonKey   = session.activityKey,
@@ -1208,10 +1243,9 @@ class HomeViewModel @Inject constructor(
             val elderLoot = elderItems.filterKeys { it !in ctx.petIds }
             if (!grantXp) elderXpPerSkill.clear()
             val elderXpGranted = playerRepo.applyElderMultiSkillResults(elderXpPerSkill, elderLoot, elderCoins)
-            for ((id, _) in elderPets) {
+            for ((id, qty) in elderPets) {
                 val pd = gameData.pets[id] ?: continue
-                if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                    acc.petFoundName = GameStrings.petName(context, pd.id)
+                petDropName(pd, qty)?.let { acc.petFoundName = it }
             }
             val skillLvls = playerRepo.getSkillLevels()
             val elderArrowsRec = elderArrows.mapValues { (_, qty) -> (qty * (reclaimChance(skillLvls[Skills.RANGED] ?: 1) + boostRepo.arrowReclaimBonus(ctx.flags)).coerceAtMost(0.95)).toInt() }.filterValues { it > 0 }
@@ -1287,10 +1321,9 @@ class HomeViewModel @Inject constructor(
         val combatStyle = detectCombatStyle(xpPerSkill)
         if (!grantXp) xpPerSkill.clear()
         acc.awardedCapes += playerRepo.applyMultiSkillResults(xpPerSkill, loot, coins, sessionId = session.sessionId)
-        for ((id, _) in pets) {
+        for ((id, qty) in pets) {
             val pd = gameData.pets[id] ?: continue
-            if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                acc.petFoundName = GameStrings.petName(context, pd.id)
+            petDropName(pd, qty)?.let { acc.petFoundName = it }
         }
         if (!died) {
             questRepo.recordCombat(
@@ -1355,8 +1388,7 @@ class HomeViewModel @Inject constructor(
         val pets = frames.asSequence().flatMap { it.items.keys }.filter { it in ctx.petIds }.toSet()
         for (id in pets) {
             val pd = gameData.pets[id] ?: continue
-            if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                acc.petFoundName = GameStrings.petName(context, pd.id)
+            petDropName(pd)?.let { acc.petFoundName = it }
         }
         playerRepo.recordWeeklyProgress("mercantile", session.activityKey, frames.size)
         acc.combinedXpBySkill[Skills.MERCANTILE] = (acc.combinedXpBySkill[Skills.MERCANTILE] ?: 0L) + prestigeAdjustedXp(Skills.MERCANTILE, totalXp, ctx.flags)
@@ -1384,10 +1416,9 @@ class HomeViewModel @Inject constructor(
             val elderPets = its.filterKeys { it in ctx.petIds }
             val elderLoot = its.filterKeys { it != "coins" && it !in ctx.petIds }
             val elderXpGranted = playerRepo.applyElderSessionResults(session.skillName, totalXp, elderLoot)
-            for ((id, _) in elderPets) {
+            for ((id, qty) in elderPets) {
                 val pd = gameData.pets[id] ?: continue
-                if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                    acc.petFoundName = GameStrings.petName(context, pd.id)
+                petDropName(pd, qty)?.let { acc.petFoundName = it }
             }
             acc.combinedXpBySkill[session.skillName] = (acc.combinedXpBySkill[session.skillName] ?: 0L) + elderXpGranted
             acc.combinedIsleXpBySkill[session.skillName] = (acc.combinedIsleXpBySkill[session.skillName] ?: 0L) + elderXpGranted
@@ -1448,10 +1479,9 @@ class HomeViewModel @Inject constructor(
             }
             Skills.FARMING     -> guildRepo.recordGuildGathering(Skills.FARMING, regular)
         }
-        for ((id, _) in pets) {
+        for ((id, qty) in pets) {
             val pd = gameData.pets[id] ?: continue
-            if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                acc.petFoundName = GameStrings.petName(context, pd.id)
+            petDropName(pd, qty)?.let { acc.petFoundName = it }
         }
         acc.combinedXpBySkill[session.skillName] = (acc.combinedXpBySkill[session.skillName] ?: 0L) + prestigeAdjustedXp(session.skillName, effectiveXp, ctx.flags, session.isElderSession)
         for ((item, qty) in regular) acc.combinedItems[item] = (acc.combinedItems[item] ?: 0) + qty
@@ -1729,10 +1759,9 @@ class HomeViewModel @Inject constructor(
                                 }
                             }.filterValues { it > 0 }
                             awardedCapes += playerRepo.applyMultiSkillResults(workerBossXp, loot, coins, mult, workerBossPetBoost, sessionId = session.sessionId)
-                            for ((id, _) in pets) {
+                            for ((id, qty) in pets) {
                                 val pd = gameData.pets[id] ?: continue
-                                if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                                    petFoundName = GameStrings.petName(context, pd.id)
+                                petDropName(pd, qty)?.let { petFoundName = it }
                             }
                             for ((skill, xp) in workerBossXp) {
                                 val petPct = workerBossPetBoost[skill] ?: 0
@@ -1765,10 +1794,9 @@ class HomeViewModel @Inject constructor(
                         val pets  = its.filterKeys { it in petIds }
                         val loot  = its.filterKeys { it !in petIds }
                         awardedCapes += playerRepo.applyMultiSkillResults(xpPerSkill, loot, coins, mult, sessionId = session.sessionId)
-                        for ((id, _) in pets) {
+                        for ((id, qty) in pets) {
                             val pd = gameData.pets[id] ?: continue
-                            if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                                petFoundName = GameStrings.petName(context, pd.id)
+                            petDropName(pd, qty)?.let { petFoundName = it }
                         }
                         if (!died) {
                             playerRepo.incrementDungeonRun(session.activityKey)
@@ -1789,10 +1817,9 @@ class HomeViewModel @Inject constructor(
                         val regular = its.filterKeys { !it.startsWith("note_") && it !in petIds }
                         val skillName = dungeonData?.skill ?: Skills.MINING
                         awardedCapes += playerRepo.applySessionResults(skillName, totalXp, regular, mult, sessionId = session.sessionId)
-                        for ((id, _) in pets) {
+                        for ((id, qty) in pets) {
                             val pd = gameData.pets[id] ?: continue
-                            if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                                petFoundName = GameStrings.petName(context, pd.id)
+                            petDropName(pd, qty)?.let { petFoundName = it }
                         }
                         val scaledXp      = if (mult == 1.0f) totalXp else (totalXp * mult).toLong()
                         val scaledRegular = if (mult == 1.0f) regular
@@ -1818,10 +1845,9 @@ class HomeViewModel @Inject constructor(
                             boostRepo.flowMultiplier(session.skillName, flags, boostRepo.flowElapsedMs(flags, session.skillName, sessionDurMs))
                         val regular = if (prestigeItemMult > 1.0) rawRegular.mapValues { (_, qty) -> (qty * prestigeItemMult).roundToInt().coerceAtLeast(qty) } else rawRegular
                         awardedCapes += playerRepo.applySessionResults(session.skillName, totalXp, regular, mult, sessionId = session.sessionId)
-                        for ((id, _) in pets) {
+                        for ((id, qty) in pets) {
                             val pd = gameData.pets[id] ?: continue
-                            if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                                petFoundName = GameStrings.petName(context, pd.id)
+                            petDropName(pd, qty)?.let { petFoundName = it }
                         }
                         val scaledXp      = if (mult == 1.0f) totalXp else (totalXp * mult).toLong()
                         val scaledRegular = if (mult == 1.0f) regular
@@ -1981,6 +2007,13 @@ class HomeViewModel @Inject constructor(
     fun snackbarConsumed() = _extra.update { it.copy(snackbarMessage = null) }
     fun petDialogConsumed() = _extra.update { it.copy(petFoundName = null) }
 
+    /** Awards [count] drops of [pd]; the pet drop dialog's name (tagged when a duplicate raised its tier), or null when nothing changed. */
+    private suspend fun petDropName(pd: PetData, count: Int = 1): String? = when (playerRepo.awardPet(pd.id, pd.boostPercent, count)) {
+        PlayerRepository.PetDrop.NEW       -> GameStrings.petName(context, pd.id)
+        PlayerRepository.PetDrop.ASCENDED  -> context.withAppLocale().getString(R.string.pet_drop_ascended, GameStrings.petName(context, pd.id))
+        PlayerRepository.PetDrop.DUPLICATE -> null
+    }
+
     fun openJournal() = _extra.update { it.copy(journalSheetOpen = true) }
     fun dismissJournal() = _extra.update { it.copy(journalSheetOpen = false) }
 
@@ -2025,6 +2058,8 @@ class HomeViewModel @Inject constructor(
                 return@launch
             }
             playerRepo.updateFlags(flags.copy(onElderIsle = !flags.onElderIsle))
+            // The siege clock stops while away from the town and picks up again on return.
+            siegeRepo.tick()
         }
     }
 
@@ -2091,10 +2126,9 @@ class HomeViewModel @Inject constructor(
         playerRepo.recordDailyGathering(regular)
         guildRepo.recordGuildGathering(skillName, regular)
         var petFoundName: String? = null
-        for ((id, _) in pets) {
+        for ((id, qty) in pets) {
             val pd = gameData.pets[id] ?: continue
-            if (playerRepo.addPetIfNew(id, pd.boostPercent))
-                petFoundName = GameStrings.petName(context, pd.id)
+            petDropName(pd, qty)?.let { petFoundName = it }
         }
         combinedXpBySkill[skillName] = (combinedXpBySkill[skillName] ?: 0L) + prestigeAdjustedXp(skillName, totalXp, flags)
         for ((item, qty) in regular) combinedItems[item] = (combinedItems[item] ?: 0) + qty

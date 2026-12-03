@@ -39,5 +39,9 @@ object TitleCatalog {
         TitleDefinition(MainStory.BANE_TITLE,   R.string.title_bane_of_kurzul_name, R.string.title_bane_of_kurzul_requirement),
         TitleDefinition(PetArenaRepository.CHAMPION_TITLE, R.string.title_arena_champion_name, R.string.title_arena_champion_requirement),
         TitleDefinition(PetArenaRepository.ULTIMATE_TITLE, R.string.title_first_beast_slayer_name, R.string.title_first_beast_slayer_requirement),
+        TitleDefinition("siege_watchman",       R.string.title_siege_watchman_name,       R.string.title_siege_watchman_requirement),
+        TitleDefinition("siege_warden",         R.string.title_siege_warden_name,         R.string.title_siege_warden_requirement),
+        TitleDefinition("siege_bulwark",        R.string.title_siege_bulwark_name,        R.string.title_siege_bulwark_requirement),
+        TitleDefinition("siege_lord_protector", R.string.title_siege_lord_protector_name, R.string.title_siege_lord_protector_requirement),
     )
 }

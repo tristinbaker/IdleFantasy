@@ -77,6 +77,7 @@ class SaveSlotRepository @Inject constructor(
     private val buffNotifScheduler: BuffNotificationScheduler,
     private val json: Json,
     private val petArenaRepo: PetArenaRepository,
+    private val siegeRepo: SiegeRepository,
 ) {
     private val slotsDir: File get() = File(context.filesDir, "save_slots")
 
@@ -106,7 +107,7 @@ class SaveSlotRepository @Inject constructor(
     suspend fun collectSessionExports(): List<SkillSessionExport> = buildList {
         sessionRepo.getActiveSession()?.let { add(it.toExport()) }
         addAll(sessionRepo.getAllCompletedSessions().map { it.toExport() })
-        for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT)) {
+        for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT)) {
             sessionRepo.getActiveWorkerSession(slot)?.let { add(it.toExport()) }
             addAll(sessionRepo.getAllCompletedWorkerSessions(slot).map { it.toExport() })
         }
@@ -157,6 +158,9 @@ class SaveSlotRepository @Inject constructor(
         sessionRepo.recoverPetArenaSession()
         // The arena queue kept going while this character was away: run it forward to now.
         petArenaRepo.advanceQueue()
+        // So did the siege clock: sight, start or finish whatever came due while away.
+        sessionRepo.recoverQueuelessSlotSession(SiegeRepository.SIEGE_SLOT)
+        siegeRepo.tick()
         rescheduleAlarmsFromFlags()
         return ironmanDemoted
     }
@@ -623,7 +627,7 @@ class SaveSlotRepository @Inject constructor(
             if (!livePlayerMatchesExport(export)) return null
             if (sessionRepo.getActiveSession() != null) return null
             if (sessionRepo.getAllCompletedSessions().isNotEmpty()) return null
-            for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT)) {
+            for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT)) {
                 if (sessionRepo.getActiveWorkerSession(slot) != null) return null
                 if (sessionRepo.getAllCompletedWorkerSessions(slot).isNotEmpty()) return null
             }

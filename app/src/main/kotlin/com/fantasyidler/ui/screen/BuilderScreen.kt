@@ -32,6 +32,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
+import com.fantasyidler.repository.SiegeRepository
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.platform.LocalContext
 import com.fantasyidler.ui.viewmodel.BuilderViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -224,6 +227,28 @@ fun BuilderScreen(
                 )
                 Spacer(Modifier.height(16.dp))
             }
+            // Town siege defenses (2.2.0): optional, so they sit apart from the town's own buildings.
+            item {
+                Text(stringResource(R.string.siege_defenses_header), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.siege_defenses_builder_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            for (key in SiegeRepository.DEFENSES) item(key = key) {
+                val context = LocalContext.current
+                Spacer(Modifier.height(16.dp))
+                BuildingUpgradeCard(
+                    buildingKey       = key,
+                    currentTier       = state.defenseTiers[key] ?: 0,
+                    buildingDef       = viewModel.gameData.townBuildings[key],
+                    townRepository    = viewModel.townRepo,
+                    constructionLevel = state.constructionLevel,
+                    extraDiscountPerMille = state.extraDiscountPerMille,
+                    coins             = state.coins,
+                    inventory         = state.inventory,
+                    onUpgrade         = { viewModel.upgrade(key) },
+                    bonusText         = { tier -> siegeDefenseText(context, key, tier, viewModel.gameData.siege) },
+                )
+            }
+            item { Spacer(Modifier.height(16.dp)) }
         }
     }
 }

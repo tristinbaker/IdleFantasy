@@ -77,6 +77,7 @@ internal fun AchievementsTab(
                     "Quests" -> stringResource(R.string.achievement_group_quests)
                     "Collection" -> stringResource(R.string.achievement_group_collection)
                     "Arena" -> stringResource(R.string.achievement_group_arena)
+                    "Sieges" -> stringResource(R.string.achievement_group_sieges)
                     else -> group
                 }
                 SlotSectionHeader(groupLabel)

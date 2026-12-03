@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
 import com.fantasyidler.data.json.TownBuildingData
+import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.repository.TownRepository
 import com.fantasyidler.util.GameStrings
 import com.fantasyidler.util.formatCoins
@@ -37,6 +38,8 @@ fun BuildingUpgradeCard(
     inventory: Map<String, Int>,
     onUpgrade: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Overrides [buildingBonusText] (the siege defenses describe themselves from siege.json). */
+    bonusText: ((Int) -> String)? = null,
 ) {
     val def = buildingDef ?: return
     val context = LocalContext.current
@@ -69,6 +72,12 @@ fun BuildingUpgradeCard(
                 "artisans_workshop" -> R.string.town_building_artisans_workshop_name
                 "chronos_spire" -> R.string.town_building_chronos_spire_name
                 "dock"         -> R.string.town_building_dock_name
+                SiegeRepository.WALLS        -> R.string.town_building_siege_walls_name
+                SiegeRepository.BARRACKS     -> R.string.town_building_siege_barracks_name
+                SiegeRepository.ARCHER_TOWER -> R.string.town_building_siege_archer_tower_name
+                SiegeRepository.OIL_CAULDRON -> R.string.town_building_siege_oil_cauldron_name
+                SiegeRepository.SPIKE_PIT    -> R.string.town_building_siege_spike_pit_name
+                SiegeRepository.MAGE_TOWER   -> R.string.town_building_siege_mage_tower_name
                 else           -> R.string.town_upgrade_section_title
             }
             Text(
@@ -92,7 +101,7 @@ fun BuildingUpgradeCard(
 
             // Current bonus
             Text(
-                text  = buildingBonusText(buildingKey, currentTier, townRepository),
+                text  = bonusText?.invoke(currentTier) ?: buildingBonusText(buildingKey, currentTier, townRepository),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -149,7 +158,7 @@ fun BuildingUpgradeCard(
 
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text     = buildingBonusText(buildingKey, currentTier + 1, townRepository),
+                    text     = bonusText?.invoke(currentTier + 1) ?: buildingBonusText(buildingKey, currentTier + 1, townRepository),
                     style    = MaterialTheme.typography.labelSmall,
                     color    = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.align(Alignment.CenterHorizontally),

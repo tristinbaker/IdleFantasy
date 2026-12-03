@@ -124,6 +124,37 @@ class PetArenaQueueTest {
     }
 
     @Test
+    fun `auto-feed skips the treats the player turned off and follows their order`() = runBlocking {
+        seed(hp = 0.1, inventory = """{"starfruit_treat":5,"pumpkin_treat":9,"carrot_treat":9}""", autoFeed = true)
+        arenaRepo.setTreatUsed("starfruit_treat", use = false)
+        arenaRepo.setTreatOrder("ascending")
+
+        val start = arenaRepo.start(zone)
+
+        assertEquals(PetBattleStartResult.SUCCESS, start.result)
+        assertEquals(mapOf("carrot_treat" to 6), start.fed)
+        val inventory: Map<String, Int> = json.decodeFromString(playerRepo.getOrCreatePlayer().inventory)
+        assertEquals(5, inventory["starfruit_treat"])
+    }
+
+    @Test
+    fun `duplicate pet drops raise its tier until it fights at legendary strength`() = runBlocking {
+        seed()
+        suspend fun ent() = playerRepo.getOwnedPets().first { it.id == "ent" }
+
+        assertEquals(PlayerRepository.PetDrop.NEW, playerRepo.awardPet("ent"))
+        assertEquals(0, ent().ascension)
+        assertEquals(PlayerRepository.PetDrop.ASCENDED, playerRepo.awardPet("ent", count = 3))
+        assertEquals(3, ent().ascension)
+        assertEquals(PlayerRepository.PetDrop.ASCENDED, playerRepo.awardPet("ent", count = 5))
+        assertEquals("common climbs 4 tiers to legendary", 4, ent().ascension)
+        assertEquals(PlayerRepository.PetDrop.DUPLICATE, playerRepo.awardPet("ent"))
+
+        assertEquals(PlayerRepository.PetDrop.NEW, playerRepo.awardPet("golden_goose", count = 2))
+        assertEquals("single-source pets never ascend", 0, playerRepo.getOwnedPets().first { it.id == "golden_goose" }.ascension)
+    }
+
+    @Test
     fun `auto-feed off leaves the treats alone`() = runBlocking {
         seed(hp = 0.5, inventory = """{"starfruit_treat":1}""")
 

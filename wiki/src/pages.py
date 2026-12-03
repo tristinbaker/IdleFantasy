@@ -113,6 +113,7 @@ def add_static_pages():
             ("guilds", PageInfo("Guilds", "Guilds.md", gen_guilds)),
             ("buildings", PageInfo("Buildings", "Buildings.md", gen_buildings)),
             ("carnival", PageInfo("Carnival", "Carnival.md", gen_carnival)),
+            ("sieges", PageInfo("Town Sieges", "Sieges.md", gen_sieges)),
             ("housing", PageInfo("Housing", "Housing.md", gen_housing)),
         ]],
         ["Elder Isle", False, [
@@ -2012,6 +2013,8 @@ def gen_buildings() -> str:
     # Add more information such as wiki-specific names and descriptions to the buildings
     buildings = load("buildings.json")
     assert isinstance(buildings, dict)
+    # The siege defenses have their own page (Town Sieges).
+    buildings = {k: v for k, v in buildings.items() if v.get("category") != "defense"}
     additional_info = {
         "inn": "Increases the XP gained by both workers each session.",
         "guild_hall": "Reduces the quantity required for all guild quest targets.",
@@ -2037,6 +2040,71 @@ def gen_buildings() -> str:
     return get_template("town/buildings").format(
         construction_link=link("construction"),
         buildings_tables="\n\n---\n\n".join(sections)
+    )
+
+
+def gen_sieges() -> str:
+    siege = load("siege.json")
+    buildings = load("buildings.json")
+    enemies = load("enemies.json")
+    assert isinstance(siege, dict) and isinstance(buildings, dict) and isinstance(enemies, dict)
+
+    def effect(key: str, tier: int) -> str:
+        match key:
+            case "siege_walls":
+                w = siege["walls"][tier - 1]
+                return STRINGS.get_string("siege_defense_walls", STRINGS.get_string(f"siege_wall_tier_{tier}"), w["hp"], w["repairs_per_break"])
+            case "siege_barracks":
+                b = siege["barracks"][tier]
+                return STRINGS.get_string("siege_defense_barracks", b["slots"]) + f", {b['food_cap']} food per siege"
+            case "siege_archer_tower":
+                t = siege["archer_tower"][tier - 1]
+                return STRINGS.get_string("siege_defense_archer_tower", t["attacks"], t["accuracy_bonus"], t["strength_bonus"]) + f", {t['supply_cap']:,} arrows per siege"
+            case "siege_oil_cauldron":
+                c = siege["oil_cauldron"][tier - 1]
+                return STRINGS.get_string("siege_defense_oil_cauldron", c["logs_per_pour"], 3, round(c["damage_mult"] * 100)) + f", {c['supply_cap']:,} logs per siege"
+            case "siege_spike_pit":
+                return STRINGS.get_string("siege_defense_spike_pit", siege["spike_pit"][tier - 1]["traps"])
+            case "siege_mage_tower":
+                t = siege["mage_tower"][tier - 1]
+                return STRINGS.get_string("siege_defense_mage_tower", t["attacks"], t["accuracy_bonus"]) + f", {t['supply_cap']:,} runes per siege"
+        return ""
+
+    defense_order = ["siege_walls", "siege_barracks", "siege_archer_tower", "siege_oil_cauldron", "siege_spike_pit", "siege_mage_tower"]
+    sections = []
+    for key in defense_order:
+        rows = []
+        if key == "siege_barracks":
+            b = siege["barracks"][0]
+            rows.append([0, "Start", "Free", "None", STRINGS.get_string("siege_defense_barracks_none", b["slots"]) + f", {b['food_cap']} food per siege"])
+        for i, t in enumerate(buildings[key]["tiers"], start=1):
+            rows.append([i, t["construction_level_required"], f"{t['coin_cost']:,}", fmt_materials(t["materials"]), effect(key, i)])
+        sections.append(f"### {town_building_name(key)}\n\n" + table(["Tier", "Construction Level", "Coin Cost", "Materials", "Effect"], rows))
+
+    factions = siege["factions"]
+    faction_rows = []
+    for i, f in enumerate(factions):
+        nxt = factions[i + 1]["threat_min"] - 1 if i + 1 < len(factions) else None
+        threats = f"{f['threat_min']}+" if nxt is None else f"{f['threat_min']} to {nxt}"
+        name = STRINGS.get_string("siege_faction_" + f["id"] + "_name")
+        faction_rows.append([threats, f"{f['emoji']} {name}", ", ".join(enemy_name(e) for e in f["enemies"]),
+                             STRINGS.get_string("siege_warlord_" + f["warlord"] + "_name")])
+
+    supply_tables = "\n\n".join([
+        "### Spike traps\n\n" + table(["Spikes", "Max damage"], [[item_link(k), v] for k, v in siege["spikes"].items()]),
+        "### Oil Cauldron logs\n\n" + table(["Log", "Max burn"], [[item_link(k), v] for k, v in siege["cauldron_logs"].items()]),
+        "### Wall repairs\n\n" + table(["Material", "Wall HP per item (before Construction)"], [[item_link(k), v] for k, v in siege["repairs"].items()]),
+    ])
+    titles = ", ".join(f"{title_name(t)} (threat {n})" for n, t in [(10, "siege_watchman"), (25, "siege_warden"), (50, "siege_bulwark"), (90, "siege_lord_protector")])
+    return get_template("town/sieges").format(
+        construction_link=link("construction"),
+        mercenaries_link=link("mercenaries", "Mercenary Camp"),
+        defense_tables="\n\n".join(sections),
+        faction_table=table(["Threat", "Warband", "Soldiers", "Warlord"], faction_rows),
+        supply_tables=supply_tables,
+        pet_chance=f"1 in {round(1 / siege['warlord_pet_chance'])}",
+        warhound_link=link("pets", "Warhound", "warhound"),
+        titles=titles,
     )
 
 

@@ -169,6 +169,72 @@
     "xp_per_item": 45.0,
     "time_per_item": 60
   },
+  "bronze_spikes": {
+    "type": "component",
+    "display_name": "Bronze Spikes",
+    "level_required": 4,
+    "materials": {
+      "bronze_bar": 1
+    },
+    "output_quantity": 5,
+    "xp_per_item": 6,
+    "time_per_item": 60
+  },
+  "iron_spikes": {
+    "type": "component",
+    "display_name": "Iron Spikes",
+    "level_required": 22,
+    "materials": {
+      "iron_bar": 1
+    },
+    "output_quantity": 5,
+    "xp_per_item": 13,
+    "time_per_item": 60
+  },
+  "steel_spikes": {
+    "type": "component",
+    "display_name": "Steel Spikes",
+    "level_required": 37,
+    "materials": {
+      "steel_bar": 1
+    },
+    "output_quantity": 5,
+    "xp_per_item": 20,
+    "time_per_item": 60
+  },
+  "mithril_spikes": {
+    "type": "component",
+    "display_name": "Mithril Spikes",
+    "level_required": 57,
+    "materials": {
+      "mithril_bar": 1
+    },
+    "output_quantity": 5,
+    "xp_per_item": 28.0,
+    "time_per_item": 60
+  },
+  "adamantite_spikes": {
+    "type": "component",
+    "display_name": "Adamantite Spikes",
+    "level_required": 77,
+    "materials": {
+      "adamantite_bar": 1
+    },
+    "output_quantity": 5,
+    "xp_per_item": 36.0,
+    "time_per_item": 60
+  },
+  "runite_spikes": {
+    "type": "component",
+    "display_name": "Runite Spikes",
+    "level_required": 92,
+    "materials": {
+      "runite_bar": 1
+    },
+    "output_quantity": 5,
+    "xp_per_item": 45.0,
+    "time_per_item": 60
+  },
   "bronze_dagger": {
     "type": "equipment",
     "display_name": "Bronze Dagger",

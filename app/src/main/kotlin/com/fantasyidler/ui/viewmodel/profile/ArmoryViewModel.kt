@@ -15,6 +15,7 @@ import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.WeeklyQuestRepository
 import com.fantasyidler.repository.capeKeyForSkill
+import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.ui.viewmodel.ShopViewModel
 import com.fantasyidler.util.GameStrings
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -235,6 +236,9 @@ class ArmoryViewModel @Inject constructor(
             if (capeKey in gameData.equipment && capeKey !in map) {
                 map[capeKey] = context.withAppLocale().getString(R.string.armory_source_skill_cape, GameStrings.skillName(context, skill))
             }
+        }
+        SiegeRepository.GUARDIAN_SET.forEach { key ->
+            if (key !in map) map[key] = context.withAppLocale().getString(R.string.armory_source_siege_guardian)
         }
 
         return map

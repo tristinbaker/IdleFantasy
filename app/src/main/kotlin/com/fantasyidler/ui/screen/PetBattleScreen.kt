@@ -22,11 +22,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,12 +40,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -70,6 +75,9 @@ import kotlinx.coroutines.delay
 
 /** Real time of one battle tick (every fighter makes one move per tick). */
 private const val TICK_MS = 60_000.0 / PetBattle.TICKS_PER_FRAME
+
+/** Lines in the message box under the fighters; tapping it opens the whole log. */
+private const val LOG_BOX_LINES = 4
 
 private val HP_GREEN = Color(0xFF4CAF50)
 private val HP_YELLOW = Color(0xFFFFC107)
@@ -104,7 +112,9 @@ fun PetBattleScreen(
         ?: state.zoneId?.let { GameStrings.arenaZoneName(context, it) }
         ?: stringResource(R.string.pet_arena_title)
     val pos = if (state.completed) Double.MAX_VALUE else (now - state.startedAt) / TICK_MS
-    val view = state.replay?.at(pos)
+    // The full log keeps every line of the battle so far; the message box shows the last few.
+    var showLog by remember { mutableStateOf(false) }
+    val view = state.replay?.at(pos, maxLines = if (showLog) Int.MAX_VALUE else LOG_BOX_LINES)
 
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top),
@@ -148,7 +158,7 @@ fun PetBattleScreen(
                         Button(onClick = viewModel::collect) { Text(stringResource(R.string.pet_arena_collect)) }
                     }
                 }
-                else -> BattleScene(view, state.completed, viewModel)
+                else -> BattleScene(view, state.completed, viewModel, showLog) { showLog = it }
             }
         }
     }
@@ -162,7 +172,7 @@ private fun BattleNote(text: String) {
 }
 
 @Composable
-private fun BattleScene(view: ReplayView, completed: Boolean, viewModel: PetBattleViewModel) {
+private fun BattleScene(view: ReplayView, completed: Boolean, viewModel: PetBattleViewModel, showLog: Boolean, onShowLog: (Boolean) -> Unit) {
     val context = LocalContext.current
     fun isPet(f: PetBattle.Fighter) = f.id in viewModel.petEmoji
     fun nameOf(f: PetBattle.Fighter) =
@@ -187,27 +197,52 @@ private fun BattleScene(view: ReplayView, completed: Boolean, viewModel: PetBatt
         }
         Spacer(Modifier.height(12.dp))
         Surface(
+            onClick  = { onShowLog(true) },
             shape    = RoundedCornerShape(12.dp),
             border   = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
             color    = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth().heightIn(min = 112.dp),
         ) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                view.lines.forEachIndexed { i, line ->
+                val shown = view.lines.takeLast(LOG_BOX_LINES)
+                shown.forEachIndexed { i, line ->
                     Text(
                         text       = lineText(context, line, ::nameOf),
                         style      = MaterialTheme.typography.bodyMedium,
-                        fontWeight = if (i == view.lines.lastIndex) FontWeight.Bold else FontWeight.Normal,
-                        color      = if (i == view.lines.lastIndex) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = if (i == shown.lastIndex) FontWeight.Bold else FontWeight.Normal,
+                        color      = if (i == shown.lastIndex) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                Text(
+                    text     = stringResource(R.string.pet_battle_log_hint),
+                    style    = MaterialTheme.typography.labelSmall,
+                    color    = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.align(Alignment.End),
+                )
             }
         }
+        if (showLog) BattleLogDialog(view.lines.map { lineText(context, it, ::nameOf) }) { onShowLog(false) }
         if (completed) {
             Spacer(Modifier.height(12.dp))
             Button(onClick = viewModel::collect, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.pet_arena_collect)) }
         }
     }
+}
+
+/** Every line of the battle so far, newest at the bottom; it keeps up while the fight plays on. */
+@Composable
+internal fun BattleLogDialog(lines: List<String>, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title            = { Text(stringResource(R.string.pet_battle_log_title)) },
+        text             = {
+            // Reversed so the list stays pinned to the newest line as lines arrive.
+            LazyColumn(Modifier.heightIn(max = 480.dp), reverseLayout = true, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                items(lines.asReversed()) { line -> Text(line, style = MaterialTheme.typography.bodySmall) }
+            }
+        },
+        confirmButton    = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_close)) } },
+    )
 }
 
 @Composable

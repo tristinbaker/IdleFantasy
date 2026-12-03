@@ -7,6 +7,7 @@ import com.fantasyidler.R
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.SessionRepository
+import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.util.withAppLocale
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -36,6 +37,7 @@ data class ElderIsleLocationState(
 class ElderIsleLocationViewModel @Inject constructor(
     private val playerRepo: PlayerRepository,
     private val sessionRepo: SessionRepository,
+    private val siegeRepo: SiegeRepository,
     @ApplicationContext private val context: Context,
     private val json: Json,
 ) : ViewModel() {
@@ -60,7 +62,10 @@ class ElderIsleLocationViewModel @Inject constructor(
                 return@launch
             }
             val flags = playerRepo.getFlags()
-            if (flags.onElderIsle) playerRepo.updateFlags(flags.copy(onElderIsle = false))
+            if (flags.onElderIsle) {
+                playerRepo.updateFlags(flags.copy(onElderIsle = false))
+                siegeRepo.tick()
+            }
         }
     }
 

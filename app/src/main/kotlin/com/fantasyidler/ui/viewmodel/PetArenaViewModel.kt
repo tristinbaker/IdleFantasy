@@ -63,6 +63,13 @@ data class ArenaPetUi(
     val wellFed: Int = 0,
     /** On the 8-pet Ultimate Challenge team. */
     val onChallenge: Boolean = false,
+    /** Tiers gained from duplicate drops, out of [maxAscension] (0 when duplicates can't raise it). */
+    val ascension: Int = 0,
+    val maxAscension: Int = 0,
+    /** The rarity it fights at once ascension (or a single source) is counted in. */
+    val battleRarity: String = rarity,
+    /** Only obtainable once, so it fights at legendary strength from the start. */
+    val singleSource: Boolean = false,
 )
 
 data class ArenaUltimateUi(
@@ -159,6 +166,9 @@ data class PetArenaUiState(
     val result: PetArenaCollectResult? = null,
     val ultimate: ArenaUltimateUi? = null,
     val autoFeed: Boolean = false,
+    /** Treats auto-feed leaves alone, and its eating order (combat food order keys). */
+    val treatsExcluded: Set<String> = emptySet(),
+    val treatOrder: String = "descending",
     val queue: List<ArenaQueuedUi> = emptyList(),
     val queueMax: Int = 0,
     /** The trainer run in progress, [ArenaQueuedUi.count] being the fights still to start. */
@@ -195,7 +205,7 @@ class PetArenaViewModel @Inject constructor(
         val pets = owned.mapNotNull { pet ->
             val data = gameData.pets[pet.id] ?: return@mapNotNull null
             val level = PetBattle.level(pet.xp)
-            val f = PetBattle.petFighter(data, pet.xp)
+            val f = PetBattle.petFighter(data, pet.xp, ascension = pet.ascension)
             val floor = XpTable.xpForLevel(level)
             val next = if (level >= PetBattle.MAX_LEVEL) floor else XpTable.xpForLevel(level + 1)
             ArenaPetUi(
@@ -220,6 +230,10 @@ class PetArenaViewModel @Inject constructor(
                 hpAt          = pet.hpAt,
                 wellFed       = pet.wellFed,
                 onChallenge   = pet.id in flags.petChallengeTeam,
+                ascension     = pet.ascension,
+                maxAscension  = PetBattle.maxAscension(data),
+                battleRarity  = PetBattle.battleRarity(data, pet.ascension),
+                singleSource  = data.singleSource,
             )
         }.sortedWith(compareByDescending<ArenaPetUi> { it.onTeam }.thenByDescending { it.level }.thenBy { it.name })
         val arena = gameData.petArena
@@ -279,6 +293,8 @@ class PetArenaViewModel @Inject constructor(
                     flags.petChallengeTeam.filter { id -> owned.any { it.id == id } })
             },
             autoFeed     = flags.petAutoFeed,
+            treatsExcluded = flags.petTreatsExcluded,
+            treatOrder   = flags.petTreatOrder,
             queue        = queue,
             queueMax     = playerRepo.maxQueueSize(flags),
             run          = run,
@@ -396,6 +412,14 @@ class PetArenaViewModel @Inject constructor(
 
     fun setAutoFeed(on: Boolean) {
         viewModelScope.launch { arenaRepo.setAutoFeed(on) }
+    }
+
+    fun setTreatUsed(treatKey: String, use: Boolean) {
+        viewModelScope.launch { arenaRepo.setTreatUsed(treatKey, use) }
+    }
+
+    fun setTreatOrder(order: String) {
+        viewModelScope.launch { arenaRepo.setTreatOrder(order) }
     }
 
     fun collect() {

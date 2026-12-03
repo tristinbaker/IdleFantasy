@@ -6,6 +6,7 @@ import android.content.Intent
 import com.fantasyidler.repository.BackupScheduler
 import com.fantasyidler.repository.BuffNotificationScheduler
 import com.fantasyidler.repository.PetArenaRepository
+import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.QueuedSessionStarter
 import com.fantasyidler.repository.SessionRepository
@@ -26,6 +27,7 @@ class BootReceiver : BroadcastReceiver() {
     @Inject lateinit var backupScheduler: BackupScheduler
     @Inject lateinit var buffNotifScheduler: BuffNotificationScheduler
     @Inject lateinit var petArenaRepository: PetArenaRepository
+    @Inject lateinit var siegeRepository: SiegeRepository
 
     override fun onReceive(context: Context, intent: Intent) {
         // MY_PACKAGE_REPLACED included: an app update cancels every alarm this app set,
@@ -41,6 +43,8 @@ class BootReceiver : BroadcastReceiver() {
                 sessionRepository.recoverActiveWorkerSession(2, workerStarter)
                 sessionRepository.recoverPetArenaSession()
                 try { petArenaRepository.advanceQueue() } catch (_: Exception) {}
+                sessionRepository.recoverQueuelessSlotSession(SiegeRepository.SIEGE_SLOT)
+                try { siegeRepository.rescheduleAlarm() } catch (_: Exception) {}
                 val flags = playerRepository.getFlags()
                 if (flags.backupFrequency.isNotEmpty()) backupScheduler.schedule(flags.backupFrequency)
                 buffNotifScheduler.scheduleXpBoostExpiry(flags.xpBoostExpiresAt)

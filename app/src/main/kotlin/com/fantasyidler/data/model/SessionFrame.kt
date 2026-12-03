@@ -1,6 +1,7 @@
 package com.fantasyidler.data.model
 
 import com.fantasyidler.simulator.PetBattle
+import com.fantasyidler.simulator.SiegeSimulator
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -90,4 +91,8 @@ data class SessionFrame(
     @SerialName("pet_start_hp") val petStartHp: List<Int> = emptyList(),
     /** Pet Arena only, last frame: each pet's HP when the session ended (0 = knocked out). */
     @SerialName("pet_hp_end") val petHpEnd: Map<String, Int> = emptyMap(),
+    /** Town siege only, frame 0: everything the siege was fought with, so the siege screen can replay it. */
+    @SerialName("siege_setup") val siegeSetup: SiegeSimulator.Setup? = null,
+    /** Town siege only, last frame: how it ended, the victory chest and the supplies spent. */
+    @SerialName("siege_outcome") val siegeOutcome: SiegeSimulator.Outcome? = null,
 )

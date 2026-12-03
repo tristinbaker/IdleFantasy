@@ -17,7 +17,7 @@
     <string name="item_mithril_ore_desc">Ein seltenes Erz mit magischen Eigenschaften.</string>
     <string name="item_adamantite_ore_name">Adamantiterz</string>
     <string name="item_adamantite_ore_desc">Ein extrem hartes und sehr seltenes Erz.</string>
-    <string name="item_platinum_ore_name" translatable="false">Platinerz</string>
+    <string name="item_platinum_ore_name">Platinerz</string>
     <string name="item_platinum_ore_desc">Ein seltenes Erz aus dem Platinbarren hergestellt werden.</string>
     <string name="item_runite_ore_name">Runiterz</string>
     <string name="item_runite_ore_desc">Das seltenste abbaubare Erz, das für die stärkste Ausrüstung verwendet wird.</string>

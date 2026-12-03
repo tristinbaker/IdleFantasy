@@ -360,6 +360,17 @@ fun SettingsScreen(
                     )
                 }
             )
+            val siegesOn by viewModel.siegesOn.collectAsState()
+            SettingsRow(
+                title    = stringResource(R.string.settings_sieges),
+                subtitle = stringResource(R.string.settings_sieges_desc),
+                trailing = {
+                    Switch(
+                        checked         = siegesOn,
+                        onCheckedChange = { viewModel.setSiegesOn(it) },
+                    )
+                }
+            )
             val showPrestigeNotifications by viewModel.showPrestigeNotifications.collectAsState()
             SettingsRow(
                 title    = stringResource(R.string.settings_prestige_notifications),

@@ -1,5 +1,6 @@
 package com.fantasyidler.ui.viewmodel
 
+import com.fantasyidler.simulator.ArrowStats
 import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.data.json.SpellData
 import com.fantasyidler.data.model.EquipSlot
@@ -21,14 +22,7 @@ internal val PREVIEW_ARROW_TIERS = listOf(
     "steel_arrow", "iron_arrow", "bronze_arrow",
 )
 
-internal val PREVIEW_ARROW_STRENGTH_BONUS = mapOf(
-    "bronze_arrow"     to 7,
-    "iron_arrow"       to 10,
-    "steel_arrow"      to 16,
-    "mithril_arrow"    to 22,
-    "adamantite_arrow" to 31,
-    "runite_arrow"     to 49,
-)
+internal val PREVIEW_ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 
 /**
  * Pre-simulates one dungeon run to estimate the XP a queued action will pay out.

@@ -92,6 +92,7 @@ class SaveSlotSwitchTest {
             context, playerRepo, sessionRepo, questRepo, farmingRepo, guildRepo,
             globalStateRepo, queuedSessionStarter, workerStarter, backupScheduler,
             buffNotifScheduler, json, PetArenaRepository(playerRepo, sessionRepo, gameData, json),
+            SiegeRepository(playerRepo, sessionRepo, gameData, MercenaryRepository(playerRepo, gameData), SiegeAlarmScheduler(context), json),
         )
     }
 

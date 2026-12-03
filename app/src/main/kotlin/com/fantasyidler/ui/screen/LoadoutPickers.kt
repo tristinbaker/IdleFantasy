@@ -30,6 +30,7 @@ import com.fantasyidler.R
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.json.SpellData
 import com.fantasyidler.util.GameStrings
+import com.fantasyidler.simulator.ArrowStats
 import com.fantasyidler.util.toTitleCase
 
 // ---------------------------------------------------------------------------
@@ -43,14 +44,7 @@ internal val ARROW_TIERS = listOf(
     "steel_arrow", "iron_arrow", "bronze_arrow",
 )
 
-internal val ARROW_STRENGTH_BONUS = mapOf(
-    "bronze_arrow"     to 7,
-    "iron_arrow"       to 10,
-    "steel_arrow"      to 16,
-    "mithril_arrow"    to 22,
-    "adamantite_arrow" to 31,
-    "runite_arrow"     to 49,
-)
+internal val ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

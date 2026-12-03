@@ -1,5 +1,6 @@
 package com.fantasyidler.ui.viewmodel
 
+import com.fantasyidler.simulator.ArrowStats
 import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.util.withAppLocale
 
@@ -140,14 +141,7 @@ class TowerViewModel @Inject constructor(
             "runite_arrow", "adamantite_arrow", "mithril_arrow",
             "steel_arrow", "iron_arrow", "bronze_arrow",
         )
-        private val ARROW_STRENGTH_BONUS = mapOf(
-            "bronze_arrow"     to 7,
-            "iron_arrow"       to 10,
-            "steel_arrow"      to 16,
-            "mithril_arrow"    to 22,
-            "adamantite_arrow" to 31,
-            "runite_arrow"     to 49,
-        )
+        private val ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 
 
         val MILESTONES: List<TowerMilestone> = listOf(

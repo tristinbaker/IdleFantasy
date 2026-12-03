@@ -282,6 +282,15 @@ class ShopViewModel @Inject constructor(
                     "steel"      in itemKey -> 2
                     else                   -> 1
                 }
+                // Siege spike traps: five from a bar, so about a fifth of the bar's price each.
+                "_spikes" in itemKey -> when {
+                    "runite"     in itemKey -> 46
+                    "adamantite" in itemKey -> 26
+                    "mithril"    in itemKey -> 13
+                    "steel"      in itemKey -> 4
+                    "iron"       in itemKey -> 3
+                    else                   -> 1
+                }
                 "_arrow" in itemKey -> when {
                     "runite"     in itemKey -> 20
                     "adamantite" in itemKey -> 14

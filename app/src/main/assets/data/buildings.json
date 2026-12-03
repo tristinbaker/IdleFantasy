@@ -302,7 +302,7 @@
           "mithril_nail": 5000
         },
         "bonuses": {
-          "secondary_material_save_chance": 0.10
+          "secondary_material_save_chance": 0.1
         }
       },
       {
@@ -373,6 +373,254 @@
         },
         "bonuses": {
           "dock_built": 1.0
+        }
+      }
+    ]
+  },
+  "siege_walls": {
+    "key": "siege_walls",
+    "category": "defense",
+    "tiers": [
+      {
+        "construction_level_required": 20,
+        "coin_cost": 20000,
+        "materials": {
+          "plank": 100,
+          "iron_nail": 300
+        },
+        "bonuses": {
+          "siege_wall": 1.0
+        }
+      },
+      {
+        "construction_level_required": 40,
+        "coin_cost": 150000,
+        "materials": {
+          "carved_stone": 400,
+          "oak_plank": 200,
+          "steel_nail": 600
+        },
+        "bonuses": {
+          "siege_wall": 2.0
+        }
+      },
+      {
+        "construction_level_required": 60,
+        "coin_cost": 600000,
+        "materials": {
+          "stone_block": 800,
+          "maple_plank": 300,
+          "mithril_nail": 1500
+        },
+        "bonuses": {
+          "siege_wall": 3.0
+        }
+      },
+      {
+        "construction_level_required": 80,
+        "coin_cost": 2500000,
+        "materials": {
+          "stone_block": 2000,
+          "yew_plank": 800,
+          "runite_nail": 2000
+        },
+        "bonuses": {
+          "siege_wall": 4.0
+        }
+      }
+    ]
+  },
+  "siege_barracks": {
+    "key": "siege_barracks",
+    "category": "defense",
+    "tiers": [
+      {
+        "construction_level_required": 25,
+        "coin_cost": 40000,
+        "materials": {
+          "oak_plank": 150,
+          "iron_nail": 400
+        },
+        "bonuses": {
+          "siege_barracks": 1.0
+        }
+      },
+      {
+        "construction_level_required": 50,
+        "coin_cost": 300000,
+        "materials": {
+          "willow_plank": 400,
+          "steel_nail": 1000
+        },
+        "bonuses": {
+          "siege_barracks": 2.0
+        }
+      },
+      {
+        "construction_level_required": 75,
+        "coin_cost": 1500000,
+        "materials": {
+          "yew_plank": 600,
+          "mithril_nail": 2500
+        },
+        "bonuses": {
+          "siege_barracks": 3.0
+        }
+      }
+    ]
+  },
+  "siege_archer_tower": {
+    "key": "siege_archer_tower",
+    "category": "defense",
+    "tiers": [
+      {
+        "construction_level_required": 30,
+        "coin_cost": 60000,
+        "materials": {
+          "oak_plank": 200,
+          "carved_stone": 100,
+          "steel_nail": 400
+        },
+        "bonuses": {
+          "siege_archer_tower": 1.0
+        }
+      },
+      {
+        "construction_level_required": 55,
+        "coin_cost": 400000,
+        "materials": {
+          "maple_plank": 300,
+          "stone_block": 300,
+          "steel_nail": 1200
+        },
+        "bonuses": {
+          "siege_archer_tower": 2.0
+        }
+      },
+      {
+        "construction_level_required": 80,
+        "coin_cost": 2000000,
+        "materials": {
+          "yew_plank": 700,
+          "stone_block": 900,
+          "mithril_nail": 2500
+        },
+        "bonuses": {
+          "siege_archer_tower": 3.0
+        }
+      }
+    ]
+  },
+  "siege_oil_cauldron": {
+    "key": "siege_oil_cauldron",
+    "category": "defense",
+    "tiers": [
+      {
+        "construction_level_required": 35,
+        "coin_cost": 80000,
+        "materials": {
+          "carved_stone": 200,
+          "iron_bar": 100,
+          "steel_nail": 300
+        },
+        "bonuses": {
+          "siege_oil_cauldron": 1.0
+        }
+      },
+      {
+        "construction_level_required": 60,
+        "coin_cost": 500000,
+        "materials": {
+          "stone_block": 400,
+          "steel_bar": 200,
+          "mithril_nail": 800
+        },
+        "bonuses": {
+          "siege_oil_cauldron": 2.0
+        }
+      },
+      {
+        "construction_level_required": 85,
+        "coin_cost": 2500000,
+        "materials": {
+          "stone_block": 1000,
+          "mithril_bar": 200,
+          "runite_nail": 1500
+        },
+        "bonuses": {
+          "siege_oil_cauldron": 3.0
+        }
+      }
+    ]
+  },
+  "siege_spike_pit": {
+    "key": "siege_spike_pit",
+    "category": "defense",
+    "tiers": [
+      {
+        "construction_level_required": 40,
+        "coin_cost": 120000,
+        "materials": {
+          "carved_stone": 300,
+          "iron_bar": 150,
+          "steel_nail": 500
+        },
+        "bonuses": {
+          "siege_spike_pit": 1.0
+        }
+      },
+      {
+        "construction_level_required": 70,
+        "coin_cost": 900000,
+        "materials": {
+          "stone_block": 600,
+          "adamantite_bar": 150,
+          "mithril_nail": 1500
+        },
+        "bonuses": {
+          "siege_spike_pit": 2.0
+        }
+      }
+    ]
+  },
+  "siege_mage_tower": {
+    "key": "siege_mage_tower",
+    "category": "defense",
+    "tiers": [
+      {
+        "construction_level_required": 45,
+        "coin_cost": 200000,
+        "materials": {
+          "willow_plank": 300,
+          "stone_block": 200,
+          "steel_nail": 800
+        },
+        "bonuses": {
+          "siege_mage_tower": 1.0
+        }
+      },
+      {
+        "construction_level_required": 70,
+        "coin_cost": 900000,
+        "materials": {
+          "yew_plank": 500,
+          "stone_block": 600,
+          "mithril_nail": 2000
+        },
+        "bonuses": {
+          "siege_mage_tower": 2.0
+        }
+      },
+      {
+        "construction_level_required": 90,
+        "coin_cost": 3500000,
+        "materials": {
+          "magic_plank": 800,
+          "stone_block": 1500,
+          "runite_nail": 3000
+        },
+        "bonuses": {
+          "siege_mage_tower": 3.0
         }
       }
     ]

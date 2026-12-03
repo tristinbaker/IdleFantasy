@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -27,6 +28,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -89,6 +92,7 @@ import com.fantasyidler.util.toClockTime
 import com.fantasyidler.util.formatXp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -155,6 +159,8 @@ private fun CenteredNote(title: String, body: String) {
 
 @Composable
 private fun StarterPicker(pets: List<ArenaPetUi>, onChoose: (String) -> Unit) {
+    var details by remember { mutableStateOf<ArenaPetUi?>(null) }
+    details?.let { PetDetailsDialog(it) { details = null } }
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         item {
             Text(stringResource(R.string.pet_arena_starter_title), style = MaterialTheme.typography.titleMedium)
@@ -164,7 +170,7 @@ private fun StarterPicker(pets: List<ArenaPetUi>, onChoose: (String) -> Unit) {
             Text(stringResource(R.string.pet_arena_types_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         items(pets, key = { it.id }) { pet ->
-            PetCard(pet) {
+            PetCard(pet, onClick = { details = pet }) {
                 Button(onClick = { onChoose(pet.id) }) { Text(stringResource(R.string.pet_arena_choose)) }
             }
         }
@@ -206,7 +212,7 @@ private fun BattleTab(state: PetArenaUiState, viewModel: PetArenaViewModel, onWa
         if (state.queue.isNotEmpty() || state.run != null) item(key = "queue") {
             QueueCard(state, paused = slotFree, onRemove = viewModel::removeQueued, onEndRun = viewModel::endRun)
         }
-        item(key = "autofeed") { AutoFeedRow(state.autoFeed, viewModel::setAutoFeed) }
+        item(key = "autofeed") { AutoFeedRow(state, viewModel) }
         if (state.team.isEmpty()) item(key = "noteam") {
             Text(stringResource(R.string.pet_arena_no_team), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
         }
@@ -234,15 +240,34 @@ private fun BattleTab(state: PetArenaUiState, viewModel: PetArenaViewModel, onWa
     }
 }
 
+/** The auto-feed switch and, while it's on, which treats it may use and the order they're eaten in. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AutoFeedRow(on: Boolean, onChange: (Boolean) -> Unit) {
+private fun AutoFeedRow(state: PetArenaUiState, viewModel: PetArenaViewModel) {
+    val context = LocalContext.current
     ElevatedCard(Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                Text(stringResource(R.string.pet_arena_auto_feed), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                Text(stringResource(R.string.pet_arena_auto_feed_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text(stringResource(R.string.pet_arena_auto_feed), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                    Text(stringResource(R.string.pet_arena_auto_feed_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = state.autoFeed, onCheckedChange = viewModel::setAutoFeed)
             }
-            Switch(checked = on, onCheckedChange = onChange)
+            if (state.autoFeed) {
+                Text(stringResource(R.string.pet_arena_auto_feed_treats), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for (t in state.treats.sortedByDescending { it.treat.heal }) {
+                        val used = t.key !in state.treatsExcluded
+                        FilterChip(
+                            selected = used,
+                            onClick  = { viewModel.setTreatUsed(t.key, !used) },
+                            label    = { Text("${GameStrings.itemName(context, t.key)} (${"%,d".format(t.owned)})") },
+                        )
+                    }
+                }
+                FoodOrderPicker(state.treatOrder, viewModel::setTreatOrder)
+            }
         }
     }
 }
@@ -512,6 +537,7 @@ private fun ArenaRow(emoji: String, title: String, subtitle: String, action: @Co
 @Composable
 private fun PetsTab(state: PetArenaUiState, viewModel: PetArenaViewModel) {
     var feeding by remember { mutableStateOf<ArenaPetUi?>(null) }
+    var details by remember { mutableStateOf<String?>(null) }
     // Pets rest back to full over time; tick so HP bars and countdowns keep up.
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { now = System.currentTimeMillis(); delay(15_000) } }
@@ -525,9 +551,11 @@ private fun PetsTab(state: PetArenaUiState, viewModel: PetArenaViewModel) {
             Text(stringResource(R.string.pet_arena_boost_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(4.dp))
             Text(stringResource(R.string.pet_arena_rest_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.pet_arena_details_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         items(state.pets, key = { it.id }) { pet ->
-            PetCard(pet, viewModel.petData, now) {
+            PetCard(pet, viewModel.petData, now, onClick = { details = pet.id }) {
                 Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (pet.onTeam) OutlinedButton(onClick = { viewModel.toggleTeam(pet.id) }) { Text(stringResource(R.string.pet_arena_remove_from_team)) }
                     else Button(onClick = { viewModel.toggleTeam(pet.id) }) { Text(stringResource(R.string.pet_arena_add_to_team)) }
@@ -540,6 +568,10 @@ private fun PetsTab(state: PetArenaUiState, viewModel: PetArenaViewModel) {
                 }
             }
         }
+    }
+    // Looked up by id so the sheet follows the pet's live state (a level-up or ascension while it's open).
+    details?.let { id -> state.pets.firstOrNull { it.id == id } }?.let { pet ->
+        PetDetailsDialog(pet, viewModel.petData[pet.id]) { details = null }
     }
     feeding?.let { pet ->
         FeedDialog(pet, PetBattle.restedFraction(pet.hpFraction, pet.hpAt, now), state.treats,
@@ -564,20 +596,29 @@ private fun rarityName(rarity: String): String = stringResource(when (rarity) {
     else        -> R.string.pet_arena_rarity_common
 })
 
+/** "★★☆☆": tiers gained from duplicates out of those still open; empty when duplicates can't raise it. */
+private fun ascensionStars(ascension: Int, max: Int): String =
+    if (max <= 0) "" else "★".repeat(ascension.coerceIn(0, max)) + "☆".repeat((max - ascension).coerceAtLeast(0))
+
 @Composable
 private fun PetCard(
     pet: ArenaPetUi,
     petData: Map<String, com.fantasyidler.data.json.PetData> = emptyMap(),
     now: Long = System.currentTimeMillis(),
+    onClick: () -> Unit = {},
     action: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    ElevatedCard(Modifier.fillMaxWidth()) {
+    ElevatedCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(pet.emoji, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.size(48.dp), textAlign = TextAlign.Center)
             Column(Modifier.weight(1f).padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(R.string.pet_arena_name_level, pet.name, pet.level), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                Text("${typeName(pet.type)}  ${rarityName(pet.rarity)}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                val stars = ascensionStars(pet.ascension, pet.maxAscension)
+                Text("${typeName(pet.type)}  ${rarityName(pet.rarity)}" + if (stars.isEmpty()) "" else "  $stars",
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                if (pet.singleSource) Text(stringResource(R.string.pet_arena_unique_strength), style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.tertiary)
                 Text(stringResource(R.string.pet_arena_stats, pet.attack, pet.defense, pet.hp), style = MaterialTheme.typography.bodySmall)
                 // Wounds from the last battle, resting back to full.
                 val fraction = PetBattle.restedFraction(pet.hpFraction, pet.hpAt, now)
@@ -635,7 +676,7 @@ private fun PetCard(
     }
 }
 
-/** Every pet treat, strongest first (the order auto-feed eats them), with what you own and how to cook more. */
+/** Every pet treat, strongest first, with what you own and how to cook more. */
 @Composable
 private fun TreatsTab(treats: List<ArenaTreatUi>) {
     val context = LocalContext.current
@@ -687,6 +728,87 @@ private fun FeedDialog(pet: ArenaPetUi, fraction: Double, treats: List<ArenaTrea
                         }
                     }
                 }
+            }
+        },
+        confirmButton    = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_close)) } },
+    )
+}
+
+@Composable
+private fun DetailHeader(text: String) {
+    Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
+}
+
+/** What the battle screen goes through too fast to read: type matchups, rarity and ascension, moves by level, and the special. */
+@Composable
+private fun PetDetailsDialog(pet: ArenaPetUi, data: com.fantasyidler.data.json.PetData? = null, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    fun bonus(rarity: String) = ((PetBattle.rarityMultiplier(rarity) - 1.0) * 100).roundToInt()
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title            = { Text("${pet.emoji} ${stringResource(R.string.pet_arena_name_level, pet.name, pet.level)}") },
+        text             = {
+            Column(
+                modifier            = Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                DetailHeader(stringResource(R.string.pet_details_type))
+                Text(
+                    text  = stringResource(R.string.pet_details_matchups, typeName(pet.type), typeName(PetBattle.strongAgainst(pet.type)), typeName(PetBattle.weakAgainst(pet.type))),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+
+                DetailHeader(stringResource(R.string.pet_details_strength))
+                Text(stringResource(R.string.pet_details_rarity, rarityName(pet.rarity), bonus(pet.rarity)), style = MaterialTheme.typography.bodyMedium)
+                if (pet.battleRarity != pet.rarity) Text(
+                    text       = stringResource(R.string.pet_details_fights_as, rarityName(pet.battleRarity), bonus(pet.battleRarity)),
+                    style      = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text  = when {
+                        pet.singleSource                  -> stringResource(R.string.pet_details_single_source)
+                        pet.maxAscension <= 0             -> stringResource(R.string.pet_details_top_tier)
+                        pet.ascension >= pet.maxAscension -> stringResource(R.string.pet_details_ascended_max, ascensionStars(pet.ascension, pet.maxAscension))
+                        else -> stringResource(R.string.pet_details_ascension, ascensionStars(pet.ascension, pet.maxAscension), pet.ascension, pet.maxAscension)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = muted,
+                )
+                Text(stringResource(R.string.pet_details_evolution, PetBattle.STAGE_2_LEVEL, PetBattle.STAGE_3_LEVEL), style = MaterialTheme.typography.bodySmall, color = muted)
+
+                DetailHeader(stringResource(R.string.pet_details_moves))
+                val unlockLevels = listOf(1, PetBattle.STAGE_2_LEVEL, PetBattle.STAGE_3_LEVEL)
+                PetBattle.movesOf(pet.type).forEachIndexed { i, move ->
+                    val level = unlockLevels.getOrElse(i) { 1 }
+                    Text(
+                        text       = stringResource(R.string.pet_details_move_line, level, GameStrings.petMoveName(context, move)),
+                        style      = MaterialTheme.typography.bodyMedium,
+                        fontWeight = if (pet.stage == i + 1) FontWeight.Bold else FontWeight.Normal,
+                        color      = if (pet.level >= level) MaterialTheme.colorScheme.onSurface else muted,
+                    )
+                }
+                val special = PetBattle.specialOf(pet.type)
+                Text(
+                    text       = stringResource(R.string.pet_details_special, PetBattle.STAGE_2_LEVEL, GameStrings.petMoveName(context, special)),
+                    style      = MaterialTheme.typography.bodyMedium,
+                    fontWeight = if (pet.stage >= 2) FontWeight.Bold else FontWeight.Normal,
+                    color      = if (pet.stage >= 2) MaterialTheme.colorScheme.onSurface else muted,
+                )
+                Text(
+                    text  = stringResource(when (special) {
+                        "double_shot" -> R.string.pet_special_double_shot_desc
+                        "flame_burst" -> R.string.pet_special_flame_burst_desc
+                        else          -> R.string.pet_special_iron_guard_desc
+                    }) + " " + stringResource(R.string.pet_details_special_chance),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = muted,
+                )
+
+                if (pet.wellFed > 0 || (data != null && pet.boostPercent > 0)) DetailHeader(stringResource(R.string.pet_details_now))
+                if (pet.wellFed > 0) Text(stringResource(R.string.pet_arena_well_fed, pet.wellFed), style = MaterialTheme.typography.bodySmall, color = Color(0xFF4CAF50))
+                if (data != null && pet.boostPercent > 0) Text(petBoostText(context, data, pet.boostPercent), style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton    = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_close)) } },
