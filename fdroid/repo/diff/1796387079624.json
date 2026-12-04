@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1796389606482
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1796389561379
+      },
+      "versions": {
+        "45a09a16349d0288ec6891f0f8e09081b4f22d85cba45e6c9d760ef76d0bfba4": null,
+        "2c10c27009a7c0d87511d58b9a077215337c8cfe6e1e70ff3937df6dc64a050c": {
+          "added": 1796389561379,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_222000.apk",
+            "sha256": "2c10c27009a7c0d87511d58b9a077215337c8cfe6e1e70ff3937df6dc64a050c",
+            "size": 13140191
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.2.2",
+            "versionCode": 222000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Hoeing a new plot takes 3 days as intended. Plots already being hoed finish 4 days sooner\n"
+          }
+        }
+      }
+    }
+  }
+}
