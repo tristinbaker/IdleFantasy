@@ -147,6 +147,7 @@ class WorkerDismissAshRefundTest {
             titleRepo, saveSlotRepo, StoryRepository(playerRepo), json,
             PetArenaRepository(playerRepo, sessionRepo, gameData, json),
             SiegeRepository(playerRepo, sessionRepo, gameData, MercenaryRepository(playerRepo, gameData), SiegeAlarmScheduler(context), json),
+            farmingRepo,
         )
         runBlocking { playerRepo.getOrCreatePlayer() }
     }

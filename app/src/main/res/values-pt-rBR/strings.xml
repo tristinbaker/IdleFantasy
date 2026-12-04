@@ -1529,11 +1529,11 @@
     <!-- Skills screen localisation -->
     <string name="farming_ready_in">Pronto em %1$s</string>
     <string name="farming_hoe_title">Hoe a new plot</string> <!-- untranslated -->
-    <string name="farming_hoe_desc">Spend 7 days breaking new ground for an extra plot. Planting pauses until it\'s done, but crops already growing can still be harvested.</string> <!-- untranslated -->
+    <string name="farming_hoe_desc">Spend 3 days breaking new ground for an extra plot. Planting pauses until it\'s done, but crops already growing can still be harvested.</string> <!-- untranslated -->
     <string name="farming_hoe_progress">%1$d of %2$d hoed</string> <!-- untranslated -->
     <string name="farming_hoe_start">Start hoeing</string> <!-- untranslated -->
     <string name="farming_hoe_confirm_title">Hoe a new plot?</string> <!-- untranslated -->
-    <string name="farming_hoe_confirm_body">You won\'t be able to plant anything for 7 days. Crops already in the ground keep growing and can still be harvested.</string> <!-- untranslated -->
+    <string name="farming_hoe_confirm_body">You won\'t be able to plant anything for 3 days. Crops already in the ground keep growing and can still be harvested.</string> <!-- untranslated -->
     <string name="farming_hoe_in_progress">Hoeing plot %1$d</string> <!-- untranslated -->
     <string name="farming_hoe_stop">Stop</string> <!-- untranslated -->
     <string name="farming_hoe_stop_title">Stop hoeing?</string> <!-- untranslated -->

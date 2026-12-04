@@ -1,3 +1,6 @@
+v2.2.2
+• Hoeing a new plot takes 3 days as intended. Plots already being hoed finish 4 days sooner
+
 v2.2.1
 • Fixed combat eating your whole food supply at full HP when an enemy can hit harder than your max HP
 • Redesigned Settings: grouped cards with icons, clearer sections, and simpler controls

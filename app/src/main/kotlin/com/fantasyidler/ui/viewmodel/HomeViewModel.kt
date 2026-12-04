@@ -26,6 +26,7 @@ import com.fantasyidler.repository.SiegeCollectResult
 import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.repository.BoostRepository
 import com.fantasyidler.repository.ChurchRepository
+import com.fantasyidler.repository.FarmingRepository
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.GuildRepository
 import com.fantasyidler.repository.MonumentRepository
@@ -347,6 +348,7 @@ class HomeViewModel @Inject constructor(
     private val json: Json,
     private val arenaRepo: PetArenaRepository,
     private val siegeRepo: SiegeRepository,
+    private val farmingRepo: FarmingRepository,
 ) : ViewModel() {
 
     private val _extra = MutableStateFlow(HomeUiState())
@@ -372,6 +374,7 @@ class HomeViewModel @Inject constructor(
             guildRepo.backfillMissingGuildCapes()
         }
         viewModelScope.launch { playerRepo.migrateLegacyPrestigePointsIfNeeded() }
+        viewModelScope.launch { farmingRepo.fixLegacyHoeing() }
         // A newly started seasonal event re-shows the banner once, so players who hid
         // it still learn the event exists (issue #1650 follow-up).
         viewModelScope.launch {

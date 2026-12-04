@@ -228,6 +228,8 @@ data class PlayerFlags(
     @SerialName("hoed_plots") val hoedPlots: Int = 0,
     /** Epoch ms when the plot being hoed is done; 0 = not hoeing. Planting is locked until then. */
     @SerialName("plot_hoeing_ends_at") val plotHoeingEndsAt: Long = 0L,
+    /** Epoch ms the plot being hoed was started. 0 alongside an end time marks a 2.2.1 run, which was timed for 7 days. */
+    @SerialName("plot_hoeing_started_at") val plotHoeingStartedAt: Long = 0L,
     /** Last-used potion key for combat sessions; persisted across app restarts. */
     @SerialName("active_potion_key") val activePotionKey: String? = null,
     /** Town building upgrade tiers: building key ("inn"|"guild_hall"|"church") → tier (1-3). Absent = tier 0 (not upgraded). */

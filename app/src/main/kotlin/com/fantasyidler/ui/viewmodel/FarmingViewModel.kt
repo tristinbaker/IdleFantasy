@@ -105,7 +105,10 @@ class FarmingViewModel @Inject constructor(
     private val _extra = MutableStateFlow(FarmingUiState())
 
     init {
-        viewModelScope.launch { farmingRepo.finishHoeingIfDone() }
+        viewModelScope.launch {
+            farmingRepo.fixLegacyHoeing()
+            farmingRepo.finishHoeingIfDone()
+        }
     }
 
     /** Ticks every 10 seconds so time-remaining labels stay live. */
@@ -138,7 +141,7 @@ class FarmingViewModel @Inject constructor(
         val plotHoeing   = if (hoeing || (hoedPlots < PlotHoeing.MAX_HOED_PLOTS && farmingRepo.farmingPrestigeMaxed(flags))) {
             PlotHoeingUi(
                 hoedPlots      = hoedPlots,
-                endsAt         = if (hoeing) flags.plotHoeingEndsAt else 0L,
+                endsAt         = if (hoeing) PlotHoeing.endsAt(flags) else 0L,
                 nextPlotNumber = patchCount + 1,
             )
         } else null

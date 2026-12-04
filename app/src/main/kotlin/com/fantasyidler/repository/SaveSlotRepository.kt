@@ -139,6 +139,7 @@ class SaveSlotRepository @Inject constructor(
         // and importing overwrites the current save's migration state wholesale, so this
         // must re-run here rather than relying on the one-time app-startup call.
         guildRepo.migrateLegacyGuildReputation()
+        farmingRepo.fixLegacyHoeing()
         sessionRepo.deleteAllSessions()
         sessionRepo.deleteAllWorkerSessions()
         val now = System.currentTimeMillis()

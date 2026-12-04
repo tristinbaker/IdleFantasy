@@ -263,6 +263,21 @@ class FarmingRepository @Inject constructor(
         cancelHoeAlarm()
     }
 
+    /** Moves a 2.2.1 seven-day hoe onto the 3-day timer and re-arms its alarm for the new end. */
+    suspend fun fixLegacyHoeing() {
+        var fixedEnd = 0L
+        playerRepo.updateFlagsAtomically { flags ->
+            if (PlotHoeing.isLegacy(flags)) {
+                fixedEnd = PlotHoeing.endsAt(flags)
+                PlotHoeing.fixLegacy(flags)
+            } else flags
+        }
+        if (fixedEnd > 0L) {
+            cancelHoeAlarm()
+            if (fixedEnd > System.currentTimeMillis()) scheduleHoeAlarm(fixedEnd)
+        }
+    }
+
     /** Records a plot whose timer has run out, so the saved count catches up with what the screen shows. */
     suspend fun finishHoeingIfDone() {
         val now = System.currentTimeMillis()
