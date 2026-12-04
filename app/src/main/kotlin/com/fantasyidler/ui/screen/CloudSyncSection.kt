@@ -7,15 +7,23 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Undo
+import androidx.compose.material.icons.outlined.Cloud
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.Devices
+import androidx.compose.material.icons.outlined.Dns
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.outlined.VpnKey
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -46,7 +54,7 @@ import com.fantasyidler.util.formatDurationMs
 import java.text.DateFormat
 import java.util.Date
 
-/** Settings > Cloud save sync rows (under the section header the settings screen draws). */
+/** Settings > Cloud save sync rows, drawn inside the [SettingsGroup] the settings screen supplies. */
 @Composable
 internal fun CloudSyncSettings(viewModel: CloudSyncViewModel = hiltViewModel()) {
     val context = LocalContext.current
@@ -62,82 +70,72 @@ internal fun CloudSyncSettings(viewModel: CloudSyncViewModel = hiltViewModel()) 
     val serverLabel = state.server.ifBlank { stringResource(R.string.cloud_sync_server_official) }
 
     Text(
-        text  = stringResource(R.string.cloud_sync_desc),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        text     = stringResource(R.string.cloud_sync_desc),
+        style    = MaterialTheme.typography.bodyMedium,
+        color    = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
     )
-    SettingsRow(
+    SettingsItem(
+        icon     = Icons.Outlined.Dns,
         title    = stringResource(R.string.cloud_sync_server),
         subtitle = if (state.enabled) "$serverLabel\n${stringResource(R.string.cloud_sync_server_locked)}" else serverLabel,
-        trailing = if (state.enabled) null else {
-            { OutlinedButton(onClick = { showServer = true }) { Text(stringResource(R.string.cloud_sync_btn_change)) } }
-        },
+        onClick  = if (state.enabled) null else { { showServer = true } },
     )
     if (!state.enabled) {
-        SettingsRow(
+        SettingsItem(
+            icon     = Icons.Outlined.Cloud,
             title    = stringResource(R.string.cloud_sync_turn_on),
             subtitle = stringResource(R.string.cloud_sync_turn_on_desc),
-            trailing = {
-                OutlinedButton(
-                    onClick = { viewModel.turnOn { ok -> banner(if (ok) R.string.cloud_sync_turned_on else R.string.cloud_sync_failed) } },
-                    enabled = !busy,
-                ) { Text(stringResource(R.string.cloud_sync_btn_turn_on)) }
-            },
+            enabled  = !busy,
+            onClick  = { viewModel.turnOn { ok -> banner(if (ok) R.string.cloud_sync_turned_on else R.string.cloud_sync_failed) } },
         )
-        SettingsRow(
+        SettingsItem(
+            icon     = Icons.Outlined.Link,
             title    = stringResource(R.string.cloud_sync_link),
             subtitle = stringResource(R.string.cloud_sync_link_desc),
-            trailing = { OutlinedButton(onClick = { showLink = true }) { Text(stringResource(R.string.cloud_sync_btn_link)) } },
+            onClick  = { showLink = true },
         )
     } else {
         val status = when {
             state.lastError.isNotEmpty() -> stringResource(R.string.cloud_sync_offline)
             state.lastSyncAt == 0L       -> stringResource(R.string.cloud_sync_never)
-            else                         -> DateFormat.getDateTimeInstance().format(Date(state.lastSyncAt))
+            else                         -> stringResource(
+                R.string.cloud_sync_last_at,
+                DateFormat.getDateTimeInstance().format(Date(state.lastSyncAt)),
+            )
         }
-        SettingsRow(
-            title    = stringResource(R.string.cloud_sync_status),
+        SettingsItem(
+            icon     = Icons.Outlined.Sync,
+            title    = stringResource(R.string.cloud_sync_btn_now),
             subtitle = status,
-            trailing = {
-                OutlinedButton(
-                    onClick = { viewModel.syncNow { ok -> banner(if (ok) R.string.cloud_sync_synced else R.string.cloud_sync_failed) } },
-                    enabled = !busy,
-                ) { Text(stringResource(R.string.cloud_sync_btn_now)) }
-            },
+            enabled  = !busy,
+            onClick  = { viewModel.syncNow { ok -> banner(if (ok) R.string.cloud_sync_synced else R.string.cloud_sync_failed) } },
         )
-        SettingsRow(
+        SettingsItem(
+            icon     = Icons.Outlined.Devices,
             title    = stringResource(R.string.cloud_sync_add_device),
             subtitle = stringResource(R.string.cloud_sync_add_device_desc),
-            trailing = {
-                OutlinedButton(onClick = { viewModel.requestPairCode { banner(R.string.cloud_sync_pair_failed) } }) {
-                    Text(stringResource(R.string.cloud_sync_btn_show))
-                }
-            },
+            onClick  = { viewModel.requestPairCode { banner(R.string.cloud_sync_pair_failed) } },
         )
-        SettingsRow(
+        SettingsItem(
+            icon     = Icons.Outlined.VpnKey,
             title    = stringResource(R.string.cloud_sync_key),
             subtitle = stringResource(R.string.cloud_sync_key_desc),
-            trailing = { OutlinedButton(onClick = { showKey = true }) { Text(stringResource(R.string.cloud_sync_btn_show)) } },
+            onClick  = { showKey = true },
         )
-        if (hasBackup) SettingsRow(
+        if (hasBackup) SettingsItem(
+            icon     = Icons.AutoMirrored.Outlined.Undo,
             title    = stringResource(R.string.cloud_sync_undo),
             subtitle = stringResource(R.string.cloud_sync_undo_desc),
-            trailing = {
-                OutlinedButton(
-                    onClick = { viewModel.undoLastDownload { ok -> if (ok) banner(R.string.cloud_sync_undo_done) } },
-                    enabled = !busy,
-                ) { Text(stringResource(R.string.cloud_sync_btn_undo)) }
-            },
+            enabled  = !busy,
+            onClick  = { viewModel.undoLastDownload { ok -> if (ok) banner(R.string.cloud_sync_undo_done) } },
         )
-        SettingsRow(
-            title    = stringResource(R.string.cloud_sync_turn_off),
-            subtitle = stringResource(R.string.cloud_sync_turn_off_desc),
-            trailing = {
-                OutlinedButton(
-                    onClick = { showTurnOff = true },
-                    colors  = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                ) { Text(stringResource(R.string.cloud_sync_btn_turn_off)) }
-            },
+        SettingsItem(
+            icon        = Icons.Outlined.CloudOff,
+            title       = stringResource(R.string.cloud_sync_turn_off),
+            subtitle    = stringResource(R.string.cloud_sync_turn_off_desc),
+            destructive = true,
+            onClick     = { showTurnOff = true },
         )
     }
 

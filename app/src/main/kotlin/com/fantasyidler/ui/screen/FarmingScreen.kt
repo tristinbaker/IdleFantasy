@@ -72,6 +72,8 @@ import com.fantasyidler.ui.screen.skills.QuestIndicatorIcons
 import com.fantasyidler.ui.theme.ScaledSheetContent
 import com.fantasyidler.ui.viewmodel.FarmingUiState
 import com.fantasyidler.ui.viewmodel.FarmingViewModel
+import com.fantasyidler.ui.viewmodel.PlotHoeingUi
+import com.fantasyidler.simulator.PlotHoeing
 import com.fantasyidler.ui.viewmodel.QuestIndicator
 import com.fantasyidler.ui.viewmodel.remainingMs
 import com.fantasyidler.util.GameStrings
@@ -140,11 +142,18 @@ fun FarmingScreen(
                     now         = state.now,
                     ashKey      = state.fertilizer[patchNumber.toString()],
                     showEndTime = state.showSessionEndTime,
+                    plantingLocked = state.plantingLocked,
                     onPlant     = { viewModel.openPlantSheet(patchNumber) },
                     onHarvest   = { viewModel.harvestPatch(patchNumber) },
                     onClimb     = { viewModel.climbBeanstalk(patchNumber) },
                     onClear     = { viewModel.clearPatch(patchNumber) },
                 )
+            }
+
+            state.plotHoeing?.let { hoe ->
+                item {
+                    HoePlotCard(hoe, state.now, state.showSessionEndTime, viewModel::startHoeing, viewModel::stopHoeing)
+                }
             }
 
             item { Spacer(Modifier.height(24.dp)) }
@@ -278,12 +287,20 @@ fun FarmingSheetContent(
                     now         = state.now,
                     ashKey      = state.fertilizer[patchNumber.toString()],
                     showEndTime = state.showSessionEndTime,
+                    plantingLocked = state.plantingLocked,
                     onPlant     = { viewModel.openPlantSheet(patchNumber) },
                     onHarvest   = { viewModel.harvestPatch(patchNumber) },
                     onClimb     = { viewModel.climbBeanstalk(patchNumber) },
                     onClear     = { viewModel.clearPatch(patchNumber) },
                 )
             }
+
+            state.plotHoeing?.let { hoe ->
+                item {
+                    HoePlotCard(hoe, state.now, state.showSessionEndTime, viewModel::startHoeing, viewModel::stopHoeing)
+                }
+            }
+
             item { Spacer(Modifier.height(24.dp)) }
         }
     }
@@ -409,6 +426,7 @@ private fun PatchCard(
     now: Long,
     ashKey: String? = null,
     showEndTime: Boolean = true,
+    plantingLocked: Boolean = false,
     onPlant: () -> Unit,
     onHarvest: () -> Unit,
     onClimb: () -> Unit,
@@ -507,6 +525,7 @@ private fun PatchCard(
                 verticalAlignment     = Alignment.CenterVertically,
             ) {
                 when {
+                    isEmpty && plantingLocked -> statusText(stringResource(R.string.farming_planting_paused))
                     isEmpty -> {
                         Spacer(Modifier.weight(1f))
                         action(stringResource(R.string.btn_plant), MaterialTheme.colorScheme.primary, onPlant)
@@ -573,6 +592,118 @@ private fun PatchCard(
                 TextButton(onClick = { showClearConfirm = false }) {
                     Text(stringResource(R.string.btn_cancel))
                 }
+            },
+        )
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Hoe a New Plot
+// ---------------------------------------------------------------------------
+
+@Composable
+private fun HoePlotCard(
+    hoe: PlotHoeingUi,
+    now: Long,
+    showEndTime: Boolean,
+    onStart: () -> Unit,
+    onStop: () -> Unit,
+) {
+    val context = LocalContext.current
+    var confirmStart by remember { mutableStateOf(false) }
+    var confirmStop  by remember { mutableStateOf(false) }
+    val hoeing = hoe.endsAt > 0L
+
+    Card(
+        modifier  = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+        elevation = CardDefaults.cardElevation(2.dp),
+        colors    = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+    ) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text       = "🌾 " + if (hoeing) stringResource(R.string.farming_hoe_in_progress, hoe.nextPlotNumber)
+                                         else stringResource(R.string.farming_hoe_title),
+                    style      = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color      = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier   = Modifier.weight(1f),
+                )
+                Text(
+                    text  = stringResource(R.string.farming_hoe_progress, hoe.hoedPlots, PlotHoeing.MAX_HOED_PLOTS),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+            }
+            Spacer(Modifier.height(6.dp))
+            if (hoeing) {
+                val remaining = (hoe.endsAt - now).coerceAtLeast(0L)
+                LinearProgressIndicator(
+                    gapSize = 0.dp,
+                    drawStopIndicator = {},
+                    progress = { (1f - remaining.toFloat() / PlotHoeing.DURATION_MS).coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+                    color    = MaterialTheme.colorScheme.primary,
+                )
+                Spacer(Modifier.height(6.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val duration = remaining.formatDurationMs(context)
+                    Text(
+                        text     = stringResource(
+                            R.string.farming_ready_in,
+                            if (showEndTime) "$duration (${hoe.endsAt.toClockTime(context)})" else duration,
+                        ),
+                        style    = MaterialTheme.typography.bodySmall,
+                        color    = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = { confirmStop = true }) {
+                        Text(stringResource(R.string.farming_hoe_stop), color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            } else {
+                Text(
+                    text  = stringResource(R.string.farming_hoe_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+                Spacer(Modifier.height(8.dp))
+                Button(onClick = { confirmStart = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.farming_hoe_start))
+                }
+            }
+        }
+    }
+
+    if (confirmStart) {
+        AlertDialog(
+            onDismissRequest = { confirmStart = false },
+            title = { Text(stringResource(R.string.farming_hoe_confirm_title)) },
+            text  = { Text(stringResource(R.string.farming_hoe_confirm_body)) },
+            confirmButton = {
+                Button(onClick = { confirmStart = false; onStart() }) {
+                    Text(stringResource(R.string.farming_hoe_start))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmStart = false }) { Text(stringResource(R.string.btn_cancel)) }
+            },
+        )
+    }
+
+    if (confirmStop) {
+        AlertDialog(
+            onDismissRequest = { confirmStop = false },
+            title = { Text(stringResource(R.string.farming_hoe_stop_title)) },
+            text  = { Text(stringResource(R.string.farming_hoe_stop_body)) },
+            confirmButton = {
+                Button(
+                    onClick = { confirmStop = false; onStop() },
+                    colors  = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                ) { Text(stringResource(R.string.farming_hoe_stop)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmStop = false }) { Text(stringResource(R.string.btn_cancel)) }
             },
         )
     }

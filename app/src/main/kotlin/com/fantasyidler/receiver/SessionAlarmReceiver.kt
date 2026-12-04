@@ -8,6 +8,8 @@ import com.fantasyidler.R
 import com.fantasyidler.data.model.SkillSession
 import com.fantasyidler.notification.SessionNotificationManager
 import com.fantasyidler.util.GameStrings
+import com.fantasyidler.repository.NotificationPrefsRepository
+import com.fantasyidler.repository.PetArenaQueueState
 import com.fantasyidler.repository.QueuedSessionStarter
 import com.fantasyidler.repository.SessionRepository
 import com.fantasyidler.repository.PetArenaRepository
@@ -28,6 +30,7 @@ class SessionAlarmReceiver : BroadcastReceiver() {
     @Inject lateinit var workerQueuedSessionStarter: WorkerQueuedSessionStarter
     @Inject lateinit var petArenaRepository: PetArenaRepository
     @Inject lateinit var siegeRepository: SiegeRepository
+    @Inject lateinit var notificationPrefs: NotificationPrefsRepository
 
     override fun onReceive(context: Context, intent: Intent) {
         // Acquire a partial wake lock so the CPU stays awake after onReceive() returns.
@@ -64,15 +67,24 @@ class SessionAlarmReceiver : BroadcastReceiver() {
         // Compute how late the alarm fired so the next session can be backdated.
         val now = System.currentTimeMillis()
         val backdateMs = maxOf(0L, now - session.endsAt)
+        val prefs = notificationPrefs.get()
+        // Whether to notify is decided from what is still running once the hand-off is done,
+        // not from whether this alarm started the next session: the app may already have
+        // started it, and a paused arena queue starts nothing but isn't finished.
         if (session.workerSlot == SiegeRepository.SIEGE_SLOT) {
-            notificationManager.showSiegeOver(siegeRepository.outcomeOf(session)?.held ?: true)
+            if (prefs.sieges) notificationManager.showSiegeOver(siegeRepository.outcomeOf(session)?.held ?: true)
         } else if (session.workerSlot == PetArenaRepository.PET_ARENA_SLOT) {
-            val arenaStarted = try { petArenaRepository.advanceQueue() } catch (_: Exception) { false }
-            if (!arenaStarted) notificationManager.showSessionComplete(notifName)
+            try { petArenaRepository.advanceQueue() } catch (_: Exception) {}
+            if (prefs.petArena) when (petArenaRepository.queueState()) {
+                PetArenaQueueState.RUNNING -> if (prefs.everySession) notificationManager.showSessionComplete(notifName)
+                PetArenaQueueState.PAUSED  -> notificationManager.showPetArenaPaused()
+                PetArenaQueueState.IDLE    -> notificationManager.showSessionComplete(notifName)
+            }
         } else if (session.isWorkerSession) {
             val slot = session.workerSlot.coerceAtLeast(1)
-            val workerStarted = workerQueuedSessionStarter.startNextQueued(slot)
-            if (!workerStarted) notificationManager.showSessionComplete(notifName)
+            workerQueuedSessionStarter.startNextQueued(slot)
+            val stillRunning = sessionRepository.getActiveWorkerSession(slot)?.completed == false
+            if (prefs.workers && (prefs.everySession || !stillRunning)) notificationManager.showSessionComplete(notifName)
         } else {
             var catchUpMs = backdateMs
             while (catchUpMs > 0) {
@@ -80,8 +92,9 @@ class SessionAlarmReceiver : BroadcastReceiver() {
                 if (used == 0L) break
                 catchUpMs -= used
             }
-            val started = queuedSessionStarter.startNextQueued(backdateMs = catchUpMs)
-            if (!started) notificationManager.showSessionComplete(notifName)
+            queuedSessionStarter.startNextQueued(backdateMs = catchUpMs)
+            val stillRunning = sessionRepository.getActiveSession()?.completed == false
+            if (prefs.skills && (prefs.everySession || !stillRunning)) notificationManager.showSessionComplete(notifName)
         }
     }
 

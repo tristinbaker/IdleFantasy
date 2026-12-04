@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import com.fantasyidler.data.model.EquipSlot
+import com.fantasyidler.data.model.FarmingPatch
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerExport
 import com.fantasyidler.data.model.PlayerFlags
@@ -82,6 +83,13 @@ class SaveSlotRepository @Inject constructor(
     private val slotsDir: File get() = File(context.filesDir, "save_slots")
 
     private fun slotFile(slot: Int) = File(slotsDir, "slot_$slot.json")
+
+    /** The farming patches stored for an inactive [slot]; null when its file is missing or unreadable. */
+    suspend fun inactiveSlotPatches(slot: Int): List<FarmingPatch>? = withContext(Dispatchers.IO) {
+        runCatching {
+            json.decodeFromString<PlayerExport>(playerRepo.stripJsonGarbage(slotFile(slot).readText())).farmingPatches
+        }.getOrNull()
+    }
     private fun metaFile(slot: Int) = File(slotsDir, "slot_$slot.meta.json")
     // Marker written before a switch begins and deleted on success; its presence at startup means
     // a switch crashed mid-way. Contents: a bare slot (pre-snapshot and legacy — disambiguated by

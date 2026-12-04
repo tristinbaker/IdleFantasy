@@ -1,3 +1,10 @@
+v2.2.1
+• Fixed combat eating your whole food supply at full HP when an enemy can hit harder than your max HP
+• Redesigned Settings: grouped cards with icons, clearer sections, and simpler controls
+• Hoe a new plot: once farming prestige is maxed, spend 7 days hoeing each of up to 7 extra plots
+• Notification settings: choose after every session or when the queue is empty, and turn each type on or off
+• Fixed a Pet Arena queue paused for rest sending a session complete notification
+
 v2.2.0
 • Town Sieges: build the Palisade and a warband marches on your town each day. Hold the walls for loot and a tougher warband next time
 • Six siege defenses to build, each spending the arrows, runes, logs, food, spikes or planks you choose

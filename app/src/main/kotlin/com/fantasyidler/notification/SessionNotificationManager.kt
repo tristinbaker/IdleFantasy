@@ -34,6 +34,8 @@ class SessionNotificationManager @Inject constructor(
 
         private const val NOTIF_ID_SESSION_COMPLETE = 1001
         private const val NOTIF_ID_FARMING_READY    = 2001
+        private const val NOTIF_ID_PLOT_HOED        = 2002
+        private const val NOTIF_ID_PET_ARENA_PAUSED = 1002
         private const val NOTIF_ID_XP_BOOST_EXPIRED = 3001
         private const val NOTIF_ID_BLESSING_EXPIRED  = 3002
         private const val NOTIF_ID_SIEGE            = 4001
@@ -132,6 +134,52 @@ class SessionNotificationManager @Inject constructor(
             .build()
 
         postIfPermitted(NOTIF_ID_FARMING_READY, notification)
+    }
+
+    /** Show "N patches are ready" once the last growing crop finishes (queue-empty mode). */
+    fun showFarmingAllReady(readyCount: Int, saveSlot: Int = 0) {
+        val lc = localizedContext()
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID_FARMING)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(lc.getString(R.string.notif_farming_ready_title))
+            .setContentText(lc.getString(R.string.notif_farming_ready_body_multi, readyCount))
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setContentIntent(farmingLaunchIntent(saveSlot))
+            .setAutoCancel(true)
+            .build()
+
+        postIfPermitted(NOTIF_ID_FARMING_READY, notification)
+    }
+
+    /** Show "Pet Arena paused" when queued fights are waiting but the next one couldn't start. */
+    fun showPetArenaPaused() {
+        val lc = localizedContext()
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID_SESSIONS)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(lc.getString(R.string.notif_pet_arena_paused_title))
+            .setContentText(lc.getString(R.string.notif_pet_arena_paused_body))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(lc.getString(R.string.notif_pet_arena_paused_body)))
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setContentIntent(launchIntent())
+            .setAutoCancel(true)
+            .build()
+
+        postIfPermitted(NOTIF_ID_PET_ARENA_PAUSED, notification)
+    }
+
+    /** Show "Your new farming plot is ready" once Hoe a New Plot finishes. */
+    fun showPlotHoed(saveSlot: Int = 0) {
+        val lc = localizedContext()
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID_FARMING)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(lc.getString(R.string.notif_plot_hoed_title))
+            .setContentText(lc.getString(R.string.notif_plot_hoed_body))
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setContentIntent(farmingLaunchIntent(saveSlot))
+            .setAutoCancel(true)
+            .build()
+
+        postIfPermitted(NOTIF_ID_PLOT_HOED, notification)
     }
 
     /** Show "Your 2x XP boost has run out" notification. */

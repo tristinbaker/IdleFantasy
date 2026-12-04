@@ -19,6 +19,9 @@ import kotlin.random.Random
 /** [MAINLAND_ONLY]: new fights start from the mainland town; queued ones still run while on the isle. */
 enum class PetBattleStartResult { SUCCESS, NO_TEAM, NEEDS_REST, LOCKED, ALREADY_BATTLING, UNKNOWN, MAINLAND_ONLY }
 
+/** Where the arena stands after a fight ends: still fighting, stuck with fights waiting (usually resting), or done. */
+enum class PetArenaQueueState { RUNNING, PAUSED, IDLE }
+
 /** A start attempt and the treats auto-feed spent first (empty when it was off or nobody was hurt). */
 data class PetBattleStart(val result: PetBattleStartResult, val fed: Map<String, Int> = emptyMap())
 
@@ -159,6 +162,12 @@ class PetArenaRepository @Inject constructor(
     private val mutex = Mutex()
 
     suspend fun activeSession(): SkillSession? = sessionRepo.getActiveWorkerSession(PET_ARENA_SLOT)
+
+    suspend fun queueState(): PetArenaQueueState = when {
+        activeSession()?.completed == false        -> PetArenaQueueState.RUNNING
+        queuedFights(playerRepo.getFlags()) > 0    -> PetArenaQueueState.PAUSED
+        else                                       -> PetArenaQueueState.IDLE
+    }
 
     /** A team member ready to fight: its stats (Well Fed folded in), HP going in, and HP share now. */
     private data class Entrant(val fighter: PetBattle.Fighter, val hp: Int, val fraction: Double)

@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.PowerManager
 import com.fantasyidler.notification.SessionNotificationManager
+import com.fantasyidler.repository.NotificationPrefsRepository
 import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.util.GameStrings
 import dagger.hilt.android.AndroidEntryPoint
@@ -19,6 +20,7 @@ class SiegeAlarmReceiver : BroadcastReceiver() {
 
     @Inject lateinit var siegeRepository: SiegeRepository
     @Inject lateinit var notificationManager: SessionNotificationManager
+    @Inject lateinit var notificationPrefs: NotificationPrefsRepository
 
     override fun onReceive(context: Context, intent: Intent) {
         val wakeLock = (context.getSystemService(Context.POWER_SERVICE) as PowerManager)
@@ -28,6 +30,7 @@ class SiegeAlarmReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val tick = siegeRepository.tick()
+                if (!notificationPrefs.get().sieges) return@launch
                 val lc = notificationManager.localizedContext()
                 when {
                     tick.started != null -> notificationManager.showSiegeStarted(GameStrings.siegeFactionName(lc, tick.started.factionId))

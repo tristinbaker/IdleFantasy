@@ -320,7 +320,7 @@
     <string name="settings_monument_touch_indicator_desc">Show a dot on the Grand Monument on Home when the daily touch is available</string> <!-- untranslated -->
     <string name="settings_sieges">Town sieges</string> <!-- untranslated -->
     <string name="settings_sieges_desc">Warbands attack your town once you build the Palisade. Turn off to stop them; your threat level is kept</string> <!-- untranslated -->
-    <string name="settings_prestige_notifications">Prestige Notification Badges</string> <!-- untranslated -->
+    <string name="settings_prestige_notifications">Prestige notification badges</string> <!-- untranslated -->
     <string name="settings_prestige_notifications_desc">Show a notification badge on navigation when a skill is ready to prestige</string> <!-- untranslated -->
     <string name="label_switch_character">Switch character</string> <!-- untranslated -->
     <string name="settings_daily_reset_time">Daily reset time</string> <!-- untranslated -->
@@ -328,7 +328,7 @@
     <string name="recent_activity_altar">%1$s ×%2$d at the altar</string> <!-- untranslated -->
     <string name="settings_swipe_tabs">Swipe between tabs</string> <!-- untranslated -->
     <string name="settings_swipe_tabs_desc">Swipe left or right to change tabs. Turn this off if tabs change by accident, for example with a TV remote.</string> <!-- untranslated -->
-    <string name="settings_compact_numbers">Compact Numbers</string> <!-- untranslated -->
+    <string name="settings_compact_numbers">Compact numbers</string> <!-- untranslated -->
     <string name="settings_compact_numbers_desc">Abbreviate large item quantities and your coin total (e.g. 2.46M instead of 2,461,940)</string> <!-- untranslated -->
     <string name="settings_home_screen">Ana Ekran</string>
     <string name="settings_home_screen_desc">Ana ekranda neyin görüneceğini seç</string>
@@ -387,8 +387,20 @@
 
     <!-- ===== Settings ===== -->
     <string name="settings_notifications_header">Bildirimler</string>
+    <string name="settings_notify_mode">Notify me</string> <!-- untranslated -->
+    <string name="settings_notify_every_session">After every session</string> <!-- untranslated -->
+    <string name="settings_notify_queue_empty">When the queue is empty</string> <!-- untranslated -->
+    <string name="settings_notify_skills">Skills and combat</string> <!-- untranslated -->
+    <string name="settings_notify_workers">Workers</string> <!-- untranslated -->
+    <string name="settings_notify_farming_desc">Crops ready and new plots</string> <!-- untranslated -->
+    <string name="settings_notify_boosts">Boosts running out</string> <!-- untranslated -->
+    <string name="settings_notify_boosts_desc">XP boosts and church blessings</string> <!-- untranslated -->
     <string name="settings_performance_header">Performans</string>
     <string name="settings_general_header">Genel</string>
+    <string name="settings_interface_header">Interface</string> <!-- untranslated -->
+    <string name="settings_gameplay_header">Gameplay</string> <!-- untranslated -->
+    <string name="settings_help_header">Help &amp; about</string> <!-- untranslated -->
+    <string name="settings_danger_header">Danger zone</string> <!-- untranslated -->
     <string name="settings_tutorial_title">Öğretici</string>
     <string name="settings_tutorial_desc">Giriş kısmını tekrar göster</string>
     <string name="settings_reopen">Yeniden Aç</string>
@@ -435,6 +447,9 @@
     <string name="settings_import_theme">Temaları içe aktar</string>
     <string name="settings_import_theme_desc">Dosyadan özel temaları içe aktar</string>
     <string name="settings_delete_theme_btn">Temayı sil</string>
+    <string name="settings_delete_theme_title">Delete theme?</string> <!-- untranslated -->
+    <string name="settings_delete_theme_body">%1$s will be deleted, and the game switches back to the Dark theme. This can\'t be undone.</string> <!-- untranslated -->
+    <string name="settings_export_theme">Export theme</string> <!-- untranslated -->
     <string name="settings_theme_imported_ok">Tema dosyası başarıyla içe aktarıldı</string>
     <string name="settings_theme_imported_fail">İçe aktarma başarısız: geçersiz dosya</string>
     <string name="settings_theme_editor">Tema düzenleyici</string>
@@ -520,6 +535,7 @@
     <string name="cloud_sync_turned_on">Sync is on. Link your other devices from Settings.</string> <!-- untranslated -->
     <string name="cloud_sync_linked">Linked. Your saves sync each time you open or leave the game.</string> <!-- untranslated -->
     <string name="cloud_sync_status">Last synced</string> <!-- untranslated -->
+    <string name="cloud_sync_last_at">Last synced: %1$s</string> <!-- untranslated -->
     <string name="cloud_sync_never">Not synced yet</string> <!-- untranslated -->
     <string name="cloud_sync_offline">Couldn\'t reach the sync server last time. It tries again when you next open the game.</string> <!-- untranslated -->
     <string name="cloud_sync_btn_now">Sync now</string> <!-- untranslated -->
@@ -578,7 +594,8 @@
     <string name="settings_backup_weekly">Haftalık</string>
     <string name="settings_backup_at_5am">05:00 saatinde</string>
     <string name="settings_backup_now">Şimdi Yedekle</string>
-    <string name="settings_backup_status">Last Backup</string> <!-- untranslated -->
+    <string name="settings_backup_status">Last backup</string> <!-- untranslated -->
+    <string name="settings_backup_last_at">Last backup: %1$s</string> <!-- untranslated -->
     <string name="settings_backup_never">Never backed up</string> <!-- untranslated -->
     <string name="settings_backup_failed_with">Failed: %1$s</string> <!-- untranslated -->
     <string name="settings_backup_success">Yedekleme kaydedildi.</string>
@@ -1511,6 +1528,21 @@
 
     <!-- Skills screen localisation -->
     <string name="farming_ready_in">%1$s içinde hazır</string>
+    <string name="farming_hoe_title">Hoe a new plot</string> <!-- untranslated -->
+    <string name="farming_hoe_desc">Spend 7 days breaking new ground for an extra plot. Planting pauses until it\'s done, but crops already growing can still be harvested.</string> <!-- untranslated -->
+    <string name="farming_hoe_progress">%1$d of %2$d hoed</string> <!-- untranslated -->
+    <string name="farming_hoe_start">Start hoeing</string> <!-- untranslated -->
+    <string name="farming_hoe_confirm_title">Hoe a new plot?</string> <!-- untranslated -->
+    <string name="farming_hoe_confirm_body">You won\'t be able to plant anything for 7 days. Crops already in the ground keep growing and can still be harvested.</string> <!-- untranslated -->
+    <string name="farming_hoe_in_progress">Hoeing plot %1$d</string> <!-- untranslated -->
+    <string name="farming_hoe_stop">Stop</string> <!-- untranslated -->
+    <string name="farming_hoe_stop_title">Stop hoeing?</string> <!-- untranslated -->
+    <string name="farming_hoe_stop_body">Progress on this plot is lost, and you can plant again right away.</string> <!-- untranslated -->
+    <string name="farming_planting_paused">Planting paused while you hoe a new plot</string> <!-- untranslated -->
+    <string name="notif_plot_hoed_title">New plot ready!</string> <!-- untranslated -->
+    <string name="notif_plot_hoed_body">Your new farming plot is hoed and ready to plant.</string> <!-- untranslated -->
+    <string name="notif_pet_arena_paused_title">Pet Arena paused</string> <!-- untranslated -->
+    <string name="notif_pet_arena_paused_body">Your next fight couldn\'t start, usually because your team needs rest. Open the Pet Arena to carry on.</string> <!-- untranslated -->
     <string name="trade_route_local_market_name">Yerel pazar</string>
     <string name="trade_route_river_trading_post_name">Nehir ticaret istasyonu</string>
     <string name="trade_route_eastern_caravan_name">Doğu kervanı</string>

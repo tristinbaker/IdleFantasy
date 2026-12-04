@@ -21,4 +21,6 @@ object GlobalStateKey {
     const val ACTIVE_SAVE_SLOT    = "active_save_slot"
     /** This device's cloud save sync link ([CloudSyncState] JSON). Device-level, never part of a save. */
     const val CLOUD_SYNC          = "cloud_sync"
+    /** Which notifications this device shows ([NotificationPrefs] JSON). Device-level, never part of a save. */
+    const val NOTIFICATION_PREFS  = "notification_prefs"
 }

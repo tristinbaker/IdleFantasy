@@ -9,6 +9,7 @@ import com.fantasyidler.data.json.EnemyCombatStats
 import com.fantasyidler.data.json.EnemyData
 import com.fantasyidler.data.json.EnemyDefensiveStats
 import com.fantasyidler.data.json.EnemySpawn
+import com.fantasyidler.data.model.SessionFrame
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -283,6 +284,76 @@ class CombatSimulatorTest {
         assertTrue("expected a large kill sample, got $total", total > 200)
         val ratShare = (killsByEnemy["rat"] ?: 0).toDouble() / total
         assertTrue("expected both types near 50/50, got $killsByEnemy", ratShare in 0.40..0.60)
+    }
+
+    // ------------------------------------------------------------------
+    // Issue #2198: an enemy that out-hits the player's whole HP pool must not
+    // trigger eating at full health (a fresh Elder Isle character has 10 HP).
+    // ------------------------------------------------------------------
+
+    private val heavyHitterStats = EnemyCombatStats(
+        attackLevel = 200, strengthLevel = 100, defenseLevel = 1,
+        attackBonus = 0, strengthBonus = 100,
+    )
+
+    /** One shark (heal 20) refills a 10 HP pool, so each damaged tick needs at most one. */
+    private fun assertNoWastedFood(frames: List<SessionFrame>, seed: Int) {
+        val eaten = frames.sumOf { it.foodConsumed.values.sum() }
+        val damagedTicks = frames.sumOf { f -> f.enemyHits.count { it > 0 } }
+        assertTrue("seed $seed: ate $eaten food over $damagedTicks damaged ticks", eaten <= damagedTicks)
+    }
+
+    @Test
+    fun `a dungeon enemy that out-hits max HP does not drain the food supply`() {
+        val enemy = tankyEnemy(defense = 0).copy(combatStats = heavyHitterStats)
+        var totalEaten = 0
+        for (seed in 1..20) {
+            val frames = CombatSimulator.simulateDungeon(
+                dungeon = dungeon(listOf(EnemySpawn("golem", 1))),
+                enemies = mapOf("golem" to enemy),
+                playerAttack = 1, playerStrength = 1, playerDefence = 1,
+                playerHp = 1,
+                equippedFood = mapOf("cooked_shark" to 300),
+                foodHealValues = mapOf("cooked_shark" to 20),
+                random = Random(seed),
+            ).frames
+            assertNoWastedFood(frames, seed)
+            totalEaten += frames.sumOf { it.foodConsumed.values.sum() }
+        }
+        assertTrue("expected some survivable hits to exercise eating", totalEaten > 0)
+    }
+
+    @Test
+    fun `a boss that out-hits max HP does not drain the food supply`() {
+        val boss = BossData(
+            id = "brute", displayName = "Brute", emoji = "", description = "",
+            combatLevelRequired = 1, durationMinutes = 10, hp = 1_000_000,
+            combatStats = BossCombatStats(
+                attackLevel = 200, strengthLevel = 100, defenseLevel = 1,
+                attackBonus = 0, strengthBonus = 100,
+            ),
+            defensiveStats = BossDefensiveStats(
+                attackDefense = 0, strengthDefense = 0, rangedDefense = 0, magicDefense = 0,
+            ),
+            xpRewards = emptyMap(),
+            commonLoot = BossCommonLoot(coinsMin = 0, coinsMax = 0, items = emptyMap()),
+            rareDrops = emptyList(),
+        )
+        var totalEaten = 0
+        for (seed in 1..20) {
+            val frames = CombatSimulator.simulateBoss(
+                boss = boss, bossKey = boss.id,
+                playerAttack = 1, playerStrength = 1, playerDefence = 1,
+                playerHp = 1,
+                weaponAttackBonus = 0, weaponStrBonus = 0,
+                equippedFood = mapOf("cooked_shark" to 300),
+                foodHealValues = mapOf("cooked_shark" to 20),
+                random = Random(seed),
+            )
+            assertNoWastedFood(frames, seed)
+            totalEaten += frames.sumOf { it.foodConsumed.values.sum() }
+        }
+        assertTrue("expected some survivable hits to exercise eating", totalEaten > 0)
     }
 
     // Issue #1961: a boss timeout is decided from the health left, not full pools.

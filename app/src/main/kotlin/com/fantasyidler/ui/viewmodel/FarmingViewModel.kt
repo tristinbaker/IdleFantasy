@@ -16,6 +16,7 @@ import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.QuestRepository
 import com.fantasyidler.repository.SeasonalEventRepository
 import com.fantasyidler.repository.TownRepository
+import com.fantasyidler.simulator.PlotHoeing
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -64,6 +65,17 @@ data class FarmingUiState(
     /** Shows the persistent beanstalk-climbed dialog until the player dismisses it. */
     val showBeanClimbDialog: Boolean           = false,
     val showSessionEndTime: Boolean            = true,
+    /** Hoe a New Plot card; null hides it (farming prestige not maxed yet, or every plot hoed). */
+    val plotHoeing: PlotHoeingUi?              = null,
+    /** True while a plot is being hoed: nothing can be planted. */
+    val plantingLocked: Boolean                = false,
+)
+
+/** [endsAt] is 0 while idle. [nextPlotNumber] is the patch number the plot being hoed becomes. */
+data class PlotHoeingUi(
+    val hoedPlots: Int,
+    val endsAt: Long,
+    val nextPlotNumber: Int,
 )
 
 data class HarvestResult(
@@ -92,6 +104,10 @@ class FarmingViewModel @Inject constructor(
 
     private val _extra = MutableStateFlow(FarmingUiState())
 
+    init {
+        viewModelScope.launch { farmingRepo.finishHoeingIfDone() }
+    }
+
     /** Ticks every 10 seconds so time-remaining labels stay live. */
     private val nowFlow = flow {
         while (true) {
@@ -116,7 +132,16 @@ class FarmingViewModel @Inject constructor(
 
         val farmingLevel = levels[Skills.FARMING] ?: 1
         val farmingXp    = xpMap[Skills.FARMING]  ?: 0L
-        val patchCount   = farmingRepo.patchCountForLevel(farmingLevel) + townRepo.extraFarmPlots(flags)
+        val hoedPlots    = PlotHoeing.effectiveHoedPlots(flags, now)
+        val patchCount   = farmingRepo.patchCountForLevel(farmingLevel) + townRepo.extraFarmPlots(flags) + hoedPlots
+        val hoeing       = PlotHoeing.isHoeing(flags, now)
+        val plotHoeing   = if (hoeing || (hoedPlots < PlotHoeing.MAX_HOED_PLOTS && farmingRepo.farmingPrestigeMaxed(flags))) {
+            PlotHoeingUi(
+                hoedPlots      = hoedPlots,
+                endsAt         = if (hoeing) flags.plotHoeingEndsAt else 0L,
+                nextPlotNumber = patchCount + 1,
+            )
+        } else null
 
         val availableCrops = gameData.crops.values
             .filter { it.levelRequired <= farmingLevel }
@@ -137,6 +162,8 @@ class FarmingViewModel @Inject constructor(
             lastFertilizerKey = flags.lastFertilizerKey,
             magicBeanPlanted = flags.magicBeanPlanted,
             showSessionEndTime = flags.showSessionEndTime,
+            plotHoeing       = plotHoeing,
+            plantingLocked   = hoeing,
             now              = now,
         )
     }.flowOn(Dispatchers.Default)
@@ -169,6 +196,12 @@ class FarmingViewModel @Inject constructor(
                 delay(300)
             }
 
+            if (uiState.value.plantingLocked) {
+                if (finishedPatches.isEmpty()) {
+                    _extra.update { it.copy(snackbarMessage = context.withAppLocale().getString(R.string.farming_planting_paused)) }
+                }
+                return@launch
+            }
             val emptyPatches = farmingRepo.getEmptyPatches(uiState.value.patchCount)
             if (emptyPatches.isNotEmpty()) {
                 _extra.update { it.copy(plantingPatchNumber = -1) }
@@ -181,6 +214,10 @@ class FarmingViewModel @Inject constructor(
     fun plantCrop(patchNumber: Int, crop: CropData, ashKey: String? = null) {
         viewModelScope.launch {
             closePlantSheet()
+            if (uiState.value.plantingLocked) {
+                _extra.update { it.copy(snackbarMessage = context.withAppLocale().getString(R.string.farming_planting_paused)) }
+                return@launch
+            }
             val flags = playerRepo.getFlags()
             if (flags.lastFertilizerKey != ashKey) {
                 playerRepo.updateFlags(flags.copy(lastFertilizerKey = ashKey))
@@ -260,6 +297,14 @@ class FarmingViewModel @Inject constructor(
             farmingRepo.clearPatch(patchNumber)
             if (wasBean) _extra.update { it.copy(snackbarMessage = context.withAppLocale().getString(R.string.farming_bean_cleared)) }
         }
+    }
+
+    fun startHoeing() {
+        viewModelScope.launch { farmingRepo.startHoeing() }
+    }
+
+    fun stopHoeing() {
+        viewModelScope.launch { farmingRepo.stopHoeing() }
     }
 
     fun harvestResultConsumed() = _extra.update { it.copy(harvestResult = null) }

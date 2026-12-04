@@ -387,8 +387,20 @@
 
     <!-- ===== Settings ===== -->
     <string name="settings_notifications_header">Notifications</string>
+    <string name="settings_notify_mode">Notify me</string> <!-- untranslated -->
+    <string name="settings_notify_every_session">After every session</string> <!-- untranslated -->
+    <string name="settings_notify_queue_empty">When the queue is empty</string> <!-- untranslated -->
+    <string name="settings_notify_skills">Skills and combat</string> <!-- untranslated -->
+    <string name="settings_notify_workers">Workers</string> <!-- untranslated -->
+    <string name="settings_notify_farming_desc">Crops ready and new plots</string> <!-- untranslated -->
+    <string name="settings_notify_boosts">Boosts running out</string> <!-- untranslated -->
+    <string name="settings_notify_boosts_desc">XP boosts and church blessings</string> <!-- untranslated -->
     <string name="settings_performance_header">Performance</string>
     <string name="settings_general_header">Général</string>
+    <string name="settings_interface_header">Interface</string> <!-- untranslated -->
+    <string name="settings_gameplay_header">Gameplay</string> <!-- untranslated -->
+    <string name="settings_help_header">Help &amp; about</string> <!-- untranslated -->
+    <string name="settings_danger_header">Danger zone</string> <!-- untranslated -->
     <string name="settings_tutorial_title">Tutoriel</string>
     <string name="settings_tutorial_desc">Afficher à nouveau l\'introduction</string>
     <string name="settings_reopen">Réouvrir</string>
@@ -435,6 +447,9 @@
     <string name="settings_import_theme">Importer des thèmes</string>
     <string name="settings_import_theme_desc">Importer des thèmes personnalisés depuis un fichier</string>
     <string name="settings_delete_theme_btn">Supprimer le thème</string>
+    <string name="settings_delete_theme_title">Delete theme?</string> <!-- untranslated -->
+    <string name="settings_delete_theme_body">%1$s will be deleted, and the game switches back to the Dark theme. This can\'t be undone.</string> <!-- untranslated -->
+    <string name="settings_export_theme">Export theme</string> <!-- untranslated -->
     <string name="settings_theme_imported_ok">Fichier de thème importé avec succès</string>
     <string name="settings_theme_imported_fail">Échec de l\'importation : fichier invalide</string>
     <string name="settings_theme_editor">Éditeur de thèmes</string>
@@ -520,6 +535,7 @@
     <string name="cloud_sync_turned_on">La synchronisation est activé. Associez vos autres appreils depuis les paramètres.</string>
     <string name="cloud_sync_linked">Appareil associé. Vos sauvegardes sont synchronisées à chaque fois que vous ouvrez ou quittez le jeu.</string>
     <string name="cloud_sync_status">Dernière synchronisation</string>
+    <string name="cloud_sync_last_at">Last synced: %1$s</string> <!-- untranslated -->
     <string name="cloud_sync_never">Pas encore synchronisé</string>
     <string name="cloud_sync_offline">Impossible de joindre le serveur de synchronisation lors de la dernière tentative. Une nouvelle tentative sera effectuée à la prochaine ouverture du jeu.</string>
     <string name="cloud_sync_btn_now">Synchronisation en cours</string>
@@ -579,6 +595,7 @@
     <string name="settings_backup_at_5am">à 5h00</string>
     <string name="settings_backup_now">Sauvegarder maintenant</string>
     <string name="settings_backup_status">Dernière sauvegarde</string>
+    <string name="settings_backup_last_at">Last backup: %1$s</string> <!-- untranslated -->
     <string name="settings_backup_never">Jamais sauvegardé</string>
     <string name="settings_backup_failed_with">A échoué: %1$s</string>
     <string name="settings_backup_success">Sauvegarde enregistrée.</string>
@@ -1512,6 +1529,21 @@
 
     <!-- Skills screen localisation -->
     <string name="farming_ready_in">Prêt dans %1$s</string>
+    <string name="farming_hoe_title">Hoe a new plot</string> <!-- untranslated -->
+    <string name="farming_hoe_desc">Spend 7 days breaking new ground for an extra plot. Planting pauses until it\'s done, but crops already growing can still be harvested.</string> <!-- untranslated -->
+    <string name="farming_hoe_progress">%1$d of %2$d hoed</string> <!-- untranslated -->
+    <string name="farming_hoe_start">Start hoeing</string> <!-- untranslated -->
+    <string name="farming_hoe_confirm_title">Hoe a new plot?</string> <!-- untranslated -->
+    <string name="farming_hoe_confirm_body">You won\'t be able to plant anything for 7 days. Crops already in the ground keep growing and can still be harvested.</string> <!-- untranslated -->
+    <string name="farming_hoe_in_progress">Hoeing plot %1$d</string> <!-- untranslated -->
+    <string name="farming_hoe_stop">Stop</string> <!-- untranslated -->
+    <string name="farming_hoe_stop_title">Stop hoeing?</string> <!-- untranslated -->
+    <string name="farming_hoe_stop_body">Progress on this plot is lost, and you can plant again right away.</string> <!-- untranslated -->
+    <string name="farming_planting_paused">Planting paused while you hoe a new plot</string> <!-- untranslated -->
+    <string name="notif_plot_hoed_title">New plot ready!</string> <!-- untranslated -->
+    <string name="notif_plot_hoed_body">Your new farming plot is hoed and ready to plant.</string> <!-- untranslated -->
+    <string name="notif_pet_arena_paused_title">Pet Arena paused</string> <!-- untranslated -->
+    <string name="notif_pet_arena_paused_body">Your next fight couldn\'t start, usually because your team needs rest. Open the Pet Arena to carry on.</string> <!-- untranslated -->
     <string name="trade_route_local_market_name">Marché local</string>
     <string name="trade_route_river_trading_post_name">Comptoir d\'échange de la rivière</string>
     <string name="trade_route_eastern_caravan_name">Caravane de l\'Est</string>

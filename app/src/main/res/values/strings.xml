@@ -295,7 +295,7 @@
 
     <!-- ===== Settings ===== -->
     <string name="settings_title">Settings</string>
-    <string name="settings_notifications">Session Notifications</string>
+    <string name="settings_notifications">Session notifications</string>
     <string name="settings_notifications_desc">Show an alert when your session completes</string>
     <string name="settings_battery_optimization">Battery Optimization</string>
     <string name="settings_battery_optimization_desc">Disable battery optimization for Idle Fantasy to receive timely session alerts</string>
@@ -310,7 +310,7 @@
     <string name="label_shop_desc">Buy equipment and sell loot</string>
     <string name="label_no_session_hint">Head to Skills or Combat to start training.</string>
     <string name="label_recent_activity">Recent Activity</string>
-    <string name="settings_profile_layout">Profile Layout</string>
+    <string name="settings_profile_layout">Profile layout</string>
     <string name="settings_profile_layout_desc">Choose between a sidebar rail or top tabs</string>
     <string name="settings_profile_layout_rail">Rail</string>
     <string name="settings_profile_layout_tabs">Tabs</string>
@@ -320,7 +320,7 @@
     <string name="settings_monument_touch_indicator_desc">Show a dot on the Grand Monument on Home when the daily touch is available</string>
     <string name="settings_sieges">Town sieges</string>
     <string name="settings_sieges_desc">Warbands attack your town once you build the Palisade. Turn off to stop them; your threat level is kept</string>
-    <string name="settings_prestige_notifications">Prestige Notification Badges</string>
+    <string name="settings_prestige_notifications">Prestige notification badges</string>
     <string name="settings_prestige_notifications_desc">Show a notification badge on navigation when a skill is ready to prestige</string>
     <string name="label_switch_character">Switch character</string>
     <string name="settings_daily_reset_time">Daily reset time</string>
@@ -328,23 +328,23 @@
     <string name="recent_activity_altar">%1$s ×%2$d at the altar</string>
     <string name="settings_swipe_tabs">Swipe between tabs</string>
     <string name="settings_swipe_tabs_desc">Swipe left or right to change tabs. Turn this off if tabs change by accident, for example with a TV remote.</string>
-    <string name="settings_compact_numbers">Compact Numbers</string>
+    <string name="settings_compact_numbers">Compact numbers</string>
     <string name="settings_compact_numbers_desc">Abbreviate large item quantities and your coin total (e.g. 2.46M instead of 2,461,940)</string>
-    <string name="settings_home_screen">Home Screen</string>
+    <string name="settings_home_screen">Home screen</string>
     <string name="settings_home_screen_desc">Choose what appears on the home screen</string>
-    <string name="settings_recent_activity">Recent Activity Log</string>
+    <string name="settings_recent_activity">Recent activity log</string>
     <string name="settings_recent_activity_desc">Show Recent Activity button in the home screen header</string>
-    <string name="settings_journal_button">Journal Button</string>
+    <string name="settings_journal_button">Journal button</string>
     <string name="settings_journal_button_desc">Show a Journal button in the home screen\'s top bar for jotting down notes</string>
-    <string name="settings_seasonal_events">Seasonal Events</string>
+    <string name="settings_seasonal_events">Seasonal events</string>
     <string name="settings_seasonal_events_desc">Show the active Seasonal Event banner on the home screen</string>
-    <string name="settings_collapsible_town_grid">Collapsible Town Grid</string>
+    <string name="settings_collapsible_town_grid">Collapsible town grid</string>
     <string name="settings_collapsible_town_grid_desc">Show the Town section (Shop, Inn, Guild, etc.) as a card you can collapse on the home screen</string>
-    <string name="settings_character_viewer">Character Viewer</string>
+    <string name="settings_character_viewer">Character viewer</string>
     <string name="settings_character_viewer_desc">Show your character sprite on the home screen</string>
-    <string name="settings_stats_bar">Stats Bar</string>
+    <string name="settings_stats_bar">Stats bar</string>
     <string name="settings_stats_bar_desc">Show Combat Level, Total Level, and Coins on the home screen</string>
-    <string name="settings_session_end_time">Session End Time</string>
+    <string name="settings_session_end_time">Session end time</string>
     <string name="settings_session_end_time_desc">Show the predicted completion clock time next to session and queue countdowns</string>
     <string name="label_no_sessions_yet">No sessions completed yet.</string>
 
@@ -387,16 +387,28 @@
 
     <!-- ===== Settings ===== -->
     <string name="settings_notifications_header">Notifications</string>
+    <string name="settings_notify_mode">Notify me</string>
+    <string name="settings_notify_every_session">After every session</string>
+    <string name="settings_notify_queue_empty">When the queue is empty</string>
+    <string name="settings_notify_skills">Skills and combat</string>
+    <string name="settings_notify_workers">Workers</string>
+    <string name="settings_notify_farming_desc">Crops ready and new plots</string>
+    <string name="settings_notify_boosts">Boosts running out</string>
+    <string name="settings_notify_boosts_desc">XP boosts and church blessings</string>
     <string name="settings_performance_header">Performance</string>
     <string name="settings_general_header">General</string>
+    <string name="settings_interface_header">Interface</string>
+    <string name="settings_gameplay_header">Gameplay</string>
+    <string name="settings_help_header">Help &amp; about</string>
+    <string name="settings_danger_header">Danger zone</string>
     <string name="settings_tutorial_title">Tutorial</string>
     <string name="settings_tutorial_desc">Show the introduction again</string>
     <string name="settings_reopen">Reopen</string>
-    <string name="settings_changelog_title">What\'s New</string>
+    <string name="settings_changelog_title">What\'s new</string>
     <string name="settings_changelog_desc">View the latest update changes</string>
     <string name="settings_changelog_btn">View</string>
     <string name="settings_foss_desc">Idle Fantasy is free and open source software.</string>
-    <string name="settings_reset_title">Reset Progression</string>
+    <string name="settings_reset_title">Reset progression</string>
     <string name="settings_reset_desc">Erase all skills, items, quests, and coins</string>
     <string name="settings_reset_btn">Reset</string>
     <string name="reset_confirm1_title">Reset all progression?</string>
@@ -425,16 +437,19 @@
     <string name="settings_theme_midnight">Midnight</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_system">System</string>
-    <string name="settings_font_size">Font Size</string>
+    <string name="settings_font_size">Font size</string>
     <string name="settings_font_tiny">Tiny</string>
     <string name="settings_font_small">Small</string>
     <string name="settings_font_normal">Normal</string>
     <string name="settings_font_large">Large</string>
-    <string name="settings_font_very_large">Very Large</string>
+    <string name="settings_font_very_large">Very large</string>
     <string name="settings_font_huge">Huge</string>
     <string name="settings_import_theme">Import themes</string>
     <string name="settings_import_theme_desc">Import custom themes from a file</string>
     <string name="settings_delete_theme_btn">Delete theme</string>
+    <string name="settings_delete_theme_title">Delete theme?</string>
+    <string name="settings_delete_theme_body">%1$s will be deleted, and the game switches back to the Dark theme. This can\'t be undone.</string>
+    <string name="settings_export_theme">Export theme</string>
     <string name="settings_theme_imported_ok">Theme file imported successfully</string>
     <string name="settings_theme_imported_fail">Failed to import: invalid file</string>
     <string name="settings_theme_editor">Theme editor</string>
@@ -487,14 +502,14 @@
     <string name="settings_lang_slovak" translatable="false">Slovenčina</string>
     <string name="settings_lang_vietnamese" translatable="false">Tiếng Việt</string>
     <string name="settings_lang_system">System</string>
-    <string name="settings_save_data">Save Data</string>
-    <string name="settings_export">Export Save</string>
+    <string name="settings_save_data">Save data</string>
+    <string name="settings_export">Export save</string>
     <string name="settings_export_desc">Save your progress to a file</string>
     <string name="settings_export_btn">Export</string>
-    <string name="settings_import">Import Save</string>
+    <string name="settings_import">Import save</string>
     <string name="settings_import_desc">Restore progress from a file</string>
     <string name="settings_import_btn">Import</string>
-    <string name="settings_source_code">Source Code</string>
+    <string name="settings_source_code">Source code</string>
     <string name="settings_source_url" translatable="false">github.com/tristinbaker/IdleFantasy</string>
     <string name="settings_source_open">Open</string>
     <string name="settings_wiki">Wiki</string>
@@ -520,6 +535,7 @@
     <string name="cloud_sync_turned_on">Sync is on. Link your other devices from Settings.</string>
     <string name="cloud_sync_linked">Linked. Your saves sync each time you open or leave the game.</string>
     <string name="cloud_sync_status">Last synced</string>
+    <string name="cloud_sync_last_at">Last synced: %1$s</string>
     <string name="cloud_sync_never">Not synced yet</string>
     <string name="cloud_sync_offline">Couldn\'t reach the sync server last time. It tries again when you next open the game.</string>
     <string name="cloud_sync_btn_now">Sync now</string>
@@ -566,8 +582,8 @@
     <string name="cloud_sync_server_unreachable">No Idle Fantasy sync server answered at that address</string>
     <string name="cloud_sync_server_saved">Sync server saved</string>
     <string name="cloud_sync_server_line">Server: %1$s</string>
-    <string name="settings_backup_title">Automatic Backup</string>
-    <string name="settings_backup_folder">Backup Folder</string>
+    <string name="settings_backup_title">Automatic backup</string>
+    <string name="settings_backup_folder">Backup folder</string>
     <string name="settings_backup_no_folder">No folder selected</string>
     <string name="settings_backup_choose">Choose</string>
     <string name="settings_backup_frequency">Frequency</string>
@@ -577,8 +593,9 @@
     <string name="settings_backup_daily">Daily</string>
     <string name="settings_backup_weekly">Weekly</string>
     <string name="settings_backup_at_5am">at 5:00 AM</string>
-    <string name="settings_backup_now">Back Up Now</string>
-    <string name="settings_backup_status">Last Backup</string>
+    <string name="settings_backup_now">Back up now</string>
+    <string name="settings_backup_status">Last backup</string>
+    <string name="settings_backup_last_at">Last backup: %1$s</string>
     <string name="settings_backup_never">Never backed up</string>
     <string name="settings_backup_failed_with">Failed: %1$s</string>
     <string name="settings_backup_success">Backup saved.</string>
@@ -1511,6 +1528,21 @@
 
     <!-- Skills screen localisation -->
     <string name="farming_ready_in">Ready in %1$s</string>
+    <string name="farming_hoe_title">Hoe a new plot</string>
+    <string name="farming_hoe_desc">Spend 7 days breaking new ground for an extra plot. Planting pauses until it\'s done, but crops already growing can still be harvested.</string>
+    <string name="farming_hoe_progress">%1$d of %2$d hoed</string>
+    <string name="farming_hoe_start">Start hoeing</string>
+    <string name="farming_hoe_confirm_title">Hoe a new plot?</string>
+    <string name="farming_hoe_confirm_body">You won\'t be able to plant anything for 7 days. Crops already in the ground keep growing and can still be harvested.</string>
+    <string name="farming_hoe_in_progress">Hoeing plot %1$d</string>
+    <string name="farming_hoe_stop">Stop</string>
+    <string name="farming_hoe_stop_title">Stop hoeing?</string>
+    <string name="farming_hoe_stop_body">Progress on this plot is lost, and you can plant again right away.</string>
+    <string name="farming_planting_paused">Planting paused while you hoe a new plot</string>
+    <string name="notif_plot_hoed_title">New plot ready!</string>
+    <string name="notif_plot_hoed_body">Your new farming plot is hoed and ready to plant.</string>
+    <string name="notif_pet_arena_paused_title">Pet Arena paused</string>
+    <string name="notif_pet_arena_paused_body">Your next fight couldn\'t start, usually because your team needs rest. Open the Pet Arena to carry on.</string>
     <string name="trade_route_local_market_name">Local Market</string>
     <string name="trade_route_river_trading_post_name">River Trading Post</string>
     <string name="trade_route_eastern_caravan_name">Eastern Caravan</string>
