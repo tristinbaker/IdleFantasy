@@ -1,20 +1,20 @@
 {
   "repo": {
-    "timestamp": 1796331681307
+    "timestamp": 1796387079624
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1796331629866
+        "lastUpdated": 1796387034688
       },
       "versions": {
         "f324de95d0ea85780011e709dd187348a495d5f2d273a1881e1819a4bb564af7": null,
-        "0ff9b7140079d282d6a02234d9589898ec27e54995b48ec88a5b3f92577f8721": {
-          "added": 1796331629866,
+        "45a09a16349d0288ec6891f0f8e09081b4f22d85cba45e6c9d760ef76d0bfba4": {
+          "added": 1796387034688,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_220000.apk",
-            "sha256": "0ff9b7140079d282d6a02234d9589898ec27e54995b48ec88a5b3f92577f8721",
-            "size": 13065355
+            "name": "/com.tristinbaker.idlefantasy_221000.apk",
+            "sha256": "45a09a16349d0288ec6891f0f8e09081b4f22d85cba45e6c9d760ef76d0bfba4",
+            "size": 13140143
           },
           "manifest": {
             "nativecode": [
@@ -23,8 +23,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.2.0",
-            "versionCode": 220000,
+            "versionName": "2.2.1",
+            "versionCode": 221000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -59,7 +59,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Town Sieges: build the Palisade and a warband marches on your town each day. Hold the walls for loot and a tougher warband next time\n• Six siege defenses to build, each spending the arrows, runes, logs, food, spikes or planks you choose\n• Watch sieges live on the battlefield, or rewatch the last one from History\n• Clean holds climb up to 3 threat levels at once. Every fifth level a warlord leads the attack and may drop the new Warhound pet\n• Slay the Void Herald to earn the Guardian armor set,"
+            "en-US": "• Fixed combat eating your whole food supply at full HP when an enemy can hit harder than your max HP\n• Redesigned Settings: grouped cards with icons, clearer sections, and simpler controls\n• Hoe a new plot: once farming prestige is maxed, spend 7 days hoeing each of up to 7 extra plots\n• Notification settings: choose after every session or when the queue is empty, and turn each type on or off\n• Fixed a Pet Arena queue paused for rest sending a session complete notification\n"
           }
         }
       }
