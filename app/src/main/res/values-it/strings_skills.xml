@@ -23,8 +23,8 @@
     <string name="skill_cooking_desc">Prepara deliziosi manicaretti da ingredienti freschi, in grado di farti recuperare PS in battaglia.</string>
     <string name="skill_fletching_name">Frecciaio</string>
     <string name="skill_fletching_desc">Costruisci frecce, armi in legno e altri componenti.</string>
-    <string name="skill_crafting_name">Oreficeria</string>
-    <string name="skill_crafting_desc">Crea gioielli da metalli preziosi.</string>
+    <string name="skill_crafting_name">Artigianato</string>
+    <string name="skill_crafting_desc">Crea gioielli da metalli preziosi e altri oggetti da materie prime.</string>
     <string name="skill_runecrafting_name">Incisione di Rune</string>
     <string name="skill_runecrafting_desc">Incidi rune a partire dalla loro essenza per lanciare incantesimi.</string>
     <string name="skill_herblore_name">Erboristeria</string>
