@@ -1718,7 +1718,7 @@
     <string name="town_dock_no_bonus">Passez au niveau supérieur pour découvrir de nouvelles destinations</string>
     <string name="town_dock_t1_bonus">Débloque la navigation vers l\'Île des Anciens</string>
     <string name="elder_isle_title">Île des Anciens</string>
-    <string name="elder_isle_sail_title">Mettez le cap sur l\'Île des Anciens</string>
+    <string name="elder_isle_sail_title">Cap sur l\'Île des Anciens</string>
     <string name="elder_isle_zone_beach">Plage et falaises</string>
     <string name="elder_isle_zone_forest">Ancienne forêt</string>
     <string name="elder_isle_zone_volcano">Le pic du volcan</string>
@@ -1726,7 +1726,7 @@
     <string name="elder_isle_zone_locked">Verrouillée</string>
     <string name="elder_isle_coming_soon">L\'île des Anciens est à peine cartographiée. Revenez une fois que l\'île aura été entièrement aménagée.</string>
     <string name="elder_isle_boss_sea_serpent">Serpent des mers</string>
-    <string name="elder_isle_set_sail">Mettez le cap sur l\'île d\'Elder</string>
+    <string name="elder_isle_set_sail">Cap sur l\'île des Anciens</string>
     <string name="elder_isle_return">Retour sur le continent</string>
     <string name="elder_isle_sail_blocked_by_session">Finissez la session en cours avant de prendre la mer.</string>
     <string name="elder_isle_sail_blocked_locked">L\'île des Anciens n\'est pas encore déverouillée.</string>
