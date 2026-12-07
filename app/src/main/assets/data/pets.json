@@ -492,5 +492,20 @@
     "base_attack": 76,
     "base_defense": 64,
     "base_hp": 60
+  },
+  "spellbound_owlet": {
+    "id": "spellbound_owlet",
+    "display_name": "Spellbound Owlet",
+    "emoji": "🦉",
+    "description": "A tiny owl that nests in old scrolls. Boosts your enchanting.",
+    "source": "Enchanting (6% chance per session)",
+    "effect_type": "xp_boost",
+    "boosted_skill": "enchanting",
+    "boost_percent": 10,
+    "battle_type": "magic",
+    "rarity": "common",
+    "base_attack": 60,
+    "base_defense": 58,
+    "base_hp": 70
   }
 }

@@ -1454,4 +1454,20 @@
     <string name="item_dragon_fruit_treat_desc" formatted="false">Una golosina cocinada para mascotas. Dásela a una mascota en la Arena de Mascotas para curarle un 45% de HP y dejarla en estado Bien Alimentado (+10% de ataque y defensa) para su próximo combate.</string>
     <string name="item_starfruit_treat_name">Golosina de carambola</string>
     <string name="item_starfruit_treat_desc" formatted="false">Una golosina cocinada para mascotas. Dásela a una mascota en la Arena de Mascotas para curarle un 60% de HP y dejarla en estado Bien Alimentado (+15% de ataque y defensa) para su próximo combate.</string>
+    <string name="item_minor_enchant_scroll_name">Minor Enchantment Scroll</string> <!-- untranslated -->
+    <string name="item_minor_enchant_scroll_desc">A faintly glowing scroll. Spend it on the Enchanting screen to roll a weak enchant on a piece of gear.</string> <!-- untranslated -->
+    <string name="item_lesser_enchant_scroll_name">Lesser Enchantment Scroll</string> <!-- untranslated -->
+    <string name="item_lesser_enchant_scroll_desc">A green-inked scroll. Spend it on the Enchanting screen to roll a modest enchant on a piece of gear.</string> <!-- untranslated -->
+    <string name="item_greater_enchant_scroll_name">Greater Enchantment Scroll</string> <!-- untranslated -->
+    <string name="item_greater_enchant_scroll_desc">A scroll that hums when held. Spend it on the Enchanting screen to roll a solid enchant on a piece of gear.</string> <!-- untranslated -->
+    <string name="item_grand_enchant_scroll_name">Grand Enchantment Scroll</string> <!-- untranslated -->
+    <string name="item_grand_enchant_scroll_desc">A violet scroll heavy with power. Spend it on the Enchanting screen to roll a strong enchant on a piece of gear.</string> <!-- untranslated -->
+    <string name="item_mythic_enchant_scroll_name">Mythic Enchantment Scroll</string> <!-- untranslated -->
+    <string name="item_mythic_enchant_scroll_desc">A scroll that burns without burning. Spend it on the Enchanting screen to roll a powerful enchant on a piece of gear.</string> <!-- untranslated -->
+    <string name="item_legendary_enchant_scroll_name">Legendary Enchantment Scroll</string> <!-- untranslated -->
+    <string name="item_legendary_enchant_scroll_desc">A golden scroll only a master can scribe. Spend it on the Enchanting screen to roll the strongest enchants in the game.</string> <!-- untranslated -->
+    <string name="item_enchanting_cape_name">Enchanting Cape</string> <!-- untranslated -->
+    <string name="item_enchanting_cape_desc" formatted="false">Awarded for reaching level 99 Enchanting. Grants 10% more scrolls per session.</string> <!-- untranslated -->
+    <string name="item_enchanting_guild_cape_name">Enchanters Guild Cape</string> <!-- untranslated -->
+    <string name="item_enchanting_guild_cape_desc" formatted="false">Awarded for reaching Enchanters Guild level 10. Grants 5% more scrolls per session.</string> <!-- untranslated -->
 </resources>

@@ -22,6 +22,7 @@ object TitleCatalog {
         TitleDefinition("runemaster",        R.string.title_runemaster_name,        R.string.title_runemaster_requirement),
         TitleDefinition("master_herbalist",  R.string.title_master_herbalist_name,  R.string.title_master_herbalist_requirement),
         TitleDefinition("master_builder",    R.string.title_master_builder_name,    R.string.title_master_builder_requirement),
+        TitleDefinition("master_enchanter",  R.string.title_master_enchanter_name,  R.string.title_master_enchanter_requirement),
         TitleDefinition("devout",            R.string.title_devout_name,            R.string.title_devout_requirement),
         TitleDefinition("master_thief",      R.string.title_master_thief_name,      R.string.title_master_thief_requirement),
         TitleDefinition("flamekeeper",       R.string.title_flamekeeper_name,       R.string.title_flamekeeper_requirement),

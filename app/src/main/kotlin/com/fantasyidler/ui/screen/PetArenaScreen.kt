@@ -580,14 +580,14 @@ private fun PetsTab(state: PetArenaUiState, viewModel: PetArenaViewModel) {
 }
 
 @Composable
-private fun typeName(type: String): String = stringResource(when (type) {
+internal fun typeName(type: String): String = stringResource(when (type) {
     "ranged" -> R.string.pet_arena_type_ranged
     "magic"  -> R.string.pet_arena_type_magic
     else     -> R.string.pet_arena_type_melee
 })
 
 @Composable
-private fun rarityName(rarity: String): String = stringResource(when (rarity) {
+internal fun rarityName(rarity: String): String = stringResource(when (rarity) {
     "uncommon"  -> R.string.pet_arena_rarity_uncommon
     "rare"      -> R.string.pet_arena_rarity_rare
     "epic"      -> R.string.pet_arena_rarity_epic

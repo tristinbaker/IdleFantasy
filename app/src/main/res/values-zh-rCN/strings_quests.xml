@@ -574,4 +574,20 @@
     <string name="skilling_dungeon_shadow_vault_note_3">一个卷轴盒与众不同，它印有皇家宝库的封印。里面是空的。</string>
     <string name="skilling_dungeon_shadow_vault_note_4">一本私人日志：「暗影公会不只是一个公会，它是一个政府。他们一直在监视。」</string>
     <string name="skilling_dungeon_shadow_vault_note_5">最深处的金库没有上锁，它有守卫。里面等待的是公会最大的秘密——也是最危险的守护者。</string>
+    <string name="quest_enchanting_1_name">Enchanting I</string> <!-- untranslated -->
+    <string name="quest_enchanting_1_objective">Scribe 25 Minor Enchantment Scrolls</string> <!-- untranslated -->
+    <string name="quest_enchanting_2_name">Enchanting II</string> <!-- untranslated -->
+    <string name="quest_enchanting_2_objective">Scribe 50 Lesser Enchantment Scrolls</string> <!-- untranslated -->
+    <string name="quest_enchanting_3_name">Enchanting III</string> <!-- untranslated -->
+    <string name="quest_enchanting_3_objective">Scribe 75 Greater Enchantment Scrolls</string> <!-- untranslated -->
+    <string name="quest_enchanting_4_name">Enchanting IV</string> <!-- untranslated -->
+    <string name="quest_enchanting_4_objective">Scribe 100 Grand Enchantment Scrolls</string> <!-- untranslated -->
+    <string name="quest_enchanting_5_name">Enchanting V</string> <!-- untranslated -->
+    <string name="quest_enchanting_5_objective">Scribe 150 Mythic Enchantment Scrolls</string> <!-- untranslated -->
+    <string name="quest_enchanting_6_name">Enchanting VI</string> <!-- untranslated -->
+    <string name="quest_enchanting_6_objective">Scribe 50 Legendary Enchantment Scrolls</string> <!-- untranslated -->
+    <string name="quest_daily_scribe_minor_name">Scroll Practice</string> <!-- untranslated -->
+    <string name="quest_daily_scribe_minor_objective">Scribe 40 Minor Enchantment Scrolls.</string> <!-- untranslated -->
+    <string name="quest_daily_scribe_grand_name">Grand Commission</string> <!-- untranslated -->
+    <string name="quest_daily_scribe_grand_objective">Scribe 30 Grand Enchantment Scrolls.</string> <!-- untranslated -->
 </resources>

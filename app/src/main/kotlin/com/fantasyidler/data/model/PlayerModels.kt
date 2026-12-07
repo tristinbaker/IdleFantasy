@@ -33,6 +33,10 @@ data class PlayerFlags(
     @SerialName("food_eat_order") val foodEatOrder: String = "descending",
     /** Heirloom item key -> accumulated item XP (capped at the level-99 threshold). Never reset by prestige. */
     @SerialName("heirloom_xp") val heirloomXp: Map<String, Long> = emptyMap(),
+    /** Enchanting (2.3.0): item key -> its enchant lines. Every copy of an item type shares them. */
+    @SerialName("enchantments") val enchantments: Map<String, List<EnchantLine>> = emptyMap(),
+    /** A rolled enchant waiting for Keep new / Keep old (the scroll is already spent). */
+    @SerialName("pending_enchant") val pendingEnchant: PendingEnchant? = null,
     /** Session id -> (skill -> heirloom item key) captured at session start, so heirloom XP goes
      * to the gear that actually ran the session rather than whatever is equipped at collection. */
     @SerialName("heirloom_mirror_targets") val heirloomMirrorTargets: Map<String, Map<String, String>> = emptyMap(),
@@ -586,6 +590,8 @@ data class RecentSession(
     /** Bones or ashes offered in one altar visit; 0 = a collected session. Altar entries are
      *  shown in Recent Activity but never count toward Flow-state streaks (issue #2111). */
     @SerialName("altar_count") val altarCount: Int = 0,
+    /** Dungeon and boss only: "attack", "strength", "ranged" or "magic"; null when unknown. */
+    @SerialName("combat_style") val combatStyle: String? = null,
 )
 
 /** An active Slayer task assigned by the Slayer Master. */
@@ -875,6 +881,8 @@ object Skills {
     const val RUNECRAFTING  = "runecrafting"
     const val HERBLORE      = "herblore"
     const val CONSTRUCTION  = "construction"
+    /** Scribes enchantment scrolls (2.3.0); the scrolls enchant gear on the Enchanting screen. */
+    const val ENCHANTING    = "enchanting"
 
     // Gathering / Stealth
     const val THIEVING      = "thieving"
@@ -891,7 +899,7 @@ object Skills {
     const val SLAYER      = "slayer"
 
     val GATHERING = listOf(MINING, FISHING, WOODCUTTING, FARMING, AGILITY, THIEVING)
-    val CRAFTING_SKILLS = listOf(SMITHING, COOKING, FLETCHING, CRAFTING, FIREMAKING, RUNECRAFTING, HERBLORE, CONSTRUCTION)
+    val CRAFTING_SKILLS = listOf(SMITHING, COOKING, FLETCHING, CRAFTING, FIREMAKING, RUNECRAFTING, HERBLORE, CONSTRUCTION, ENCHANTING)
     val COMBAT = listOf(ATTACK, STRENGTH, DEFENSE, RANGED, MAGIC, HITPOINTS, PRAYER)
     val SUPPORT = listOf(PRAYER, MERCANTILE)
     val ALL = GATHERING + CRAFTING_SKILLS + COMBAT + listOf(MERCANTILE, SLAYER)

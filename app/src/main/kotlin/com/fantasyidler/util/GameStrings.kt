@@ -114,6 +114,14 @@ object GameStrings {
     fun petDesc(context: Context, key: String): String =
         context.stringByName("pet_${key}_desc") ?: ""
 
+    /** Where a pet comes from, for the Petpedia; null when no string exists yet. */
+    fun petSource(context: Context, key: String): String? =
+        context.stringByName("pet_${key}_source")
+
+    /** A pet's Petpedia entry: flavour only, the effect lives in [petDesc]. */
+    fun petLore(context: Context, key: String): String =
+        context.stringByName("pet_${key}_lore") ?: ""
+
     fun spellName(context: Context, key: String): String =
         context.stringByName("spell_${key}_name") ?: key.toTitleCase()
 
@@ -222,6 +230,7 @@ object GameStrings {
         "slayer"      -> "💀"
         "herblore"     -> "🌿"
         "construction" -> "🏗️"
+        "enchanting"   -> "✨"
         "thieving"     -> "🥷"
         "combat"       -> "⚔️"
         "carnival"     -> "🎪"

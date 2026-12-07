@@ -1,5 +1,6 @@
 package com.fantasyidler.ui.screen
 
+import com.fantasyidler.data.model.EnchantLine
 import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
 import android.R as AndroidR
 import android.content.Context
@@ -279,6 +280,7 @@ fun CombatScreen(
                             foodHealValues = inventoryVm.foodHealValues,
                             allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
                             heirloomXp     = invState.heirloomXp,
+                            enchantments   = invState.enchantments,
                             context        = context,
                             totalAttack    = state.totalAttack,
                             totalStrength  = state.totalStrength,
@@ -379,6 +381,7 @@ fun CombatScreen(
                             foodHealValues = inventoryVm.foodHealValues,
                             allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
                             heirloomXp     = invState.heirloomXp,
+                            enchantments   = invState.enchantments,
                             context        = context,
                             totalAttack    = state.totalAttack,
                             totalStrength  = state.totalStrength,
@@ -675,6 +678,7 @@ private fun CombatGearTab(
     foodHealValues: Map<String, Int>,
     allEquipment: Map<String, EquipmentData>,
     heirloomXp: Map<String, Long>,
+    enchantments: Map<String, List<EnchantLine>>,
     context: Context,
     totalAttack: Int,
     totalStrength: Int,
@@ -763,6 +767,7 @@ private fun CombatGearTab(
                 xpLabel   = weaponXpLabel(allEquipment[equipped[weaponSlot]]?.combatStyle, context),
                 equipment = allEquipment[equipped[weaponSlot]],
                 heirloomXp = heirloomXp,
+                enchants  = equipped[weaponSlot]?.let { enchantments[it] }.orEmpty(),
                 onTap     = { onSlotTap(weaponSlot) },
                 onUnequip = { onUnequip(weaponSlot) },
             )
@@ -800,6 +805,7 @@ private fun CombatGearTab(
                 itemKey   = equipped[slot],
                 equipment = allEquipment[equipped[slot]],
                 heirloomXp = heirloomXp,
+                enchants  = equipped[slot]?.let { enchantments[it] }.orEmpty(),
                 onTap     = { onSlotTap(slot) },
                 onUnequip = { onUnequip(slot) },
             )

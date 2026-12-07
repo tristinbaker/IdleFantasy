@@ -6113,5 +6113,30 @@
     "requirements": {
       "defense": 90
     }
+  },
+  "enchanting_cape": {
+    "name": "enchanting_cape",
+    "display_name": "Enchanting Cape",
+    "slot": "cape",
+    "combat_style": null,
+    "description": "Awarded for reaching level 99 Enchanting. Grants 10% more scrolls per session.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "cape_skill": "enchanting",
+    "requirements": {},
+    "cape_bonus": 0.1
+  },
+  "enchanting_guild_cape": {
+    "name": "enchanting_guild_cape",
+    "display_name": "Enchanters Guild Cape",
+    "slot": "cape",
+    "description": "Awarded for reaching Enchanters Guild level 10. Grants 5% more scrolls per session.",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 5,
+    "cape_skill": "enchanting",
+    "cape_bonus": 0.05,
+    "requirements": {}
   }
 }

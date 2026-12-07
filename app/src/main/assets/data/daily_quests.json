@@ -238,5 +238,25 @@
     "amount": 10,
     "description": "Defeat 10 dragons.",
     "level_required": 80
+  },
+  {
+    "id": "daily_scribe_minor",
+    "display_name": "Scroll Practice",
+    "skill": "enchanting",
+    "type": "craft",
+    "target": "minor_enchant_scroll",
+    "amount": 40,
+    "description": "Scribe 40 Minor Enchantment Scrolls.",
+    "level_required": 1
+  },
+  {
+    "id": "daily_scribe_grand",
+    "display_name": "Grand Commission",
+    "skill": "enchanting",
+    "type": "craft",
+    "target": "grand_enchant_scroll",
+    "amount": 30,
+    "description": "Scribe 30 Grand Enchantment Scrolls.",
+    "level_required": 60
   }
 ]

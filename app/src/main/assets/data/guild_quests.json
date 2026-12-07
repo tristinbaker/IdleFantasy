@@ -4014,5 +4014,196 @@
         "dragon_bone": 200
       }
     }
+  },
+  "enchanting_guild_1": {
+    "id": "enchanting_guild_1",
+    "guild": "enchanting",
+    "guild_level_required": 0,
+    "name": "Faint Ink",
+    "type": "craft",
+    "target": "minor_enchant_scroll",
+    "amount": 90,
+    "description": "Scribe 90 Minor Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 1000,
+      "xp": 6000,
+      "xp_skill": "enchanting",
+      "items": {
+        "log": 120,
+        "air_rune": 600
+      }
+    }
+  },
+  "enchanting_guild_2": {
+    "id": "enchanting_guild_2",
+    "guild": "enchanting",
+    "guild_level_required": 1,
+    "name": "Steady Quill",
+    "type": "craft",
+    "target": "minor_enchant_scroll",
+    "amount": 200,
+    "description": "Scribe 200 Minor Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 3000,
+      "xp": 15000,
+      "xp_skill": "enchanting",
+      "items": {
+        "oak_log": 150,
+        "water_rune": 800
+      }
+    }
+  },
+  "enchanting_guild_3": {
+    "id": "enchanting_guild_3",
+    "guild": "enchanting",
+    "guild_level_required": 2,
+    "name": "Green Glyphs",
+    "type": "craft",
+    "target": "lesser_enchant_scroll",
+    "amount": 150,
+    "description": "Scribe 150 Lesser Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 6000,
+      "xp": 40000,
+      "xp_skill": "enchanting",
+      "items": {
+        "oak_log": 200,
+        "water_rune": 1200
+      }
+    }
+  },
+  "enchanting_guild_4": {
+    "id": "enchanting_guild_4",
+    "guild": "enchanting",
+    "guild_level_required": 3,
+    "name": "Copied Twice",
+    "type": "craft",
+    "target": "lesser_enchant_scroll",
+    "amount": 250,
+    "description": "Scribe 250 Lesser Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 10000,
+      "xp": 70000,
+      "xp_skill": "enchanting",
+      "items": {
+        "maple_log": 200,
+        "fire_rune": 1200
+      }
+    }
+  },
+  "enchanting_guild_5": {
+    "id": "enchanting_guild_5",
+    "guild": "enchanting",
+    "guild_level_required": 4,
+    "name": "Humming Pages",
+    "type": "craft",
+    "target": "greater_enchant_scroll",
+    "amount": 200,
+    "description": "Scribe 200 Greater Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 18000,
+      "xp": 120000,
+      "xp_skill": "enchanting",
+      "items": {
+        "maple_log": 300,
+        "fire_rune": 1500
+      }
+    }
+  },
+  "enchanting_guild_6": {
+    "id": "enchanting_guild_6",
+    "guild": "enchanting",
+    "guild_level_required": 5,
+    "name": "Library Orders",
+    "type": "craft",
+    "target": "greater_enchant_scroll",
+    "amount": 300,
+    "description": "Scribe 300 Greater Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 28000,
+      "xp": 180000,
+      "xp_skill": "enchanting",
+      "items": {
+        "yew_log": 250,
+        "chaos_rune": 1500
+      }
+    }
+  },
+  "enchanting_guild_7": {
+    "id": "enchanting_guild_7",
+    "guild": "enchanting",
+    "guild_level_required": 6,
+    "name": "Violet Script",
+    "type": "craft",
+    "target": "grand_enchant_scroll",
+    "amount": 250,
+    "description": "Scribe 250 Grand Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 260000,
+      "xp_skill": "enchanting",
+      "items": {
+        "yew_log": 350,
+        "chaos_rune": 2000
+      }
+    }
+  },
+  "enchanting_guild_8": {
+    "id": "enchanting_guild_8",
+    "guild": "enchanting",
+    "guild_level_required": 7,
+    "name": "Grand Archive",
+    "type": "craft",
+    "target": "grand_enchant_scroll",
+    "amount": 350,
+    "description": "Scribe 350 Grand Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 60000,
+      "xp": 380000,
+      "xp_skill": "enchanting",
+      "items": {
+        "magic_log": 300,
+        "death_rune": 2000
+      }
+    }
+  },
+  "enchanting_guild_9": {
+    "id": "enchanting_guild_9",
+    "guild": "enchanting",
+    "guild_level_required": 8,
+    "name": "Burning Words",
+    "type": "craft",
+    "target": "mythic_enchant_scroll",
+    "amount": 300,
+    "description": "Scribe 300 Mythic Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 80000,
+      "xp": 520000,
+      "xp_skill": "enchanting",
+      "items": {
+        "magic_log": 400,
+        "death_rune": 3000
+      }
+    }
+  },
+  "enchanting_guild_10": {
+    "id": "enchanting_guild_10",
+    "guild": "enchanting",
+    "guild_level_required": 9,
+    "name": "The Master's Hand",
+    "type": "craft",
+    "target": "mythic_enchant_scroll",
+    "amount": 400,
+    "description": "Scribe 400 Mythic Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 100000,
+      "xp": 700000,
+      "xp_skill": "enchanting",
+      "items": {
+        "redwood_log": 300,
+        "blood_rune": 2000,
+        "diamond": 4
+      }
+    }
   }
 }

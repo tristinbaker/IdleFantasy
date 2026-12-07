@@ -1,5 +1,8 @@
 package com.fantasyidler.ui.viewmodel
 
+import com.fantasyidler.data.model.EquipSlot
+import com.fantasyidler.data.model.EnchantTier
+import com.fantasyidler.data.model.EnchantQuality
 import com.fantasyidler.util.withAppLocale
 
 import android.content.Context
@@ -170,6 +173,19 @@ class AchievementsViewModel @Inject constructor(
             ach("tower_floor_100",        R.string.achievement_tower_floor_100_name,        R.string.achievement_tower_floor_100_desc,        "🏆", flags.towerBestFloor >= 100),
             ach("tower_floor_250",        R.string.achievement_tower_floor_250_name,        R.string.achievement_tower_floor_250_desc,        "👑", flags.towerBestFloor >= 250),
             ach("tower_all_milestones",   R.string.achievement_tower_all_milestones_name,   R.string.achievement_tower_all_milestones_desc,   "🌟", flags.towerMilestonesClaimed.size >= 25),
+        )
+
+        // Enchants can't be removed, so what's held now is a lasting record.
+        val enchantLines = flags.enchantments.values.flatten()
+        val worn: Map<String, String?> = try { json.decodeFromString(player.equipped) } catch (_: Exception) { emptyMap() }
+        val armorSet = listOf(EquipSlot.HEAD, EquipSlot.BODY, EquipSlot.LEGS, EquipSlot.BOOTS)
+        groups["Enchanting"] = listOf(
+            ach("enchant_first",       R.string.achievement_enchant_first_name,       R.string.achievement_enchant_first_desc,       "✨", enchantLines.isNotEmpty()),
+            ach("enchant_perfect",     R.string.achievement_enchant_perfect_name,     R.string.achievement_enchant_perfect_desc,     "💫", enchantLines.any { EnchantQuality.of(it.quality) == EnchantQuality.PERFECT }),
+            ach("enchant_full_armor",  R.string.achievement_enchant_full_armor_name,  R.string.achievement_enchant_full_armor_desc,  "🛡️", armorSet.all { slot -> worn[slot]?.let { flags.enchantments[it].isNullOrEmpty().not() } == true }),
+            ach("enchant_legendary",   R.string.achievement_enchant_legendary_name,   R.string.achievement_enchant_legendary_desc,   "🌟", enchantLines.any { it.tier == EnchantTier.LEGENDARY.key }),
+            ach("enchant_second_line", R.string.achievement_enchant_second_line_name, R.string.achievement_enchant_second_line_desc, "🔱", flags.enchantments.values.any { it.size >= 2 }),
+            ach("enchant_99",          R.string.achievement_enchant_99_name,          R.string.achievement_enchant_99_desc,          "📜", (levels[Skills.ENCHANTING] ?: 1) >= 99 || (prestigeMap[Skills.ENCHANTING] ?: 0) >= 1),
         )
 
         val hidden = HiddenAchievementCatalog.ALL.map { def ->

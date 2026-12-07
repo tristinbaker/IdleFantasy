@@ -223,7 +223,8 @@ fun WorkerSkillsScreen(
 
             // Crafting skills
             item(key = "header_crafting") { SectionHeader(stringResource(R.string.label_crafting_skills)) }
-            items(Skills.CRAFTING_SKILLS, key = { "worker_craft_$it" }) { key ->
+            // Workers can't scribe: Enchanting sessions are the player's own.
+            items(Skills.CRAFTING_SKILLS.filter { it != Skills.ENCHANTING }, key = { "worker_craft_$it" }) { key ->
                 SkillRow(
                     skillKey = key,
                     level    = state.skillLevels[key] ?: 1,

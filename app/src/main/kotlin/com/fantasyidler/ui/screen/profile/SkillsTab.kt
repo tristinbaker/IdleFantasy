@@ -61,7 +61,7 @@ import com.fantasyidler.util.stringByName
 
 private val SKILL_CATEGORY_GROUPS: List<Pair<Int, List<String>>> = listOf(
     R.string.label_gathering      to listOf("mining", "fishing", "woodcutting", "farming", "thieving"),
-    R.string.label_crafting       to listOf("smithing", "cooking", "fletching", "crafting", "runecrafting", "herblore", "firemaking", "construction"),
+    R.string.label_crafting       to listOf("smithing", "cooking", "fletching", "crafting", "runecrafting", "herblore", "firemaking", "construction", "enchanting"),
     R.string.label_support_skills to listOf("prayer", "mercantile", "agility"),
     R.string.label_combat         to listOf("attack", "strength", "defense", "ranged", "magic", "hitpoints", "slayer"),
 )
@@ -537,6 +537,11 @@ private fun buildUnlockMilestones(skillKey: String, vm: InventoryViewModel, cont
 
         "construction" ->
             if (isElder) emptyList() else vm.constructionRecipes.entries
+                .sortedBy { it.value.levelRequired }
+                .map { (key, recipe) -> UnlockMilestone(recipe.levelRequired, GameStrings.itemName(context, key)) }
+
+        "enchanting" ->
+            if (isElder) emptyList() else vm.enchantingRecipes.entries
                 .sortedBy { it.value.levelRequired }
                 .map { (key, recipe) -> UnlockMilestone(recipe.levelRequired, GameStrings.itemName(context, key)) }
 

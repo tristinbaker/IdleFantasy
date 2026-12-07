@@ -147,6 +147,8 @@ class InventoryViewModel @Inject constructor(
         val foodEatOrder: String = "descending",
         /** Heirloom item key -> accumulated item XP. */
         val heirloomXp: Map<String, Long> = emptyMap(),
+        /** Item key -> enchant lines, shown on gear rows. */
+        val enchantments: Map<String, List<com.fantasyidler.data.model.EnchantLine>> = emptyMap(),
         /** True once an ancient_signet has ever entered inventory. Gates the Signet
          *  armor slot in the gear picker, so it stays hidden for every pre-drop player. */
         val ancientSignetSeen: Boolean = false,
@@ -267,6 +269,7 @@ class InventoryViewModel @Inject constructor(
                 foodEatThresholdPct     = flags.foodEatThresholdPct,
                 foodEatOrder            = flags.foodEatOrder,
                 heirloomXp              = flags.heirloomXp,
+                enchantments            = flags.enchantments,
                 ancientSignetSeen       = "ancient_signet" in flags.seenItemKeys,
                 displayName             = run {
                     val baseName = flags.characterName.ifBlank { context.withAppLocale().getString(R.string.profile_unnamed) }
@@ -663,6 +666,7 @@ class InventoryViewModel @Inject constructor(
     val agilityCourses: Map<String, AgilityCourseData> get() = gameData.agilityCourses
     val thievingNpcs: Map<String, ThievingNpcData> get() = gameData.thievingNpcs
     val constructionRecipes: Map<String, ConstructionRecipe> get() = gameData.constructionRecipes
+    val enchantingRecipes: Map<String, com.fantasyidler.data.json.EnchantingRecipe> get() = gameData.enchantingRecipes
 
     fun categoryFor(key: String): InventoryCategory {
         val equip = gameData.equipment[key]

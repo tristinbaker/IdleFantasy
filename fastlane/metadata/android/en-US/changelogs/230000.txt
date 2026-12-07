@@ -1,0 +1,11 @@
+• Petpedia: replaces the Pets tab with a full catalogue of every pet, showing stats, where to find it, evolutions, moves and a lore entry you unlock by finding it
+• The running dungeon card and Recent Activity show the combat style, Repeat Action keeps it, and dungeons are called Dungeon everywhere
+• Items gathered on expeditions now count toward seasonal event bounties
+• The crafting screen's XP preview now includes the 2x XP boost after prestiging a skill
+• Enchanting: a new skill. Scribe scrolls from runes and logs, then enchant your weapons, armor and tools
+• Add a gem to an enchant to guarantee a stronger roll
+• Fuse 4 enchantment scrolls into 1 of the next tier, and sell spare scrolls for what went into them
+• Enchanting prestige tree: Thrift, Salvage and Mastery, including a second enchant line on Legendary gear
+• Enchanters Guild, Enchanting quests, dailies and weeklies, the Enchanting cape and the Master Enchanter title
+• New pet: the Spellbound Owlet, found while scribing
+• Six Enchanting achievements

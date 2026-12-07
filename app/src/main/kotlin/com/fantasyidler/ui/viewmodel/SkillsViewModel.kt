@@ -1279,7 +1279,7 @@ class SkillsViewModel @Inject constructor(
         Skills.MINING, Skills.FISHING, Skills.WOODCUTTING, Skills.FARMING, Skills.THIEVING,
         Skills.FIREMAKING, Skills.AGILITY, Skills.SMITHING, Skills.COOKING, Skills.FLETCHING,
         Skills.CRAFTING, Skills.RUNECRAFTING, Skills.HERBLORE, Skills.CONSTRUCTION,
-        Skills.PRAYER, Skills.MERCANTILE, Skills.SLAYER,
+        Skills.ENCHANTING, Skills.PRAYER, Skills.MERCANTILE, Skills.SLAYER,
     )
 
     private fun computeSheetQuests(

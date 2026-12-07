@@ -193,7 +193,7 @@ data class CraftingUiState(
         Skills.CRAFTING      -> craftingLevel      >= recipe.levelRequired
         Skills.HERBLORE      -> herbloreLevel      >= recipe.levelRequired
         Skills.CONSTRUCTION  -> constructionLevel  >= recipe.levelRequired
-        else                 -> false
+        else                 -> (skillLevels[recipe.skillName] ?: 1) >= recipe.levelRequired
     }
 }
 
@@ -263,8 +263,9 @@ class CraftingViewModel @Inject constructor(
                 // Isle payout: elder level scaling times Sapphires, no mainland boosts.
                 if (flags.onElderIsle) isleXpMult(flags.elderSkillLevels[selectedRecipe.skillName] ?: 1, flags.embeddedSigils)
                 else {
-                    val boostMult = if (flags.ironman) 1.0
-                                    else (if (flags.xpBoostExpiresAt > System.currentTimeMillis()) 2.0 else 1.0) * ChurchRepository.xpMultiplier(flags, blessingPrayerCapeMult(player, flags, gameData), gameData.blessings)
+                    // xpBoostFactor covers the post-prestige 2x as well as the purchased one, as collection does (issue #2205).
+                    val boostMult = boostRepo.xpBoostFactor(selectedRecipe.skillName, flags).toDouble() *
+                                    (if (flags.ironman) 1.0f else ChurchRepository.xpMultiplier(flags, blessingPrayerCapeMult(player, flags, gameData), gameData.blessings))
                     val petPct = petBoostFor(player.pets, selectedRecipe.skillName, flags.ironman)
                     val prestigeMult = 1.0 + boostRepo.prestigeXpPct(selectedRecipe.skillName, flags) / 100.0
                     selectedEff * boostMult * prestigeMult * (1.0 + petPct / 100.0)
@@ -448,6 +449,22 @@ class CraftingViewModel @Inject constructor(
         }.sortedBy { it.levelRequired }
     }
 
+    val enchantingRecipes: List<CraftableRecipe> by lazy {
+        gameData.enchantingRecipes.map { (key, r) ->
+            CraftableRecipe(
+                key           = key,
+                displayName   = r.displayName,
+                levelRequired = r.levelRequired,
+                materials     = r.materials,
+                outputKey     = key,
+                outputQty     = r.outputQuantity,
+                xpPerItem     = r.xpPerItem,
+                skillName     = Skills.ENCHANTING,
+                category      = "Scroll",
+            )
+        }.sortedBy { it.levelRequired }
+    }
+
     // ------------------------------------------------------------------
     // Craft sheet
     // ------------------------------------------------------------------
@@ -510,7 +527,10 @@ class CraftingViewModel @Inject constructor(
             val player = playerRepo.getOrCreatePlayer()
             val flags: PlayerFlags = json.decodeFromString(player.flags)
             val saveChance = townRepo.secondaryMaterialSaveChance(flags)
+            // Enchanting Thrift keeps a share of each input, taken off what the session consumes.
+            val thrift = if (recipe.skillName == Skills.ENCHANTING) boostRepo.inputSaveFraction(Skills.ENCHANTING, flags) else 0.0
             val matsToConsume = applyMaterialPreservation(recipe.materials, qty, saveChance)
+                .mapValues { (_, n) -> n - (n * thrift).toInt() }.filterValues { it > 0 }
             val ashQtyToConsume = if (ashKey != null) applyQtyPreservation(qty, saveChance) else 0
 
             // Enqueue if a session is already running
@@ -633,7 +653,7 @@ class CraftingViewModel @Inject constructor(
 
     fun snackbarConsumed() = _extra.update { it.copy(snackbarMessage = null) }
 
-    private val craftingSkills = setOf(Skills.SMITHING, Skills.COOKING, Skills.FLETCHING, Skills.CRAFTING, Skills.HERBLORE, Skills.CONSTRUCTION)
+    private val craftingSkills = setOf(Skills.SMITHING, Skills.COOKING, Skills.FLETCHING, Skills.CRAFTING, Skills.HERBLORE, Skills.CONSTRUCTION, Skills.ENCHANTING)
 
     private fun computeEffectiveInventory(inventory: Map<String, Int>): Map<String, Int> {
         // Materials are now consumed from inventory at session start/queue time,
@@ -752,7 +772,7 @@ class CraftingViewModel @Inject constructor(
     }
 
     private val allRecipes: List<CraftableRecipe> by lazy {
-        smithingRecipes + cookingRecipes + fletchingRecipes + herbloreRecipes + constructionRecipes + jewelleryRecipes
+        smithingRecipes + cookingRecipes + fletchingRecipes + herbloreRecipes + constructionRecipes + jewelleryRecipes + enchantingRecipes
     }
 
     private fun computeRecipeQuests(

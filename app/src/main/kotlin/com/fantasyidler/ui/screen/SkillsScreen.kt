@@ -126,6 +126,7 @@ private val NON_COMBAT_PRESTIGE_SKILLS = Skills.GATHERING + Skills.CRAFTING_SKIL
 fun SkillsScreen(
     openSkill: String? = null,
     onNavigateToSlayer: () -> Unit = {},
+    onNavigateToEnchanting: () -> Unit = {},
     onNavigateToBoneAltar: () -> Unit = {},
     onNavigateToPrestige: (String) -> Unit = {},
     viewModel: SkillsViewModel       = hiltViewModel(),
@@ -146,7 +147,8 @@ fun SkillsScreen(
     LaunchedEffect(openSkill, state.isLoading) {
         if (openSkill != null && !state.isLoading && !openedInitialSkill) {
             openedInitialSkill = true
-            viewModel.onSkillTapped(openSkill)
+            // Enchanting has its own screen instead of an activity sheet.
+            if (openSkill == Skills.ENCHANTING) onNavigateToEnchanting() else viewModel.onSkillTapped(openSkill)
         }
     }
 
@@ -261,6 +263,7 @@ fun SkillsScreen(
                         context               = context,
                         listState             = skillsListState,
                         onNavigateToSlayer    = onNavigateToSlayer,
+                        onNavigateToEnchanting = onNavigateToEnchanting,
                         onNavigateToBoneAltar = onNavigateToBoneAltar,
                         onNavigateToPrestige  = onNavigateToPrestige,
                     )
@@ -716,6 +719,7 @@ private fun SkillsTabContent(
     context: Context,
     listState: LazyListState = rememberLazyListState(),
     onNavigateToSlayer: () -> Unit = {},
+    onNavigateToEnchanting: () -> Unit = {},
     onNavigateToBoneAltar: () -> Unit = {},
     onNavigateToPrestige: (String) -> Unit = {},
 ) {
@@ -802,7 +806,7 @@ private fun SkillsTabContent(
                 level          = state.skillLevels[key] ?: 1,
                 xp             = state.skillXp[key] ?: 0L,
                 isActive       = state.activeSession?.skillName == key && state.activeSession?.completed == false,
-                onClick        = { viewModel.onSkillTapped(key) },
+                onClick        = { if (key == Skills.ENCHANTING) onNavigateToEnchanting() else viewModel.onSkillTapped(key) },
                 toolEfficiency = craftEfficiency,
                 blessingXpPct  = state.blessingXpPct,
                 petBoostPct    = state.petBoostBySkill[key] ?: 0,

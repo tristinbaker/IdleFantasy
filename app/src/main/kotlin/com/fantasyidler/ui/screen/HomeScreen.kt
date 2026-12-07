@@ -929,6 +929,7 @@ fun HomeScreen(
                     repeatIndex    = if (session.skillName == "boss") state.activeBossRepeatIndex else state.activeDungeonRepeatIndex,
                     repeatTotal    = if (session.skillName == "boss") state.activeBossRepeatTotal else state.activeDungeonRepeatTotal,
                     assignedItems  = state.activeSessionAssignedItems,
+                    combatStyle    = state.activeSessionCombatStyle,
                     onRepeat       = viewModel::repeatActiveSession,
                     onAbandon      = viewModel::abandonSession,
                     onDebugFinish  = viewModel::debugFinishSession,

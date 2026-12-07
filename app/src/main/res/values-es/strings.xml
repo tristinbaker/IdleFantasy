@@ -712,9 +712,6 @@
 
     <!-- ===== ProfileScreen ===== -->
     <string name="profile_unnamed">Aventurero sin nombre</string>
-    <string name="profile_no_pets">No hay mascotas disponibles</string>
-    <string name="profile_pet_collected">Obtenidas</string>
-    <string name="profile_pet_not_found">Aún no encontrado</string>
     <string-array name="profile_pet_happy_messages">
         <item>¡%1$s está feliz!</item>
         <item>¡%1$s mueve la cola!</item>
@@ -1638,6 +1635,8 @@
 
     <!-- Construction skill -->
     <string name="skill_construction_name">Construcción</string>
+    <string name="skill_enchanting_name">Enchanting</string> <!-- untranslated -->
+    <string name="skill_enchanting_desc">Scribe enchantment scrolls from runes and logs, then spend them to enchant your weapons, armor and tools. Add a gem to an enchant for a better roll.</string> <!-- untranslated -->
     <string name="skill_construction_desc">Construye muebles con tablones y clavos para ganar XP. Niveles más altos permiten mejorar los edificios del pueblo.</string>
 
     <!-- Thieving skill -->
@@ -3097,6 +3096,187 @@
     <string name="pet_warhound_name">Warhound</string> <!-- untranslated -->
     <string name="pet_warhound_desc" formatted="false">A scarred war dog that followed a fallen warlord home. Boosts combat XP by 5%.</string> <!-- untranslated -->
 
+    <!-- Enchanting (2.3.0) -->
+    <string name="enchanting_tab_scribe">Scribe</string> <!-- untranslated -->
+    <string name="enchanting_tab_enchant">Enchant</string> <!-- untranslated -->
+    <string name="enchanting_level">Level %1$d</string> <!-- untranslated -->
+    <string name="enchanting_xp_to_next">%1$s XP to level %2$d</string> <!-- untranslated -->
+    <string name="enchanting_max_level">Max level reached</string> <!-- untranslated -->
+    <string name="enchanting_next_unlock">Next scroll: %1$s at level %2$d</string> <!-- untranslated -->
+    <string name="enchanting_all_unlocked">Every scroll tier unlocked</string> <!-- untranslated -->
+    <string name="enchanting_scribe_intro">Scribe scrolls from runes and logs, then spend them on the Enchant tab to enchant your gear.</string> <!-- untranslated -->
+    <string name="enchanting_scroll_xp">Level %1$d • %2$s XP each</string> <!-- untranslated -->
+    <string name="enchanting_owned">%1$s owned</string> <!-- untranslated -->
+    <string name="enchanting_can_scribe">Can scribe %1$s</string> <!-- untranslated -->
+    <string name="enchanting_missing_materials">Not enough materials</string> <!-- untranslated -->
+    <string name="enchanting_locked">Unlocks at level %1$d</string> <!-- untranslated -->
+    <string name="enchanting_have">have %1$s</string> <!-- untranslated -->
+    <string name="enchanting_isle_note">Enchanting is done on the mainland. Sail back to scribe scrolls.</string> <!-- untranslated -->
+    <string name="enchant_filter_all">All</string> <!-- untranslated -->
+    <string name="enchant_section_weapons">Weapons</string> <!-- untranslated -->
+    <string name="enchant_section_armor">Armor</string> <!-- untranslated -->
+    <string name="enchant_section_tools">Tools</string> <!-- untranslated -->
+    <string name="enchant_equipped">Equipped</string> <!-- untranslated -->
+    <string name="enchant_none">No enchant yet</string> <!-- untranslated -->
+    <string name="enchant_empty">You don\'t own any gear that can be enchanted yet.</string> <!-- untranslated -->
+    <string name="enchant_locked_note">Heirloom and Elder gear can\'t be enchanted. Enchanting is how other gear catches up with them.</string> <!-- untranslated -->
+    <string name="enchant_tab_intro">Pick a piece of gear, spend a scroll, then keep whichever enchant you like better.</string> <!-- untranslated -->
+    <string name="enchant_current">Current enchant</string> <!-- untranslated -->
+    <string name="enchant_choose_scroll">Choose a scroll</string> <!-- untranslated -->
+    <string name="enchant_gem_title">Add a gem (optional)</string> <!-- untranslated -->
+    <string name="enchant_gem_none">No gem</string> <!-- untranslated -->
+    <string name="enchant_gem_floor">With %1$s, the roll lands in the top %2$d%% of its range.</string> <!-- untranslated -->
+    <string name="enchant_gem_floor_none">Rolls can land anywhere in the range. Add a gem to cut off the weaker results.</string> <!-- untranslated -->
+    <string name="enchant_gem_hint">Gems make rolls stronger but never choose the effect. The gem is used up with the scroll.</string> <!-- untranslated -->
+    <string name="enchant_possible_rolls">A %1$s scroll can roll</string> <!-- untranslated -->
+    <string name="enchant_button">Enchant (uses 1 %1$s scroll)</string> <!-- untranslated -->
+    <string name="enchant_no_scrolls">You have no scrolls of this tier. Scribe some on the Scribe tab.</string> <!-- untranslated -->
+    <string name="enchant_ironman_note">Ironmen never roll XP enchants.</string> <!-- untranslated -->
+    <string name="enchant_failed">Couldn\'t enchant that. Check you still have the item and a scroll.</string> <!-- untranslated -->
+    <string name="enchant_reveal_title">New enchant!</string> <!-- untranslated -->
+    <string name="enchant_old_label">Old</string> <!-- untranslated -->
+    <string name="enchant_new_label">New</string> <!-- untranslated -->
+    <string name="enchant_keep_new">Keep new</string> <!-- untranslated -->
+    <string name="enchant_keep_old">Keep old</string> <!-- untranslated -->
+    <string name="enchant_keep_old_hint">Keeping the old enchant still uses up the scroll.</string> <!-- untranslated -->
+    <string name="enchant_range">Range %1$s</string> <!-- untranslated -->
+    <string name="enchant_range_value">+%1$d to %2$d%3$s</string> <!-- untranslated -->
+    <string name="enchant_effect_accuracy">+%1$d%% Accuracy</string> <!-- untranslated -->
+    <string name="enchant_effect_power">+%1$d%% Power</string> <!-- untranslated -->
+    <string name="enchant_effect_defense">+%1$d%% Defense</string> <!-- untranslated -->
+    <string name="enchant_effect_vitality">+%1$d Max HP</string> <!-- untranslated -->
+    <string name="enchant_effect_conservation">+%1$d%% Ammo saved</string> <!-- untranslated -->
+    <string name="enchant_effect_efficiency">+%1$d%% Efficiency</string> <!-- untranslated -->
+    <string name="enchant_effect_wisdom">+%1$d%% XP</string> <!-- untranslated -->
+    <string name="enchant_effect_empowered">Empowered: +%1$d%% all stats</string> <!-- untranslated -->
+    <string name="enchant_name_accuracy">Accuracy</string> <!-- untranslated -->
+    <string name="enchant_name_power">Power</string> <!-- untranslated -->
+    <string name="enchant_name_defense">Defense</string> <!-- untranslated -->
+    <string name="enchant_name_vitality">Vitality</string> <!-- untranslated -->
+    <string name="enchant_name_conservation">Conservation</string> <!-- untranslated -->
+    <string name="enchant_name_efficiency">Efficiency</string> <!-- untranslated -->
+    <string name="enchant_name_wisdom">Wisdom</string> <!-- untranslated -->
+    <string name="enchant_name_empowered">Empowered</string> <!-- untranslated -->
+    <string name="enchant_desc_accuracy">Raises this item\'s attack bonuses, so you hit more often.</string> <!-- untranslated -->
+    <string name="enchant_desc_power">Raises this item\'s strength bonuses, so you hit harder.</string> <!-- untranslated -->
+    <string name="enchant_desc_defense">Raises this item\'s defense bonus, so enemies hit you less.</string> <!-- untranslated -->
+    <string name="enchant_desc_vitality">Adds max HP while you wear it.</string> <!-- untranslated -->
+    <string name="enchant_desc_conservation">More arrows or runes come back after a fight.</string> <!-- untranslated -->
+    <string name="enchant_desc_efficiency">Raises this tool\'s efficiency.</string> <!-- untranslated -->
+    <string name="enchant_desc_wisdom">More XP in this tool\'s skill.</string> <!-- untranslated -->
+    <string name="enchant_desc_empowered">Legendary only. Raises every bonus this item has.</string> <!-- untranslated -->
+    <string name="enchant_quality_faint">Faint</string> <!-- untranslated -->
+    <string name="enchant_quality_steady">Steady</string> <!-- untranslated -->
+    <string name="enchant_quality_strong">Strong</string> <!-- untranslated -->
+    <string name="enchant_quality_perfect">Perfect</string> <!-- untranslated -->
+    <string name="enchant_fuse">Fuse</string> <!-- untranslated -->
+    <string name="enchant_fuse_title">Fuse %1$s scrolls</string> <!-- untranslated -->
+    <string name="enchant_fuse_body">Fuse %1$d %2$s scrolls into 1 %3$s scroll. You have %4$s, enough for %5$s.</string> <!-- untranslated -->
+    <string name="enchant_fuse_one">Fuse 1</string> <!-- untranslated -->
+    <string name="enchant_fuse_all">Fuse all (%1$s)</string> <!-- untranslated -->
+    <string name="enchant_fused">Made %1$d × %2$s</string> <!-- untranslated -->
+    <string name="enchant_fuse_locked">Reach level %1$d to fuse into %2$s scrolls.</string> <!-- untranslated -->
+    <string name="enchant_tier_minor">Minor</string> <!-- untranslated -->
+    <string name="enchant_tier_lesser">Lesser</string> <!-- untranslated -->
+    <string name="enchant_tier_greater">Greater</string> <!-- untranslated -->
+    <string name="enchant_tier_grand">Grand</string> <!-- untranslated -->
+    <string name="enchant_tier_mythic">Mythic</string> <!-- untranslated -->
+    <string name="enchant_tier_legendary">Legendary</string> <!-- untranslated -->
+
+    <!-- Petpedia (2.3.0) -->
+    <string name="label_petpedia">Petpedia</string> <!-- untranslated -->
+    <string name="petpedia_region_mainland">Mainland</string> <!-- untranslated -->
+    <string name="petpedia_number">#%1$02d</string> <!-- untranslated -->
+    <string name="petpedia_subtitle">%1$s • %2$s</string> <!-- untranslated -->
+    <string name="petpedia_entry">Entry</string> <!-- untranslated -->
+    <string name="petpedia_entry_locked">Find this pet to read its entry.</string> <!-- untranslated -->
+    <string name="petpedia_where_to_find">Where to Find</string> <!-- untranslated -->
+    <string name="petpedia_bonus">Bonus</string> <!-- untranslated -->
+    <string name="petpedia_base_stats">Base Stats</string> <!-- untranslated -->
+    <string name="petpedia_evolutions">Evolutions</string> <!-- untranslated -->
+    <string name="petpedia_unknown">\?\?\?</string> <!-- untranslated -->
+    <string name="petpedia_all_found">Every pet found!</string> <!-- untranslated -->
+    <string name="pet_dragon_whelp_source">King Black Dragon raid (1/100 per kill)</string> <!-- untranslated -->
+    <string name="pet_imp_pet_source">Demon Lord raid (1/100 per kill)</string> <!-- untranslated -->
+    <string name="pet_baby_kraken_source">Kraken raid (1/100 per kill)</string> <!-- untranslated -->
+    <string name="pet_rock_golem_source" formatted="false">Mining (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_ent_source" formatted="false">Woodcutting (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_tiny_templar_source" formatted="false">Fishing (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_tangleroot_source">Farming harvest (1/1,000 per harvest)</string> <!-- untranslated -->
+    <string name="pet_baby_balrog_source">Gothic Ember raid (1/200 per kill)</string> <!-- untranslated -->
+    <string name="pet_void_wisp_source">Void Sovereign raid (1/333 per kill)</string> <!-- untranslated -->
+    <string name="pet_graceling_sprite_source" formatted="false">Agility (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_shadow_fox_source" formatted="false">Thieving (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_ember_moth_source" formatted="false">Firemaking (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_herb_wisp_source" formatted="false">Herblore (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_rune_sprite_source" formatted="false">Runecrafting (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_gem_golem_source" formatted="false">Crafting (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_feather_drake_source" formatted="false">Fletching (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_forge_imp_source" formatted="false">Smithing (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_coin_drake_source" formatted="false">Mercantile (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_timber_sprite_source" formatted="false">Construction (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_juggling_imp_source">Carnival prize shop (4,000 tickets)</string> <!-- untranslated -->
+    <string name="pet_tower_pet_source">Infinite Tower milestone: Floor 100</string> <!-- untranslated -->
+    <string name="pet_solstice_sprite_source">Sol Invictus raid during the Sunspire Solstice event (1/100 per kill)</string> <!-- untranslated -->
+    <string name="pet_lantern_wisp_source">The Hollow King raid during the Gloomharvest event (1/100 per kill)</string> <!-- untranslated -->
+    <string name="pet_grave_sprout_source">Gloomharvest event reward at 250 tokens</string> <!-- untranslated -->
+    <string name="pet_golden_goose_source">Grand Monument stage 4 (Gilded)</string> <!-- untranslated -->
+    <string name="pet_tidal_sprite_source">Beach &amp; Cliffs: Beach Marauders and Beach Leviathans (1/500 per kill)</string> <!-- untranslated -->
+    <string name="pet_grove_fawn_source">Ancient Forest: Grove Stalkers and Grove Dryads (1/500 per kill)</string> <!-- untranslated -->
+    <string name="pet_magma_salamander_source">Volcano Peak: Ash Beasts and Lava Wraiths (1/500 per kill)</string> <!-- untranslated -->
+    <string name="pet_abyss_wisp_source">Abyssal Depths: Abyssal Horrors and Void Seraphs (1/500 per kill)</string> <!-- untranslated -->
+    <string name="pet_ancient_turtle_source">Beach &amp; Cliffs: Beach Marauders (1/2,000) and Beach Leviathans (1/1,250)</string> <!-- untranslated -->
+    <string name="pet_cinder_hawk_source">Volcano Peak: Ash Beasts (1/1,667) and Lava Wraiths (1/1,250)</string> <!-- untranslated -->
+    <string name="pet_deepwater_serpent_source">Abyssal Depths: Abyssal Horrors (1/5,000) and Void Seraphs (1/3,333)</string> <!-- untranslated -->
+    <string name="pet_elder_familiar_source">The Last Elder raid (1/50 per kill)</string> <!-- untranslated -->
+    <string name="pet_sunbird_chick_source">Sunspire Solstice event reward at 250 tokens</string> <!-- untranslated -->
+    <string name="pet_frost_wyrmling_source">The Rime Wyrm raid during the Frostfall event (1/100 per kill)</string> <!-- untranslated -->
+    <string name="pet_snowhare_source">Frostfall event reward at 250 tokens</string> <!-- untranslated -->
+    <string name="pet_petal_sprite_source">The Thorn Queen raid during the Bloomtide event (1/100 per kill)</string> <!-- untranslated -->
+    <string name="pet_bumblebee_source">Bloomtide event reward at 250 tokens</string> <!-- untranslated -->
+    <string name="pet_aether_hatchling_source">Pet Arena Ultimate Challenge (1/100 per win)</string> <!-- untranslated -->
+    <string name="pet_warhound_source">Siege warlords (1/40 per warlord slain)</string> <!-- untranslated -->
+    <string name="pet_dragon_whelp_lore">It practises its roar on sleeping adventurers. The smoke rings it puffs grow hotter with every fight it watches.</string> <!-- untranslated -->
+    <string name="pet_imp_pet_lore">It hums hymns badly and off-key, yet altars glow brighter when it is near. No one knows which side it truly serves.</string> <!-- untranslated -->
+    <string name="pet_baby_kraken_lore">Its eight arms can stir eight pots at once. Fishermen say a kraken never forgets the taste of a good stew.</string> <!-- untranslated -->
+    <string name="pet_rock_golem_lore">It eats gravel for breakfast and sheds pebbles when it is nervous. Miners swear it can hear ore veins humming.</string> <!-- untranslated -->
+    <string name="pet_ent_lore">It grows one ring for every year of friendship. Leaves sprout on its head in spring and fall off when it sulks.</string> <!-- untranslated -->
+    <string name="pet_tiny_templar_lore">A fish that swore a knight\'s oath at the bottom of a lake. It salutes every catch you reel in.</string> <!-- untranslated -->
+    <string name="pet_tangleroot_lore">It wriggles its roots into any soil it can find, including your boots. Plants nearby seem to stand a little taller.</string> <!-- untranslated -->
+    <string name="pet_baby_balrog_lore">Born in a cathedral of black flame, it leaves scorched footprints wherever it naps. Its whip is still mostly sparks.</string> <!-- untranslated -->
+    <string name="pet_void_wisp_lore">It flickers in and out of existence when startled. Stare into its glow too long and the world goes very quiet.</string> <!-- untranslated -->
+    <string name="pet_graceling_sprite_lore">It never walks when it can twirl. Rooftops, ledges and balance beams are its favourite places to nap.</string> <!-- untranslated -->
+    <string name="pet_shadow_fox_lore">It returns everything it steals, eventually, usually to the wrong person. Its tail casts no shadow at noon.</string> <!-- untranslated -->
+    <string name="pet_ember_moth_lore">It circles campfires until dawn and sleeps in warm ash. Its wing dust lights damp kindling on the first try.</string> <!-- untranslated -->
+    <string name="pet_herb_wisp_lore">It smells faintly of mint and something you cannot name. Potions brewed beside it rarely bubble over.</string> <!-- untranslated -->
+    <string name="pet_rune_sprite_lore">The runes on its body rearrange themselves when it is happy. It chirps a different spell syllable every hour.</string> <!-- untranslated -->
+    <string name="pet_gem_golem_lore">It polishes itself every evening and refuses to be seen dusty. Each facet catches the light in a different colour.</string> <!-- untranslated -->
+    <string name="pet_feather_drake_lore">It moults a full quiver of feathers every season. Arrows fletched from them always seem to fly true.</string> <!-- untranslated -->
+    <string name="pet_forge_imp_lore">It naps in the coals and wakes up grumpy if the forge goes cold. It hammers in rhythm with any song you hum.</string> <!-- untranslated -->
+    <string name="pet_coin_drake_lore">It bites every coin to check it is real. Its scales jingle softly whenever a bargain is near.</string> <!-- untranslated -->
+    <string name="pet_timber_sprite_lore">It measures everything twice and complains about crooked beams. Hammers ring sweeter when it is watching.</string> <!-- untranslated -->
+    <string name="pet_juggling_imp_lore">It keeps at least three things in the air at all times, often yours. It claims it has never dropped one.</string> <!-- untranslated -->
+    <string name="pet_tower_pet_lore">It stood watch on the hundredth floor for longer than anyone remembers. It only follows climbers who make it that far.</string> <!-- untranslated -->
+    <string name="pet_solstice_sprite_lore">It burns brightest at noon on the longest day of the year. In winter it dims to a sleepy glow and steals blankets.</string> <!-- untranslated -->
+    <string name="pet_lantern_wisp_lore">Its carved grin changes with its mood. On autumn nights it whispers riddles and laughs at its own answers.</string> <!-- untranslated -->
+    <string name="pet_grave_sprout_lore">It only blooms by moonlight. Gravediggers leave it a drop of water as thanks for keeping the restless quiet.</string> <!-- untranslated -->
+    <string name="pet_golden_goose_lore">It honks once for every thousand coins counted. It has never laid a golden egg, though it strongly implies otherwise.</string> <!-- untranslated -->
+    <string name="pet_tidal_sprite_lore">It rises and falls with the tide, even far from the sea. Shells gather in its wake like little offerings.</string> <!-- untranslated -->
+    <string name="pet_grove_fawn_lore">The runes in its fur glow when the old trees speak. It steps so lightly that moss never bends beneath it.</string> <!-- untranslated -->
+    <string name="pet_magma_salamander_lore">It bathes in lava pools and finds ordinary water rude. Set it on a cold stone and the stone starts to glow.</string> <!-- untranslated -->
+    <string name="pet_abyss_wisp_lore">It hums at a pitch only deep sea creatures can hear. Light bends around it as if it were always underwater.</string> <!-- untranslated -->
+    <string name="pet_ancient_turtle_lore">It moves slowly because it has already seen everything. Scholars think it watched the isle\'s seal being carved.</string> <!-- untranslated -->
+    <string name="pet_cinder_hawk_lore">Its feathers burn without ever burning away. When it dives, it leaves a streak of sparks across the sky.</string> <!-- untranslated -->
+    <string name="pet_deepwater_serpent_lore">It tightens around your wrist when danger is near. It dreams of trenches deeper than any map has charted.</string> <!-- untranslated -->
+    <string name="pet_elder_familiar_lore">It still waits by the door for a master who will never return. Sometimes it looks at you the same way.</string> <!-- untranslated -->
+    <string name="pet_sunbird_chick_lore">It chirps loudest at sunrise and will not sleep while a fire still burns. Its down is warm enough to toast bread.</string> <!-- untranslated -->
+    <string name="pet_frost_wyrmling_lore">Its breath frosts windows in perfect snowflake patterns. In summer it sulks and naps inside ice chests.</string> <!-- untranslated -->
+    <string name="pet_snowhare_lore">Its ears twitch at the faintest crack of ice. In a blizzard, only its pink nose gives it away.</string> <!-- untranslated -->
+    <string name="pet_petal_sprite_lore">It leaves a trail of petals that never wilt. It hates thorns, despite where it came from.</string> <!-- untranslated -->
+    <string name="pet_bumblebee_lore">It visits a thousand flowers a day and remembers every one. Its buzz changes key when it finds a rare herb.</string> <!-- untranslated -->
+    <string name="pet_aether_hatchling_lore">Its shell held the last spark of the First Beast. The stars seem to drift a little closer while it sleeps.</string> <!-- untranslated -->
+    <string name="pet_warhound_lore">It still flinches at war horns but never runs. It sleeps across your doorway with one ear always open.</string> <!-- untranslated -->
+
     <!-- Save slots / character manager -->
     <string name="settings_characters">Personajes</string>
     <string name="settings_characters_desc">Hasta 3 espacios de guardado. Crea, cambia o elimina personajes.</string>
@@ -3562,4 +3742,36 @@
     <string name="story_island_name_button">Nombra tu isla</string>
     <string name="story_island_label">La isla de %1$s</string>
     <string name="shop_sell_blocked_keepsake">%1$s es un recuerdo de la historia y no se puede vender.</string>
+    <string name="guild_name_enchanting">Enchanters Guild</string> <!-- untranslated -->
+    <string name="daily_verb_enchanting">Scribe</string> <!-- untranslated -->
+    <string name="pet_spellbound_owlet_name">Spellbound Owlet</string> <!-- untranslated -->
+    <string name="pet_spellbound_owlet_desc">A tiny owl that nests in old scrolls. Boosts your enchanting.</string> <!-- untranslated -->
+    <string name="pet_spellbound_owlet_source" formatted="false">Enchanting (6% chance per session)</string> <!-- untranslated -->
+    <string name="pet_spellbound_owlet_lore">It hoots in perfect rhyme and only at runes it approves of. Ink dries faster wherever it perches.</string> <!-- untranslated -->
+    <string name="pet_spellbound_owlet_stage2_name">Spellbound Owl</string> <!-- untranslated -->
+    <string name="pet_spellbound_owlet_stage3_name">Arcane Owl</string> <!-- untranslated -->
+    <string name="prestige_path_enchanting_thrift">Thrift</string> <!-- untranslated -->
+    <string name="prestige_path_enchanting_steady_hand">Salvage</string> <!-- untranslated -->
+    <string name="prestige_path_enchanting_mastery">Mastery</string> <!-- untranslated -->
+    <string name="prestige_effect_enchant_refund_pct">%1$d%% chance that keeping your old enchant gives the scroll back.</string> <!-- untranslated -->
+    <string name="prestige_effect_enchant_strength_pct">Enchants you roll are %1$d%% stronger.</string> <!-- untranslated -->
+    <string name="prestige_effect_enchant_extra_line">Items with a Legendary enchant can take a second enchant line.</string> <!-- untranslated -->
+    <string name="title_master_enchanter_name">Master Enchanter</string> <!-- untranslated -->
+    <string name="title_master_enchanter_requirement">Complete all Enchanting quests</string> <!-- untranslated -->
+    <string name="achievement_enchant_first_name">Spark of Magic</string> <!-- untranslated -->
+    <string name="achievement_enchant_first_desc">Enchant a piece of gear</string> <!-- untranslated -->
+    <string name="achievement_enchant_perfect_name">Flawless</string> <!-- untranslated -->
+    <string name="achievement_enchant_perfect_desc">Hold a Perfect enchant</string> <!-- untranslated -->
+    <string name="achievement_enchant_full_armor_name">Woven in Light</string> <!-- untranslated -->
+    <string name="achievement_enchant_full_armor_desc">Wear enchanted head, body, legs and boots</string> <!-- untranslated -->
+    <string name="achievement_enchant_legendary_name">Legend in Ink</string> <!-- untranslated -->
+    <string name="achievement_enchant_legendary_desc">Hold a Legendary enchant</string> <!-- untranslated -->
+    <string name="achievement_enchant_second_line_name">Twice Blessed</string> <!-- untranslated -->
+    <string name="achievement_enchant_second_line_desc">Give an item a second enchant line</string> <!-- untranslated -->
+    <string name="achievement_enchant_99_name">Grand Enchanter</string> <!-- untranslated -->
+    <string name="achievement_enchant_99_desc">Reach level 99 Enchanting</string> <!-- untranslated -->
+    <string name="enchant_target_line">Roll onto</string> <!-- untranslated -->
+    <string name="enchant_line_n">Line %1$d</string> <!-- untranslated -->
+    <string name="enchant_second_line_hint">Mastery lets this Legendary-enchanted item hold two enchants. Replacing line 1 with a lower tier removes line 2.</string> <!-- untranslated -->
+    <string name="enchant_steady_hand_refund">Salvage saved your scroll!</string> <!-- untranslated -->
 </resources>

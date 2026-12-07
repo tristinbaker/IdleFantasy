@@ -2746,5 +2746,103 @@
         ]
       }
     ]
+  },
+  {
+    "skill": "enchanting",
+    "paths": [
+      {
+        "key": "xp",
+        "auto": true,
+        "nodes": [
+          {
+            "id": "enchanting_xp_1",
+            "cost": 1,
+            "effect": "xp_pct",
+            "value": 10
+          },
+          {
+            "id": "enchanting_xp_2",
+            "cost": 1,
+            "effect": "xp_pct",
+            "value": 20
+          },
+          {
+            "id": "enchanting_xp_3",
+            "cost": 2,
+            "effect": "xp_pct",
+            "value": 30
+          },
+          {
+            "id": "enchanting_xp_4",
+            "cost": 4,
+            "effect": "xp_pct",
+            "value": 40
+          }
+        ]
+      },
+      {
+        "key": "thrift",
+        "nodes": [
+          {
+            "id": "enchanting_thrift_1",
+            "cost": 1,
+            "effect": "input_save_pct",
+            "value": 10
+          },
+          {
+            "id": "enchanting_thrift_2",
+            "cost": 2,
+            "effect": "input_save_pct",
+            "value": 20
+          }
+        ]
+      },
+      {
+        "key": "steady_hand",
+        "nodes": [
+          {
+            "id": "enchanting_steady_1",
+            "cost": 1,
+            "effect": "enchant_refund_pct",
+            "value": 15
+          },
+          {
+            "id": "enchanting_steady_2",
+            "cost": 2,
+            "effect": "enchant_refund_pct",
+            "value": 30
+          }
+        ]
+      },
+      {
+        "key": "mastery",
+        "nodes": [
+          {
+            "id": "enchanting_mastery_1",
+            "cost": 1,
+            "effect": "enchant_strength_pct",
+            "value": 10
+          },
+          {
+            "id": "enchanting_mastery_2",
+            "cost": 1,
+            "effect": "enchant_strength_pct",
+            "value": 20
+          },
+          {
+            "id": "enchanting_mastery_3",
+            "cost": 2,
+            "effect": "enchant_strength_pct",
+            "value": 30
+          },
+          {
+            "id": "enchanting_mastery_4",
+            "cost": 2,
+            "effect": "enchant_extra_line",
+            "value": 1
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -308,5 +308,25 @@
     "amount": 20,
     "description": "Complete 20 guild daily requests this week.",
     "level_required": 1
+  },
+  {
+    "id": "weekly_scribe_minor",
+    "display_name": "Ink and Ink Again",
+    "skill": "enchanting",
+    "type": "craft",
+    "target": "minor_enchant_scroll",
+    "amount": 300,
+    "description": "Scribe 300 Minor Enchantment Scrolls this week.",
+    "level_required": 1
+  },
+  {
+    "id": "weekly_scribe_mythic",
+    "display_name": "Burning Pages",
+    "skill": "enchanting",
+    "type": "craft",
+    "target": "mythic_enchant_scroll",
+    "amount": 150,
+    "description": "Scribe 150 Mythic Enchantment Scrolls this week.",
+    "level_required": 80
   }
 ]

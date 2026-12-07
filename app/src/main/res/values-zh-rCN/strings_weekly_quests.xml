@@ -61,4 +61,8 @@
     <string name="quest_weekly_farmer_desc">本周收获 30 株作物。</string>
     <string name="quest_weekly_guild_supporter_name">公会贡献者</string>
     <string name="quest_weekly_guild_supporter_desc">本周完成 20 个公会每日委托。</string>
+    <string name="quest_weekly_scribe_minor_name">Ink and Ink Again</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_minor_desc">Scribe 300 Minor Enchantment Scrolls this week.</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_mythic_name">Burning Pages</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_mythic_desc">Scribe 150 Mythic Enchantment Scrolls this week.</string> <!-- untranslated -->
 </resources>

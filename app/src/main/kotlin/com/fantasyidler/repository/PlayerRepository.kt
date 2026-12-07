@@ -20,6 +20,7 @@ import com.fantasyidler.ui.viewmodel.combatLevelFrom
 import kotlin.math.roundToInt
 import kotlin.random.Random
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.sync.Mutex
@@ -111,14 +112,105 @@ class PlayerRepository @Inject constructor(
 ) {
     val playerMutex = Mutex()
 
+    private fun syncEnchantsFrom(player: Player) {
+        try {
+            // Empty enchant maps aren't encoded, so most saves skip the full flags decode.
+            val enchantments = if ("\"enchantments\"" in player.flags)
+                json.decodeFromString<PlayerFlags>(player.flags).enchantments else emptyMap()
+            gameData.syncEnchants(enchantments, json.decodeFromString(player.equipped))
+        } catch (_: Exception) { }
+    }
+
+    /** Brings the enchant overlay up to date now; session starters call it before reading gear. */
+    suspend fun syncEnchantOverlay() = syncEnchantsFrom(getOrCreatePlayer())
+
+    /**
+     * Spends one [tier] scroll and rolls an enchant for [itemKey]. The roll is parked in
+     * [PlayerFlags.pendingEnchant] until [resolvePendingEnchant], so closing the app mid-choice
+     * keeps it. Null when the item can't be enchanted, isn't owned, or no scroll is left.
+     */
+    suspend fun rollEnchant(itemKey: String, tier: EnchantTier, gemKey: String? = null, slot: Int = 0): EnchantLine? = playerMutex.withLock {
+        val player = getOrCreatePlayer()
+        val flags: PlayerFlags = json.decodeFromString(player.flags)
+        if (flags.pendingEnchant != null) return@withLock null
+        val item = gameData.baseEquipment[itemKey] ?: return@withLock null
+        val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
+        if ((inventory[itemKey] ?: 0) <= 0 || (inventory[tier.scrollKey] ?: 0) <= 0) return@withLock null
+        val gem = gemKey?.takeIf { it in Enchanting.GEM_FLOORS && (inventory[it] ?: 0) > 0 }
+        if (gemKey != null && gem == null) return@withLock null
+        if (slot == 1 && !Enchanting.secondLineOpen(flags.enchantments[itemKey].orEmpty(), boostRepo.enchantExtraLine(flags))) return@withLock null
+        val line = Enchanting.roll(item, tier, flags.ironman, gemKey = gem, strengthMult = boostRepo.enchantStrengthMult(flags))
+            ?: return@withLock null
+        for (spent in listOfNotNull(tier.scrollKey, gem)) {
+            val left = (inventory[spent] ?: 0) - 1
+            if (left <= 0) inventory.remove(spent) else inventory[spent] = left
+        }
+        playerDao.upsert(player.copy(
+            inventory = json.encode<Map<String, Int>>(inventory),
+            flags     = json.encode<PlayerFlags>(flags.copy(pendingEnchant = PendingEnchant(itemKey, line, slot.coerceIn(0, 1)))),
+        ))
+        line
+    }
+
+    /**
+     * Keeps the pending roll ([keepNew]) or the item's old enchant, and clears the pending roll.
+     * Returns true when Steady Hand refunded the scroll on Keep old.
+     */
+    suspend fun resolvePendingEnchant(keepNew: Boolean): Boolean = playerMutex.withLock {
+        val player = getOrCreatePlayer()
+        val flags: PlayerFlags = json.decodeFromString(player.flags)
+        val pending = flags.pendingEnchant ?: return@withLock false
+        val enchantments = if (keepNew) {
+            val lines = flags.enchantments[pending.itemKey].orEmpty().toMutableList()
+            if (pending.slot < lines.size) lines[pending.slot] = pending.line else lines.add(pending.line)
+            // Replacing a Legendary first line with a lower tier closes the second line, so drop it.
+            val kept = if (Enchanting.secondLineOpen(lines, boostRepo.enchantExtraLine(flags))) lines.take(2) else lines.take(1)
+            flags.enchantments + (pending.itemKey to kept)
+        } else flags.enchantments
+        val refund = !keepNew && Random.nextDouble() < boostRepo.enchantRefundChance(flags)
+        val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
+        if (refund) EnchantTier.forKey(pending.line.tier)?.let { inventory[it.scrollKey] = (inventory[it.scrollKey] ?: 0) + 1 }
+        playerDao.upsert(player.copy(
+            inventory = json.encode<Map<String, Int>>(inventory),
+            flags     = json.encode<PlayerFlags>(flags.copy(enchantments = enchantments, pendingEnchant = null)),
+        ))
+        gameData.syncEnchants(enchantments, json.decodeFromString(player.equipped))
+        refund
+    }
+
+    /**
+     * Fuses [Enchanting.FUSE_COST] scrolls of [tier] into one of the next tier, [times] times
+     * (fewer if scrolls run out). Needs the next tier's scribing level. Returns how many were made.
+     */
+    suspend fun fuseScrolls(tier: EnchantTier, times: Int): Int = playerMutex.withLock {
+        val next = tier.next() ?: return@withLock 0
+        val needLevel = gameData.enchantingRecipes[next.scrollKey]?.levelRequired ?: return@withLock 0
+        val player = getOrCreatePlayer()
+        val levels: Map<String, Int> = json.decodeFromString(player.skillLevels)
+        if ((levels[Skills.ENCHANTING] ?: 1) < needLevel) return@withLock 0
+        val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
+        val have = inventory[tier.scrollKey] ?: 0
+        val made = minOf(times, have / Enchanting.FUSE_COST)
+        if (made <= 0) return@withLock 0
+        val left = have - made * Enchanting.FUSE_COST
+        if (left <= 0) inventory.remove(tier.scrollKey) else inventory[tier.scrollKey] = left
+        inventory[next.scrollKey] = (inventory[next.scrollKey] ?: 0) + made
+        playerDao.upsert(player.copy(inventory = json.encode<Map<String, Int>>(inventory)))
+        made
+    }
+
     /**
      * Emits the raw [Player] entity whenever the DB row changes.
      * Creates the default player on first access so observers never stall on null.
      */
+    // The onEach keeps GameDataRepository's enchant overlay in step with the save in use
+    // (enchants, worn gear, slot switches, imports, cloud sync): every screen collects this
+    // flow, and session starters call syncEnchantOverlay() themselves. An always-on collector
+    // kept querying the DB after tests closed it.
     val playerFlow: Flow<Player?> = flow {
         getOrCreatePlayer()
         emitAll(playerDao.observePlayer())
-    }
+    }.onEach { player -> if (player != null) syncEnchantsFrom(player) }
 
     /** Returns the player, creating a default profile if none exists. */
     suspend fun getOrCreatePlayer(): Player {

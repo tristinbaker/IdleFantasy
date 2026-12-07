@@ -61,4 +61,8 @@
     <string name="quest_weekly_farmer_desc">Colha 30 plantações esta semana.</string>
     <string name="quest_weekly_guild_supporter_name">Contribuidor da Guilda</string>
     <string name="quest_weekly_guild_supporter_desc">Complete 20 solicitações diárias da guilda esta semana.</string>
+    <string name="quest_weekly_scribe_minor_name">Ink and Ink Again</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_minor_desc">Scribe 300 Minor Enchantment Scrolls this week.</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_mythic_name">Burning Pages</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_mythic_desc">Scribe 150 Mythic Enchantment Scrolls this week.</string> <!-- untranslated -->
 </resources>

@@ -196,7 +196,7 @@ class PetBattleTest {
 
     @Test
     fun `every pet has battle stats`() {
-        assertEquals(40, pets.size)
+        assertEquals(41, pets.size)
         for (p in pets.values) {
             assertTrue(p.id, p.battleType in PetBattle.TYPES)
             assertTrue(p.id, p.rarity in setOf("common", "uncommon", "rare", "epic", "legendary", "mythic"))

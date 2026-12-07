@@ -80,7 +80,7 @@ private val GUILD_GROUPS = listOf(
     ),
     GuildGroup(
         headerRes = R.string.label_crafting_skills,
-        keys = listOf("smithing", "cooking", "fletching", "crafting", "firemaking", "runecrafting", "herblore", "construction"),
+        keys = listOf("smithing", "cooking", "fletching", "crafting", "firemaking", "runecrafting", "herblore", "construction", "enchanting"),
     ),
     GuildGroup(
         headerRes = R.string.label_support_skills,

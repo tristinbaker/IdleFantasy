@@ -44,7 +44,9 @@ class BoostRepository @Inject constructor(
         // purchased boost (excluded in xpBoostFactor) and church blessings stay inert.
         if (flags.ironman) return boostMult * prestigeMult
         val blessingMult = ChurchRepository.xpMultiplier(flags, prayerCapeMult, gameData.blessings).toDouble()
-        return boostMult * blessingMult * prestigeMult
+        // Wisdom tool enchants are an XP boost, so ironmen never get them.
+        val enchantMult = 1.0 + (gameData.activeEnchants.xpPctBySkill[skill] ?: 0) / 100.0
+        return boostMult * blessingMult * prestigeMult * enchantMult
     }
 
     /** Item yield multiplier for [skill] from prestige yield_pct nodes. */
@@ -59,6 +61,10 @@ class BoostRepository @Inject constructor(
      * Extra effective combat levels for [skill] (replaces the legacy +5 per prestige).
      * [level] is the skill's current base level, feeding the human Resourceful nodes.
      */
+    /** Hitpoints a fight adds on top of the level: [combatStatBonus] plus Vitality enchants on worn armor. */
+    fun hpLevelBonus(flags: PlayerFlags, level: Int): Int =
+        combatStatBonus(Skills.HITPOINTS, flags, level) + gameData.activeEnchants.hpLevels
+
     fun combatStatBonus(skill: String, flags: PlayerFlags, level: Int): Int =
         effectTotal(skill, flags, PrestigeBoosts.COMBAT_STAT_FLAT).toInt() +
             // Rounded, not floored, so max Resourceful reaches +5 at 99 (4.95) instead
@@ -154,12 +160,14 @@ class BoostRepository @Inject constructor(
     /** Extra arrow reclaim chance (ranged + fletching trees), as a fraction. */
     fun arrowReclaimBonus(flags: PlayerFlags): Double =
         (effectTotal(Skills.RANGED, flags, PrestigeBoosts.RECLAIM_PCT) +
-         effectTotal(Skills.FLETCHING, flags, PrestigeBoosts.RECLAIM_PCT)) / 100.0
+         effectTotal(Skills.FLETCHING, flags, PrestigeBoosts.RECLAIM_PCT)) / 100.0 +
+            gameData.activeEnchants.arrowSave
 
     /** Extra rune reclaim chance (magic + runecrafting trees), as a fraction. */
     fun runeReclaimBonus(flags: PlayerFlags): Double =
         (effectTotal(Skills.MAGIC, flags, PrestigeBoosts.RECLAIM_PCT) +
-         effectTotal(Skills.RUNECRAFTING, flags, PrestigeBoosts.RECLAIM_PCT)) / 100.0
+         effectTotal(Skills.RUNECRAFTING, flags, PrestigeBoosts.RECLAIM_PCT)) / 100.0 +
+            gameData.activeEnchants.runeSave
 
     /** Food heal values boosted by cooking + hitpoints heal nodes. */
     fun boostedFoodHeal(flags: PlayerFlags, healValues: Map<String, Int>): Map<String, Int> {
@@ -206,6 +214,18 @@ class BoostRepository @Inject constructor(
         if (bonus <= 0 || effects.isEmpty()) return effects
         return effects.mapValues { (_, v) -> v + bonus }
     }
+
+    /** Enchanting Mastery multiplier on rolled enchant values (1.0 to 1.3). */
+    fun enchantStrengthMult(flags: PlayerFlags): Double =
+        1.0 + effectTotal(Skills.ENCHANTING, flags, PrestigeBoosts.ENCHANT_STRENGTH_PCT) / 100.0
+
+    /** Enchanting Steady Hand: chance (0 to 1) that keeping the old enchant refunds the scroll. */
+    fun enchantRefundChance(flags: PlayerFlags): Double =
+        (effectTotal(Skills.ENCHANTING, flags, PrestigeBoosts.ENCHANT_REFUND_PCT) / 100.0).coerceIn(0.0, 1.0)
+
+    /** True once the Mastery capstone is owned: Legendary-enchanted items take a second line. */
+    fun enchantExtraLine(flags: PlayerFlags): Boolean =
+        effectTotal(Skills.ENCHANTING, flags, PrestigeBoosts.ENCHANT_EXTRA_LINE) > 0.0
 
     /** Fraction of crafting inputs refunded for [skill] (smithing/crafting thrift + race branches). */
     fun inputSaveFraction(skill: String, flags: PlayerFlags): Double =

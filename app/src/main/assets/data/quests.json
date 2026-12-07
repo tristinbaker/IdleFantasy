@@ -3101,5 +3101,95 @@
       "coins": 100000,
       "xp": 150000
     }
+  },
+  "enchanting_1": {
+    "id": "enchanting_1",
+    "name": "Enchanting I",
+    "skill": "enchanting",
+    "tier": 1,
+    "requires_previous": null,
+    "type": "craft",
+    "target": "minor_enchant_scroll",
+    "amount": 25,
+    "description": "Scribe 25 Minor Enchantment Scrolls",
+    "rewards": {
+      "coins": 1500,
+      "xp": 2000
+    }
+  },
+  "enchanting_2": {
+    "id": "enchanting_2",
+    "name": "Enchanting II",
+    "skill": "enchanting",
+    "tier": 2,
+    "requires_previous": "enchanting_1",
+    "type": "craft",
+    "target": "lesser_enchant_scroll",
+    "amount": 50,
+    "description": "Scribe 50 Lesser Enchantment Scrolls",
+    "rewards": {
+      "coins": 6000,
+      "xp": 15000
+    }
+  },
+  "enchanting_3": {
+    "id": "enchanting_3",
+    "name": "Enchanting III",
+    "skill": "enchanting",
+    "tier": 3,
+    "requires_previous": "enchanting_2",
+    "type": "craft",
+    "target": "greater_enchant_scroll",
+    "amount": 75,
+    "description": "Scribe 75 Greater Enchantment Scrolls",
+    "rewards": {
+      "coins": 15000,
+      "xp": 60000
+    }
+  },
+  "enchanting_4": {
+    "id": "enchanting_4",
+    "name": "Enchanting IV",
+    "skill": "enchanting",
+    "tier": 4,
+    "requires_previous": "enchanting_3",
+    "type": "craft",
+    "target": "grand_enchant_scroll",
+    "amount": 100,
+    "description": "Scribe 100 Grand Enchantment Scrolls",
+    "rewards": {
+      "coins": 40000,
+      "xp": 200000
+    }
+  },
+  "enchanting_5": {
+    "id": "enchanting_5",
+    "name": "Enchanting V",
+    "skill": "enchanting",
+    "tier": 5,
+    "requires_previous": "enchanting_4",
+    "type": "craft",
+    "target": "mythic_enchant_scroll",
+    "amount": 150,
+    "description": "Scribe 150 Mythic Enchantment Scrolls",
+    "rewards": {
+      "coins": 90000,
+      "xp": 600000
+    }
+  },
+  "enchanting_6": {
+    "id": "enchanting_6",
+    "name": "Enchanting VI",
+    "skill": "enchanting",
+    "tier": 6,
+    "requires_previous": "enchanting_5",
+    "type": "craft",
+    "target": "legendary_enchant_scroll",
+    "amount": 50,
+    "description": "Scribe 50 Legendary Enchantment Scrolls",
+    "rewards": {
+      "coins": 200000,
+      "xp": 1000000
+    }
   }
 }

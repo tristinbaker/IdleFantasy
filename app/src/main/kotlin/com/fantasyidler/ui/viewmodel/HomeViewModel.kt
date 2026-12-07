@@ -309,6 +309,8 @@ data class HomeUiState(
     val activeSessionXpGain: Long = 0L,
     /** Batch totals of the active crafting-type session (empty for gathering/combat sessions). */
     val activeSessionAssignedItems: Map<String, Int> = emptyMap(),
+    /** Style the active dungeon or boss session fights with (see [sessionCombatStyle]); null otherwise. */
+    val activeSessionCombatStyle: String? = null,
     /** 1-based index of the boss fight currently running within a multi-fight repeat request. 0 = not repeating. */
     val activeBossRepeatIndex: Int = 0,
     /** Total fights requested for the current boss repeat run. */
@@ -352,6 +354,19 @@ class HomeViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _extra = MutableStateFlow(HomeUiState())
+
+    // Session id to its combat style, so the frames aren't decoded on every player update.
+    private var combatStyleCache: Pair<String, String?>? = null
+
+    private fun cachedCombatStyle(session: SkillSession?): String? {
+        if (session == null || (session.skillName != "combat" && session.skillName != "boss")) return null
+        combatStyleCache?.takeIf { it.first == session.sessionId }?.let { return it.second }
+        val style = try {
+            sessionCombatStyle(json.decodeFromString<List<SessionFrame>>(session.frames), gameData.equipment)
+        } catch (_: Exception) { null }
+        combatStyleCache = session.sessionId to style
+        return style
+    }
 
     init {
         viewModelScope.launch { sessionRepo.recoverActiveSession(queuedSessionStarter) }
@@ -586,7 +601,7 @@ class HomeViewModel @Inject constructor(
             // to batch skills (and pet drops filtered out) so pre-rolled gathering/combat loot and
             // pet finds are never revealed mid-session.
             val craftingBatchSkills = setOf(Skills.SMITHING, Skills.COOKING, Skills.FLETCHING, Skills.CRAFTING,
-                Skills.HERBLORE, Skills.FIREMAKING, Skills.RUNECRAFTING, Skills.CONSTRUCTION)
+                Skills.HERBLORE, Skills.FIREMAKING, Skills.RUNECRAFTING, Skills.CONSTRUCTION, Skills.ENCHANTING)
             val activeSessionBatchTotals: Map<String, Int> = when {
                 session == null -> emptyMap()
                 session.skillName == Skills.PRAYER -> try {
@@ -700,6 +715,7 @@ class HomeViewModel @Inject constructor(
                 activeSeasonalEvent        = activeSeasonalEvent,
                 activeSessionXpGain        = activeSessionXpGain,
                 activeSessionAssignedItems = activeSessionBatchTotals,
+                activeSessionCombatStyle   = cachedCombatStyle(session),
                 activeBossRepeatIndex      = flags.activeBossRepeatIndex,
                 activeBossRepeatTotal      = flags.activeBossRepeatTotal,
                 activeDungeonRepeatIndex   = flags.activeDungeonRepeatIndex,
@@ -872,6 +888,10 @@ class HomeViewModel @Inject constructor(
                     skillName = s.skillName,
                     activityDisplayName = activityDisplay,
                     activityKey = s.activityKey,
+                    combatStyle = if (s.skillName == "combat" || s.skillName == "boss") {
+                        try { sessionCombatStyle(json.decodeFromString<List<SessionFrame>>(s.frames), gameData.equipment) }
+                        catch (_: Exception) { null }
+                    } else null,
                 )
             }
             val updatedFlags = playerRepo.getFlags()
@@ -1536,7 +1556,7 @@ class HomeViewModel @Inject constructor(
             }
             val craftingSkills = setOf(Skills.SMITHING, Skills.COOKING, Skills.FLETCHING,
                 Skills.CRAFTING, Skills.HERBLORE, Skills.FIREMAKING, Skills.RUNECRAFTING, Skills.PRAYER,
-                Skills.CONSTRUCTION)
+                Skills.CONSTRUCTION, Skills.ENCHANTING)
             val frames = json.decodeFromString<List<SessionFrame>>(session.frames)
             val qty = if (session.skillName in craftingSkills)
                 frames.sumOf { it.kills } else 0
@@ -1581,7 +1601,12 @@ class HomeViewModel @Inject constructor(
             val player = playerRepo.getOrCreatePlayer()
             val weaponSlot = if (isCombat) {
                 val equipped: Map<String, String?> = json.decodeFromString(player.equipped)
-                flags.activeWeaponSlot
+                // The repeat fights in the style this session used, not whatever the Combat
+                // screen has selected now (issue #2199), while that style still has a weapon.
+                val sessionStyle = sessionCombatStyle(frames, gameData.equipment)
+                EquipSlot.WEAPON_SLOTS
+                    .firstOrNull { EquipSlot.combatStyleForSlot(it) == sessionStyle && equipped[it] != null }
+                    ?: flags.activeWeaponSlot
                     ?: EquipSlot.WEAPON_SLOTS.firstOrNull { equipped[it] != null }
                     ?: EquipSlot.WEAPON_ATK
             } else null
@@ -2128,6 +2153,7 @@ class HomeViewModel @Inject constructor(
         questRepo.recordGathering(skillName, regular)
         playerRepo.recordDailyGathering(regular)
         guildRepo.recordGuildGathering(skillName, regular)
+        seasonalEventRepo.recordGathering(regular)
         var petFoundName: String? = null
         for ((id, qty) in pets) {
             val pd = gameData.pets[id] ?: continue
@@ -2206,7 +2232,7 @@ fun totalLevelFrom(levels: Map<String, Int>): Int =
 
 /** Infer the combat style used in a session from XP distribution. */
 private val COLLECT_GATHERING_SKILLS = setOf(Skills.MINING, Skills.WOODCUTTING, Skills.FISHING, Skills.AGILITY)
-private val COLLECT_CRAFTING_SKILLS  = setOf(Skills.SMITHING, Skills.COOKING, Skills.FLETCHING, Skills.CRAFTING, Skills.HERBLORE, Skills.FIREMAKING, Skills.RUNECRAFTING, Skills.CONSTRUCTION)
+private val COLLECT_CRAFTING_SKILLS  = setOf(Skills.SMITHING, Skills.COOKING, Skills.FLETCHING, Skills.CRAFTING, Skills.HERBLORE, Skills.FIREMAKING, Skills.RUNECRAFTING, Skills.CONSTRUCTION, Skills.ENCHANTING)
 
 fun detectCombatStyle(xpPerSkill: Map<String, Long>): String {
     val rangedXp = xpPerSkill[Skills.RANGED]   ?: 0L
@@ -2217,6 +2243,21 @@ fun detectCombatStyle(xpPerSkill: Map<String, Long>): String {
         rangedXp > attackXp && rangedXp > strXp -> "ranged"
         magicXp  > attackXp && magicXp  > strXp -> "magic"
         else                                     -> "melee"
+    }
+}
+
+/**
+ * The style a dungeon or boss session fought with: the weapon stamped on frame 0, read the
+ * way the simulator picks it (unarmed is Attack). Not from the XP split, since boss fights
+ * pay fixed XP whatever the style. Null for sessions started before 2.1.0 (no stamp).
+ */
+fun sessionCombatStyle(frames: List<SessionFrame>, equipment: Map<String, EquipmentData>): String? {
+    val gear = frames.firstOrNull()?.gearAtStart ?: return null
+    return when (equipment[gear[EquipSlot.WEAPON]]?.combatStyle) {
+        "ranged"   -> "ranged"
+        "magic"    -> "magic"
+        "strength" -> "strength"
+        else       -> "attack"
     }
 }
 
@@ -2237,6 +2278,7 @@ fun playerSessionMaterials(
         Skills.HERBLORE      -> gameData.herbloreRecipes[activityKey]?.materials?.mapValues { it.value * qty }
         Skills.FIREMAKING    -> mapOf(activityKey to qty)
         Skills.CONSTRUCTION  -> gameData.constructionRecipes[activityKey]?.materials?.mapValues { it.value * qty }
+        Skills.ENCHANTING    -> gameData.enchantingRecipes[activityKey]?.materials?.mapValues { it.value * qty }
         else                 -> null
     }
 }

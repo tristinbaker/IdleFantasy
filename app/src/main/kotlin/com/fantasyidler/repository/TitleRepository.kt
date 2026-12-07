@@ -30,6 +30,7 @@ class TitleRepository @Inject constructor(
             "runecrafting" to "runemaster",
             "herblore"     to "master_herbalist",
             "construction" to "master_builder",
+            "enchanting"   to "master_enchanter",
             "prayer"       to "devout",
             "thieving"     to "master_thief",
             "firemaking"   to "flamekeeper",

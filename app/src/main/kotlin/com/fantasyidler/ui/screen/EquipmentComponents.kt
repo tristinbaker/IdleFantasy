@@ -1,5 +1,9 @@
 package com.fantasyidler.ui.screen
 
+import com.fantasyidler.data.model.EnchantLine
+import com.fantasyidler.data.model.EnchantTier
+import com.fantasyidler.ui.screen.skills.color
+import com.fantasyidler.ui.screen.skills.text
 import android.content.Context
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.clickable
@@ -52,6 +56,7 @@ internal fun EquipmentTab(
     context: Context,
     onSlotTap: (String) -> Unit,
     onUnequip: (String) -> Unit,
+    enchantments: Map<String, List<EnchantLine>> = emptyMap(),
     onEquipBestTools: () -> Unit = {},
     onNavigateToCombat: () -> Unit = {},
 ) {
@@ -81,6 +86,7 @@ internal fun EquipmentTab(
                 itemKey   = equipped[slot],
                 equipment = allEquipment[equipped[slot]],
                 heirloomXp = heirloomXp,
+                enchants  = equipped[slot]?.let { enchantments[it] }.orEmpty(),
                 onTap     = { onSlotTap(slot) },
                 onUnequip = { onUnequip(slot) },
             )
@@ -151,6 +157,7 @@ internal fun EquipSlotRow(
     xpLabel: String? = null,
     equipment: EquipmentData? = null,
     heirloomXp: Map<String, Long>? = null,
+    enchants: List<EnchantLine> = emptyList(),
     onTap: () -> Unit,
     onUnequip: () -> Unit,
 ) {
@@ -188,6 +195,14 @@ internal fun EquipSlotRow(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                }
+                enchants.forEach { enchant ->
+                    Text(
+                        text       = "✦ ${enchant.text()}",
+                        style      = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color      = (EnchantTier.forKey(enchant.tier) ?: EnchantTier.MINOR).color(),
+                    )
                 }
             }
             IconButton(onClick = onUnequip) {

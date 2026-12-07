@@ -8828,5 +8828,165 @@
       "xp": 150000,
       "xp_skill": "slayer"
     }
+  },
+  {
+    "id": "enchanting_daily_1a",
+    "guild": "enchanting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Ink Run",
+    "type": "craft",
+    "target": "minor_enchant_scroll",
+    "amount": 25,
+    "description": "Scribe 25 Minor Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 1500,
+      "xp": 8000,
+      "xp_skill": "enchanting"
+    }
+  },
+  {
+    "id": "enchanting_daily_1b",
+    "guild": "enchanting",
+    "guild_level_min": 1,
+    "guild_level_max": 3,
+    "name": "Green Order",
+    "type": "craft",
+    "target": "lesser_enchant_scroll",
+    "amount": 15,
+    "description": "Scribe 15 Lesser Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 2000,
+      "xp": 10000,
+      "xp_skill": "enchanting"
+    }
+  },
+  {
+    "id": "enchanting_daily_2a",
+    "guild": "enchanting",
+    "guild_level_min": 4,
+    "guild_level_max": 5,
+    "name": "Humming Batch",
+    "type": "craft",
+    "target": "greater_enchant_scroll",
+    "amount": 20,
+    "description": "Scribe 20 Greater Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 6000,
+      "xp": 30000,
+      "xp_skill": "enchanting"
+    }
+  },
+  {
+    "id": "enchanting_daily_2b",
+    "guild": "enchanting",
+    "guild_level_min": 4,
+    "guild_level_max": 5,
+    "name": "Copy Desk",
+    "type": "craft",
+    "target": "lesser_enchant_scroll",
+    "amount": 40,
+    "description": "Scribe 40 Lesser Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 5000,
+      "xp": 25000,
+      "xp_skill": "enchanting"
+    }
+  },
+  {
+    "id": "enchanting_daily_3a",
+    "guild": "enchanting",
+    "guild_level_min": 6,
+    "guild_level_max": 7,
+    "name": "Violet Order",
+    "type": "craft",
+    "target": "grand_enchant_scroll",
+    "amount": 20,
+    "description": "Scribe 20 Grand Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 15000,
+      "xp": 80000,
+      "xp_skill": "enchanting"
+    }
+  },
+  {
+    "id": "enchanting_daily_3b",
+    "guild": "enchanting",
+    "guild_level_min": 6,
+    "guild_level_max": 7,
+    "name": "Library Restock",
+    "type": "craft",
+    "target": "greater_enchant_scroll",
+    "amount": 40,
+    "description": "Scribe 40 Greater Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 12000,
+      "xp": 60000,
+      "xp_skill": "enchanting"
+    }
+  },
+  {
+    "id": "enchanting_daily_4a",
+    "guild": "enchanting",
+    "guild_level_min": 8,
+    "guild_level_max": 9,
+    "name": "Burning Batch",
+    "type": "craft",
+    "target": "mythic_enchant_scroll",
+    "amount": 15,
+    "description": "Scribe 15 Mythic Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 25000,
+      "xp": 130000,
+      "xp_skill": "enchanting"
+    }
+  },
+  {
+    "id": "enchanting_daily_4b",
+    "guild": "enchanting",
+    "guild_level_min": 8,
+    "guild_level_max": 9,
+    "name": "Archive Order",
+    "type": "craft",
+    "target": "grand_enchant_scroll",
+    "amount": 35,
+    "description": "Scribe 35 Grand Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 22000,
+      "xp": 110000,
+      "xp_skill": "enchanting"
+    }
+  },
+  {
+    "id": "enchanting_daily_5a",
+    "guild": "enchanting",
+    "guild_level_min": 10,
+    "guild_level_max": 10,
+    "name": "Mythic Commission",
+    "type": "craft",
+    "target": "mythic_enchant_scroll",
+    "amount": 25,
+    "description": "Scribe 25 Mythic Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 40000,
+      "xp": 200000,
+      "xp_skill": "enchanting"
+    }
+  },
+  {
+    "id": "enchanting_daily_5b",
+    "guild": "enchanting",
+    "guild_level_min": 10,
+    "guild_level_max": 10,
+    "name": "Golden Page",
+    "type": "craft",
+    "target": "legendary_enchant_scroll",
+    "amount": 5,
+    "description": "Scribe 5 Legendary Enchantment Scrolls for the Enchanters Guild.",
+    "rewards": {
+      "coins": 45000,
+      "xp": 220000,
+      "xp_skill": "enchanting"
+    }
   }
 ]

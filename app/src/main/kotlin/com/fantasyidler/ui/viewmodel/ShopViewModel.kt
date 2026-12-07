@@ -235,13 +235,25 @@ class ShopViewModel @Inject constructor(
     // Sell price lookup
     // ------------------------------------------------------------------
 
+    // Buy-back capes are priced as a recovery fee, not market value; using that price
+    // here would let re-awarded skill capes be sold for a third of it.
+    private fun marketPriceOf(itemKey: String): Int? = gameData.marketplace.values
+        .filter { it.categoryName != CAPES_CATEGORY }
+        .mapNotNull { it.items[itemKey]?.price }
+        .firstOrNull()
+
     fun sellPriceFor(itemKey: String): Int {
-        // Buy-back capes are priced as a recovery fee, not market value; using that price
-        // here would let re-awarded skill capes be sold for a third of it.
-        val marketPrice = gameData.marketplace.values
-            .filter { it.categoryName != CAPES_CATEGORY }
-            .mapNotNull { it.items[itemKey]?.price }
-            .firstOrNull()
+        val marketPrice = marketPriceOf(itemKey)
+        val result = (baseSellPrice(itemKey) * mercantileSellBonus(uiState.value.mercantileLevel) * uiState.value.sellPriceMult).toInt().coerceAtLeast(1)
+        // Clamp to the actual current buy price (not the undiscounted list price), so selling
+        // can never turn a profit once Mercantile discounts push the buy price down.
+        val buyPrice = marketPrice?.let { (it * mercantileBuyDiscount()).toInt().coerceAtLeast(1) }
+        return if (buyPrice != null) minOf(result, buyPrice - 1).coerceAtLeast(1) else result
+    }
+
+    /** Sell value before Mercantile and other sell-price bonuses. */
+    private fun baseSellPrice(itemKey: String): Int {
+        val marketPrice = marketPriceOf(itemKey)
 
         val equipData = gameData.equipment[itemKey]
         val basePrice: Int = if (equipData != null) {
@@ -272,6 +284,9 @@ class ShopViewModel @Inject constructor(
             val gem  = gameData.gems[itemKey]
             val crop = gameData.crops[itemKey]
             when {
+                // A scroll is worth what went into it, so leftovers aren't junk.
+                itemKey in gameData.enchantingRecipes -> gameData.enchantingRecipes.getValue(itemKey).materials
+                    .entries.sumOf { (mat, qty) -> baseSellPrice(mat) * qty }
                 itemKey in CONSTRUCTION_SELL -> CONSTRUCTION_SELL.getValue(itemKey)
                 itemKey in ARMOR_MATERIAL_SELL -> ARMOR_MATERIAL_SELL.getValue(itemKey)
                 "arrow_shaft" in itemKey -> 1
@@ -336,12 +351,7 @@ class ShopViewModel @Inject constructor(
             }
         }
 
-        val base = if (marketPrice != null) maxOf(basePrice, maxOf(1, marketPrice / 3)) else basePrice
-        val result = (base * mercantileSellBonus(uiState.value.mercantileLevel) * uiState.value.sellPriceMult).toInt().coerceAtLeast(1)
-        // Clamp to the actual current buy price (not the undiscounted list price), so selling
-        // can never turn a profit once Mercantile discounts push the buy price down.
-        val buyPrice = marketPrice?.let { (it * mercantileBuyDiscount()).toInt().coerceAtLeast(1) }
-        return if (buyPrice != null) minOf(result, buyPrice - 1).coerceAtLeast(1) else result
+        return if (marketPrice != null) maxOf(basePrice, maxOf(1, marketPrice / 3)) else basePrice
     }
 
     fun discountedPrice(entry: ShopEntry): Int =

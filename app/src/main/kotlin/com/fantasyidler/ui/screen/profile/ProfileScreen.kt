@@ -95,10 +95,10 @@ fun ProfileScreen(
         stringResource(R.string.label_skills),
         stringResource(R.string.label_inventory),
         stringResource(R.string.label_equipment),
-        stringResource(R.string.label_pets),
         stringResource(R.string.label_achievements),
         stringResource(R.string.label_notes),
         stringResource(R.string.label_bestiary),
+        stringResource(R.string.label_petpedia),
         stringResource(R.string.armory_tab),
         stringResource(R.string.tab_bonuses),
         stringResource(R.string.label_banners),
@@ -222,23 +222,29 @@ fun ProfileScreen(
                         equipped           = state.equipped,
                         allEquipment       = state.resolvedEquipment(viewModel.allEquipment),
                         heirloomXp         = state.heirloomXp,
+                        enchantments       = state.enchantments,
                         context            = context,
                         onSlotTap          = viewModel::openSlotPicker,
                         onUnequip          = viewModel::unequip,
                         onEquipBestTools   = viewModel::equipBestTools,
                         onNavigateToCombat = onNavigateToCombat,
                     )
-                    3    -> PetsTab(allPets = viewModel.allPets, ownedPetIds = state.ownedPetIds, petXp = state.petXp, elderIsleUnlocked = state.elderIsleUnlocked)
-                    4    -> AchievementsTab(achState.byGroup, achState.unlockedCount, achState.totalCount, achState.hidden)
-                    5    -> NotesTab(
+                    3    -> AchievementsTab(achState.byGroup, achState.unlockedCount, achState.totalCount, achState.hidden)
+                    4    -> NotesTab(
                         skillingDungeons     = viewModel.allSkillingDungeons,
                         skillingDungeonNotes = state.skillingDungeonNotes,
                         unlockedDungeons     = state.unlockedDungeons,
                     )
+                    5    -> BestiaryTab(viewModel = bestiaryVm)
+                    6    -> PetpediaTab(
+                        allPets           = viewModel.allPets,
+                        ownedPetIds       = state.ownedPetIds,
+                        petXp             = state.petXp,
+                        elderIsleUnlocked = state.elderIsleUnlocked,
+                    )
                     7    -> ArmoryTab(viewModel = armoryVm)
                     8    -> BonusesTab(state, viewModel.allEquipment, viewModel.allPets)
-                    9    -> BannersTab(state.seasonalBanners)
-                    else -> BestiaryTab(viewModel = bestiaryVm)
+                    else -> BannersTab(state.seasonalBanners)
                 }
             }
 

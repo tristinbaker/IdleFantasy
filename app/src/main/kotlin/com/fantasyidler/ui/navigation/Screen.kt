@@ -159,6 +159,12 @@ sealed class Screen(
         icon     = Icons.Filled.Shield,
     )
 
+    object Enchanting : Screen(
+        route    = "enchanting",
+        labelRes = R.string.skill_enchanting_name,
+        icon     = Icons.Filled.Star,
+    )
+
     object Builder : Screen(
         route    = "builder",
         labelRes = R.string.builder_title,

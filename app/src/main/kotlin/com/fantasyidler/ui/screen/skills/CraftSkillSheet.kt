@@ -395,7 +395,7 @@ private fun CraftRecipeRow(
 }
 
 @Composable
-private fun CraftQuantityContent(
+internal fun CraftQuantityContent(
     recipe: CraftableRecipe,
     state: CraftingUiState,
     hasActiveSession: Boolean,
