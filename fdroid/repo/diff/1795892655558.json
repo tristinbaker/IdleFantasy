@@ -1,23 +1,23 @@
 {
   "repo": {
-    "timestamp": 1796732089551
+    "timestamp": 1796766074415
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1796732043456,
+        "lastUpdated": 1796766029830,
         "description": {
           "en-US": "Idle Fantasy is a free and open source offline idle RPG inspired by classic MMORPGs. Train skills, fight in dungeons, craft gear, and complete quests. No internet connection, account, or ads required.\n\n<b>Features</b>\n\n• <b>23 trainable skills</b>: Mining, Fishing, Woodcutting, Farming, Thieving, Smithing, Cooking, Fletching, Crafting, Firemaking, Runecrafting, Herblore, Construction, Prayer, Mercantile, Agility, Slayer, Attack, Strength, Defense, Ranged, Magic, and Hitpoints\n\n• <b>Session-based training</b>: Start a session and close the app. Come back up to an hour later to collect your loot and XP. Agility reduces session time.\n\n• <b>37 dungeons</b>: Fight solo bosses and enemies to earn combat XP, coins, and rare drops. Equip weapons and armour to deal more damage.\n\n• <b>Crafting system</b>: Smelt bars, cook fish, fletch bows and arrows, craft jewellery. Consume gathered materials and earn XP and items.\n\n• <b>Prayer</b>: Bury bones collected from combat to earn Prayer XP.\n\n• <b>Equipment system</b>: Equip weapons, armour, tools, and jewellery to boost stats and skill efficiency.\n\n• <b>Quest system</b>: 195 quests spanning all skills. Earn XP rewards on completion.\n\n• <b>Pet system</b>: Rare pets can drop while training skills. Each pet provides a permanent XP boost to their linked skill.\n\n• <b>Achievements</b>: Track milestones across levelling, combat, quests, and collections.\n\n• <b>NPC Shop</b>: Buy supplies and sell your gathered resources for coins.\n\n• <b>No ads. No accounts. No internet required.</b> Your save data stays on your device.\n\n• <b>Translations</b>: Partial and full translations available for 23 languages.\n\nIdle Fantasy is free software released under the GPL-3.0 licence. Source code is available on the project repository.\n\n<b>Get updates faster</b>\n\nAdd the official Idle Fantasy repository to F-Droid to receive updates as soon as they are released, instead of waiting for the main F-Droid index to catch up.\n\n1. Open F-Droid and go to Settings → Repositories\n2. Tap + and paste: https://idlefantasy.tristinbaker.xyz/fdroid/repo\n3. Search for Idle Fantasy, open the app page, and under Repositories set Idle Fantasy as the preferred source.\n"
         }
       },
       "versions": {
         "f324de95d0ea85780011e709dd187348a495d5f2d273a1881e1819a4bb564af7": null,
-        "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537": {
-          "added": 1796732043456,
+        "5dd6c886e53bec03433a91d0e283765df6e17035892b4afb9703e243a30bf4ff": {
+          "added": 1796766029830,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_231000.apk",
-            "sha256": "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537",
-            "size": 13518144
+            "name": "/com.tristinbaker.idlefantasy_232000.apk",
+            "sha256": "5dd6c886e53bec03433a91d0e283765df6e17035892b4afb9703e243a30bf4ff",
+            "size": 13550335
           },
           "manifest": {
             "nativecode": [
@@ -26,8 +26,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.3.1",
-            "versionCode": 231000,
+            "versionName": "2.3.2",
+            "versionCode": 232000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -62,7 +62,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Saved gear loadouts: save your combat gear, style, arrows and spell under a name and swap back in one tap\n• Enchant tab: search, sort by level, name or enchant, and filter by style, slot or enchanted\n• Enchanting shows each item's base and enchanted stats, and the reveal shows stats for the old and new roll\n• Legendary Empowered capes also raise the cape's XP bonus, worn or on the Cape Rack\n• Skill screens redesigned to match Enchanting: a level header, cards with level badges and material chi"
+            "en-US": "• New Skill colours setting: per skill, by category, or your theme's colour (so custom themes apply)\n• Craft lists are more compact, and the skill header scrolls away while the filters stay pinned\n• Swipe left or right on a craft list to change category; the metal you picked stays selected\n• New Quests filter in craft menus shows only recipes a quest needs\n• Craft, Firemaking, Runecrafting and Prayer cards drop the Select button; just tap the card\n• Enchanting now has the Quests and Skill Tree b"
           }
         }
       }

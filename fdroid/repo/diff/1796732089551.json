@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1796766074415
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1796766029830
+      },
+      "versions": {
+        "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537": null,
+        "5dd6c886e53bec03433a91d0e283765df6e17035892b4afb9703e243a30bf4ff": {
+          "added": 1796766029830,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_232000.apk",
+            "sha256": "5dd6c886e53bec03433a91d0e283765df6e17035892b4afb9703e243a30bf4ff",
+            "size": 13550335
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.3.2",
+            "versionCode": 232000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• New Skill colours setting: per skill, by category, or your theme's colour (so custom themes apply)\n• Craft lists are more compact, and the skill header scrolls away while the filters stay pinned\n• Swipe left or right on a craft list to change category; the metal you picked stays selected\n• New Quests filter in craft menus shows only recipes a quest needs\n• Craft, Firemaking, Runecrafting and Prayer cards drop the Select button; just tap the card\n• Enchanting now has the Quests and Skill Tree b"
+          }
+        }
+      }
+    }
+  }
+}
