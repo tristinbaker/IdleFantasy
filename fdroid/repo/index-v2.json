@@ -14,7 +14,7 @@
       }
     },
     "address": "https://idlefantasy.tristinbaker.xyz/fdroid/repo",
-    "timestamp": 1796648862779,
+    "timestamp": 1796732089551,
     "categories": {
       "Games": {
         "name": {
@@ -31,7 +31,7 @@
           "Games"
         ],
         "issueTracker": "https://github.com/tristinbaker/IdleFantasy/issues",
-        "lastUpdated": 1796648818606,
+        "lastUpdated": 1796732043456,
         "license": "GPL-3.0-only",
         "sourceCode": "https://github.com/tristinbaker/IdleFantasy",
         "screenshots": {
@@ -140,12 +140,12 @@
         "preferredSigner": "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
       },
       "versions": {
-        "413d9dc0e7260bc28b0662402fa250ce236c55f118be4eb2d82b020e3314e278": {
-          "added": 1796648818606,
+        "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537": {
+          "added": 1796732043456,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_230000.apk",
-            "sha256": "413d9dc0e7260bc28b0662402fa250ce236c55f118be4eb2d82b020e3314e278",
-            "size": 13403528
+            "name": "/com.tristinbaker.idlefantasy_231000.apk",
+            "sha256": "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537",
+            "size": 13518144
           },
           "manifest": {
             "nativecode": [
@@ -154,8 +154,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.3.0",
-            "versionCode": 230000,
+            "versionName": "2.3.1",
+            "versionCode": 231000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -190,7 +190,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Petpedia: replaces the Pets tab with a full catalogue of every pet, showing stats, where to find it, evolutions, moves and a lore entry you unlock by finding it\n• The running dungeon card and Recent Activity show the combat style, Repeat Action keeps it, and dungeons are called Dungeon everywhere\n• Items gathered on expeditions now count toward seasonal event bounties\n• The crafting screen's XP preview now includes the 2x XP boost after prestiging a skill\n• Enchanting: a new skill. Scribe scro"
+            "en-US": "• Saved gear loadouts: save your combat gear, style, arrows and spell under a name and swap back in one tap\n• Enchant tab: search, sort by level, name or enchant, and filter by style, slot or enchanted\n• Enchanting shows each item's base and enchanted stats, and the reveal shows stats for the old and new roll\n• Legendary Empowered capes also raise the cape's XP bonus, worn or on the Cape Rack\n• Skill screens redesigned to match Enchanting: a level header, cards with level badges and material chi"
           }
         },
         "df60f1f69dd5a3a1d2fff1cedbcd74ee8f43705dc76cf676f7ee9a8cceaa7a33": {

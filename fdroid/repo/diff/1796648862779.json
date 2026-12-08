@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1796732089551
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1796732043456
+      },
+      "versions": {
+        "413d9dc0e7260bc28b0662402fa250ce236c55f118be4eb2d82b020e3314e278": null,
+        "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537": {
+          "added": 1796732043456,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_231000.apk",
+            "sha256": "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537",
+            "size": 13518144
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.3.1",
+            "versionCode": 231000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Saved gear loadouts: save your combat gear, style, arrows and spell under a name and swap back in one tap\n• Enchant tab: search, sort by level, name or enchant, and filter by style, slot or enchanted\n• Enchanting shows each item's base and enchanted stats, and the reveal shows stats for the old and new roll\n• Legendary Empowered capes also raise the cape's XP bonus, worn or on the Cape Rack\n• Skill screens redesigned to match Enchanting: a level header, cards with level badges and material chi"
+          }
+        }
+      }
+    }
+  }
+}

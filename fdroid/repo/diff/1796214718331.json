@@ -1,23 +1,23 @@
 {
   "repo": {
-    "timestamp": 1796648862779
+    "timestamp": 1796732089551
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1796648818606,
+        "lastUpdated": 1796732043456,
         "description": {
           "en-US": "Idle Fantasy is a free and open source offline idle RPG inspired by classic MMORPGs. Train skills, fight in dungeons, craft gear, and complete quests. No internet connection, account, or ads required.\n\n<b>Features</b>\n\n• <b>23 trainable skills</b>: Mining, Fishing, Woodcutting, Farming, Thieving, Smithing, Cooking, Fletching, Crafting, Firemaking, Runecrafting, Herblore, Construction, Prayer, Mercantile, Agility, Slayer, Attack, Strength, Defense, Ranged, Magic, and Hitpoints\n\n• <b>Session-based training</b>: Start a session and close the app. Come back up to an hour later to collect your loot and XP. Agility reduces session time.\n\n• <b>37 dungeons</b>: Fight solo bosses and enemies to earn combat XP, coins, and rare drops. Equip weapons and armour to deal more damage.\n\n• <b>Crafting system</b>: Smelt bars, cook fish, fletch bows and arrows, craft jewellery. Consume gathered materials and earn XP and items.\n\n• <b>Prayer</b>: Bury bones collected from combat to earn Prayer XP.\n\n• <b>Equipment system</b>: Equip weapons, armour, tools, and jewellery to boost stats and skill efficiency.\n\n• <b>Quest system</b>: 195 quests spanning all skills. Earn XP rewards on completion.\n\n• <b>Pet system</b>: Rare pets can drop while training skills. Each pet provides a permanent XP boost to their linked skill.\n\n• <b>Achievements</b>: Track milestones across levelling, combat, quests, and collections.\n\n• <b>NPC Shop</b>: Buy supplies and sell your gathered resources for coins.\n\n• <b>No ads. No accounts. No internet required.</b> Your save data stays on your device.\n\n• <b>Translations</b>: Partial and full translations available for 23 languages.\n\nIdle Fantasy is free software released under the GPL-3.0 licence. Source code is available on the project repository.\n\n<b>Get updates faster</b>\n\nAdd the official Idle Fantasy repository to F-Droid to receive updates as soon as they are released, instead of waiting for the main F-Droid index to catch up.\n\n1. Open F-Droid and go to Settings → Repositories\n2. Tap + and paste: https://idlefantasy.tristinbaker.xyz/fdroid/repo\n3. Search for Idle Fantasy, open the app page, and under Repositories set Idle Fantasy as the preferred source.\n"
         }
       },
       "versions": {
         "ab9ded999a5b31861af6b112b21cc0566fbe7c1d7a637b907f921b33dfdaaa8a": null,
-        "413d9dc0e7260bc28b0662402fa250ce236c55f118be4eb2d82b020e3314e278": {
-          "added": 1796648818606,
+        "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537": {
+          "added": 1796732043456,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_230000.apk",
-            "sha256": "413d9dc0e7260bc28b0662402fa250ce236c55f118be4eb2d82b020e3314e278",
-            "size": 13403528
+            "name": "/com.tristinbaker.idlefantasy_231000.apk",
+            "sha256": "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537",
+            "size": 13518144
           },
           "manifest": {
             "nativecode": [
@@ -26,8 +26,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.3.0",
-            "versionCode": 230000,
+            "versionName": "2.3.1",
+            "versionCode": 231000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -62,7 +62,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Petpedia: replaces the Pets tab with a full catalogue of every pet, showing stats, where to find it, evolutions, moves and a lore entry you unlock by finding it\n• The running dungeon card and Recent Activity show the combat style, Repeat Action keeps it, and dungeons are called Dungeon everywhere\n• Items gathered on expeditions now count toward seasonal event bounties\n• The crafting screen's XP preview now includes the 2x XP boost after prestiging a skill\n• Enchanting: a new skill. Scribe scro"
+            "en-US": "• Saved gear loadouts: save your combat gear, style, arrows and spell under a name and swap back in one tap\n• Enchant tab: search, sort by level, name or enchant, and filter by style, slot or enchanted\n• Enchanting shows each item's base and enchanted stats, and the reveal shows stats for the old and new roll\n• Legendary Empowered capes also raise the cape's XP bonus, worn or on the Cape Rack\n• Skill screens redesigned to match Enchanting: a level header, cards with level badges and material chi"
           }
         }
       }
