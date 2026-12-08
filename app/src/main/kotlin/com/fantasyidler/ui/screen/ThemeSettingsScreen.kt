@@ -37,10 +37,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -197,7 +197,8 @@ fun ThemeSettingsScreen(
 /** A theme's background with its primary colour in the middle. [version] reloads it after an edit. */
 @Composable
 private fun ThemeSwatch(viewModel: SettingsViewModel, theme: String, version: Any? = null) {
-    val scheme by produceState<ColorScheme?>(null, theme, version) { value = viewModel.previewScheme(theme) }
+    var scheme by remember { mutableStateOf<ColorScheme?>(null) }
+    LaunchedEffect(theme, version) { scheme = viewModel.previewScheme(theme) }
     Box(
         modifier = Modifier
             .size(24.dp)
