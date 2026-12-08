@@ -124,11 +124,17 @@ class HiddenAchievementsTest {
     }
 
     @Test
-    fun `pooled craft rolls never fake a deja vu`() {
+    fun `craft sessions count as one deja vu roll each`() {
         val craft = H.SessionInfo(skillName = "smithing", activityKey = "bar", skillPetId = "anvil_pet")
         val hitFrame = listOf(frame(items = mapOf("anvil_pet" to 1)))
+        val dryFrame = listOf(frame())
         val first = H.onSessionCollected(PlayerFlags(), craft, hitFrame)
-        assertFalse(H.onSessionCollected(first, craft, hitFrame).has(H.DEJA_VU))
+        var close = first
+        repeat(9) { close = H.onSessionCollected(close, craft, dryFrame) }
+        assertTrue(H.onSessionCollected(close, craft, hitFrame).has(H.DEJA_VU))
+        var far = first
+        repeat(10) { far = H.onSessionCollected(far, craft, dryFrame) }
+        assertFalse(H.onSessionCollected(far, craft, hitFrame).has(H.DEJA_VU))
     }
 
     @Test

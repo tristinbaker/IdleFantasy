@@ -13,6 +13,7 @@ import com.fantasyidler.data.json.PrestigeNodeData
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.Skills
+import com.fantasyidler.repository.BoostRepository
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.QuestRepository
@@ -50,6 +51,7 @@ class AchievementsViewModel @Inject constructor(
     private val questRepo: QuestRepository,
     private val gameData: GameDataRepository,
     private val json: Json,
+    private val boostRepo: BoostRepository,
 ) : ViewModel() {
 
     val uiState: StateFlow<AchievementsUiState> = combine(
@@ -177,11 +179,15 @@ class AchievementsViewModel @Inject constructor(
 
         // Enchants can't be removed, so what's held now is a lasting record.
         val enchantLines = flags.enchantments.values.flatten()
+        val enchantMult = boostRepo.enchantStrengthMult(flags)
         val worn: Map<String, String?> = try { json.decodeFromString(player.equipped) } catch (_: Exception) { emptyMap() }
         val armorSet = listOf(EquipSlot.HEAD, EquipSlot.BODY, EquipSlot.LEGS, EquipSlot.BOOTS)
         groups["Enchanting"] = listOf(
             ach("enchant_first",       R.string.achievement_enchant_first_name,       R.string.achievement_enchant_first_desc,       "✨", enchantLines.isNotEmpty()),
-            ach("enchant_perfect",     R.string.achievement_enchant_perfect_name,     R.string.achievement_enchant_perfect_desc,     "💫", enchantLines.any { EnchantQuality.of(it.quality) == EnchantQuality.PERFECT }),
+            ach("enchant_perfect",     R.string.achievement_enchant_perfect_name,     R.string.achievement_enchant_perfect_desc,     "💫", enchantLines.any {
+                // Either grading, so the label fix never takes the achievement away from an old roll.
+                EnchantQuality.of(it.quality) == EnchantQuality.PERFECT || EnchantQuality.of(it, enchantMult) == EnchantQuality.PERFECT
+            }),
             ach("enchant_full_armor",  R.string.achievement_enchant_full_armor_name,  R.string.achievement_enchant_full_armor_desc,  "🛡️", armorSet.all { slot -> worn[slot]?.let { flags.enchantments[it].isNullOrEmpty().not() } == true }),
             ach("enchant_legendary",   R.string.achievement_enchant_legendary_name,   R.string.achievement_enchant_legendary_desc,   "🌟", enchantLines.any { it.tier == EnchantTier.LEGENDARY.key }),
             ach("enchant_second_line", R.string.achievement_enchant_second_line_name, R.string.achievement_enchant_second_line_desc, "🔱", flags.enchantments.values.any { it.size >= 2 }),

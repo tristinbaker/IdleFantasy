@@ -40,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
+import com.fantasyidler.ui.components.rowPosition
 import com.fantasyidler.data.json.BoneData
 import com.fantasyidler.data.model.Skills
 import androidx.compose.material.icons.Icons
@@ -104,19 +105,8 @@ internal fun PrayerSheet(
                     .fillMaxWidth()
                     .verticalScroll(boneScrollState, flingBehavior = rememberTapFriendlyFlingBehavior()),
             ) {
-                Text(
-                    text     = stringResource(R.string.label_prayer),
-                    style    = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                )
-                Text(
-                    text     = stringResource(R.string.skill_prayer_desc),
-                    style    = MaterialTheme.typography.bodySmall,
-                    color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp),
-                )
+                SkillSheetHeader(description = stringResource(R.string.skill_prayer_desc))
                 guildDailyButton?.invoke()
-                HorizontalDivider()
 
                 // ── Bone selection ───────────────────────────────────────────
                 Row(
@@ -125,12 +115,7 @@ internal fun PrayerSheet(
                         .padding(start = 16.dp, end = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        text     = stringResource(R.string.skills_prayer_desc, prayerLevel),
-                        style    = MaterialTheme.typography.bodySmall,
-                        color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f).padding(vertical = 8.dp),
-                    )
+                    Spacer(Modifier.weight(1f))
                     TextButton(onClick = onNavigateToBoneAltar) {
                         Text(stringResource(R.string.bone_altar_open))
                     }
@@ -147,19 +132,13 @@ internal fun PrayerSheet(
                         )
                     }
                 } else {
-                    availableBones.forEach { (key, bone) ->
+                    val rows = availableBones.entries.toList()
+                    rows.forEachIndexed { index, (key, bone) ->
                         val qty = inventory[key] ?: 0
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { selectedKey = key }
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
+                        SkillCard(onClick = { selectedKey = key }, position = rowPosition(index, rows.size)) {
                             Column(Modifier.weight(1f)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(GameStrings.itemName(context, key), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false))
+                                    Text(GameStrings.itemName(context, key), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
                                     val questIndicators = activeQuests["${Skills.PRAYER}:$key"] ?: emptyList()
                                     if (questIndicators.isNotEmpty()) {
                                         QuestIndicatorIcons(questIndicators)
@@ -170,23 +149,15 @@ internal fun PrayerSheet(
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
+                                Spacer(Modifier.height(4.dp))
+                                SkillOwnedPill(qty)
                             }
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(
-                                    text  = stringResource(R.string.crafting_owned, qty),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (qty > 0) MaterialTheme.colorScheme.primary else dim,
-                                )
-                                if (isQueueFull) {
-                                    Text(
-                                        text = context.getString(R.string.snackbar_queue_full),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = dim,
-                                    )
-                                }
-                            }
+                            Spacer(Modifier.width(8.dp))
+                            SkillActionPill(
+                                text    = if (isQueueFull) context.getString(R.string.snackbar_queue_full) else stringResource(R.string.btn_select),
+                                enabled = !isQueueFull,
+                            )
                         }
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                     }
                 }
             }

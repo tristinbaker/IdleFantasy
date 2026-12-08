@@ -201,7 +201,7 @@ class PetArenaRepository @Inject constructor(
         ultimate: Boolean = false,
         /** When the fight starts: now, or when the one before ended during a catch-up. */
         startAt: Long = System.currentTimeMillis(),
-        simulate: (List<PetBattle.Fighter>, Random, List<Int>) -> List<SessionFrame>,
+        simulate: (List<PetBattle.Fighter>, Random, List<Int>, (PetBattle.Event) -> Unit) -> List<SessionFrame>,
     ): PetBattleStart {
         if (activeSession() != null) return PetBattleStart(PetBattleStartResult.ALREADY_BATTLING)
         val now = startAt
@@ -224,7 +224,8 @@ class PetArenaRepository @Inject constructor(
         val team = ready.map { it.fighter }
         val startHp = ready.map { it.hp }
         // Frame 0 keeps the seed, starting team and starting HP so the battle screen can replay the fight.
-        val frames = simulate(team, Random(seed), startHp)
+        var endTick: Int? = null
+        val frames = simulate(team, Random(seed), startHp) { e -> if (e is PetBattle.BattleEnd) endTick = e.tick }
             .let { f -> listOf(f[0].copy(petSeed = seed, petTeamStart = team, petStartHp = startHp)) + f.drop(1) }
         // The Well Fed bonus is spent (not in the Ultimate), and each pet's HP baseline is fixed for the battle.
         playerRepo.beginPetBattle(ready.associate { it.fighter.id to it.fraction }, now, spendWellFed = !ultimate)
@@ -233,7 +234,7 @@ class PetArenaRepository @Inject constructor(
             skillName            = SKILL_NAME,
             activityKey          = activityKey,
             frames               = json.encodeToString(ListSerializer(SessionFrame.serializer()), frames),
-            durationMs           = frames.size.coerceAtLeast(1) * MINUTE_MS,
+            durationMs           = fightMs(frames.size, endTick),
             skillDisplayName     = "Pet Arena",
             efficiencyMultiplier = 1.0f,
             startedAt            = startAt,
@@ -265,19 +266,19 @@ class PetArenaRepository @Inject constructor(
         zoneIdOf(activityKey)?.let { id ->
             val zone = arena.zones.firstOrNull { it.id == id } ?: return PetBattleStart(PetBattleStartResult.UNKNOWN)
             if (!zoneUnlocked(zone, badges)) return PetBattleStart(PetBattleStartResult.LOCKED)
-            return begin(activityKey, seed, startAt = startAt) { team, rnd, hp -> PetBattle.simulateZone(team, zone, arena.creatures, rnd, hp) }
+            return begin(activityKey, seed, startAt = startAt) { team, rnd, hp, ev -> PetBattle.simulateZone(team, zone, arena.creatures, rnd, hp, ev) }
         }
         trainerIdOf(activityKey)?.let { id ->
             val index = arena.trainers.indexOfFirst { it.id == id }
             if (index < 0) return PetBattleStart(PetBattleStartResult.UNKNOWN)
             if (!trainerUnlocked(arena.trainers, index, badges)) return PetBattleStart(PetBattleStartResult.LOCKED)
             val trainer = arena.trainers[index]
-            return begin(activityKey, seed, startAt = startAt) { team, rnd, hp -> PetBattle.simulateTrainer(team, trainer, arena.creatures, rnd, hp) }
+            return begin(activityKey, seed, startAt = startAt) { team, rnd, hp, ev -> PetBattle.simulateTrainer(team, trainer, arena.creatures, rnd, hp, ev) }
         }
         ultimateIdOf(activityKey)?.let { id ->
             val u = arena.ultimate?.takeIf { it.id == id } ?: return PetBattleStart(PetBattleStartResult.UNKNOWN)
             if (!ultimateUnlocked(arena.trainers, badges)) return PetBattleStart(PetBattleStartResult.LOCKED)
-            return begin(activityKey, seed, ultimate = true, startAt = startAt) { team, rnd, hp -> PetBattle.simulateUltimate(team, u, rnd, hp) }
+            return begin(activityKey, seed, ultimate = true, startAt = startAt) { team, rnd, hp, ev -> PetBattle.simulateUltimate(team, u, rnd, hp, ev) }
         }
         return PetBattleStart(PetBattleStartResult.UNKNOWN)
     }
@@ -446,17 +447,26 @@ class PetArenaRepository @Inject constructor(
             gameData.pets[id]?.let { PetBattle.petFighter(it, pet.xp, ascension = pet.ascension) }
         }
         if (team.isEmpty()) return null
-        val minutes = (1..ESTIMATE_RUNS).map { seed ->
+        return (1..ESTIMATE_RUNS).map { seed ->
             val rnd = Random(seed)
+            var endTick: Int? = null
+            val onEvent: (PetBattle.Event) -> Unit = { e -> if (e is PetBattle.BattleEnd) endTick = e.tick }
             val frames = when {
-                ultimate != null -> PetBattle.simulateUltimate(team, ultimate, rnd)
-                zone != null     -> PetBattle.simulateZone(team, zone, arena.creatures, rnd)
-                else             -> PetBattle.simulateTrainer(team, trainer!!, arena.creatures, rnd)
+                ultimate != null -> PetBattle.simulateUltimate(team, ultimate, rnd, onEvent = onEvent)
+                zone != null     -> PetBattle.simulateZone(team, zone, arena.creatures, rnd, onEvent = onEvent)
+                else             -> PetBattle.simulateTrainer(team, trainer!!, arena.creatures, rnd, onEvent = onEvent)
             }
-            frames.size.coerceAtLeast(1)
+            fightMs(frames.size, endTick)
         }.sorted()[ESTIMATE_RUNS / 2]
-        return minutes * MINUTE_MS
     }
+
+    /**
+     * Frames are whole minutes, but a fight that ends early stops at the tick it ended so the
+     * timer doesn't run past the result. A fight that goes the full hour keeps its minutes.
+     */
+    private fun fightMs(frameCount: Int, endTick: Int?): Long =
+        if (endTick != null && frameCount < PetBattle.FRAMES_PER_SESSION) (endTick + 1L) * MINUTE_MS / PetBattle.TICKS_PER_FRAME
+        else frameCount.coerceAtLeast(1) * MINUTE_MS
 
     /** Pays out the finished fight in the arena slot and clears it; null when none has finished. */
     private suspend fun collectFinished(): PetArenaCollectResult? {

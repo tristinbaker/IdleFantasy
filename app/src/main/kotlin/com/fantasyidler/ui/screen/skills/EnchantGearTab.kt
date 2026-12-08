@@ -45,6 +45,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -74,6 +75,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.fantasyidler.R
 import com.fantasyidler.data.json.EquipmentData
+import com.fantasyidler.ui.screen.buildEquipDetail
 import com.fantasyidler.data.model.EnchantCategory
 import com.fantasyidler.data.model.EnchantEffect
 import com.fantasyidler.data.model.EnchantLine
@@ -141,16 +143,6 @@ internal fun EnchantQuality.label(): String = stringResource(when (this) {
 
 private fun EnchantEffect.unit(): String = if (this == EnchantEffect.VITALITY) "" else "%"
 
-/** A tier range with the Mastery multiplier applied, matching how rolls are scaled. */
-private fun Pair<Int, Int>.scaled(effect: EnchantEffect, mult: Double): Pair<Int, Int> {
-    if (mult == 1.0) return this
-    fun s(v: Int): Int {
-        val x = (v * mult).roundToInt()
-        return if (effect == EnchantEffect.VITALITY) ((x + 5) / 10 * 10).coerceAtLeast(10) else x
-    }
-    return s(first) to s(second)
-}
-
 /** A stand-in picture per slot until gear has sprites. */
 private fun gearEmoji(item: EquipmentData): String = when (item.slot) {
     EquipSlot.WEAPON -> when (item.combatStyle) {
@@ -189,10 +181,55 @@ private fun EnchantCategory.label(): String = stringResource(when (this) {
 // Enchant tab
 // ---------------------------------------------------------------------------
 
+private enum class GearSort { LEVEL, NAME, TIER }
+
+/** Sub-filter key for [row]: combat style group for weapons, equipment slot for armor and tools. */
+private fun subKey(row: EnchantGearRow): String = when (row.category) {
+    EnchantCategory.WEAPON -> when (row.item.combatStyle) {
+        "ranged" -> "ranged"
+        "magic"  -> "magic"
+        else     -> "melee"
+    }
+    else -> row.item.slot
+}
+
+@Composable
+private fun subLabel(category: EnchantCategory, key: String): String {
+    val context = LocalContext.current
+    return if (category == EnchantCategory.WEAPON) stringResource(when (key) {
+        "ranged" -> R.string.label_ranged_style
+        "magic"  -> R.string.label_magic_style
+        else     -> R.string.label_melee
+    }) else GameStrings.slotName(context, key)
+}
+
 @Composable
 internal fun EnchantTab(state: EnchantingUiState, onOpen: (String) -> Unit) {
+    val context = LocalContext.current
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
-    val shown = state.gear.filter { filter == null || it.category.name == filter }
+    var subFilter by rememberSaveable { mutableStateOf<String?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
+    // null = any, true = enchanted only, false = not enchanted only
+    var enchantedFilter by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    var sort by rememberSaveable { mutableStateOf(GearSort.LEVEL) }
+    val activeCategory = filter?.let { name -> EnchantCategory.entries.firstOrNull { it.name == name } }
+    val subKeys = activeCategory?.let { c -> state.gear.filter { it.category == c }.map(::subKey).distinct().sorted() }.orEmpty()
+    val needle = query.trim()
+    val shown = state.gear
+        .filter { activeCategory == null || it.category == activeCategory }
+        .filter { subFilter == null || subKey(it) == subFilter }
+        .filter { enchantedFilter == null || it.lines.isNotEmpty() == enchantedFilter }
+        .filter { needle.isEmpty() || GameStrings.itemName(context, it.key).contains(needle, ignoreCase = true) }
+        .let { rows ->
+            when (sort) {
+                GearSort.LEVEL -> rows
+                GearSort.NAME  -> rows.sortedBy { GameStrings.itemName(context, it.key).lowercase() }
+                GearSort.TIER  -> rows.sortedWith(
+                    compareByDescending<EnchantGearRow> { r -> r.lines.maxOfOrNull { EnchantTier.forKey(it.tier)?.ordinal ?: -1 } ?: -1 }
+                        .thenByDescending { r -> r.lines.maxOfOrNull { it.quality } ?: -1f }
+                )
+            }
+        }
     LazyColumn(
         modifier       = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 24.dp),
@@ -206,20 +243,87 @@ internal fun EnchantTab(state: EnchantingUiState, onOpen: (String) -> Unit) {
             )
         }
         item(key = "filters") {
-            Row(
-                modifier              = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                FilterChip(selected = filter == null, onClick = { filter = null }, label = { Text(stringResource(R.string.enchant_filter_all)) })
-                EnchantCategory.entries.forEach { category ->
-                    if (state.gear.any { it.category == category }) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                OutlinedTextField(
+                    value         = query,
+                    onValueChange = { query = it },
+                    placeholder   = { Text(stringResource(R.string.enchant_search_hint)) },
+                    singleLine    = true,
+                    modifier      = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                )
+                Row(
+                    modifier              = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilterChip(selected = filter == null, onClick = { filter = null; subFilter = null }, label = { Text(stringResource(R.string.enchant_filter_all)) })
+                    EnchantCategory.entries.forEach { category ->
+                        if (state.gear.any { it.category == category }) {
+                            FilterChip(
+                                selected = filter == category.name,
+                                onClick  = { filter = category.name; subFilter = null },
+                                label    = { Text(category.label()) },
+                            )
+                        }
+                    }
+                }
+                if (activeCategory != null && subKeys.size > 1) {
+                    Row(
+                        modifier              = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        subKeys.forEach { key ->
+                            FilterChip(
+                                selected = subFilter == key,
+                                onClick  = { subFilter = if (subFilter == key) null else key },
+                                label    = { Text(subLabel(activeCategory, key)) },
+                            )
+                        }
+                    }
+                }
+                Row(
+                    modifier              = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment     = Alignment.CenterVertically,
+                ) {
+                    FilterChip(
+                        selected = enchantedFilter == true,
+                        onClick  = { enchantedFilter = if (enchantedFilter == true) null else true },
+                        label    = { Text(stringResource(R.string.enchant_filter_enchanted)) },
+                    )
+                    FilterChip(
+                        selected = enchantedFilter == false,
+                        onClick  = { enchantedFilter = if (enchantedFilter == false) null else false },
+                        label    = { Text(stringResource(R.string.enchant_filter_unenchanted)) },
+                    )
+                    Text(
+                        text  = stringResource(R.string.enchant_sort_label),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
+                    GearSort.entries.forEach { option ->
                         FilterChip(
-                            selected = filter == category.name,
-                            onClick  = { filter = category.name },
-                            label    = { Text(category.label()) },
+                            selected = sort == option,
+                            onClick  = { sort = option },
+                            label    = { Text(stringResource(when (option) {
+                                GearSort.LEVEL -> R.string.enchant_sort_level
+                                GearSort.NAME  -> R.string.enchant_sort_name
+                                GearSort.TIER  -> R.string.enchant_sort_tier
+                            })) },
                         )
                     }
                 }
+            }
+        }
+        if (state.gear.isNotEmpty() && shown.isEmpty()) {
+            item(key = "no_match") {
+                Text(
+                    text      = stringResource(R.string.enchant_no_match),
+                    style     = MaterialTheme.typography.bodyMedium,
+                    color     = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier  = Modifier.fillMaxWidth().padding(32.dp),
+                )
             }
         }
         if (state.gear.isEmpty() && !state.isLoading) {
@@ -246,7 +350,7 @@ internal fun EnchantTab(state: EnchantingUiState, onOpen: (String) -> Unit) {
                 )
             }
             items(rows, key = { it.key }) { row ->
-                GearRow(row = row, onClick = { onOpen(row.key) })
+                GearRow(row = row, strengthMult = state.strengthMult, onClick = { onOpen(row.key) })
             }
         }
         if (state.lockedGearCount > 0) {
@@ -263,7 +367,7 @@ internal fun EnchantTab(state: EnchantingUiState, onOpen: (String) -> Unit) {
 }
 
 @Composable
-private fun GearRow(row: EnchantGearRow, onClick: () -> Unit) {
+private fun GearRow(row: EnchantGearRow, strengthMult: Double, onClick: () -> Unit) {
     val context = LocalContext.current
     val tier = row.lines.firstOrNull()?.let { EnchantTier.forKey(it.tier) }
     val accent = tier?.color() ?: MaterialTheme.colorScheme.outlineVariant
@@ -310,7 +414,7 @@ private fun GearRow(row: EnchantGearRow, onClick: () -> Unit) {
                 if (row.lines.isNotEmpty()) {
                     row.lines.forEach { line ->
                         Text(
-                            text       = "✦ ${line.text()}  ·  ${EnchantQuality.of(line.quality).label()}",
+                            text       = "✦ ${line.text()}  ·  ${EnchantQuality.of(line, strengthMult).label()}",
                             style      = MaterialTheme.typography.labelMedium,
                             color      = (EnchantTier.forKey(line.tier) ?: EnchantTier.MINOR).color(),
                             fontWeight = FontWeight.SemiBold,
@@ -391,10 +495,10 @@ internal fun EnchantItemSheet(
         Spacer(Modifier.height(18.dp))
         SectionLabel(stringResource(R.string.enchant_current))
         Spacer(Modifier.height(6.dp))
-        CurrentEnchantCard(row.lines.getOrNull(0))
+        CurrentEnchantCard(row.lines.getOrNull(0), state.strengthMult)
         if (secondOpen) {
             Spacer(Modifier.height(8.dp))
-            CurrentEnchantCard(row.lines.getOrNull(1))
+            CurrentEnchantCard(row.lines.getOrNull(1), state.strengthMult)
             Spacer(Modifier.height(12.dp))
             SectionLabel(stringResource(R.string.enchant_target_line))
             Spacer(Modifier.height(8.dp))
@@ -415,6 +519,8 @@ internal fun EnchantItemSheet(
                 modifier = Modifier.padding(top = 6.dp),
             )
         }
+
+        StatsPreview(base = row.item, lines = row.lines, modifier = Modifier.padding(top = 12.dp))
 
         Spacer(Modifier.height(18.dp))
         SectionLabel(stringResource(R.string.enchant_choose_scroll))
@@ -461,7 +567,7 @@ internal fun EnchantItemSheet(
                 val pool = Enchanting.pool(row.item, state.ironman) +
                     if (tier == EnchantTier.LEGENDARY) listOf(EnchantEffect.EMPOWERED) else emptyList()
                 pool.forEach { effect ->
-                    val (min, max) = Enchanting.range(effect, tier).scaled(effect, state.strengthMult)
+                    val (min, max) = Enchanting.scaledRange(effect, tier, state.strengthMult)
                     Spacer(Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.Top) {
                         Column(Modifier.weight(1f)) {
@@ -590,6 +696,32 @@ private fun QualityRangeBar(floor: Float, color: Color) {
     }
 }
 
+/** Base stats, plus the enchanted stats when [lines] change them, so small rolls are easy to see. */
+@Composable
+private fun StatsPreview(base: EquipmentData, lines: List<EnchantLine>, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val baseText = buildEquipDetail(base, context, showReq = false)
+    if (baseText.isEmpty()) return
+    val enchanted = Enchanting.applyToItem(base, lines)
+    Column(modifier.fillMaxWidth()) {
+        StatLine(stringResource(R.string.enchant_stats_base), baseText)
+        if (enchanted != base) {
+            val tier = lines.firstOrNull()?.let { EnchantTier.forKey(it.tier) } ?: EnchantTier.MINOR
+            StatLine(stringResource(R.string.enchant_stats_enchanted), buildEquipDetail(enchanted, context, showReq = false), tier.color())
+        }
+    }
+}
+
+@Composable
+private fun StatLine(label: String, text: String, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
+    Text(
+        text  = "$label: $text",
+        style = MaterialTheme.typography.bodySmall,
+        color = color,
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
 @Composable
 private fun SectionLabel(text: String) {
     Text(
@@ -601,7 +733,7 @@ private fun SectionLabel(text: String) {
 }
 
 @Composable
-private fun CurrentEnchantCard(line: EnchantLine?) {
+private fun CurrentEnchantCard(line: EnchantLine?, strengthMult: Double) {
     val tier = line?.let { EnchantTier.forKey(it.tier) }
     val accent = tier?.color() ?: MaterialTheme.colorScheme.outlineVariant
     Surface(
@@ -622,12 +754,12 @@ private fun CurrentEnchantCard(line: EnchantLine?) {
                 Column(Modifier.weight(1f)) {
                     Text(line.text(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = accent)
                     Text(
-                        text  = "${tier.label()}  ·  ${EnchantQuality.of(line.quality).label()}",
+                        text  = "${tier.label()}  ·  ${EnchantQuality.of(line, strengthMult).label()}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                QualityPips(line.quality, accent)
+                QualityPips(EnchantQuality.of(line, strengthMult), accent)
             }
         }
     }
@@ -635,8 +767,8 @@ private fun CurrentEnchantCard(line: EnchantLine?) {
 
 /** Four pips that fill with the roll's quality step (Faint 1 to Perfect 4). */
 @Composable
-private fun QualityPips(quality: Float, color: Color) {
-    val filled = EnchantQuality.of(quality).ordinal + 1
+private fun QualityPips(quality: EnchantQuality, color: Color) {
+    val filled = quality.ordinal + 1
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         repeat(4) { i ->
             Box(
@@ -657,13 +789,16 @@ private fun QualityPips(quality: Float, color: Color) {
 internal fun EnchantRevealDialog(
     pending: PendingEnchant,
     oldLine: EnchantLine?,
+    /** The item's row, for the before/after stat preview; null hides it. */
+    row: EnchantGearRow? = null,
+    strengthMult: Double,
     onKeep: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val line = pending.line
     val tier = EnchantTier.forKey(line.tier) ?: EnchantTier.MINOR
     val accent = tier.color()
-    val quality = EnchantQuality.of(line.quality)
+    val quality = EnchantQuality.of(line, strengthMult)
     val haptics = LocalHapticFeedback.current
     val pop = remember(pending) { Animatable(0.7f) }
     LaunchedEffect(pending) {
@@ -718,7 +853,7 @@ internal fun EnchantRevealDialog(
                             fontWeight = FontWeight.SemiBold,
                         )
                         Spacer(Modifier.width(10.dp))
-                        QualityPips(line.quality, accent)
+                        QualityPips(quality, accent)
                     }
                     EnchantEffect.forKey(line.effect)?.let { effect ->
                         val (min, max) = Enchanting.range(effect, tier)
@@ -735,9 +870,21 @@ internal fun EnchantRevealDialog(
                     HorizontalDivider()
                     Spacer(Modifier.height(14.dp))
                     Row(Modifier.fillMaxWidth()) {
-                        CompareCell(stringResource(R.string.enchant_old_label), oldLine, Modifier.weight(1f))
+                        CompareCell(stringResource(R.string.enchant_old_label), oldLine, strengthMult, Modifier.weight(1f))
                         Spacer(Modifier.width(10.dp))
-                        CompareCell(stringResource(R.string.enchant_new_label), line, Modifier.weight(1f))
+                        CompareCell(stringResource(R.string.enchant_new_label), line, strengthMult, Modifier.weight(1f))
+                    }
+                    if (row != null) {
+                        val newLines = row.lines.toMutableList().also {
+                            if (pending.slot < it.size) it[pending.slot] = line else it.add(line)
+                        }
+                        val oldItem = Enchanting.applyToItem(row.item, row.lines)
+                        val newItem = Enchanting.applyToItem(row.item, newLines)
+                        if (oldItem != newItem) {
+                            Spacer(Modifier.height(10.dp))
+                            StatLine(stringResource(R.string.enchant_old_label), buildEquipDetail(oldItem, context, showReq = false))
+                            StatLine(stringResource(R.string.enchant_new_label), buildEquipDetail(newItem, context, showReq = false), accent)
+                        }
                     }
                     Spacer(Modifier.height(18.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -767,7 +914,7 @@ internal fun EnchantRevealDialog(
 }
 
 @Composable
-private fun CompareCell(label: String, line: EnchantLine?, modifier: Modifier) {
+private fun CompareCell(label: String, line: EnchantLine?, strengthMult: Double, modifier: Modifier) {
     val tier = line?.let { EnchantTier.forKey(it.tier) }
     val accent = tier?.color() ?: MaterialTheme.colorScheme.outlineVariant
     Surface(
@@ -784,7 +931,7 @@ private fun CompareCell(label: String, line: EnchantLine?, modifier: Modifier) {
             } else {
                 Text(line.text(), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = accent)
                 Text(
-                    text  = "${tier.label()}  ·  ${EnchantQuality.of(line.quality).label()}",
+                    text  = "${tier.label()}  ·  ${EnchantQuality.of(line, strengthMult).label()}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

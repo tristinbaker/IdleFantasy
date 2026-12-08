@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
+import com.fantasyidler.ui.components.rowPosition
 import com.fantasyidler.data.model.Skills
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -107,25 +108,12 @@ internal fun RunecraftingSheet(
                     .verticalScroll(runeScrollState, flingBehavior = rememberTapFriendlyFlingBehavior()),
             ) {
                 // ── Rune type selection ──────────────────────────────────────
-                Text(
-                    text     = stringResource(R.string.skill_runecrafting_name),
-                    style    = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                )
-                Text(
-                    text     = stringResource(R.string.skill_runecrafting_desc),
-                    style    = MaterialTheme.typography.bodySmall,
-                    color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp),
+                SkillSheetHeader(
+                    description = stringResource(R.string.skill_runecrafting_desc),
+                    chips       = listOf(stringResource(R.string.skills_essence_qty, sheet.essenceQty)),
                 )
                 guildDailyButton?.invoke()
-                Text(
-                    text     = stringResource(R.string.skills_essence_qty, sheet.essenceQty),
-                    style    = MaterialTheme.typography.bodySmall,
-                    color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                )
-                HorizontalDivider()
+                Spacer(Modifier.height(4.dp))
                 if (sheet.availableRunes.isEmpty()) {
                     Box(
                         modifier         = Modifier.fillMaxWidth().padding(32.dp),
@@ -149,52 +137,33 @@ internal fun RunecraftingSheet(
                         )
                     }
                 } else {
-                    sheet.availableRunes.forEach { (key, rune) ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { selectedKey = key }
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.Top,
-                        ) {
+                    val rows = sheet.availableRunes.entries.toList()
+                    rows.forEachIndexed { index, (key, rune) ->
+                        SkillCard(onClick = { selectedKey = key }, position = rowPosition(index, rows.size)) {
+                            SkillLevelTile(rune.levelRequired, (LocalSkillSheetInfo.current?.level ?: Int.MAX_VALUE) >= rune.levelRequired)
+                            Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(GameStrings.itemName(context, key), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false))
+                                    Text(GameStrings.itemName(context, key), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
                                     val questIndicators = activeQuests["${Skills.RUNECRAFTING}:$key"] ?: emptyList()
                                     if (questIndicators.isNotEmpty()) {
                                         QuestIndicatorIcons(questIndicators)
                                     }
                                 }
-                                val runeOwned = inventory[key] ?: 0
                                 Text(
                                     text  = stringResource(R.string.skills_rune_desc, rune.xpPerRune.toInt(), rune.levelRequired),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
-                                Text(
-                                    text  = stringResource(R.string.crafting_owned, runeOwned),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (runeOwned > 0) MaterialTheme.colorScheme.primary else dim,
-                                )
+                                Spacer(Modifier.height(4.dp))
+                                SkillOwnedPill(inventory[key] ?: 0)
                             }
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(text = " ", style = MaterialTheme.typography.bodyLarge)
-                                Text(
-                                    text  = stringResource(R.string.btn_select),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                                if (isQueueFull) {
-                                    Text(
-                                        text  = stringResource(R.string.snackbar_queue_full),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = dim,
-                                    )
-                                }
-                            }
+                            Spacer(Modifier.width(8.dp))
+                            SkillActionPill(
+                                text    = stringResource(if (isQueueFull) R.string.snackbar_queue_full else R.string.btn_select),
+                                enabled = !isQueueFull,
+                            )
                         }
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                     }
                 }
             }

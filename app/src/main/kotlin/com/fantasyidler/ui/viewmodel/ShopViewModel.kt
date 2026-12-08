@@ -7,6 +7,7 @@ import com.fantasyidler.data.model.BulkSellReceipt
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.MainStory
 import com.fantasyidler.data.model.PlayerFlags
+import com.fantasyidler.data.model.sellProtectedLoadouts
 import com.fantasyidler.data.model.QueuedAction
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.repository.BoostRepository
@@ -143,7 +144,7 @@ class ShopViewModel @Inject constructor(
                 dailyResetHour   = flags.dailyResetHour,
                 isLoading        = false,
                 reservedItems    = computeReserved(flags.sessionQueue),
-                armorLoadouts    = flags.armorLoadouts,
+                armorLoadouts    = flags.sellProtectedLoadouts(),
                 lockedItems      = flags.lockedItems.toSet(),
                 mercantileLevel  = levels[Skills.MERCANTILE] ?: 0,
                 townBuildingTiers = flags.townBuildingTiers,
@@ -466,7 +467,7 @@ class ShopViewModel @Inject constructor(
                     catch (_: Exception) { emptyList() }
                 } ?: emptyList()
             }
-            val loadoutKeys = flags.armorLoadouts.values.flatMapTo(mutableSetOf()) { it.values.filterNotNull() } + queuedGearKeys
+            val loadoutKeys = flags.sellProtectedLoadouts().values.flatMapTo(mutableSetOf()) { it.values.filterNotNull() } + queuedGearKeys
 
             val toSell = mutableMapOf<String, Int>()
             val prices = mutableMapOf<String, Int>()
@@ -524,7 +525,7 @@ class ShopViewModel @Inject constructor(
                     catch (_: Exception) { emptyList() }
                 } ?: emptyList()
             }
-            val loadoutKeys = flags.armorLoadouts.values.flatMapTo(mutableSetOf()) { it.values.filterNotNull() } + queuedGearKeys
+            val loadoutKeys = flags.sellProtectedLoadouts().values.flatMapTo(mutableSetOf()) { it.values.filterNotNull() } + queuedGearKeys
             maxOf(equipped.values.count { it == itemKey }, if (itemKey in loadoutKeys) 1 else 0)
         } else 0
         val reserved = computeReserved(flags.sessionQueue)[itemKey] ?: 0

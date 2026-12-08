@@ -37,6 +37,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import com.fantasyidler.ui.components.RowGroupPosition
+import com.fantasyidler.ui.components.rowPosition
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -152,15 +155,13 @@ fun GuildHallScreen(
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 6.dp),
                     )
                 }
-                items(group.keys, key = { it }) { guildKey ->
-                    val summary = guildMap[guildKey]
-                    if (summary != null) {
-                        GuildCard(
-                            summary  = summary,
-                            onClick  = { onNavigateToGuild(guildKey) },
-                        )
-                    }
-                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                val shown = group.keys.filter { it in guildMap }
+                itemsIndexed(shown, key = { _, it -> it }) { index, guildKey ->
+                    GuildCard(
+                        summary  = guildMap.getValue(guildKey),
+                        onClick  = { onNavigateToGuild(guildKey) },
+                        position = rowPosition(index, shown.size),
+                    )
                 }
             }
             item { Spacer(Modifier.height(16.dp)) }
@@ -173,12 +174,14 @@ fun GuildHallScreen(
 private fun GuildCard(
     summary: GuildSummary,
     onClick: () -> Unit,
+    position: RowGroupPosition = RowGroupPosition.SINGLE,
 ) {
     val context = LocalContext.current
     val claimable = summary.claimableQuestCount + summary.claimableDailyCount
 
     SkillRowCard(
-        onClick = onClick,
+        onClick  = onClick,
+        position = position,
         icon = {
             Box(
                 modifier = Modifier
@@ -193,6 +196,11 @@ private fun GuildCard(
                         painter            = painterResource(iconRes),
                         contentDescription = null,
                         modifier           = Modifier.size(28.dp),
+                    )
+                } else {
+                    Text(
+                        text  = GameStrings.skillEmoji(guildIconSkillKey(summary.guildKey)),
+                        style = MaterialTheme.typography.titleMedium,
                     )
                 }
             }

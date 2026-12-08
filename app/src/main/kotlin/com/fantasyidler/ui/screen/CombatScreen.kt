@@ -1,6 +1,7 @@
 package com.fantasyidler.ui.screen
 
 import com.fantasyidler.data.model.EnchantLine
+import com.fantasyidler.data.model.GearPreset
 import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
 import android.R as AndroidR
 import android.content.Context
@@ -25,7 +26,11 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
 import androidx.compose.material3.AlertDialog
+import com.fantasyidler.ui.components.RowGroupPosition
+import com.fantasyidler.ui.components.rowPosition
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -295,6 +300,11 @@ fun CombatScreen(
                             onSlotTap      = inventoryVm::openSlotPicker,
                             onUnequip      = inventoryVm::unequip,
                             onEquipBest    = inventoryVm::equipBestGear,
+                            gearPresets    = state.gearPresets,
+                            onLoadPreset   = viewModel::loadGearPreset,
+                            onSavePreset   = viewModel::saveGearPreset,
+                            onRenamePreset = viewModel::renameGearPreset,
+                            onDeletePreset = viewModel::deleteGearPreset,
                             onEquipFood    = inventoryVm::equipFood,
                             onUnequipFood  = inventoryVm::unequipFood,
                             onSelectStyle  = viewModel::selectWeaponSlot,
@@ -396,6 +406,11 @@ fun CombatScreen(
                             onSlotTap      = inventoryVm::openSlotPicker,
                             onUnequip      = inventoryVm::unequip,
                             onEquipBest    = inventoryVm::equipBestGear,
+                            gearPresets    = state.gearPresets,
+                            onLoadPreset   = viewModel::loadGearPreset,
+                            onSavePreset   = viewModel::saveGearPreset,
+                            onRenamePreset = viewModel::renameGearPreset,
+                            onDeletePreset = viewModel::deleteGearPreset,
                             onEquipFood    = inventoryVm::equipFood,
                             onUnequipFood  = inventoryVm::unequipFood,
                             onSelectStyle  = viewModel::selectWeaponSlot,
@@ -693,6 +708,11 @@ private fun CombatGearTab(
     onSlotTap: (String) -> Unit,
     onUnequip: (String) -> Unit,
     onEquipBest: () -> Unit,
+    gearPresets: List<GearPreset>,
+    onLoadPreset: (Int) -> Unit,
+    onSavePreset: (String, Int?) -> Unit,
+    onRenamePreset: (Int, String) -> Unit,
+    onDeletePreset: (Int) -> Unit,
     onEquipFood: (String) -> Unit,
     onUnequipFood: (String) -> Unit,
     onSelectStyle: (String) -> Unit,
@@ -818,6 +838,16 @@ private fun CombatGearTab(
                 Text(stringResource(R.string.profile_equip_best))
             }
         }
+        item { SlotSectionHeader(stringResource(R.string.gear_preset_section)) }
+        item {
+            GearPresetsBlock(
+                presets  = gearPresets,
+                onLoad   = onLoadPreset,
+                onSave   = onSavePreset,
+                onRename = onRenamePreset,
+                onDelete = onDeletePreset,
+            )
+        }
         item { SlotSectionHeader(stringResource(R.string.profile_food_dungeon)) }
         if (foodInInventory.isEmpty()) {
             item {
@@ -930,8 +960,8 @@ private fun CombatSkillsTab(
         )
     }
 
-    LazyColumn(Modifier.fillMaxSize()) {
-        items(COMBAT_SKILLS) { key ->
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 8.dp)) {
+        itemsIndexed(COMBAT_SKILLS) { index, key ->
             val gearBonus = when (key) {
                 Skills.ATTACK   -> totalAttackBonus
                 Skills.STRENGTH -> totalStrengthBonus
@@ -948,6 +978,7 @@ private fun CombatSkillsTab(
                 isPrestigeMaxed = key in prestigeMaxedSkills,
                 onOpenPrestige = onOpenPrestige.let { cb -> { cb(key) } },
                 onClick       = { tappedSkill = key },
+                position      = rowPosition(index, COMBAT_SKILLS.size),
             )
         }
         item { Spacer(Modifier.height(16.dp)) }
@@ -966,20 +997,24 @@ private fun CombatSkillRow(
     isPrestigeMaxed: Boolean = false,
     onOpenPrestige: (() -> Unit)? = null,
     onClick: () -> Unit = {},
+    position: RowGroupPosition = RowGroupPosition.SINGLE,
 ) {
     val context  = LocalContext.current
     val name     = GameStrings.skillName(context, skillKey)
     val emoji    = GameStrings.skillEmoji(skillKey)
     val progress = xpProgressFraction(xp)
+    val accent   = com.fantasyidler.ui.screen.skills.skillAccent(skillKey)
 
     SkillRowCard(
-        onClick = onClick,
+        onClick  = onClick,
+        accent   = accent,
+        position = position,
         icon = {
             Box(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    .background(accent.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center,
             ) {
                 val iconRes = GameStrings.skillIconRes(skillKey)

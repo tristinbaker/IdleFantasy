@@ -2,6 +2,8 @@ package com.fantasyidler.ui.screen.skills
 
 import android.content.Context
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -13,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
+import com.fantasyidler.ui.components.rowPosition
 import com.fantasyidler.data.json.ThievingNpcData
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.simulator.ThievingSimulator
@@ -40,47 +43,29 @@ internal fun ThievingSheet(
 ) {
     val scrollState = rememberScrollState()
     Column(Modifier.padding(bottom = 24.dp)) {
-        Text(
-            text     = stringResource(R.string.label_choose_activity),
-            style    = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-        )
-        Text(
-            text     = stringResource(R.string.skill_thieving_desc),
-            style    = MaterialTheme.typography.bodySmall,
-            color    = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp),
+        SkillSheetHeader(
+            description = stringResource(R.string.skill_thieving_desc),
+            chips       = listOfNotNull(if (sessionDurationMs > 0) stringResource(R.string.skills_session_duration, sessionDurationMs / 60_000) else null),
         )
         guildDailyButton?.invoke()
-        if (sessionDurationMs > 0) {
-            Text(
-                text     = stringResource(R.string.skills_session_duration, sessionDurationMs / 60_000),
-                style    = MaterialTheme.typography.bodySmall,
-                color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
-            )
-        }
-        HorizontalDivider()
+        Spacer(Modifier.height(4.dp))
         Column(Modifier.verticalScroll(scrollState, flingBehavior = rememberTapFriendlyFlingBehavior())) {
-            npcs.values
-                .sortedBy { it.levelRequired }
-                .forEach { npc ->
+            val rows = npcs.values.sortedBy { it.levelRequired }
+            rows.forEachIndexed { index, npc ->
                     val efficiency = npcEfficiency[npc.key] ?: 1.0f
                     val successChance = (ThievingSimulator.successChance(thievingLevel, npc.levelRequired, efficiency, successBonus) * 100).toInt()
                     val xpGain = (ThievingSimulator.expectedSessionXp(npc, thievingLevel, efficiency, successBonus, petBoostPct) * xpBonusMult).toLong()
                     ActivityRow(
                         name             = GameStrings.thievingNpcName(context, npc.key),
-                        detail           = stringResource(
-                            R.string.thieving_npc_detail,
-                            npc.levelRequired,
-                            npc.baseXp,
-                            successChance,
-                        ),
+                        levelRequired    = npc.levelRequired,
+                        xpEach           = npc.baseXp.toString(),
+                        extraChip        = stringResource(R.string.skill_row_success, successChance),
                         projectedLabel   = projectedXpLabel(currentXp, xpGain),
                         isStarting       = isStarting,
                         hasActiveSession = hasActiveSession,
                         isQueueFull      = isQueueFull,
                         questIndicators  = activeQuests["${Skills.THIEVING}:${npc.key}"] ?: emptyList(),
+                        position         = rowPosition(index, rows.size),
                         onClick          = { onSelect(npc.key) },
                     )
                 }

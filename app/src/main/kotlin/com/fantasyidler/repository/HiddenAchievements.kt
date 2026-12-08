@@ -87,6 +87,14 @@ object HiddenAchievements {
     const val DEVOTED_MAX_GAP_MS      = 36L * 3_600_000L
     /** Skilling pets roll once a minute; a session pools at least this many rolls. */
     const val SKILL_ROLLS_PER_SESSION = 60
+    /**
+     * Craft skills roll their pet in one batch at the end of a session, so two drops can't land
+     * within 10 rolls of each other. For Deja Vu each of their sessions counts as a single roll.
+     */
+    private val BATCH_ROLL_SKILLS = setOf(
+        Skills.FIREMAKING, Skills.RUNECRAFTING, Skills.SMITHING, Skills.FLETCHING,
+        Skills.CRAFTING, Skills.CONSTRUCTION, Skills.ENCHANTING, Skills.HERBLORE,
+    )
 
     /** The 8 isle-only pets (7 elder dungeon drops + the Last Elder's familiar). */
     val ELDER_ISLE_PET_IDS: Set<String> = setOf(
@@ -229,6 +237,9 @@ object HiddenAchievements {
         val dryKey = skillDryKey(info.skillName)
         f = if (hits.isNotEmpty()) withStat(f, dryKey, 0L)
             else bump(f, dryKey, 1L, PET_HATER_SESSIONS, PET_HATER, now)
+        if (info.skillName in BATCH_ROLL_SKILLS) {
+            return advancePetGap(f, petId, rolls = 1L, hits = if (hits.isNotEmpty()) listOf(1L) else emptyList(), DEJA_VU_ROLLS, DEJA_VU, now)
+        }
         return advancePetGap(f, petId, rolls, hits, DEJA_VU_ROLLS, DEJA_VU, now)
     }
 

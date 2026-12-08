@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -43,7 +44,18 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.MaterialTheme
+import com.fantasyidler.ui.components.rowPosition
+import com.fantasyidler.ui.components.RowGroupPosition
+import androidx.compose.foundation.lazy.itemsIndexed
+import com.fantasyidler.ui.screen.skills.SkillIconTile
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.BorderStroke
+import com.fantasyidler.ui.screen.skills.skillAccent
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.border
 import androidx.compose.material3.ModalBottomSheet
 import androidx.activity.compose.BackHandler
 import androidx.compose.material3.ModalBottomSheetProperties
@@ -54,6 +66,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -101,6 +114,9 @@ import com.fantasyidler.ui.screen.skills.QuestIndicatorIcons
 import com.fantasyidler.ui.screen.skills.RunecraftingSheet
 import com.fantasyidler.ui.screen.skills.ThievingSheet
 import com.fantasyidler.ui.screen.skills.WoodcuttingSheet
+import com.fantasyidler.ui.screen.skills.LocalSkillSheetInfo
+import com.fantasyidler.ui.screen.skills.SkillSheetInfo
+import com.fantasyidler.ui.screen.skills.craftRecipesFor
 import com.fantasyidler.ui.viewmodel.CraftingViewModel
 import com.fantasyidler.ui.viewmodel.SheetQuestSource
 import com.fantasyidler.ui.viewmodel.SheetQuestSummary
@@ -322,6 +338,9 @@ fun SkillActivitySheet(
             craftingViewModel.dismissRecipe()
         }
         ModalBottomSheet(
+            // Full-height sheets (long activity lists) otherwise run up under the status bar,
+            // hiding the drag handle and the top of the skill header.
+            modifier         = Modifier.statusBarsPadding(),
             onDismissRequest = {
                 val stepBack = sheetBackStep.value
                 if (sheetState.isVisible && stepBack != null) {
@@ -371,6 +390,8 @@ fun SkillActivitySheet(
                     },
                 )
             }
+            val sheetInfo = rememberSkillSheetInfo(sheet, state, viewModel, craftingViewModel)
+            CompositionLocalProvider(LocalSkillSheetInfo provides sheetInfo) {
             if (sheet is SheetState.Mercantile || sheet is SheetState.Farming) {
                 ScaledSheetContent(sheetState, onSwipeDismissed) { dailyBanner() }
             }
@@ -536,6 +557,7 @@ fun SkillActivitySheet(
                     SheetState.ComingSoon -> ComingSoonSheet()
                 }
             }
+            }
         }
     }
 }
@@ -554,6 +576,61 @@ private fun SheetQuestSummary.canQueue(): Boolean = when {
     else                                       -> false
 }
 
+internal fun SheetState.skillKey(): String? = when (this) {
+    is SheetState.Mining       -> Skills.MINING
+    is SheetState.Woodcutting  -> Skills.WOODCUTTING
+    is SheetState.Fishing      -> Skills.FISHING
+    is SheetState.Agility      -> Skills.AGILITY
+    is SheetState.Firemaking   -> Skills.FIREMAKING
+    is SheetState.Runecrafting -> Skills.RUNECRAFTING
+    is SheetState.Prayer       -> Skills.PRAYER
+    is SheetState.Crafting     -> skillName
+    is SheetState.Thieving     -> Skills.THIEVING
+    SheetState.Mercantile      -> Skills.MERCANTILE
+    SheetState.Farming         -> Skills.FARMING
+    SheetState.ComingSoon      -> null
+}
+
+/** Header info for [sheet]'s skill: level, XP and the next thing it unlocks. */
+@Composable
+private fun rememberSkillSheetInfo(
+    sheet: SheetState,
+    state: SkillsUiState,
+    viewModel: SkillsViewModel,
+    craftingViewModel: CraftingViewModel,
+): SkillSheetInfo? {
+    val skill = sheet.skillKey() ?: return null
+    val context = LocalContext.current
+    val level = state.skillLevels[skill] ?: 1
+    val craftState by craftingViewModel.uiState.collectAsState()
+    val next = remember(skill, level, state.onElderIsle, craftState.hiddenRecipeKeys) {
+        if (sheet is SheetState.Crafting) {
+            craftRecipesFor(skill, craftingViewModel, craftState)
+                .filter { it.levelRequired > level }
+                .minByOrNull { it.levelRequired }
+                ?.let { GameStrings.itemName(context, it.outputKey) to it.levelRequired }
+        } else {
+            viewModel.unlockLadder(skill)
+                .filter { it.third > level }
+                .minByOrNull { it.third }
+                ?.let { (kind, key, lvl) ->
+                    when (kind) {
+                        "agility" -> GameStrings.agilityCourse(context, key)
+                        "npc"     -> GameStrings.thievingNpcName(context, key)
+                        else      -> GameStrings.itemName(context, key)
+                    } to lvl
+                }
+        }
+    }
+    return SkillSheetInfo(
+        skill           = skill,
+        level           = level,
+        xp              = state.skillXp[skill] ?: 0L,
+        nextUnlockName  = next?.first,
+        nextUnlockLevel = next?.second ?: 0,
+    )
+}
+
 @Composable
 private fun GuildDailySheetBanner(
     sheet: SheetState,
@@ -561,20 +638,7 @@ private fun GuildDailySheetBanner(
     onOpenPrestige: (String) -> Unit,
     onQueueDaily: (SheetQuestSummary) -> Unit,
 ) {
-    val skillKey = when (sheet) {
-        is SheetState.Mining       -> Skills.MINING
-        is SheetState.Woodcutting  -> Skills.WOODCUTTING
-        is SheetState.Fishing      -> Skills.FISHING
-        is SheetState.Agility      -> Skills.AGILITY
-        is SheetState.Firemaking   -> Skills.FIREMAKING
-        is SheetState.Runecrafting -> Skills.RUNECRAFTING
-        is SheetState.Prayer       -> Skills.PRAYER
-        is SheetState.Crafting     -> sheet.skillName
-        is SheetState.Thieving     -> Skills.THIEVING
-        SheetState.Mercantile      -> Skills.MERCANTILE
-        SheetState.Farming         -> Skills.FARMING
-        SheetState.ComingSoon      -> null
-    } ?: return
+    val skillKey = sheet.skillKey() ?: return
     val quests = guildDailies[skillKey] ?: emptyList()
     val context = LocalContext.current
     val guildMaxed = quests.any { it.source == SheetQuestSource.GUILD && it.guildMaxed }
@@ -677,12 +741,17 @@ private fun GuildDailySheetBanner(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { showDialog = true }, enabled = quests.isNotEmpty()) {
+            FilledTonalButton(
+                onClick        = { showDialog = true },
+                enabled        = quests.isNotEmpty(),
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+                modifier       = Modifier.height(34.dp),
+            ) {
                 Text(
                     text  = stringResource(R.string.nav_quests),
                     style = MaterialTheme.typography.labelMedium,
@@ -698,7 +767,11 @@ private fun GuildDailySheetBanner(
                 )
             }
         }
-        TextButton(onClick = { onOpenPrestige(skillKey) }) {
+        FilledTonalButton(
+            onClick        = { onOpenPrestige(skillKey) },
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+            modifier       = Modifier.height(34.dp),
+        ) {
             Text(
                 text  = stringResource(R.string.prestige_skill_tree),
                 style = MaterialTheme.typography.labelMedium,
@@ -727,6 +800,7 @@ private fun SkillsTabContent(
         state.activeSession?.let { session ->
             item(key = "active_session") {
                 ActiveSessionBanner(
+                    skillKey      = session.skillName,
                     skillName     = GameStrings.skillName(context, session.skillName),
                     activityLabel = when (session.skillName) {
                         "combat"      -> GameStrings.dungeonName(context, session.activityKey)
@@ -760,7 +834,7 @@ private fun SkillsTabContent(
             listOf(Skills.MINING, Skills.FISHING, Skills.WOODCUTTING)
         else Skills.GATHERING.filter { it != Skills.AGILITY }
         item(key = "header_gathering") { SectionHeader(stringResource(R.string.label_gathering_skills)) }
-        items(gatheringKeys, key = { "gather_$it" }) { key ->
+        itemsIndexed(gatheringKeys, key = { _, it -> "gather_$it" }) { index, key ->
             val efficiency = when (key) {
                 Skills.MINING      -> state.miningEfficiency
                 Skills.WOODCUTTING -> state.woodcuttingEfficiency
@@ -770,6 +844,7 @@ private fun SkillsTabContent(
                 else               -> 1.0f
             }
             SkillRow(
+                position       = rowPosition(index, gatheringKeys.size),
                 skillKey       = key,
                 level          = state.skillLevels[key] ?: 1,
                 xp             = state.skillXp[key] ?: 0L,
@@ -794,7 +869,7 @@ private fun SkillsTabContent(
             listOf(Skills.SMITHING, Skills.COOKING)
         else Skills.CRAFTING_SKILLS
         item(key = "header_crafting") { SectionHeader(stringResource(R.string.label_crafting_skills)) }
-        items(craftingKeys, key = { "craft_$it" }) { key ->
+        itemsIndexed(craftingKeys, key = { _, it -> "craft_$it" }) { index, key ->
             val craftEfficiency = when (key) {
                 Skills.SMITHING   -> state.smithingEfficiency
                 Skills.FIREMAKING -> state.firemakingEfficiency
@@ -802,6 +877,7 @@ private fun SkillsTabContent(
                 else              -> 1.0f
             }
             SkillRow(
+                position       = rowPosition(index, craftingKeys.size),
                 skillKey       = key,
                 level          = state.skillLevels[key] ?: 1,
                 xp             = state.skillXp[key] ?: 0L,
@@ -824,8 +900,9 @@ private fun SkillsTabContent(
         val supportKeys = if (state.onElderIsle) listOf(Skills.AGILITY)
                           else Skills.SUPPORT + listOf(Skills.AGILITY)
         item(key = "header_support") { SectionHeader(stringResource(R.string.label_support_skills)) }
-        items(supportKeys, key = { "support_$it" }) { key ->
+        itemsIndexed(supportKeys, key = { _, it -> "support_$it" }) { index, key ->
             SkillRow(
+                position       = rowPosition(index, supportKeys.size),
                 skillKey       = key,
                 level          = state.skillLevels[key] ?: 1,
                 xp             = state.skillXp[key] ?: 0L,
@@ -870,6 +947,7 @@ private fun SkillsTabContent(
 
 @Composable
 private fun ActiveSessionBanner(
+    skillKey: String,
     skillName: String,
     activityLabel: String?,
     startedAt: Long,
@@ -892,21 +970,30 @@ private fun ActiveSessionBanner(
         }
     }
 
+    val accent = skillAccent(skillKey)
     Surface(
-        color    = MaterialTheme.colorScheme.primaryContainer,
-        shape    = RoundedCornerShape(12.dp),
+        color    = MaterialTheme.colorScheme.surface,
+        shape    = RoundedCornerShape(16.dp),
+        border   = BorderStroke(1.dp, accent.copy(alpha = 0.7f)),
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
-        Column(Modifier.padding(16.dp)) {
+        Column(
+            Modifier
+                .background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.22f), accent.copy(alpha = 0.05f))))
+                .padding(14.dp)
+        ) {
+          Row(verticalAlignment = Alignment.CenterVertically) {
+            SkillIconTile(skillKey, size = 44.dp, circle = true)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
             Text(
                 text  = if (completed) stringResource(R.string.label_session_complete)
                         else stringResource(R.string.label_session_active),
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Modifier.height(4.dp))
             Text(
                 text = buildString {
                     append(skillName)
@@ -917,10 +1004,22 @@ private fun ActiveSessionBanner(
                 },
                 style      = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color      = MaterialTheme.colorScheme.onPrimaryContainer,
+                color      = MaterialTheme.colorScheme.onSurface,
             )
-            Spacer(Modifier.height(8.dp))
+            }
+          }
+            Spacer(Modifier.height(10.dp))
             if (!completed) {
+                val total = (endsAt - startedAt).coerceAtLeast(1L)
+                LinearProgressIndicator(
+                    progress          = { ((now - startedAt).toFloat() / total).coerceIn(0f, 1f) },
+                    gapSize           = 0.dp,
+                    drawStopIndicator = {},
+                    color             = accent,
+                    trackColor        = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier          = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+                )
+                Spacer(Modifier.height(8.dp))
                 Text(
                     text  = remember(now, showEndTime) {
                         if (bossDurationMinutes != null)
@@ -928,7 +1027,7 @@ private fun ActiveSessionBanner(
                         else endsAt.toCountdown(context, showEndTime)
                     },
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(8.dp))
                 Row {
@@ -963,7 +1062,7 @@ private fun ActiveSessionBanner(
                 Text(
                     text  = stringResource(R.string.worker_manage_from_home),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -994,23 +1093,26 @@ internal fun SkillRow(
     guildDailyOpen: Boolean = false,
     /** Timed quest indicators (daily/weekly/guild daily) shown next to the skill name. */
     questIndicators: List<QuestIndicator> = emptyList(),
+    position: RowGroupPosition = RowGroupPosition.SINGLE,
 ) {
     val context  = LocalContext.current
     val name     = GameStrings.skillName(context, skillKey)
     val emoji    = GameStrings.skillEmoji(skillKey)
     val progress = xpProgressFraction(xp)
 
+    val accent   = skillAccent(skillKey)
+
     SkillRowCard(
-        onClick = onClick,
+        onClick     = onClick,
+        accent      = accent,
+        highlighted = isActive,
+        position    = position,
         icon = {
             Box(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(
-                        if (isActive) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.surfaceVariant
-                    ),
+                    .background(accent.copy(alpha = if (isActive) 0.32f else 0.16f)),
                 contentAlignment = Alignment.Center,
             ) {
                 val iconRes = GameStrings.skillIconRes(skillKey)
@@ -1068,12 +1170,24 @@ internal fun SkillRow(
                         modifier   = Modifier.weight(1f, fill = false).basicMarquee(),
                     )
                     QuestIndicatorIcons(questIndicators)
+                    if (prestigeLevel > 0) {
+                        Text(
+                            text       = if (isPrestigeMaxed) stringResource(R.string.skills_prestige_max, prestigeLevel)
+                                         else "★$prestigeLevel",
+                            style      = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color      = Color(0xFFE0B23A),
+                            maxLines   = 1,
+                            modifier   = Modifier.padding(start = 6.dp),
+                        )
+                    }
                 }
                 if (isActive) {
                     Text(
-                        text  = stringResource(R.string.label_training),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
+                        text       = stringResource(R.string.label_training),
+                        style      = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color      = MaterialTheme.colorScheme.primary,
                     )
                 } else {
                     val remainingToCap = xpToMaxLevel(xp)
@@ -1095,62 +1209,30 @@ internal fun SkillRow(
         progress = progress,
         description = if (toolEfficiency > 1.0f || petBoostPct > 0 || blessingXpPct > 0) {
             {
-                // One bonus line: tool left, blessing middle, pet right. Wraps rather than
-                // overlapping when all three don't fit on narrow screens.
-                FlowRow(
-                    modifier              = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    // Keeps a lone pet bonus right-aligned, where it has always sat.
-                    if (toolEfficiency <= 1.0f && blessingXpPct <= 0) Spacer(Modifier.width(0.dp))
-                    if (toolEfficiency > 1.0f) {
-                        Text(
-                            text  = stringResource(R.string.skills_tool_bonus, "%.2f".format(toolEfficiency)),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    if (blessingXpPct > 0) {
-                        Text(
-                            text  = stringResource(R.string.skills_blessing_bonus, blessingXpPct),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    if (petBoostPct > 0) {
-                        Text(
-                            text  = stringResource(R.string.skills_pet_bonus, petBoostPct),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.tertiary,
-                        )
-                    }
-                }
+                Text(
+                    text  = listOfNotNull(
+                        if (toolEfficiency > 1.0f) stringResource(R.string.skills_tool_bonus, "%.2f".format(toolEfficiency)) else null,
+                        if (blessingXpPct > 0) stringResource(R.string.skills_blessing_bonus, blessingXpPct) else null,
+                        if (petBoostPct > 0) stringResource(R.string.skills_pet_bonus, petBoostPct) else null,
+                    ).joinToString("  ·  "),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         } else null,
-        action = if (prestigeLevel > 0 || (onOpenPrestige != null && level >= 99)) {
+        action = if (onOpenPrestige != null && (prestigeLevel > 0 || level >= 99)) {
             {
-                Row(
-                    modifier              = Modifier.fillMaxWidth(),
-                    verticalAlignment     = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     Text(
-                        text  = if (isPrestigeMaxed) stringResource(R.string.skills_prestige_max, prestigeLevel)
-                                else "★×$prestigeLevel",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        text       = stringResource(if (isPrestigeMaxed) R.string.prestige_skill_tree else R.string.prestige),
+                        style      = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color      = MaterialTheme.colorScheme.primary,
+                        modifier   = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable(role = Role.Button) { onOpenPrestige() }
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
                     )
-                    if (onOpenPrestige != null) {
-                        Text(
-                            text     = stringResource(if (isPrestigeMaxed) R.string.prestige_skill_tree else R.string.prestige),
-                            style    = MaterialTheme.typography.labelSmall,
-                            color    = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .clickable(role = Role.Button) { onOpenPrestige() }
-                                .padding(horizontal = 8.dp, vertical = 2.dp),
-                        )
-                    }
                 }
             }
         } else null,
@@ -1163,16 +1245,15 @@ internal fun SkillRow(
 
 @Composable
 private fun SectionHeader(title: String) {
-    Column {
-        HorizontalDivider()
-        Text(
-            text     = title.uppercase(Locale.getDefault()),
-            style    = MaterialTheme.typography.labelSmall,
-            color    = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-        )
-    }
+    Text(
+        text       = title.uppercase(Locale.getDefault()),
+        style      = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.SemiBold,
+        color      = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier   = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
+    )
 }
+
 
 
 // ---------------------------------------------------------------------------

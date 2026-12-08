@@ -9,9 +9,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -34,7 +37,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -55,6 +57,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
+import androidx.compose.foundation.lazy.itemsIndexed
+import com.fantasyidler.ui.components.rowPosition
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.ui.screen.QtyQuickButtons
 import com.fantasyidler.ui.viewmodel.CraftableRecipe
@@ -66,20 +70,13 @@ import com.fantasyidler.util.formatDurationMs
 import kotlin.collections.forEach
 
 
-@Composable
-internal fun CraftSkillSheet(
-    guildDailyButton: (@Composable () -> Unit)? = null,
-    /** Host-owned back interceptor: set while the quantity page is open so the system back button steps back to the recipe list (issue #1330). */
-    backStep: MutableState<(() -> Unit)?>? = null,
+/** [skillName]'s recipes as its sheet lists them: hidden ones dropped, and only this side of the sea's. */
+internal fun craftRecipesFor(
     skillName: String,
-    craftState: CraftingUiState,
     craftingViewModel: CraftingViewModel,
-    hasActiveSession: Boolean,
-    sessionDurationMs: Long,
-    context: Context,
-    onDismiss: () -> Unit,
-) {
-    val allRecipes: List<CraftableRecipe> = when (skillName) {
+    craftState: CraftingUiState,
+): List<CraftableRecipe> {
+    return when (skillName) {
         Skills.SMITHING      -> craftingViewModel.smithingRecipes
         Skills.COOKING       -> craftingViewModel.cookingRecipes
         Skills.FLETCHING     -> craftingViewModel.fletchingRecipes
@@ -101,6 +98,22 @@ internal fun CraftSkillSheet(
         if (craftState.onElderIsle) list.filter { it.key in elderAllowlist }
         else                        list.filter { it.key !in elderAllowlist }
     }
+}
+
+@Composable
+internal fun CraftSkillSheet(
+    guildDailyButton: (@Composable () -> Unit)? = null,
+    /** Host-owned back interceptor: set while the quantity page is open so the system back button steps back to the recipe list (issue #1330). */
+    backStep: MutableState<(() -> Unit)?>? = null,
+    skillName: String,
+    craftState: CraftingUiState,
+    craftingViewModel: CraftingViewModel,
+    hasActiveSession: Boolean,
+    sessionDurationMs: Long,
+    context: Context,
+    onDismiss: () -> Unit,
+) {
+    val allRecipes: List<CraftableRecipe> = craftRecipesFor(skillName, craftingViewModel, craftState)
 
     var onlyCraftable    by remember { mutableStateOf(false) }
     var selectedCategory by remember { mutableStateOf<String?>(null) }
@@ -157,93 +170,59 @@ internal fun CraftSkillSheet(
                 .fillMaxWidth()
                 .padding(bottom = 32.dp),
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text     = GameStrings.skillName(context, skillName),
-                    style    = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    text  = stringResource(R.string.skills_only_craftable),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(Modifier.width(8.dp))
-                Switch(
-                    checked         = onlyCraftable,
-                    onCheckedChange = { onlyCraftable = it },
-                )
-            }
-            HorizontalDivider()
-            Text(
-                text     = GameStrings.skillDesc(context, skillName),
-                style    = MaterialTheme.typography.bodySmall,
-                color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp),
-            )
+            SkillSheetHeader(description = GameStrings.skillDesc(context, skillName), skill = skillName)
             guildDailyButton?.invoke()
-            if (categories.size > 1) {
-                Row(
-                    modifier            = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 12.dp, vertical = 2.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    FilterChip(
-                        selected  = selectedCategory == null,
-                        onClick   = { selectedCategory = null; selectedTier = null },
-                        label     = { Text(stringResource(R.string.skills_filter_all)) },
-                    )
+            Row(
+                modifier              = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment     = Alignment.CenterVertically,
+            ) {
+                SkillFilterChip(stringResource(R.string.skill_filter_craftable), onlyCraftable) { onlyCraftable = !onlyCraftable }
+                if (categories.size > 1) {
+                    Box(Modifier.padding(horizontal = 4.dp).width(1.dp).height(20.dp).background(MaterialTheme.colorScheme.outlineVariant))
+                    SkillFilterChip(stringResource(R.string.skills_filter_all), selectedCategory == null) {
+                        selectedCategory = null; selectedTier = null
+                    }
                     categories.forEach { cat ->
-                        FilterChip(
-                            selected  = selectedCategory == cat,
-                            onClick   = {
-                                val newCat = if (selectedCategory == cat) null else cat
-                                val newTiers = (if (newCat == null) allRecipes else allRecipes.filter { it.category == newCat })
-                                    .map { it.tier }.filter { it.isNotEmpty() }.distinct()
-                                selectedCategory = newCat
-                                if (selectedTier != null && selectedTier !in newTiers) selectedTier = null
-                            },
-                            label     = { Text(GameStrings.craftingCategory(context, cat)) },
-                        )
+                        SkillFilterChip(GameStrings.craftingCategory(context, cat), selectedCategory == cat) {
+                            val newCat = if (selectedCategory == cat) null else cat
+                            val newTiers = (if (newCat == null) allRecipes else allRecipes.filter { it.category == newCat })
+                                .map { it.tier }.filter { it.isNotEmpty() }.distinct()
+                            selectedCategory = newCat
+                            if (selectedTier != null && selectedTier !in newTiers) selectedTier = null
+                        }
                     }
                 }
             }
-            if (tiers.size > 1) {
+            // Tiers only once a category is picked (or when there's no category row), so the bar stays one line.
+            if (tiers.size > 1 && (selectedCategory != null || categories.size <= 1)) {
                 Row(
-                    modifier            = Modifier
+                    modifier              = Modifier
                         .fillMaxWidth()
                         .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 12.dp, vertical = 2.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    FilterChip(
-                        selected  = selectedTier == null,
-                        onClick   = { selectedTier = null },
-                        label     = { Text(stringResource(R.string.skills_filter_all)) },
-                    )
+                    SkillFilterChip(stringResource(R.string.skills_filter_all), selectedTier == null) { selectedTier = null }
                     tiers.forEach { tier ->
-                        FilterChip(
-                            selected  = selectedTier == tier,
-                            onClick   = { selectedTier = if (selectedTier == tier) null else tier },
-                            label     = { Text(GameStrings.craftingTier(context, tier)) },
-                        )
+                        SkillFilterChip(GameStrings.craftingTier(context, tier), selectedTier == tier) {
+                            selectedTier = if (selectedTier == tier) null else tier
+                        }
                     }
                 }
             }
+            Spacer(Modifier.height(4.dp))
             LazyColumn(state = recipeListState, modifier = Modifier.fillMaxWidth(), flingBehavior = rememberTapFriendlyFlingBehavior()) {
-                items(recipes, key = { it.key }) { recipe ->
+                itemsIndexed(recipes, key = { _, it -> it.key }) { index, recipe ->
                     CraftRecipeRow(
                         recipe     = recipe,
                         craftState = craftState,
                         context    = context,
                         onTap      = { craftingViewModel.openRecipe(recipe) },
+                        position   = rowPosition(index, recipes.size),
                     )
                 }
                 item(key = "bottom_spacer") { Spacer(Modifier.height(8.dp)) }
@@ -252,72 +231,39 @@ internal fun CraftSkillSheet(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CraftRecipeRow(
     recipe: CraftableRecipe,
     craftState: CraftingUiState,
     context: Context,
     onTap: () -> Unit,
+    position: com.fantasyidler.ui.components.RowGroupPosition = com.fantasyidler.ui.components.RowGroupPosition.SINGLE,
 ) {
     val meetsLvl = craftState.meetsLevel(recipe)
     val canMake  = craftState.maxCraftable(recipe)
     val enabled  = meetsLvl && canMake > 0
-    val dim      = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    val dim      = MaterialTheme.colorScheme.onSurfaceVariant
 
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(enabled = enabled, onClick = onTap)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+    SkillCard(enabled = enabled, onClick = onTap, position = position) {
+        SkillLevelTile(recipe.levelRequired, meetsLvl)
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     text       = GameStrings.itemName(context, recipe.outputKey),
-                    style      = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Medium,
-                    color      = if (enabled) MaterialTheme.colorScheme.onSurface else dim,
+                    style      = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
                     modifier   = Modifier.weight(1f, fill = false),
                 )
+                if (recipe.outputQty > 1) SkillInfoChip("×${recipe.outputQty}", highlight = true)
                 val questIndicators = craftState.recipeQuests[recipe.outputKey] ?: emptyList()
                 if (questIndicators.isNotEmpty()) {
                     QuestIndicatorIcons(questIndicators)
                 }
             }
-            if (recipe.outputQty > 1) {
-                Text(
-                    text  = context.getString(R.string.crafting_per_craft, recipe.outputQty),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (enabled) MaterialTheme.colorScheme.primary else dim,
-                )
-            }
-            val matText = recipe.materials.entries.joinToString("  ") { (item, qty) ->
-                "${GameStrings.itemName(context, item)} ${craftState.inventory[item] ?: 0}/$qty"
-            }
-            Text(
-                text  = matText,
-                style = MaterialTheme.typography.bodySmall,
-                color = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else dim,
-            )
-            // Ash-catalyst brews produce enhanced_* variants; count them too, same as
-            // quest/guild/event tallies (issue #1201).
-            val ownedQty = (craftState.inventory[recipe.outputKey] ?: 0) +
-                (craftState.inventory["enhanced_${recipe.outputKey}"] ?: 0)
-            Text(
-                text  = stringResource(R.string.crafting_owned, ownedQty),
-                style = MaterialTheme.typography.labelSmall,
-                color = if (ownedQty > 0) MaterialTheme.colorScheme.primary else dim,
-            )
-            recipe.outputCombatStyle?.let { style ->
-
-                Text(
-                    text  = "${context.getString(R.string.label_combat_style)}: ${GameStrings.skillName(context, style)}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else dim,
-                )
-            }
             val statParts = buildList {
+                recipe.outputCombatStyle?.let { add(GameStrings.skillName(context, it)) }
                 if (recipe.outputAttackBonus   > 0) add("+${recipe.outputAttackBonus} ${context.getString(R.string.profile_stat_atk)}")
                 if (recipe.outputStrengthBonus > 0) add("+${recipe.outputStrengthBonus} ${context.getString(R.string.profile_stat_str)}")
                 if (recipe.outputDefenseBonus  > 0) add("+${recipe.outputDefenseBonus} ${context.getString(R.string.profile_stat_def)}")
@@ -330,54 +276,51 @@ private fun CraftRecipeRow(
             }
             if (statParts.isNotEmpty()) {
                 Text(
-                    text  = statParts.joinToString("  "),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else dim,
+                    text  = statParts.joinToString("  ·  "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = dim,
                 )
             }
             if (recipe.effects.isNotEmpty()) {
                 Text(
-                    text  = recipe.effects.entries.joinToString("  ") { (stat, bonus) ->
+                    text  = recipe.effects.entries.joinToString("  ·  ") { (stat, bonus) ->
                         "+$bonus ${GameStrings.skillName(context, stat)}"
                     },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (enabled) MaterialTheme.colorScheme.primary else dim,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = currentSkillAccent(),
                 )
             }
-            if (recipe.outputRequirements.isNotEmpty()) {
-                recipe.outputRequirements.forEach { (skill, lvl) ->
-                    val have       = craftState.skillLevels[skill] ?: 1
-                    val skillLabel = GameStrings.skillName(context, skill)
+            // Ash-catalyst brews produce enhanced_* variants; count them too, same as
+            // quest/guild/event tallies (issue #1201).
+            val ownedQty = (craftState.inventory[recipe.outputKey] ?: 0) +
+                (craftState.inventory["enhanced_${recipe.outputKey}"] ?: 0)
+            MaterialsLine(recipe.materials, craftState.inventory, flagShort = meetsLvl) { SkillOwnedPill(ownedQty) }
+            // Only an unmet wield/use requirement is worth a line; a met one is noise.
+            recipe.outputRequirements.forEach { (skill, lvl) ->
+                val have = craftState.skillLevels[skill] ?: 1
+                if (have < lvl) {
                     Text(
-                        text  = stringResource(R.string.skills_req_with_have, lvl, skillLabel, have, skillLabel),
+                        text  = stringResource(R.string.skill_row_needs, lvl, GameStrings.skillName(context, skill)),
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (have >= lvl) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
+                        color = MaterialTheme.colorScheme.error,
                     )
                 }
             }
         }
-        Column(horizontalAlignment = Alignment.End) {
+        Spacer(Modifier.width(8.dp))
+        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             when {
-                !meetsLvl  -> Text(
-                    text  = stringResource(R.string.label_lv, recipe.levelRequired),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = dim,
-                )
-                canMake > 0 -> {
-                    Text(
-                        text       = "×$canMake",
-                        style      = MaterialTheme.typography.labelMedium,
-                        color      = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        text  = "${recipe.xpPerItem.toInt()} XP",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                !meetsLvl  -> SkillUnlocksAt(recipe.levelRequired)
+                canMake > 0 -> SkillActionPill(stringResource(R.string.skill_row_make, "%,d".format(canMake)), enabled = !craftState.isQueueFull)
                 else -> Text(
                     text  = context.getString(R.string.crafting_no_mats),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = dim,
+                )
+            }
+            if (meetsLvl) {
+                Text(
+                    text  = stringResource(R.string.skill_row_xp_each, recipe.xpPerItem.toInt().toString()),
                     style = MaterialTheme.typography.labelSmall,
                     color = dim,
                 )
@@ -391,7 +334,6 @@ private fun CraftRecipeRow(
             }
         }
     }
-    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 }
 
 @Composable

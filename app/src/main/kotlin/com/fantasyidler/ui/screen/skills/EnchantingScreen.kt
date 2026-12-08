@@ -216,6 +216,8 @@ fun EnchantingScreen(
         EnchantRevealDialog(
             pending = pending,
             oldLine = enchantState.gear.firstOrNull { it.key == pending.itemKey }?.lines?.getOrNull(pending.slot),
+            row     = enchantState.gear.firstOrNull { it.key == pending.itemKey },
+            strengthMult = enchantState.strengthMult,
             onKeep  = enchantViewModel::keep,
         )
     }

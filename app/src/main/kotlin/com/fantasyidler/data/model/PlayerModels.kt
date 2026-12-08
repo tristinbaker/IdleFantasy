@@ -7,6 +7,30 @@ import kotlinx.serialization.Serializable
 // Deserialised sub-models stored inside Player's JSON columns
 // ---------------------------------------------------------------------------
 
+/**
+ * A saved combat loadout. [equipped] holds every combat slot (weapons and armor) at save
+ * time, null meaning the slot was empty. Loading skips gear no longer owned or not yet
+ * equippable and leaves that slot as it is.
+ */
+@Serializable
+data class GearPreset(
+    val name: String,
+    val equipped: Map<String, String?> = emptyMap(),
+    @SerialName("weapon_slot") val activeWeaponSlot: String? = null,
+    @SerialName("arrow") val arrowKey: String? = null,
+    @SerialName("spell") val spellName: String? = null,
+) {
+    companion object {
+        const val MAX_PRESETS = 10
+        const val MAX_NAME_LENGTH = 24
+    }
+}
+
+/** Gear sell protection treats as in use: per-style remembered armor plus saved gear loadouts. */
+fun PlayerFlags.sellProtectedLoadouts(): Map<String, Map<String, String?>> =
+    if (gearPresets.isEmpty()) armorLoadouts
+    else armorLoadouts + gearPresets.mapIndexed { i, preset -> "preset_$i" to preset.equipped }
+
 @Serializable
 data class PlayerFlags(
     @SerialName("current_hp") val currentHp: Int = 10,
@@ -28,6 +52,8 @@ data class PlayerFlags(
     @SerialName("ranged_loadout_arrow_key") val rangedLoadoutArrowKey: String? = null,
     /** Spell remembered for the magic style, auto-recorded/restored the same way as armorLoadouts. */
     @SerialName("magic_loadout_spell_name") val magicLoadoutSpellName: String? = null,
+    /** Named combat gear loadouts the player saved on the Gear tab, in display order. */
+    @SerialName("gear_presets") val gearPresets: List<GearPreset> = emptyList(),
     /** Global "start eating" threshold as % of max HP. Default 50 preserves the prior hardcoded behavior. */
     @SerialName("food_eat_threshold_pct") val foodEatThresholdPct: Int = 50,
     @SerialName("food_eat_order") val foodEatOrder: String = "descending",

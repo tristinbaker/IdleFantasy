@@ -24,6 +24,20 @@ class EnchantingTest {
     private val elderBody = body.copy(name = "elder_platebody")
     private val heirloom = whip.copy(name = "heirloom_blade", heirloomSkill = Skills.ATTACK)
 
+    @Test fun empoweredRaisesToolEfficiency() {
+        val hook = EquipmentData(name = "divine_grappling_hook", displayName = "Hook", slot = EquipSlot.GRAPPLING_HOOK, agilityEfficiency = 3.5f)
+        val empowered = Enchanting.applyToItem(hook, listOf(EnchantLine(EnchantEffect.EMPOWERED.key, "legendary", 30, 0.5f)))
+        assertEquals(4.55f, empowered.agilityEfficiency!!, 0.0001f)
+    }
+
+    @Test fun onlyEmpoweredRaisesCapeXpBonus() {
+        val cape = EquipmentData(name = "mining_cape", displayName = "Cape", slot = EquipSlot.CAPE, defenseBonus = 10, capeSkill = Skills.MINING, capeBonus = 0.10f)
+        val empowered = Enchanting.applyToItem(cape, listOf(EnchantLine(EnchantEffect.EMPOWERED.key, "legendary", 30, 0.5f)))
+        assertEquals(0.13f, empowered.capeBonus, 0.0001f)
+        val defense = Enchanting.applyToItem(cape, listOf(EnchantLine(EnchantEffect.DEFENSE.key, "legendary", 22, 1f)))
+        assertEquals(0.10f, defense.capeBonus, 0.0001f)
+    }
+
     @Test fun heirloomAndElderGearCanNeverBeEnchanted() {
         assertFalse(Enchanting.canEnchant(heirloom))
         assertFalse(Enchanting.canEnchant(elderBody))

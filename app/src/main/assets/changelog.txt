@@ -1,3 +1,17 @@
+v2.3.1
+• Saved gear loadouts: save your combat gear, style, arrows and spell under a name and swap back in one tap
+• Enchant tab: search, sort by level, name or enchant, and filter by style, slot or enchanted
+• Enchanting shows each item's base and enchanted stats, and the reveal shows stats for the old and new roll
+• Legendary Empowered capes also raise the cape's XP bonus, worn or on the Cape Rack
+• Skill screens redesigned to match Enchanting: a level header, cards with level badges and material chips, and clear Start, Queue and Make buttons
+• The skills list is grouped into clean sections with skill colors, and the running session card shows a progress bar
+• Fixed skill menus closing when you flick quickly back to the top of the list
+• Inn workers' Crafting, Herblore and Construction lists have the same filters as yours
+• Deja Vu can now be earned from crafting skills: each crafting session counts as one roll
+• Pet Arena fights now end the moment your team wins or loses instead of running out the minute
+• Enchant quality labels now match the number shown: only the top value of a range is Perfect
+• The Enchanters Guild now shows its icon in the Guild Hall
+
 v2.3.0
 • Petpedia: replaces the Pets tab with a full catalogue of every pet, showing stats, where to find it, evolutions, moves and a lore entry you unlock by finding it
 • The running dungeon card and Recent Activity show the combat style, Repeat Action keeps it, and dungeons are called Dungeon everywhere

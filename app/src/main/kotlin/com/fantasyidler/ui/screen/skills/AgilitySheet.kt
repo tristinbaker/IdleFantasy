@@ -2,6 +2,8 @@ package com.fantasyidler.ui.screen.skills
 
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -14,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
+import com.fantasyidler.ui.components.rowPosition
 import com.fantasyidler.data.json.AgilityCourseData
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.simulator.SkillSimulator
@@ -42,42 +45,28 @@ internal fun AgilitySheet(
     val scrollState = rememberScrollState()
     val currentAgilityLevel = XpTable.levelForXp(currentXp)
     Column(Modifier.padding(bottom = 24.dp)) {
-        Text(
-            text     = stringResource(R.string.label_choose_activity),
-            style    = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-        )
         val agilityCutMin = if (isIsle) 15 else 20
         val agilityFloorMin = if (isIsle) 45 else 40
-        Text(
-            text     = stringResource(R.string.skill_agility_desc, agilityCutMin, agilityFloorMin),
-            style    = MaterialTheme.typography.bodySmall,
-            color    = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp),
+        SkillSheetHeader(
+            description = stringResource(R.string.skill_agility_desc, agilityCutMin, agilityFloorMin),
+            chips       = listOfNotNull(if (sessionDurationMs > 0) stringResource(R.string.skills_session_duration, sessionDurationMs / 60_000) else null),
         )
         guildDailyButton?.invoke()
-        if (sessionDurationMs > 0) {
-            Text(
-                text     = stringResource(R.string.skills_session_duration, sessionDurationMs / 60_000),
-                style    = MaterialTheme.typography.bodySmall,
-                color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
-            )
-        }
-        HorizontalDivider()
+        Spacer(Modifier.height(4.dp))
         Column(Modifier.verticalScroll(scrollState, flingBehavior = rememberTapFriendlyFlingBehavior())) {
-            courses.entries
-                .sortedBy { it.value.levelRequired }
-                .forEach { (key, course) ->
+            val rows = courses.entries.sortedBy { it.value.levelRequired }
+            rows.forEachIndexed { index, (key, course) ->
                     val xpGain = (SkillSimulator.estimateAgilityXp(course.xpPerSuccess, course.levelRequired, currentAgilityLevel, efficiency) * (1 + petBoostPct / 100f) * xpBonusMult).toLong()
                     ActivityRow(
                         name             = GameStrings.agilityCourse(context, key),
-                        detail           = context.getString(R.string.skills_agility_course_detail, course.levelRequired, course.xpPerSuccess),
+                        levelRequired    = course.levelRequired,
+                        xpEach           = course.xpPerSuccess.toString(),
                         projectedLabel   = projectedXpLabel(currentXp, xpGain),
                         isStarting       = isStarting,
                         hasActiveSession = hasActiveSession,
                         isQueueFull      = isQueueFull,
                         questIndicators  = activeQuests["${Skills.AGILITY}:$key"] ?: emptyList(),
+                        position         = rowPosition(index, rows.size),
                         onClick          = { onSelect(key) },
                     )
                 }

@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import kotlin.math.abs
 import kotlinx.coroutines.launch
 
 /**
@@ -77,12 +78,16 @@ private fun rememberSheetSwipeConnection(
 
             override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
                 val velocity = available.y
+                // Only a fling the list couldn't scroll at all closes the sheet. A fling that
+                // scrolled the list back up to the top still reaches here with leftover
+                // velocity, and treating that as a pull-down closed the sheet mid-scroll.
+                val listScrolled = abs(consumed.y) >= dismissVelocityPx
                 if (sheetState != null) scope.launch {
                     // Two frames so Material3's own post-fling settle has started; acting on
                     // the drag mutex sooner would lose it to that settle instead.
                     withFrameNanos { }
                     withFrameNanos { }
-                    if (velocity >= dismissVelocityPx) {
+                    if (velocity >= dismissVelocityPx && !listScrolled) {
                         runCatching { sheetState.hide() }
                         if (!sheetState.isVisible) onSwipeDismissed?.invoke()
                     } else if (sheetState.currentValue == sheetState.targetValue) {

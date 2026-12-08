@@ -151,163 +151,19 @@ class WorkerSkillsViewModel @Inject constructor(
         session?.singleBatchItems(json) ?: emptyMap()
 
     // ------------------------------------------------------------------
-    // Recipe lists (mirrors CraftingViewModel, lazy)
+    // Recipe lists (shared with CraftingViewModel; workers never work Elder Isle recipes)
     // ------------------------------------------------------------------
 
-    private fun tierFromKey(key: String) =
-        key.substringBefore('_').replaceFirstChar { it.uppercase() }
-
-    private val ARMOUR_SLOTS = setOf(
-        EquipSlot.HEAD, EquipSlot.BODY, EquipSlot.LEGS,
-        EquipSlot.BOOTS, EquipSlot.CAPE, EquipSlot.SHIELD,
-    )
-
     val smithingRecipes: List<CraftableRecipe> by lazy {
-        gameData.smithingRecipes
-            .filterKeys { it !in com.fantasyidler.data.model.ElderContent.SMITHING_RECIPES }
-            .map { (key, r) ->
-            val equip = gameData.equipment[key]
-            val category = when (r.type) {
-                "bar"       -> "Bar"
-                "component" -> "Component"
-                "tool"      -> "Tool"
-                "equipment" -> when (equip?.slot) {
-                    EquipSlot.WEAPON -> "Weapon"
-                    in ARMOUR_SLOTS  -> "Armour"
-                    else             -> "Equipment"
-                }
-                else -> ""
-            }
-            CraftableRecipe(
-                key                 = key,
-                displayName         = r.displayName,
-                levelRequired       = r.levelRequired,
-                materials           = r.materials,
-                outputKey           = key,
-                outputQty           = r.outputQuantity,
-                xpPerItem           = r.xpPerItem,
-                skillName           = Skills.SMITHING,
-                outputAttackBonus   = equip?.attackBonus   ?: 0,
-                outputStrengthBonus = equip?.strengthBonus ?: 0,
-                outputDefenseBonus  = equip?.defenseBonus  ?: 0,
-                outputRequirements  = equip?.requirements  ?: emptyMap(),
-                outputCombatStyle   = equip?.combatStyle,
-                category            = category,
-                tier                = tierFromKey(key),
-            )
-        }.sortedBy { it.levelRequired }
+        buildSmithingRecipes(gameData).filter { it.key !in com.fantasyidler.data.model.ElderContent.SMITHING_RECIPES }
     }
-
     val cookingRecipes: List<CraftableRecipe> by lazy {
-        gameData.cookingRecipes
-            .filterKeys { it !in com.fantasyidler.data.model.ElderContent.COOKING_RECIPES }
-            .map { (key, r) ->
-            CraftableRecipe(
-                key                = key,
-                displayName        = r.displayName,
-                levelRequired      = r.levelRequired,
-                materials          = mapOf(r.rawItem to 1),
-                outputKey          = r.cookedItem,
-                outputQty          = 1,
-                xpPerItem          = r.xpPerItem,
-                skillName          = Skills.COOKING,
-                outputHealingValue = r.healingValue,
-                category           = if (r.healingValue > 0) "Food" else "Pet Treat",
-            )
-        }.sortedBy { it.levelRequired }
+        buildCookingRecipes(gameData).filter { it.key !in com.fantasyidler.data.model.ElderContent.COOKING_RECIPES }
     }
-
-    val fletchingRecipes: List<CraftableRecipe> by lazy {
-        gameData.fletchingRecipes.map { (_, r) ->
-            val isPlank = r.itemName == "plank" || r.itemName.endsWith("_plank")
-            val isStaff = r.itemName.startsWith("staff_of_")
-            // Base items with no material prefix would leak product words into the tier chips
-            val untiered = isStaff || r.itemName == "arrow_shaft"
-            val category = when {
-                isPlank                                               -> "Plank"
-                isStaff                                               -> "Staff"
-                r.type == "ammunition" || r.itemName == "arrow_shaft" -> "Arrow"
-                r.type == "weapon"                                    -> "Bow"
-                r.type == "component"                                 -> "Component"
-                else                                                  -> ""
-            }
-            CraftableRecipe(
-                key                 = r.itemName,
-                displayName         = r.displayName,
-                levelRequired       = r.levelRequired,
-                materials           = r.materials,
-                outputKey           = r.itemName,
-                outputQty           = r.outputQuantity,
-                xpPerItem           = r.xpPerItem,
-                skillName           = Skills.FLETCHING,
-                outputDamage        = r.damage        ?: 0,
-                outputAttackBonus   = r.attackBonus   ?: 0,
-                outputStrengthBonus = r.strengthBonus ?: 0,
-                outputCombatStyle   = gameData.equipment[r.itemName]?.combatStyle,
-                category            = category,
-                tier                = when {
-                    untiered                                        -> ""
-                    r.itemName == "plank" || r.itemName == "shortbow" -> "Logs"
-                    else                                            -> tierFromKey(r.itemName)
-                },
-            )
-        }.sortedBy { it.levelRequired }
-    }
-
-    val jewelleryRecipes: List<CraftableRecipe> by lazy {
-        gameData.craftingRecipes.map { (key, r) ->
-            val equip = gameData.equipment[key]
-            CraftableRecipe(
-                key                 = key,
-                displayName         = r.displayName,
-                levelRequired       = r.levelRequired,
-                materials           = r.materials,
-                outputKey           = key,
-                outputQty           = r.outputQuantity,
-                xpPerItem           = r.xpPerItem,
-                skillName           = Skills.CRAFTING,
-                outputAttackBonus   = equip?.attackBonus   ?: 0,
-                outputStrengthBonus = equip?.strengthBonus ?: 0,
-                outputDefenseBonus  = equip?.defenseBonus  ?: 0,
-                outputRequirements  = equip?.requirements  ?: emptyMap(),
-                outputCombatStyle   = equip?.combatStyle,
-                category            = "Jewellery",
-                tier                = tierFromKey(key),
-            )
-        }.sortedBy { it.levelRequired }
-    }
-
-    val herbloreRecipes: List<CraftableRecipe> by lazy {
-        gameData.herbloreRecipes.map { (key, r) ->
-            CraftableRecipe(
-                key           = key,
-                displayName   = r.displayName,
-                levelRequired = r.levelRequired,
-                materials     = r.materials,
-                outputKey     = key,
-                outputQty     = r.outputQuantity,
-                xpPerItem     = r.xpPerItem,
-                skillName     = Skills.HERBLORE,
-                category      = "Potion",
-                effects       = r.effects,
-            )
-        }.sortedBy { it.levelRequired }
-    }
-
-    val constructionRecipes: List<CraftableRecipe> by lazy {
-        gameData.constructionRecipes.map { (key, r) ->
-            CraftableRecipe(
-                key           = key,
-                displayName   = r.displayName,
-                levelRequired = r.levelRequired,
-                materials     = r.materials,
-                outputKey     = key,
-                outputQty     = r.outputQuantity,
-                xpPerItem     = r.xpPerItem,
-                skillName     = Skills.CONSTRUCTION,
-            )
-        }.sortedBy { it.levelRequired }
-    }
+    val fletchingRecipes: List<CraftableRecipe> by lazy { buildFletchingRecipes(gameData) }
+    val jewelleryRecipes: List<CraftableRecipe> by lazy { buildCraftingRecipes(gameData) }
+    val herbloreRecipes: List<CraftableRecipe> by lazy { buildHerbloreRecipes(gameData) }
+    val constructionRecipes: List<CraftableRecipe> by lazy { buildConstructionRecipes(gameData) }
 
     // ------------------------------------------------------------------
     // Activity sheet dispatch

@@ -79,6 +79,18 @@ enum class EnchantQuality { FAINT, STEADY, STRONG, PERFECT;
             quality >= 0.35f -> STEADY
             else             -> FAINT
         }
+
+        /**
+         * Graded by where [line]'s shown value sits in its tier's range at [strengthMult], not by
+         * the raw roll, since rounding (Vitality to tens) can lift a sub-Perfect roll to the top value.
+         */
+        fun of(line: EnchantLine, strengthMult: Double): EnchantQuality {
+            val effect = EnchantEffect.forKey(line.effect) ?: return of(line.quality)
+            val tier = EnchantTier.forKey(line.tier) ?: return of(line.quality)
+            val (lo, hi) = Enchanting.scaledRange(effect, tier, strengthMult)
+            if (line.value >= hi) return PERFECT
+            return of(((line.value - lo).toFloat() / (hi - lo)).coerceAtMost(0.94f))
+        }
     }
 }
 
@@ -171,6 +183,17 @@ object Enchanting {
         else                       -> PCT_RANGES[tier.ordinal]
     }
 
+    /** [range] with the Mastery multiplier applied, rounded the same way rolls are. */
+    fun scaledRange(effect: EnchantEffect, tier: EnchantTier, mult: Double): Pair<Int, Int> {
+        val (min, max) = range(effect, tier)
+        if (mult == 1.0) return min to max
+        fun s(v: Int): Int {
+            val x = (v * mult).roundToInt()
+            return if (effect == EnchantEffect.VITALITY) ((x + 5) / 10 * 10).coerceAtLeast(10) else x
+        }
+        return s(min) to s(max)
+    }
+
     /** True when [lines] can take a second line: the Mastery capstone is owned and the first line is Legendary. */
     fun secondLineOpen(lines: List<EnchantLine>, extraLineOwned: Boolean): Boolean =
         extraLineOwned && lines.firstOrNull()?.tier == EnchantTier.LEGENDARY.key
@@ -198,7 +221,7 @@ object Enchanting {
 
     /** [item] with its own bonuses raised by [lines]. Equipment-dependent effects (Vitality, Conservation, Wisdom) don't touch item stats. */
     fun applyToItem(item: EquipmentData, lines: List<EnchantLine>): EquipmentData {
-        var atk = 1.0; var str = 1.0; var def = 1.0; var eff = 1.0
+        var atk = 1.0; var str = 1.0; var def = 1.0; var eff = 1.0; var cape = 1.0
         for (line in lines) {
             val m = line.value / 100.0
             when (EnchantEffect.forKey(line.effect)) {
@@ -206,11 +229,11 @@ object Enchanting {
                 EnchantEffect.POWER      -> str += m
                 EnchantEffect.DEFENSE    -> def += m
                 EnchantEffect.EFFICIENCY -> eff += m
-                EnchantEffect.EMPOWERED  -> { atk += m; str += m; def += m; eff += m }
+                EnchantEffect.EMPOWERED  -> { atk += m; str += m; def += m; eff += m; cape += m }
                 else                     -> Unit
             }
         }
-        if (atk == 1.0 && str == 1.0 && def == 1.0 && eff == 1.0) return item
+        if (atk == 1.0 && str == 1.0 && def == 1.0 && eff == 1.0 && cape == 1.0) return item
         fun Int.x(f: Double) = (this * f).roundToInt()
         fun Int?.xn(f: Double) = this?.let { (it * f).roundToInt() }
         fun Float?.xf(f: Double) = this?.let { (it * f).toFloat() }
@@ -231,6 +254,8 @@ object Enchanting {
             agilityEfficiency     = item.agilityEfficiency.xf(eff),
             cookingEfficiency     = item.cookingEfficiency.xf(eff),
             thievingEfficiency    = item.thievingEfficiency.xf(eff),
+            // Empowered capes raise their skill XP bonus too, worn or on the Cape Rack.
+            capeBonus             = (item.capeBonus * cape).toFloat(),
         )
     }
 
