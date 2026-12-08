@@ -3,6 +3,7 @@ package com.fantasyidler.ui.viewmodel
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fantasyidler.simulator.CraftPetRolls
 import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.R
 import com.fantasyidler.data.model.EquipSlot
@@ -423,14 +424,14 @@ class CraftingViewModel @Inject constructor(
             val levelAfter  = XpTable.levelForXp(xpAfter)
             val outputKey = if (ashKey != null && recipe.skillName == Skills.HERBLORE)
                 "enhanced_${recipe.outputKey}" else recipe.outputKey
-            // Cooking's pet (baby_kraken) is raid-only; every other craft skill rolls its
-            // pet 60 times per session at 1/1000, matching queued crafts.
+            // Cooking's pet (baby_kraken) is raid-only; every other craft skill rolls its pet
+            // once per minute the craft runs at 1/1000, matching queued crafts.
             val petDropKey = if (recipe.skillName == Skills.COOKING) null
                 else gameData.pets.values.firstOrNull { it.boostedSkill == recipe.skillName }?.id
-            val petDropped = petDropKey != null &&
-                (0 until 60).any { Random.nextDouble() < 1.0 / 1000.0 }
+            val petRolls = if (petDropKey != null) CraftPetRolls.rolls(qty, efficiency) else 0
+            val petHits = if (petDropKey != null) CraftPetRolls.hits(petRolls) else emptyList()
             val craftedItems = mutableMapOf(outputKey to recipe.outputQty * qty)
-            if (petDropped) craftedItems[petDropKey!!] = 1
+            if (petHits.isNotEmpty()) craftedItems[petDropKey!!] = 1
             val frames = listOf(
                 SessionFrame(
                     minute      = 1,
@@ -442,6 +443,8 @@ class CraftingViewModel @Inject constructor(
                     items       = craftedItems,
                     leveledUp   = levelAfter > levelBefore,
                     kills       = qty,
+                    petRolls    = petRolls,
+                    petRollHits = petHits,
                 )
             )
 

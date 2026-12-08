@@ -82,6 +82,8 @@ data class HouseUiState(
     val characterEyeStyle: Int = 1,
     val characterBeardStyle: Int = 0,
     val characterBeardColor: String = "a",
+    /** Tower summit reached: the resident wears the crown. */
+    val characterCrowned: Boolean = false,
     val snackbarMessage: String? = null,
 ) {
     val roomCount: Int get() = house.rooms.size
@@ -138,6 +140,7 @@ class HouseViewModel @Inject constructor(
             characterEyeStyle = flags.characterEyeStyle,
             characterBeardStyle = flags.characterBeardStyle,
             characterBeardColor = flags.characterBeardColor,
+            characterCrowned    = TowerViewModel.crownShown(flags),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), HouseUiState())
 

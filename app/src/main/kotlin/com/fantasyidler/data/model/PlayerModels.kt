@@ -222,6 +222,8 @@ data class PlayerFlags(
     @SerialName("compact_numbers") val compactNumbers: Boolean = false,
     /** Off = tabbed screens ignore swipes and only change tab when one is tapped (issue #2118). */
     @SerialName("swipe_between_tabs") val swipeBetweenTabs: Boolean = true,
+    /** Skill screen accents: "skill" (each skill its own colour), "category" (one per section) or "theme" (theme primary) (issue #2219). */
+    @SerialName("skill_color_mode") val skillColorMode: String = "skill",
     /** Nav bar badge dots for combat/skill prestige availability. */
     @SerialName("show_prestige_notifications") val showPrestigeNotifications: Boolean = true,
     /** Shop: bulk and manual sells always leave one of each item for collectors. */
@@ -298,6 +300,12 @@ data class PlayerFlags(
     @SerialName("tower_hp_bonus") val towerHpBonus: Int = 0,
     /** Infinite Tower: cumulative coin drop bonus % from milestones. */
     @SerialName("tower_coin_bonus_pct") val towerCoinBonusPct: Int = 0,
+    /** Infinite Tower: attack (and ranged/magic) levels from milestones, applied in the Tower only. */
+    @SerialName("tower_attack_bonus") val towerAttackBonus: Int = 0,
+    /** Infinite Tower: defense levels from milestones, applied in the Tower only. */
+    @SerialName("tower_defense_bonus") val towerDefenseBonus: Int = 0,
+    /** Character editor toggle for the Tower summit crown; only matters once it's earned. */
+    @SerialName("show_crown") val showCrown: Boolean = true,
     /** Seasonal Events: tokens earned so far per event id, toward that event's token_goal. */
     @SerialName("seasonal_tokens_by_event") val seasonalTokensByEvent: Map<String, Int> = emptyMap(),
     /** Game-day stamp (rolls at the daily reset hour) [seasonalBossTokensToday] counts for. */

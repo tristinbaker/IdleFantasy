@@ -1,5 +1,6 @@
 package com.fantasyidler.repository
 
+import com.fantasyidler.simulator.CraftPetRolls
 import com.fantasyidler.simulator.ArrowStats
 import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.util.withAppLocale
@@ -748,11 +749,15 @@ class QueuedSessionStarter @Inject constructor(
                     }
                 }
                 if (rcPetDropKey != null && rcPetDropChance > 0.0 && frames.isNotEmpty()) {
-                    val dropped = (0 until 60).any { Random.nextDouble() < rcPetDropChance }
-                    if (dropped) {
-                        val last = frames.last()
-                        frames[frames.size - 1] = last.copy(items = last.items + (rcPetDropKey to 1))
-                    }
+                    // One roll per essence: each takes a minute of session time.
+                    val rolls = CraftPetRolls.rolls(qty)
+                    val hits = CraftPetRolls.hits(rolls, rcPetDropChance)
+                    val last = frames.last()
+                    frames[frames.size - 1] = last.copy(
+                        items       = if (hits.isNotEmpty()) last.items + (rcPetDropKey to 1) else last.items,
+                        petRolls    = rolls,
+                        petRollHits = hits,
+                    )
                 }
                 val perEssenceMs = effectiveSessionMs / 60
                 sessionRepo.startSession(Skills.RUNECRAFTING, runeKey, encodeFrames(frames), qty.toLong() * perEssenceMs, action.skillDisplayName, insertAsCompleted = offline, backdateMs = backdateMs,
@@ -1148,16 +1153,16 @@ class QueuedSessionStarter @Inject constructor(
                                 val result = CombatSimulator.simulateDungeon(
                     dungeon             = dungeon,
                     enemies             = scaledTowerEnemies(floor),
-                    playerAttack        = (levels[Skills.ATTACK]   ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1),
+                    playerAttack        = (levels[Skills.ATTACK]   ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1) + flags.towerAttackBonus,
                     playerStrength      = (levels[Skills.STRENGTH] ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
-                    playerDefence       = (levels[Skills.DEFENSE]  ?: 1) + totalDefBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
+                    playerDefence       = (levels[Skills.DEFENSE]  ?: 1) + totalDefBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1) + flags.towerDefenseBonus,
                     playerHp            = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.hpLevelBonus(flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
                     blessingDefBonus    = ChurchRepository.defBonus(flags, prayerCapeMult, gameData.blessings),
                     weaponAttackBonus   = totalAtkBonus,
                     weaponStrengthBonus = totalStrBonus,
                     combatStyle         = combatStyle,
-                    playerRanged        = (levels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
-                    playerMagic         = (levels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                    playerRanged        = (levels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1) + flags.towerAttackBonus,
+                    playerMagic         = (levels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1) + flags.towerAttackBonus,
                     rangedGearStrengthBonus = totalRangedStrBonus,
                     spellMaxHit         = (spell?.maxHit ?: 0) + totalMagicDmgBonus,
                     agilityLevel        = agilityLevel,
@@ -1298,11 +1303,15 @@ class QueuedSessionStarter @Inject constructor(
             ))
         }
         if (petDropKey != null && petDropChance > 0.0 && frames.isNotEmpty()) {
-            val dropped = (0 until 60).any { random.nextDouble() < petDropChance }
-            if (dropped) {
-                val last = frames.last()
-                frames[frames.size - 1] = last.copy(items = last.items + (petDropKey to 1))
-            }
+            // One roll per minute the craft actually runs, like gathering.
+            val rolls = CraftPetRolls.rolls(qty, efficiency)
+            val hits = CraftPetRolls.hits(rolls, petDropChance, random)
+            val last = frames.last()
+            frames[frames.size - 1] = last.copy(
+                items       = if (hits.isNotEmpty()) last.items + (petDropKey to 1) else last.items,
+                petRolls    = rolls,
+                petRollHits = hits,
+            )
         }
         return frames
     }

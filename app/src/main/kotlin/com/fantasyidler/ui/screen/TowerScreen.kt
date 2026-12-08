@@ -28,7 +28,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.fantasyidler.ui.components.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -109,6 +109,7 @@ fun TowerScreen(
                     currentFloor         = state.currentFloor,
                     nextFloorToQueue     = state.nextFloorToQueue,
                     enemyStrengthPct     = state.enemyStrengthPct,
+                    enemyAccuracyPct     = state.enemyAccuracyPct,
                     bestFloor            = state.bestFloor,
                     hasSession           = state.towerSession != null,
                     sessionDone          = state.towerSession?.completed == true,
@@ -162,6 +163,7 @@ private fun TowerHeaderCard(
     currentFloor:         Int,
     nextFloorToQueue:     Int,
     enemyStrengthPct:     Int,
+    enemyAccuracyPct:     Int = 0,
     bestFloor:            Int,
     hasSession:           Boolean,
     sessionDone:          Boolean,
@@ -215,13 +217,22 @@ private fun TowerHeaderCard(
                         )
                     }
                 }
-                // Stat scaling only starts past floor 100 (lower floors get harder via
-                // tougher enemy types); a permanent +0% chip reads as a bug (issue #1049).
-                if (currentFloor > 0 && enemyStrengthPct > 0) {
-                    SuggestionChip(
-                        onClick = {},
-                        label   = { Text(stringResource(R.string.tower_enemy_strength, "+$enemyStrengthPct")) },
-                    )
+                Column(horizontalAlignment = Alignment.End) {
+                    // Stat scaling only starts past floor 100 (lower floors get harder via
+                    // tougher enemy types); a permanent +0% chip reads as a bug (issue #1049).
+                    if (currentFloor > 0 && enemyStrengthPct > 0) {
+                        SuggestionChip(
+                            onClick = {},
+                            label   = { Text(stringResource(R.string.tower_enemy_strength, "+$enemyStrengthPct")) },
+                        )
+                    }
+                    // Past floor 250 hp holds and only accuracy climbs, so show that too.
+                    if (currentFloor > 0 && enemyAccuracyPct > 0) {
+                        SuggestionChip(
+                            onClick = {},
+                            label   = { Text(stringResource(R.string.tower_enemy_accuracy, "+$enemyAccuracyPct")) },
+                        )
+                    }
                 }
             }
 

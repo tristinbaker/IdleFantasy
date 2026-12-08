@@ -124,7 +124,7 @@ class HiddenAchievementsTest {
     }
 
     @Test
-    fun `craft sessions count as one deja vu roll each`() {
+    fun `older craft sessions count as one deja vu roll each`() {
         val craft = H.SessionInfo(skillName = "smithing", activityKey = "bar", skillPetId = "anvil_pet")
         val hitFrame = listOf(frame(items = mapOf("anvil_pet" to 1)))
         val dryFrame = listOf(frame())
@@ -135,6 +135,32 @@ class HiddenAchievementsTest {
         var far = first
         repeat(10) { far = H.onSessionCollected(far, craft, dryFrame) }
         assertFalse(H.onSessionCollected(far, craft, hitFrame).has(H.DEJA_VU))
+    }
+
+    private val smithing = H.SessionInfo(skillName = "smithing", activityKey = "bar", skillPetId = "anvil_pet")
+
+    private fun craft(rolls: Int, hits: List<Int> = emptyList()) = listOf(
+        frame(items = if (hits.isNotEmpty()) mapOf("anvil_pet" to 1) else emptyMap())
+            .copy(petRolls = rolls, petRollHits = hits))
+
+    @Test
+    fun `crafts with recorded rolls read deja vu like gathering minutes`() {
+        val first = H.onSessionCollected(PlayerFlags(), smithing, craft(60, listOf(55)))  // 5 rolls left
+        assertTrue(H.onSessionCollected(first, smithing, craft(10, listOf(3))).has(H.DEJA_VU))   // 5 + 3 = 8
+        assertFalse(H.onSessionCollected(first, smithing, craft(10, listOf(8))).has(H.DEJA_VU))  // 5 + 8 = 13
+    }
+
+    @Test
+    fun `short crafts add up to whole sessions for pet hater`() {
+        var f = PlayerFlags()
+        repeat(100) { f = H.onSessionCollected(f, smithing, craft(1)) }
+        assertFalse("100 one-minute crafts are not 100 sessions", f.has(H.PET_HATER))
+        f = H.onSessionCollected(PlayerFlags(), smithing, craft(99 * 60 + 59))
+        assertFalse(f.has(H.PET_HATER))
+        assertTrue(H.onSessionCollected(f, smithing, craft(1)).has(H.PET_HATER))
+        val reset = H.onSessionCollected(f, smithing, craft(5, listOf(2)))
+        assertEquals(0L, reset.lifetimeStats[H.skillDryKey("smithing")])
+        assertEquals(0L, reset.lifetimeStats[H.craftDryMinutesKey("smithing")])
     }
 
     @Test

@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fantasyidler.R
+import com.fantasyidler.ui.viewmodel.TowerViewModel
 import com.fantasyidler.repository.SlotInfo
 import com.fantasyidler.ui.viewmodel.SaveSlotsViewModel
 import com.fantasyidler.ui.viewmodel.combatLevelFrom
@@ -246,6 +247,7 @@ private fun SaveSlotCard(
                     beardStyle = flags.characterBeardStyle,
                     beardColor = flags.characterBeardColor,
                     modifier   = Modifier.height(56.dp).aspectRatio(64f / 36f),
+                    crowned    = TowerViewModel.crownShown(flags),
                 )
                 Text(
                     text  = stringResource(R.string.save_slot_label, slot.slot),

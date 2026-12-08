@@ -44,5 +44,7 @@ object TitleCatalog {
         TitleDefinition("siege_warden",         R.string.title_siege_warden_name,         R.string.title_siege_warden_requirement),
         TitleDefinition("siege_bulwark",        R.string.title_siege_bulwark_name,        R.string.title_siege_bulwark_requirement),
         TitleDefinition("siege_lord_protector", R.string.title_siege_lord_protector_name, R.string.title_siege_lord_protector_requirement),
+        TitleDefinition("tower_skybound",       R.string.title_tower_skybound_name,       R.string.title_tower_skybound_requirement),
+        TitleDefinition("tower_sovereign",      R.string.title_tower_sovereign_name,      R.string.title_tower_sovereign_requirement),
     )
 }

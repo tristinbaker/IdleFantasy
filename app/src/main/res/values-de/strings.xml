@@ -314,6 +314,11 @@
     <string name="settings_profile_layout_desc">Seitenleiste oder obere Tabs</string>
     <string name="settings_profile_layout_rail">Leiste</string>
     <string name="settings_profile_layout_tabs">Reiter</string>
+    <string name="settings_skill_colors">Skill colours</string> <!-- untranslated -->
+    <string name="settings_skill_colors_desc">How skill screens are tinted</string> <!-- untranslated -->
+    <string name="settings_skill_colors_skill">Per skill</string> <!-- untranslated -->
+    <string name="settings_skill_colors_category">By category</string> <!-- untranslated -->
+    <string name="settings_skill_colors_theme">Theme colour</string> <!-- untranslated -->
     <string name="settings_quest_dots">Quest-Punkte für Fähigkeiten</string>
     <string name="settings_quest_dots_desc">Goldenen Punkt auf Fähigkeiten mit offenen Quests anzeigen.</string>
     <string name="settings_monument_touch_indicator">Berührungsanzeige für Monumente</string>
@@ -916,6 +921,7 @@
     <string name="appearance_hair_color">Haarfarbe</string>
     <string name="appearance_beard">Bart</string>
     <string name="appearance_beard_color">Bartfarbe</string>
+    <string name="appearance_show_crown">Show crown</string> <!-- untranslated -->
     <string name="appearance_save">Aussehen speichern</string>
 
     <!-- ===== OnboardingScreen ===== -->
@@ -1949,6 +1955,10 @@
     <string name="title_siege_bulwark_requirement">Hold the town walls against a threat 50 warband</string> <!-- untranslated -->
     <string name="title_siege_lord_protector_name">Lord Protector</string> <!-- untranslated -->
     <string name="title_siege_lord_protector_requirement">Hold the town walls against a threat 90 warband</string> <!-- untranslated -->
+    <string name="title_tower_skybound_name">Skybound</string> <!-- untranslated -->
+    <string name="title_tower_skybound_requirement">Reach floor 500 of the Infinite Tower</string> <!-- untranslated -->
+    <string name="title_tower_sovereign_name">Sovereign of the Spire</string> <!-- untranslated -->
+    <string name="title_tower_sovereign_requirement">Reach floor 1,000 of the Infinite Tower</string> <!-- untranslated -->
     <string name="pet_arena_rest_note">Wounds carry over between sessions. Pets rest back to full HP over 2 hours, or feed them a cooked pet treat to heal them now and make them Well Fed (bonus attack and defense) for their next battle.</string> <!-- untranslated -->
     <string name="pet_arena_resting">Vollständig erholt in %1$s</string>
     <string name="pet_arena_knocked_out">K.o.: %1$s lang ausruhen lassen oder ihm ein Leckerli geben</string>
@@ -2414,7 +2424,7 @@
     <string name="achievement_hidden_green_thumb_of_fate_name">Green Thumb of Fate</string> <!-- untranslated -->
     <string name="achievement_hidden_green_thumb_of_fate_desc">Harvest 3,000 times without the farming pet dropping</string> <!-- untranslated -->
     <string name="achievement_hidden_deja_vu_name">Deja Vu</string> <!-- untranslated -->
-    <string name="achievement_hidden_deja_vu_desc">Have the same pet drop twice within 10 minutes of gathering, 10 crafting sessions or 10 farming harvests</string> <!-- untranslated -->
+    <string name="achievement_hidden_deja_vu_desc">Have the same pet drop twice within 10 minutes of gathering or crafting, or 10 farming harvests</string> <!-- untranslated -->
     <string name="achievement_hidden_back_to_back_name">Back to Back</string> <!-- untranslated -->
     <string name="achievement_hidden_back_to_back_desc">Have a raid pet drop within 10 kills of its last drop</string> <!-- untranslated -->
     <string name="achievement_hidden_twice_blessed_name">Twice Blessed</string> <!-- untranslated -->
@@ -2690,6 +2700,9 @@
     <string name="bonus_xp">+%1$d%% EP</string>
     <string name="bonus_coin_drops">+%1$d%% Münzen finden</string>
     <string name="bonus_hp">+%1$d LP</string>
+    <string name="bonus_tower_attack">+%1$d attack</string> <!-- untranslated -->
+    <string name="bonus_tower_defense">+%1$d defense</string> <!-- untranslated -->
+    <string name="bonus_tower_only">Tower only</string> <!-- untranslated -->
     <string name="snackbar_added_to_queue">Zur Warteschlange hinzugefügt: %1$s.</string>
     <string name="snackbar_queue_full">Warteschlange ist voll.</string>
     <string name="combat_start_failed">Konnte nicht gestartet werden: %1$s</string>
@@ -2826,8 +2839,13 @@
     <string name="tower_milestone_cape">%1$s (Ang/Str/Ver +14, Fern/Mag +12) + 500 000 coins</string>
     <string name="tower_milestone_crossbow">%1$s (Fernkampf Angriff +78, Fernkampf Stärke +52)</string>
     <string name="tower_milestone_staff">%1$s (Magie Angriff +68, Magie Schaden +18, unendlich Runen) + 1 000 000 Münzen</string>
+    <string name="tower_milestone_attack_3">+3 attack, ranged and magic in the Tower</string> <!-- untranslated -->
+    <string name="tower_milestone_defense_5">+5 defense in the Tower</string> <!-- untranslated -->
+    <string name="tower_milestone_title_500" formatted="false">Title: Skybound + 1% tower coin drops</string> <!-- untranslated -->
+    <string name="tower_milestone_crown">Title: Sovereign of the Spire</string> <!-- untranslated -->
     <string name="tower_enemies_this_floor">Gegner</string>
     <string name="tower_enemy_strength">Gegner-Stärke: %1$s%%</string>
+    <string name="tower_enemy_accuracy">Enemy accuracy: %1$s%%</string> <!-- untranslated -->
     <string name="tower_entry_card_desc">Endlose Etagen. Wie weit könnt Ihr ihn erklimmen?</string>
     <string name="tower_collect_prompt">Sammelt die Beute Eures Turmbesuchs ein</string>
     <string name="tower_home_collect_hint">Betretet den Turm um Eure Beute einzusammeln</string>
@@ -3150,6 +3168,7 @@
     <string name="skill_row_queue">Queue</string> <!-- untranslated -->
     <string name="skill_row_make">Make ×%1$s</string> <!-- untranslated -->
     <string name="skill_row_xp_each">%1$s XP each</string> <!-- untranslated -->
+    <string name="skill_row_can_make">Can make %1$s</string> <!-- untranslated -->
     <string name="skill_row_unlocks_at">Unlocks at level %1$d</string> <!-- untranslated -->
     <string name="skill_row_owned">Owned %1$s</string> <!-- untranslated -->
     <string name="skill_row_material">%1$s ×%2$d  ·  have %3$s</string> <!-- untranslated -->

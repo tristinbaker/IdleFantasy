@@ -51,6 +51,7 @@ import com.fantasyidler.repository.WorkerQueuedSessionStarter
 import com.fantasyidler.repository.resolveCapeMultiplier
 import com.fantasyidler.repository.blessingPrayerCapeMult
 import com.fantasyidler.simulator.SkillSimulator
+import com.fantasyidler.simulator.TowerScaling
 import kotlin.math.roundToInt
 import com.fantasyidler.ui.screen.UNLOCK_TOLERANCE
 import com.fantasyidler.util.GameStrings
@@ -243,6 +244,8 @@ data class HomeUiState(
     val characterEyeStyle: Int = 1,
     val characterBeardStyle: Int = 0,
     val characterBeardColor: String = "a",
+    /** Tower summit reached: the character sprite wears the crown. */
+    val characterCrowned: Boolean = false,
     val showCharacterViewer: Boolean = true,
     val showStatsBar: Boolean = true,
     val showSessionEndTime: Boolean = true,
@@ -656,6 +659,7 @@ class HomeViewModel @Inject constructor(
                 characterEyeStyle   = flags.characterEyeStyle,
                 characterBeardStyle = flags.characterBeardStyle,
                 characterBeardColor = flags.characterBeardColor,
+                characterCrowned    = TowerViewModel.crownShown(flags),
                 showCharacterViewer = flags.showCharacterViewer,
                 showStatsBar        = flags.showStatsBar,
                 showSessionEndTime  = flags.showSessionEndTime,
@@ -1056,8 +1060,10 @@ class HomeViewModel @Inject constructor(
 
         val towerCoinsRaw    = towerAllItems.remove("coins")?.toLong() ?: 0L
         val towerFlags       = playerRepo.getFlags()
-        val towerXpMult      = if (towerFlags.ironman) 1.0 else 1.0 + towerFlags.towerXpBonusPct / 100.0
-        val towerCoinMult    = if (towerFlags.ironman) 1.0 else 1.0 + towerFlags.towerCoinBonusPct / 100.0
+        // Late floors pay more per kill: coins for everyone, XP off ironman only.
+        val floorReward      = TowerScaling.rewardMult(session.activityKey.removePrefix("tower_floor_").toIntOrNull() ?: 0)
+        val towerXpMult      = if (towerFlags.ironman) 1.0 else (1.0 + towerFlags.towerXpBonusPct / 100.0) * floorReward
+        val towerCoinMult    = (if (towerFlags.ironman) 1.0 else 1.0 + towerFlags.towerCoinBonusPct / 100.0) * floorReward
         val towerXpForRepo   = if (grantXp) towerXpPerSkill.mapValues { (_, xp) -> (xp * towerXpMult).toLong() } else emptyMap()
         val towerCoinsGained = (towerCoinsRaw * towerCoinMult).toLong()
 

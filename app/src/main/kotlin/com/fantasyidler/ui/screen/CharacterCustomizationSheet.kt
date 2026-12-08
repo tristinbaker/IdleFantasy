@@ -30,12 +30,14 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.fantasyidler.ui.components.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Switch
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -246,7 +248,10 @@ fun CharacterCustomizationSheet(
     initialEye:       Int,
     initialBeard:     Int,
     initialBeardColor: String,
-    onSave:   (skin: Int, hair: Int, hairColor: String, eye: Int, beard: Int, beardColor: String, race: String, useToken: Boolean) -> Unit,
+    /** Tower summit crown earned: shows the Show crown switch. */
+    crownUnlocked:    Boolean = false,
+    initialShowCrown: Boolean = true,
+    onSave:   (skin: Int, hair: Int, hairColor: String, eye: Int, beard: Int, beardColor: String, race: String, useToken: Boolean, showCrown: Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -257,6 +262,7 @@ fun CharacterCustomizationSheet(
     var showRaceConfirm by remember { mutableStateOf(false) }
     var skin           by remember { mutableIntStateOf(initialSkin) }
     var hair           by remember { mutableIntStateOf(initialHair) }
+    var showCrown      by remember { mutableStateOf(initialShowCrown) }
     var hairColor      by remember { mutableStateOf(initialHairColor) }
     var eye            by remember { mutableIntStateOf(initialEye) }
     var beard          by remember { mutableIntStateOf(initialBeard) }
@@ -323,6 +329,7 @@ fun CharacterCustomizationSheet(
                     beardStyle = beard,
                     beardColor = beardColor,
                     modifier   = Modifier.matchParentSize(),
+                    crowned    = crownUnlocked && showCrown,
                 )
             }
 
@@ -507,12 +514,32 @@ fun CharacterCustomizationSheet(
                 }
             }
 
+            // ── Crown (only once the Tower summit is reached) ────────────────
+            if (crownUnlocked) {
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier          = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { showCrown = !showCrown }
+                        .padding(horizontal = 4.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text     = stringResource(R.string.appearance_show_crown),
+                        style    = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Switch(checked = showCrown, onCheckedChange = { showCrown = it })
+                }
+            }
+
             Spacer(Modifier.height(20.dp))
 
             Button(
                 onClick  = {
                     if (selectedRace != originalRace && !raceLocked) showRaceConfirm = true
-                    else onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false)
+                    else onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, showCrown)
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -556,25 +583,25 @@ fun CharacterCustomizationSheet(
                         when {
                             ironman -> TextButton(onClick = {
                                 showRaceConfirm = false
-                                onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false)
+                                onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, showCrown)
                             }) { Text(stringResource(R.string.appearance_save)) }
                             else -> Column(horizontalAlignment = Alignment.End) {
                                 if (canToken) {
                                     TextButton(onClick = {
                                         showRaceConfirm = false
-                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, true)
+                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, true, showCrown)
                                     }) { Text(stringResource(R.string.race_change_pay_token, raceChangeTokens)) }
                                 }
                                 if (canCoins) {
                                     TextButton(onClick = {
                                         showRaceConfirm = false
-                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false)
+                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, showCrown)
                                     }) { Text(stringResource(R.string.race_change_pay_coins)) }
                                 }
                                 if (BuildConfig.DEBUG) {
                                     TextButton(onClick = {
                                         showRaceConfirm = false
-                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false)
+                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, showCrown)
                                     }) { Text("[Debug] Change (Free)") }
                                 }
                             }

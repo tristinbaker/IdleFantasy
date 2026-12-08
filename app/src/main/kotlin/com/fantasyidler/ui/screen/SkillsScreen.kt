@@ -365,11 +365,10 @@ fun SkillActivitySheet(
                     craftingViewModel.dismissRecipe()
                 }
             }
-            // Rendered by each sheet under its skill description; only the sheets without
-            // a description header (Mercantile, Farming) show it above their content.
-            val dailyBanner: @Composable () -> Unit = {
+            // Rendered by each sheet under its skill description.
+            val dailyBanner: @Composable () -> Unit = dailyBanner@{
                 GuildDailySheetBanner(
-                    sheet             = sheet,
+                    skillKey          = sheet.skillKey() ?: return@dailyBanner,
                     guildDailies      = state.sheetQuests,
                     onOpenPrestige    = { skill ->
                         viewModel.dismissSheet()
@@ -380,7 +379,7 @@ fun SkillActivitySheet(
                         val remaining = (daily.amount - daily.progress).coerceAtLeast(1)
                         val craftGuilds = setOf(
                             Skills.SMITHING, Skills.COOKING, Skills.FLETCHING,
-                            Skills.CRAFTING, Skills.HERBLORE, Skills.CONSTRUCTION,
+                            Skills.CRAFTING, Skills.HERBLORE, Skills.CONSTRUCTION, Skills.ENCHANTING,
                         )
                         if (daily.type == "craft" && daily.guild in craftGuilds) {
                             craftingViewModel.queueCraftForDaily(daily.target, remaining)
@@ -392,9 +391,6 @@ fun SkillActivitySheet(
             }
             val sheetInfo = rememberSkillSheetInfo(sheet, state, viewModel, craftingViewModel)
             CompositionLocalProvider(LocalSkillSheetInfo provides sheetInfo) {
-            if (sheet is SheetState.Mercantile || sheet is SheetState.Farming) {
-                ScaledSheetContent(sheetState, onSwipeDismissed) { dailyBanner() }
-            }
             ScaledSheetContent(sheetState, onSwipeDismissed) {
                 when (sheet) {
                     is SheetState.Mining -> MiningSheet(
@@ -552,8 +548,8 @@ fun SkillActivitySheet(
                         activeQuests = state.activeQuests,
                         onSelect = { npcKey -> viewModel.startThievingSession(npcKey) },
                     )
-                    SheetState.Mercantile -> MercantileSheetContent(onDismiss = viewModel::dismissSheet)
-                    SheetState.Farming   -> FarmingSheetContent(onDismiss = viewModel::dismissSheet)
+                    SheetState.Mercantile -> MercantileSheetContent(onDismiss = viewModel::dismissSheet, guildDailyButton = dailyBanner)
+                    SheetState.Farming   -> FarmingSheetContent(onDismiss = viewModel::dismissSheet, guildDailyButton = dailyBanner)
                     SheetState.ComingSoon -> ComingSoonSheet()
                 }
             }
@@ -631,14 +627,14 @@ private fun rememberSkillSheetInfo(
     )
 }
 
+/** The Quests and Skill Tree buttons at the top of a skill's sheet (and the Enchanting screen). */
 @Composable
-private fun GuildDailySheetBanner(
-    sheet: SheetState,
+internal fun GuildDailySheetBanner(
+    skillKey: String,
     guildDailies: Map<String, List<SheetQuestSummary>>,
     onOpenPrestige: (String) -> Unit,
     onQueueDaily: (SheetQuestSummary) -> Unit,
 ) {
-    val skillKey = sheet.skillKey() ?: return
     val quests = guildDailies[skillKey] ?: emptyList()
     val context = LocalContext.current
     val guildMaxed = quests.any { it.source == SheetQuestSource.GUILD && it.guildMaxed }

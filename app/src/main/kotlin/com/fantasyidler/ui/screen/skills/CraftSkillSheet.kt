@@ -30,7 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
+import com.fantasyidler.ui.components.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -57,6 +57,15 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
 import androidx.compose.foundation.lazy.itemsIndexed
 import com.fantasyidler.ui.components.rowPosition
 import com.fantasyidler.data.model.Skills
@@ -100,6 +109,7 @@ internal fun craftRecipesFor(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun CraftSkillSheet(
     guildDailyButton: (@Composable () -> Unit)? = null,
@@ -116,6 +126,7 @@ internal fun CraftSkillSheet(
     val allRecipes: List<CraftableRecipe> = craftRecipesFor(skillName, craftingViewModel, craftState)
 
     var onlyCraftable    by remember { mutableStateOf(false) }
+    var onlyQuests       by remember { mutableStateOf(false) }
     var selectedCategory by remember { mutableStateOf<String?>(null) }
     var selectedTier     by remember { mutableStateOf<String?>(null) }
 
@@ -134,10 +145,25 @@ internal fun CraftSkillSheet(
             if (onlyCraftable) list.filter { craftState.meetsLevel(it) && craftState.maxCraftable(it) > 0 }
             else list
         }
+        .let { list ->
+            if (onlyQuests) list.filter { !craftState.recipeQuests[it.outputKey].isNullOrEmpty() }
+            else list
+        }
+    val hasQuestRecipes = allRecipes.any { !craftState.recipeQuests[it.outputKey].isNullOrEmpty() }
+
+    fun selectCategory(cat: String?) {
+        val newTiers = (if (cat == null) allRecipes else allRecipes.filter { it.category == cat })
+            .map { it.tier }.filter { it.isNotEmpty() }.distinct()
+        selectedCategory = cat
+        // All hides the tier row, so it can't leave a hidden tier filtering the list.
+        if (cat == null || (selectedTier != null && selectedTier !in newTiers)) selectedTier = null
+    }
 
     val recipeListState = rememberLazyListState()
-    LaunchedEffect(selectedCategory, selectedTier, onlyCraftable) {
-        recipeListState.scrollToItem(0)
+    // The header scrolls away with the list; a filter change brings the list back up to the
+    // (sticky) filter bar rather than past it to the header.
+    LaunchedEffect(selectedCategory, selectedTier, onlyCraftable, onlyQuests) {
+        if (recipeListState.firstVisibleItemIndex >= 1) recipeListState.scrollToItem(1)
     }
     val selected = craftState.selectedRecipe
 
@@ -170,52 +196,56 @@ internal fun CraftSkillSheet(
                 .fillMaxWidth()
                 .padding(bottom = 32.dp),
         ) {
-            SkillSheetHeader(description = GameStrings.skillDesc(context, skillName), skill = skillName)
-            guildDailyButton?.invoke()
-            Row(
-                modifier              = Modifier
+            // Swipes step through categories; a tapped tier (metal) carries over when the new
+            // category has it, so one metal can be followed across Tools, Weapons and Armour.
+            val swipeEnabled = LocalTabSwipeEnabled.current && categories.size > 1
+            val swipeThreshold = with(LocalDensity.current) { 72.dp.toPx() }
+            val categoryCycle = listOf<String?>(null) + categories
+            fun onSwipe(step: Int) {
+                val at = categoryCycle.indexOf(selectedCategory).coerceAtLeast(0)
+                selectCategory(categoryCycle[(at + step + categoryCycle.size) % categoryCycle.size])
+            }
+            LazyColumn(
+                state         = recipeListState,
+                flingBehavior = rememberTapFriendlyFlingBehavior(),
+                modifier      = Modifier
                     .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment     = Alignment.CenterVertically,
+                    // Swipe left or right anywhere on the list to step through the category chips.
+                    .pointerInput(swipeEnabled, categoryCycle, selectedCategory) {
+                        if (!swipeEnabled) return@pointerInput
+                        var total = 0f
+                        detectHorizontalDragGestures(
+                            onDragStart = { total = 0f },
+                            onDragEnd   = {
+                                when {
+                                    total <= -swipeThreshold -> onSwipe(1)
+                                    total >= swipeThreshold  -> onSwipe(-1)
+                                }
+                            },
+                        ) { change, dx -> change.consume(); total += dx }
+                    },
             ) {
-                SkillFilterChip(stringResource(R.string.skill_filter_craftable), onlyCraftable) { onlyCraftable = !onlyCraftable }
-                if (categories.size > 1) {
-                    Box(Modifier.padding(horizontal = 4.dp).width(1.dp).height(20.dp).background(MaterialTheme.colorScheme.outlineVariant))
-                    SkillFilterChip(stringResource(R.string.skills_filter_all), selectedCategory == null) {
-                        selectedCategory = null; selectedTier = null
-                    }
-                    categories.forEach { cat ->
-                        SkillFilterChip(GameStrings.craftingCategory(context, cat), selectedCategory == cat) {
-                            val newCat = if (selectedCategory == cat) null else cat
-                            val newTiers = (if (newCat == null) allRecipes else allRecipes.filter { it.category == newCat })
-                                .map { it.tier }.filter { it.isNotEmpty() }.distinct()
-                            selectedCategory = newCat
-                            if (selectedTier != null && selectedTier !in newTiers) selectedTier = null
-                        }
+                item(key = "header") {
+                    Column {
+                        SkillSheetHeader(description = GameStrings.skillDesc(context, skillName), skill = skillName)
+                        guildDailyButton?.invoke()
                     }
                 }
-            }
-            // Tiers only once a category is picked (or when there's no category row), so the bar stays one line.
-            if (tiers.size > 1 && (selectedCategory != null || categories.size <= 1)) {
-                Row(
-                    modifier              = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    SkillFilterChip(stringResource(R.string.skills_filter_all), selectedTier == null) { selectedTier = null }
-                    tiers.forEach { tier ->
-                        SkillFilterChip(GameStrings.craftingTier(context, tier), selectedTier == tier) {
-                            selectedTier = if (selectedTier == tier) null else tier
-                        }
-                    }
+                stickyHeader(key = "filters") {
+                    CraftFilterBar(
+                        categories       = categories,
+                        tiers            = tiers,
+                        selectedCategory = selectedCategory,
+                        selectedTier     = selectedTier,
+                        onlyCraftable    = onlyCraftable,
+                        onlyQuests       = onlyQuests,
+                        showQuests       = hasQuestRecipes || onlyQuests,
+                        onCategory       = ::selectCategory,
+                        onTier           = { selectedTier = it },
+                        onCraftable      = { onlyCraftable = !onlyCraftable },
+                        onQuests         = { onlyQuests = !onlyQuests },
+                    )
                 }
-            }
-            Spacer(Modifier.height(4.dp))
-            LazyColumn(state = recipeListState, modifier = Modifier.fillMaxWidth(), flingBehavior = rememberTapFriendlyFlingBehavior()) {
                 itemsIndexed(recipes, key = { _, it -> it.key }) { index, recipe ->
                     CraftRecipeRow(
                         recipe     = recipe,
@@ -226,6 +256,102 @@ internal fun CraftSkillSheet(
                     )
                 }
                 item(key = "bottom_spacer") { Spacer(Modifier.height(8.dp)) }
+            }
+        }
+    }
+}
+
+/** Craftable / Quests toggles, category chips, and tier chips once a category is picked. Pinned while the list scrolls. */
+@Composable
+private fun CraftFilterBar(
+    categories: List<String>,
+    tiers: List<String>,
+    selectedCategory: String?,
+    selectedTier: String?,
+    onlyCraftable: Boolean,
+    onlyQuests: Boolean,
+    showQuests: Boolean,
+    onCategory: (String?) -> Unit,
+    onTier: (String?) -> Unit,
+    onCraftable: () -> Unit,
+    onQuests: () -> Unit,
+) {
+    val context = LocalContext.current
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(bottom = 4.dp)
+    ) {
+        // Keep the selected category chip on screen, e.g. after swiping to one past the edge.
+        val categoryScroll = rememberScrollState()
+        val chipBounds = remember { mutableStateMapOf<String?, IntRange>() }
+        val endPad = with(LocalDensity.current) { 16.dp.roundToPx() }
+        LaunchedEffect(selectedCategory) {
+            val bounds = chipBounds[selectedCategory] ?: return@LaunchedEffect
+            val viewport = categoryScroll.viewportSize
+            val right = bounds.last + endPad
+            when {
+                bounds.first < categoryScroll.value     -> categoryScroll.animateScrollTo(bounds.first)
+                right > categoryScroll.value + viewport -> categoryScroll.animateScrollTo(right - viewport)
+            }
+        }
+        val trackChip: (String?) -> Modifier = { key ->
+            Modifier.onGloballyPositioned { c ->
+                val x = c.positionInParent().x.toInt()
+                chipBounds[key] = x..(x + c.size.width)
+            }
+        }
+        // Craftable and Quests stay put; only the category chips scroll, sliding under them.
+        Row(
+            modifier          = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, top = 4.dp, bottom = 4.dp, end = if (categories.size > 1) 0.dp else 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SkillFilterChip(stringResource(R.string.skill_filter_craftable), onlyCraftable, onCraftable)
+            if (showQuests) {
+                Spacer(Modifier.width(6.dp))
+                SkillFilterChip(stringResource(R.string.nav_quests), onlyQuests, onQuests)
+            }
+            if (categories.size > 1) {
+                Box(Modifier.padding(horizontal = 8.dp).width(1.dp).height(20.dp).background(MaterialTheme.colorScheme.outlineVariant))
+                Row(
+                    modifier              = Modifier
+                        .weight(1f)
+                        .horizontalScroll(categoryScroll)
+                        .padding(end = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment     = Alignment.CenterVertically,
+                ) {
+                    Box(trackChip(null)) {
+                        SkillFilterChip(stringResource(R.string.skills_filter_all), selectedCategory == null) { onCategory(null) }
+                    }
+                    categories.forEach { cat ->
+                        Box(trackChip(cat)) {
+                            SkillFilterChip(GameStrings.craftingCategory(context, cat), selectedCategory == cat) {
+                                onCategory(if (selectedCategory == cat) null else cat)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // Tiers only once a category is picked (or when there's no category row), so the bar stays one line.
+        if (tiers.size > 1 && (selectedCategory != null || categories.size <= 1)) {
+            Row(
+                modifier              = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                SkillFilterChip(stringResource(R.string.skills_filter_all), selectedTier == null) { onTier(null) }
+                tiers.forEach { tier ->
+                    SkillFilterChip(GameStrings.craftingTier(context, tier), selectedTier == tier) {
+                        onTier(if (selectedTier == tier) null else tier)
+                    }
+                }
             }
         }
     }
@@ -247,8 +373,8 @@ private fun CraftRecipeRow(
 
     SkillCard(enabled = enabled, onClick = onTap, position = position) {
         SkillLevelTile(recipe.levelRequired, meetsLvl)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     text       = GameStrings.itemName(context, recipe.outputKey),
@@ -294,7 +420,11 @@ private fun CraftRecipeRow(
             // quest/guild/event tallies (issue #1201).
             val ownedQty = (craftState.inventory[recipe.outputKey] ?: 0) +
                 (craftState.inventory["enhanced_${recipe.outputKey}"] ?: 0)
-            MaterialsLine(recipe.materials, craftState.inventory, flagShort = meetsLvl) { SkillOwnedPill(ownedQty) }
+            MaterialsLine(recipe.materials, craftState.inventory, flagShort = meetsLvl) {
+                SkillOwnedPill(ownedQty)
+                if (meetsLvl) SkillInfoChip(stringResource(R.string.skill_row_xp_each, recipe.xpPerItem.toInt().toString()))
+                if (meetsLvl && canMake > 0) SkillInfoChip(stringResource(R.string.skill_row_can_make, "%,d".format(canMake)), highlight = true)
+            }
             // Only an unmet wield/use requirement is worth a line; a met one is noise.
             recipe.outputRequirements.forEach { (skill, lvl) ->
                 val have = craftState.skillLevels[skill] ?: 1
@@ -308,20 +438,14 @@ private fun CraftRecipeRow(
             }
         }
         Spacer(Modifier.width(8.dp))
-        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             when {
                 !meetsLvl  -> SkillUnlocksAt(recipe.levelRequired)
-                canMake > 0 -> SkillActionPill(stringResource(R.string.skill_row_make, "%,d".format(canMake)), enabled = !craftState.isQueueFull)
+                // The card is the tap target; how many can be made sits with the XP chip.
+                canMake > 0 -> {}
                 else -> Text(
                     text  = context.getString(R.string.crafting_no_mats),
                     style = MaterialTheme.typography.labelMedium,
-                    color = dim,
-                )
-            }
-            if (meetsLvl) {
-                Text(
-                    text  = stringResource(R.string.skill_row_xp_each, recipe.xpPerItem.toInt().toString()),
-                    style = MaterialTheme.typography.labelSmall,
                     color = dim,
                 )
             }

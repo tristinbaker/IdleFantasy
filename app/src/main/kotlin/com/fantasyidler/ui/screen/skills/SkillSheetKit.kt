@@ -42,10 +42,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
 import com.fantasyidler.ui.components.RowGroupPosition
+import com.fantasyidler.ui.components.ChipUnselectedTint
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.simulator.XpTable
 import com.fantasyidler.util.GameStrings
 import com.fantasyidler.util.formatXp
+import com.fantasyidler.ui.theme.LocalSkillColorMode
 
 /**
  * Shared look for the skill activity sheets, modelled on the Enchanting screen: a tinted level
@@ -64,8 +66,32 @@ data class SkillSheetInfo(
 
 val LocalSkillSheetInfo = compositionLocalOf<SkillSheetInfo?> { null }
 
-/** Each skill's accent: header glow, icon tiles, card borders and action pills. */
-fun skillAccent(skill: String): Color = when (skill) {
+/**
+ * Each skill's accent: header glow, icon tiles, card borders and action pills. Follows
+ * Settings > Skill colours ([LocalSkillColorMode]).
+ */
+@Composable
+fun skillAccent(skill: String): Color = when (LocalSkillColorMode.current) {
+    "theme"    -> MaterialTheme.colorScheme.primary
+    "category" -> categoryAccent(skill)
+    else       -> perSkillAccent(skill)
+}
+
+/** Text drawn on a filled accent (action pills, Scribe buttons). */
+@Composable
+fun onSkillAccent(): Color =
+    if (LocalSkillColorMode.current == "theme") MaterialTheme.colorScheme.onPrimary else Color(0xFF1A1A1A)
+
+/** One accent per Skills tab section: gathering green, crafting blue, support yellow, combat red. */
+private fun categoryAccent(skill: String): Color = when (skill) {
+    Skills.AGILITY, Skills.PRAYER, Skills.MERCANTILE -> Color(0xFFE8C04A)
+    in Skills.GATHERING       -> Color(0xFF6FAE5B)
+    in Skills.CRAFTING_SKILLS -> Color(0xFF4FA3D9)
+    in Skills.COMBAT, Skills.SLAYER, "combat", "boss", "tower", "expedition" -> Color(0xFFD66A5E)
+    else                      -> Color(0xFF8A9BB0)
+}
+
+private fun perSkillAccent(skill: String): Color = when (skill) {
     Skills.MINING       -> Color(0xFFB08A6A)
     Skills.WOODCUTTING  -> Color(0xFF6FAE5B)
     Skills.FISHING      -> Color(0xFF4FA3D9)
@@ -267,12 +293,12 @@ internal fun SkillCard(
         border   = BorderStroke(1.dp, if (active) accent.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .padding(horizontal = 12.dp, vertical = 2.dp)
             .clip(shape)
             .then(if (onClick != null) Modifier.clickable(enabled = enabled, onClick = onClick) else Modifier),
     ) {
         Row(
-            modifier          = Modifier.padding(12.dp).alpha(if (active) 1f else 0.55f),
+            modifier          = Modifier.padding(horizontal = 10.dp, vertical = 8.dp).alpha(if (active) 1f else 0.55f),
             verticalAlignment = Alignment.CenterVertically,
             content           = content,
         )
@@ -286,7 +312,7 @@ internal fun SkillLevelTile(levelRequired: Int, unlocked: Boolean) {
     val shape = RoundedCornerShape(12.dp)
     Box(
         modifier = Modifier
-            .size(46.dp)
+            .size(40.dp)
             .clip(shape)
             .background(if (unlocked) accent.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surface)
             .border(1.dp, if (unlocked) accent.copy(alpha = 0.6f) else MaterialTheme.colorScheme.outlineVariant, shape),
@@ -334,7 +360,7 @@ internal fun SkillActionPill(text: String, enabled: Boolean = true) {
             text       = text,
             style      = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.SemiBold,
-            color      = if (enabled) Color(0xFF1A1A1A) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+            color      = if (enabled) onSkillAccent() else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
             modifier   = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
         )
     }
@@ -393,15 +419,15 @@ internal fun SkillFilterChip(label: String, selected: Boolean, onClick: () -> Un
     val accent = currentSkillAccent()
     Surface(
         shape    = RoundedCornerShape(50),
-        color    = if (selected) accent.copy(alpha = 0.22f) else Color.Transparent,
-        border   = BorderStroke(1.dp, if (selected) accent else MaterialTheme.colorScheme.outlineVariant),
+        color    = if (selected) accent.copy(alpha = 0.22f) else ChipUnselectedTint,
+        border   = if (selected) BorderStroke(1.5.dp, accent) else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
         modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onClick),
     ) {
         Text(
             text       = label,
             style      = MaterialTheme.typography.labelMedium,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-            color      = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            color      = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
             modifier   = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
         )
     }

@@ -56,6 +56,8 @@ data class TowerUiState(
     val currentFloor: Int = 0,
     val nextFloorToQueue: Int = 1,
     val enemyStrengthPct: Int = 0,
+    /** Extra enemy accuracy past floor 250 (0 at or below it). */
+    val enemyAccuracyPct: Int = 0,
     val bestFloor: Int = 0,
     val towerSession: SkillSession? = null,
     val claimableMilestones: List<Int> = emptyList(),
@@ -170,7 +172,25 @@ class TowerViewModel @Inject constructor(
             TowerMilestone(230, R.string.tower_milestone_coin_drops_1pct),
             TowerMilestone(240, R.string.tower_milestone_xp_2pct),
             TowerMilestone(250, R.string.tower_milestone_staff, listOf("void_staff")),
+            // Past 250 the rewards stay small on purpose: Tower-only stats, no HP (no power creep).
+            TowerMilestone(300, R.string.tower_milestone_xp_2pct),
+            TowerMilestone(400, R.string.tower_milestone_attack_3),
+            TowerMilestone(500, R.string.tower_milestone_title_500),
+            TowerMilestone(600, R.string.tower_milestone_defense_5),
+            TowerMilestone(700, R.string.tower_milestone_xp_2pct),
+            TowerMilestone(800, R.string.tower_milestone_attack_3),
+            TowerMilestone(900, R.string.tower_milestone_defense_5),
+            TowerMilestone(TowerScaling.SUMMIT_FLOOR, R.string.tower_milestone_crown),
         )
+
+        /** Titles for reaching these floors; granted from the best floor like the siege titles. */
+        val TITLES = listOf(500 to "tower_skybound", TowerScaling.SUMMIT_FLOOR to "tower_sovereign")
+
+        /** The crown on the character sprite is earned by reaching the top of the climb. */
+        fun crownUnlocked(bestFloor: Int): Boolean = bestFloor >= TowerScaling.SUMMIT_FLOOR
+
+        /** Earned and not switched off in the character editor. */
+        fun crownShown(flags: PlayerFlags): Boolean = crownUnlocked(flags.towerBestFloor) && flags.showCrown
     }
 
     private val _extra = MutableStateFlow(TowerUiState())
@@ -204,12 +224,14 @@ class TowerViewModel @Inject constructor(
                 ?: towerSession?.activityKey?.removePrefix("tower_floor_")?.toIntOrNull()
                 ?: flags.towerCurrentFloor
             val enemyStrengthPct = ((TowerScaling.hpScalingMult(flags.towerCurrentFloor) - 1f) * 100).roundToInt()
+            val enemyAccuracyPct = ((TowerScaling.lateAttackMult(flags.towerCurrentFloor) - 1f) * 100).roundToInt()
             val magicLevel = levels[Skills.MAGIC] ?: 1
             extra.copy(
                 isLoading           = false,
                 currentFloor        = flags.towerCurrentFloor,
                 nextFloorToQueue    = runningFloor + 1,
                 enemyStrengthPct    = enemyStrengthPct,
+                enemyAccuracyPct    = enemyAccuracyPct,
                 bestFloor           = flags.towerBestFloor,
                 towerSession        = towerSession,
                 claimableMilestones = claimable,
@@ -368,16 +390,16 @@ class TowerViewModel @Inject constructor(
                 val result = CombatSimulator.simulateDungeon(
                     dungeon             = dungeon,
                     enemies             = enemies,
-                    playerAttack        = (levels[Skills.ATTACK]    ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1),
+                    playerAttack        = (levels[Skills.ATTACK]    ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1) + flags.towerAttackBonus,
                     playerStrength      = (levels[Skills.STRENGTH]  ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
-                    playerDefence       = (levels[Skills.DEFENSE]   ?: 1) + totalDefenseBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
+                    playerDefence       = (levels[Skills.DEFENSE]   ?: 1) + totalDefenseBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1) + flags.towerDefenseBonus,
                     blessingDefBonus    = ChurchRepository.defBonus(flags, blessingPrayerCapeMult(flags, equipped, inventory.keys, gameData), gameData.blessings),
                     playerHp            = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.hpLevelBonus(flags, levels[Skills.HITPOINTS] ?: 1) + towerHpBonus,
                     weaponAttackBonus   = totalAttackBonus,
                     weaponStrengthBonus = totalStrengthBonus,
                     combatStyle         = combatStyle,
-                    playerRanged        = (levels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
-                    playerMagic         = (levels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                    playerRanged        = (levels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1) + flags.towerAttackBonus,
+                    playerMagic         = (levels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1) + flags.towerAttackBonus,
                     rangedGearStrengthBonus = totalRangedStrBonus,
                     spellMaxHit         = (selectedSpell?.maxHit ?: 0) + totalMagicDmgBonus,
                     agilityLevel        = levels[Skills.AGILITY] ?: 1,
@@ -538,8 +560,10 @@ class TowerViewModel @Inject constructor(
             var coinsGained = allItems.remove("coins")?.toLong() ?: 0L
 
             val flags         = playerRepo.getFlags()
-            val towerXpMult   = if (flags.ironman) 1.0 else 1.0 + flags.towerXpBonusPct / 100.0
-            val towerCoinMult = if (flags.ironman) 1.0 else 1.0 + flags.towerCoinBonusPct / 100.0
+            // Late floors pay more per kill: coins for everyone, XP off ironman only.
+            val floorReward   = TowerScaling.rewardMult(session.activityKey.removePrefix("tower_floor_").toIntOrNull() ?: 0)
+            val towerXpMult   = if (flags.ironman) 1.0 else (1.0 + flags.towerXpBonusPct / 100.0) * floorReward
+            val towerCoinMult = (if (flags.ironman) 1.0 else 1.0 + flags.towerCoinBonusPct / 100.0) * floorReward
 
             // Apply only the tower bonus here; applyMultiSkillResults handles boost/blessing internally
             val xpForRepo = if (grantXp) totalXpPerSkill.mapValues { (_, xp) -> (xp * towerXpMult).toLong() } else emptyMap()
@@ -652,6 +676,11 @@ class TowerViewModel @Inject constructor(
                     playerRepo.addItems(mapOf("void_staff" to 1))
                     playerRepo.addCoins(1_000_000L)
                 }
+                300, 700 -> newFlags = newFlags.copy(towerXpBonusPct = newFlags.towerXpBonusPct + 2)
+                400, 800 -> newFlags = newFlags.copy(towerAttackBonus = newFlags.towerAttackBonus + 3)
+                500      -> newFlags = newFlags.copy(towerCoinBonusPct = newFlags.towerCoinBonusPct + 1)
+                600, 900 -> newFlags = newFlags.copy(towerDefenseBonus = newFlags.towerDefenseBonus + 5)
+                // 1000: the crown and title come from the best floor itself; claiming just marks it.
             }
             playerRepo.updateFlags(newFlags)
         }

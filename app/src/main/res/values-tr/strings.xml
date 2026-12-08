@@ -314,6 +314,11 @@
     <string name="settings_profile_layout_desc">Kenar cubugu veya ust sekmeler</string>
     <string name="settings_profile_layout_rail">Cubuk</string>
     <string name="settings_profile_layout_tabs">Sekmeler</string>
+    <string name="settings_skill_colors">Skill colours</string> <!-- untranslated -->
+    <string name="settings_skill_colors_desc">How skill screens are tinted</string> <!-- untranslated -->
+    <string name="settings_skill_colors_skill">Per skill</string> <!-- untranslated -->
+    <string name="settings_skill_colors_category">By category</string> <!-- untranslated -->
+    <string name="settings_skill_colors_theme">Theme colour</string> <!-- untranslated -->
     <string name="settings_quest_dots">Quest dots on skills</string> <!-- untranslated -->
     <string name="settings_quest_dots_desc">Show a gold dot on skills that have an open quest</string> <!-- untranslated -->
     <string name="settings_monument_touch_indicator">Monument touch indicator</string> <!-- untranslated -->
@@ -916,6 +921,7 @@
     <string name="appearance_hair_color">Saç Rengi</string>
     <string name="appearance_beard">Sakal</string>
     <string name="appearance_beard_color">Sakal Rengi</string>
+    <string name="appearance_show_crown">Show crown</string> <!-- untranslated -->
     <string name="appearance_save">Görünümü Kaydet</string>
 
     <!-- ===== OnboardingScreen ===== -->
@@ -1949,6 +1955,10 @@
     <string name="title_siege_bulwark_requirement">Hold the town walls against a threat 50 warband</string> <!-- untranslated -->
     <string name="title_siege_lord_protector_name">Lord Protector</string> <!-- untranslated -->
     <string name="title_siege_lord_protector_requirement">Hold the town walls against a threat 90 warband</string> <!-- untranslated -->
+    <string name="title_tower_skybound_name">Skybound</string> <!-- untranslated -->
+    <string name="title_tower_skybound_requirement">Reach floor 500 of the Infinite Tower</string> <!-- untranslated -->
+    <string name="title_tower_sovereign_name">Sovereign of the Spire</string> <!-- untranslated -->
+    <string name="title_tower_sovereign_requirement">Reach floor 1,000 of the Infinite Tower</string> <!-- untranslated -->
     <string name="pet_arena_rest_note">Wounds carry over between sessions. Pets rest back to full HP over 2 hours, or feed them a cooked pet treat to heal them now and make them Well Fed (bonus attack and defense) for their next battle.</string> <!-- untranslated -->
     <string name="pet_arena_resting">Fully rested in %1$s</string> <!-- untranslated -->
     <string name="pet_arena_knocked_out">Knocked out: rested in %1$s, or feed it a treat</string> <!-- untranslated -->
@@ -2414,7 +2424,7 @@
     <string name="achievement_hidden_green_thumb_of_fate_name">Green Thumb of Fate</string> <!-- untranslated -->
     <string name="achievement_hidden_green_thumb_of_fate_desc">Harvest 3,000 times without the farming pet dropping</string> <!-- untranslated -->
     <string name="achievement_hidden_deja_vu_name">Deja Vu</string> <!-- untranslated -->
-    <string name="achievement_hidden_deja_vu_desc">Have the same pet drop twice within 10 minutes of gathering, 10 crafting sessions or 10 farming harvests</string> <!-- untranslated -->
+    <string name="achievement_hidden_deja_vu_desc">Have the same pet drop twice within 10 minutes of gathering or crafting, or 10 farming harvests</string> <!-- untranslated -->
     <string name="achievement_hidden_back_to_back_name">Back to Back</string> <!-- untranslated -->
     <string name="achievement_hidden_back_to_back_desc">Have a raid pet drop within 10 kills of its last drop</string> <!-- untranslated -->
     <string name="achievement_hidden_twice_blessed_name">Twice Blessed</string> <!-- untranslated -->
@@ -2690,6 +2700,9 @@
     <string name="bonus_xp">+%1$d%% XP</string> <!-- untranslated -->
     <string name="bonus_coin_drops">+%1$d%% coin drops</string> <!-- untranslated -->
     <string name="bonus_hp">+%1$d HP</string> <!-- untranslated -->
+    <string name="bonus_tower_attack">+%1$d attack</string> <!-- untranslated -->
+    <string name="bonus_tower_defense">+%1$d defense</string> <!-- untranslated -->
+    <string name="bonus_tower_only">Tower only</string> <!-- untranslated -->
     <string name="snackbar_added_to_queue">Sıraya eklendi: %1$s.</string>
     <string name="snackbar_queue_full">Sıra dolu.</string>
     <string name="combat_start_failed">Başlatılamadı: %1$s</string>
@@ -2826,8 +2839,13 @@
     <string name="tower_milestone_cape">%1$s (attack/str/def +14, ranged/magic +12) + 500,000 coins</string> <!-- untranslated -->
     <string name="tower_milestone_crossbow">%1$s (ranged attack +78, ranged strength +52)</string> <!-- untranslated -->
     <string name="tower_milestone_staff">%1$s (magic attack +68, magic damage +18, infinite runes) + 1,000,000 coins</string> <!-- untranslated -->
+    <string name="tower_milestone_attack_3">+3 attack, ranged and magic in the Tower</string> <!-- untranslated -->
+    <string name="tower_milestone_defense_5">+5 defense in the Tower</string> <!-- untranslated -->
+    <string name="tower_milestone_title_500" formatted="false">Title: Skybound + 1% tower coin drops</string> <!-- untranslated -->
+    <string name="tower_milestone_crown">Title: Sovereign of the Spire</string> <!-- untranslated -->
     <string name="tower_enemies_this_floor">Enemies</string> <!-- untranslated -->
     <string name="tower_enemy_strength">Enemy strength: %1$s%%</string> <!-- untranslated -->
+    <string name="tower_enemy_accuracy">Enemy accuracy: %1$s%%</string> <!-- untranslated -->
     <string name="tower_entry_card_desc">Endless floors. How far can you climb?</string> <!-- untranslated -->
     <string name="tower_collect_prompt">Collect your tower run</string> <!-- untranslated -->
     <string name="tower_home_collect_hint">Open the Tower screen to collect this run</string> <!-- untranslated -->
@@ -3150,6 +3168,7 @@
     <string name="skill_row_queue">Queue</string> <!-- untranslated -->
     <string name="skill_row_make">Make ×%1$s</string> <!-- untranslated -->
     <string name="skill_row_xp_each">%1$s XP each</string> <!-- untranslated -->
+    <string name="skill_row_can_make">Can make %1$s</string> <!-- untranslated -->
     <string name="skill_row_unlocks_at">Unlocks at level %1$d</string> <!-- untranslated -->
     <string name="skill_row_owned">Owned %1$s</string> <!-- untranslated -->
     <string name="skill_row_material">%1$s ×%2$d  ·  have %3$s</string> <!-- untranslated -->

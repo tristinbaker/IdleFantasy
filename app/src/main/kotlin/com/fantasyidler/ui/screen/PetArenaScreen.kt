@@ -40,7 +40,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.fantasyidler.ui.components.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -194,7 +194,7 @@ private fun ArenaTabs(state: PetArenaUiState, viewModel: PetArenaViewModel, onWa
             when (page) {
                 0    -> BattleTab(state, viewModel, onWatch)
                 1    -> PetsTab(state, viewModel)
-                else -> TreatsTab(state.treats)
+                else -> TreatsTab(state, viewModel)
             }
         }
     }
@@ -212,7 +212,6 @@ private fun BattleTab(state: PetArenaUiState, viewModel: PetArenaViewModel, onWa
         if (state.queue.isNotEmpty() || state.run != null) item(key = "queue") {
             QueueCard(state, paused = slotFree, onRemove = viewModel::removeQueued, onEndRun = viewModel::endRun)
         }
-        item(key = "autofeed") { AutoFeedRow(state, viewModel) }
         if (state.team.isEmpty()) item(key = "noteam") {
             Text(stringResource(R.string.pet_arena_no_team), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
         }
@@ -676,11 +675,13 @@ private fun PetCard(
     }
 }
 
-/** Every pet treat, strongest first, with what you own and how to cook more. */
+/** The auto-feed settings, then every pet treat, strongest first, with what you own and how to cook more. */
 @Composable
-private fun TreatsTab(treats: List<ArenaTreatUi>) {
+private fun TreatsTab(state: PetArenaUiState, viewModel: PetArenaViewModel) {
     val context = LocalContext.current
+    val treats = state.treats
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item(key = "autofeed") { AutoFeedRow(state, viewModel) }
         items(treats.sortedByDescending { it.treat.heal }, key = { it.key }) { t ->
             ElevatedCard(Modifier.fillMaxWidth().alpha(if (t.owned > 0) 1f else 0.5f)) {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

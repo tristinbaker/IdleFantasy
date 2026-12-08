@@ -152,11 +152,15 @@ internal fun PrayerSheet(
                                 Spacer(Modifier.height(4.dp))
                                 SkillOwnedPill(qty)
                             }
-                            Spacer(Modifier.width(8.dp))
-                            SkillActionPill(
-                                text    = if (isQueueFull) context.getString(R.string.snackbar_queue_full) else stringResource(R.string.btn_select),
-                                enabled = !isQueueFull,
-                            )
+                            // The card is the tap target; only a full queue needs saying here.
+                            if (isQueueFull) {
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    text  = stringResource(R.string.snackbar_queue_full),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
                 }

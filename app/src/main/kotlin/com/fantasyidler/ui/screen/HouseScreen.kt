@@ -53,7 +53,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.fantasyidler.ui.components.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Icon
@@ -238,6 +238,12 @@ private fun DrawScope.drawResident(context: Context, state: HouseUiState, cell: 
     drawPath(layers.head, shifted = true)
     drawPath(layers.beard, shifted = true)
     drawPath(layers.action, shifted = false)
+    if (state.characterCrowned) loadLayer(context, CrownLayer.PATH)?.let { crown ->
+        drawImage(crown, srcOffset = IntOffset(0, 0), srcSize = IntSize(CrownLayer.W, CrownLayer.H),
+            dstOffset = dstOff + IntOffset((CrownLayer.X * w / CharacterLayerPaths.FRAME_W).toInt(), (CrownLayer.y(layers.smallRace) * h / CharacterLayerPaths.FRAME_H).toInt()),
+            dstSize = IntSize((CrownLayer.W * w / CharacterLayerPaths.FRAME_W).toInt(), (CrownLayer.H * h / CharacterLayerPaths.FRAME_H).toInt()),
+            filterQuality = FilterQuality.None)
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -976,6 +982,7 @@ private fun ResidentOverlay(state: HouseUiState, viewModel: HouseViewModel, cell
         eyeStyle   = state.characterEyeStyle,
         beardStyle = state.characterBeardStyle,
         beardColor = state.characterBeardColor,
+        crowned    = state.characterCrowned,
         modifier   = Modifier
             // offset, not padding: the sprite is wider than a cell, so a spot in the two
             // leftmost columns puts this x below zero (negative padding crashes, issue on 1.14.4).

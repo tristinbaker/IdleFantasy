@@ -680,6 +680,7 @@ fun HomeScreen(
                         beardStyle = state.characterBeardStyle,
                         beardColor = state.characterBeardColor,
                         modifier   = Modifier.height(100.dp).aspectRatio(64f / 36f),
+                        crowned    = state.characterCrowned,
                     )
                 }
             }

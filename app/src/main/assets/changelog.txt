@@ -1,3 +1,21 @@
+v2.3.2
+• New Skill colours setting: per skill, by category, or your theme's colour (so custom themes apply)
+• Craft lists are more compact, and the skill header scrolls away while the filters stay pinned
+• Swipe left or right on a craft list to change category; the metal you picked stays selected
+• New Quests filter in craft menus shows only recipes a quest needs
+• Craft, Firemaking, Runecrafting and Prayer cards drop the Select button; just tap the card
+• Enchanting now has the Quests and Skill Tree buttons like other skills
+• Mercantile and Farming match the new skill screen look
+• Selected filter chips are now clearly highlighted in your theme colour
+• Infinite Tower now keeps getting harder past floor 250, up to floor 1,000; only the best enchanted gear reaches the top
+• Higher Tower floors pay more coins and XP per kill, up to +75% at floor 1,000 (ironmen get the coins)
+• New Tower milestones at 300 and every 100 floors after: Tower XP, Tower-only attack and defense, and coin drops
+• New titles at floors 500 and 1,000
+• If your current Tower floor is now too tough, you'll drop back to your last checkpoint and keep your best floor
+• Fixed crafting pets: crafts now roll once per minute they run, so tiny crafts no longer drop pets far too often and long crafts no longer too rarely
+• Deja Vu and Pet Hater count crafting by time spent, like gathering
+• Pet Arena auto-feed settings moved to the Treats tab
+
 v2.3.1
 • Saved gear loadouts: save your combat gear, style, arrows and spell under a name and swap back in one tap
 • Enchant tab: search, sort by level, name or enchant, and filter by style, slot or enchanted
