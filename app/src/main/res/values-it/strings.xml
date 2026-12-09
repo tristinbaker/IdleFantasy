@@ -314,11 +314,11 @@
     <string name="settings_profile_layout_desc">Barra laterale o schede in alto</string>
     <string name="settings_profile_layout_rail">Barra</string>
     <string name="settings_profile_layout_tabs">Schede</string>
-    <string name="settings_skill_colors">Skill colours</string> <!-- untranslated -->
-    <string name="settings_skill_colors_desc">How skill screens are tinted</string> <!-- untranslated -->
-    <string name="settings_skill_colors_skill">Per skill</string> <!-- untranslated -->
-    <string name="settings_skill_colors_category">By category</string> <!-- untranslated -->
-    <string name="settings_skill_colors_theme">Theme colour</string> <!-- untranslated -->
+    <string name="settings_skill_colors">Colori abilità</string>
+    <string name="settings_skill_colors_desc">Sfumatura data alla schermata di ogni abilità</string>
+    <string name="settings_skill_colors_skill">Per abilità</string>
+    <string name="settings_skill_colors_category">Per categoria</string>
+    <string name="settings_skill_colors_theme">Colore del tema</string>
     <string name="settings_quest_dots">Indicatori missione</string>
     <string name="settings_quest_dots_desc">Mostra un indicatore quando una missione è disponibile</string>
     <string name="settings_monument_touch_indicator">Indicatore Monumento</string>
@@ -921,7 +921,7 @@
     <string name="appearance_hair_color">Colore capelli</string>
     <string name="appearance_beard">Barba</string>
     <string name="appearance_beard_color">Colore barba</string>
-    <string name="appearance_show_crown">Show crown</string> <!-- untranslated -->
+    <string name="appearance_show_crown">Mostra corona</string>
     <string name="appearance_save">Salva</string>
 
     <!-- ===== OnboardingScreen ===== -->
@@ -1641,8 +1641,8 @@
 
     <!-- Construction skill -->
     <string name="skill_construction_name">Costruzione</string>
-    <string name="skill_enchanting_name">Enchanting</string> <!-- untranslated -->
-    <string name="skill_enchanting_desc">Scribe enchantment scrolls from runes and logs, then spend them to enchant your weapons, armor and tools. Add a gem to an enchant for a better roll.</string> <!-- untranslated -->
+    <string name="skill_enchanting_name">Incantamento</string>
+    <string name="skill_enchanting_desc">Stila pergamene magiche con rune e legna, poi utilizzale per incantare le tue armi, armature e utensili. Puoi usare gemme per migliorare il risultato.</string>
     <string name="skill_construction_desc">Costruisci mobili con assi e chiodi per guadagnare XP. Livelli più alti permettono di migliorare gli edifici del villaggio.</string>
 
     <!-- Thieving skill -->
@@ -1955,10 +1955,10 @@
     <string name="title_siege_bulwark_requirement">Sopravvivi ad un assedio di livello 50.</string>
     <string name="title_siege_lord_protector_name">Protettore</string>
     <string name="title_siege_lord_protector_requirement">Sopravvivi ad un assedio di livello 90.</string>
-    <string name="title_tower_skybound_name">Skybound</string> <!-- untranslated -->
-    <string name="title_tower_skybound_requirement">Reach floor 500 of the Infinite Tower</string> <!-- untranslated -->
-    <string name="title_tower_sovereign_name">Sovereign of the Spire</string> <!-- untranslated -->
-    <string name="title_tower_sovereign_requirement">Reach floor 1,000 of the Infinite Tower</string> <!-- untranslated -->
+    <string name="title_tower_skybound_name">Sul Tetto del Mondo</string>
+    <string name="title_tower_skybound_requirement">Raggiungi il piano 500 della Torre dell\'Infinito</string>
+    <string name="title_tower_sovereign_name">Sovrano della Guglia</string>
+    <string name="title_tower_sovereign_requirement">Raggiungi il piano 1.000 della Torre dell\'Infinito</string>
     <string name="pet_arena_rest_note">Le ferite rimangono tra le sessioni. I compagni recuperano tutti i PS in 2 ore; puoi nutrirli per curarli subito completamente e fornire un bonus Pancia Piena (aumenta attacco e difesa) per il prossimo incontro.</string>
     <string name="pet_arena_resting">Ristorato in %1$s</string>
     <string name="pet_arena_knocked_out">K.O.: ristorato in %1$s, oppure cibalo.</string>
@@ -2424,7 +2424,7 @@
     <string name="achievement_hidden_green_thumb_of_fate_name">Pollice Grigio</string>
     <string name="achievement_hidden_green_thumb_of_fate_desc">Coltiva 3.000 piante senza mai trovare un compagno.</string>
     <string name="achievement_hidden_deja_vu_name">Deja Vu</string>
-    <string name="achievement_hidden_deja_vu_desc">Have the same pet drop twice within 10 minutes of gathering or crafting, or 10 farming harvests</string> <!-- untranslated -->
+    <string name="achievement_hidden_deja_vu_desc">Incontra lo stesso compagno due volte in 10 sessioni di raccolta, mestieri o agricoltura.</string>
     <string name="achievement_hidden_back_to_back_name">Ciliegie</string>
     <string name="achievement_hidden_back_to_back_desc">Incontra lo stesso compagno due volte in 10 assalti.</string>
     <string name="achievement_hidden_twice_blessed_name">Doppia Benedizione</string>
@@ -2700,9 +2700,9 @@
     <string name="bonus_xp">+%1$d%% XP</string>
     <string name="bonus_coin_drops">+%1$d%% monete</string>
     <string name="bonus_hp">+%1$d PS</string>
-    <string name="bonus_tower_attack">+%1$d attack</string> <!-- untranslated -->
-    <string name="bonus_tower_defense">+%1$d defense</string> <!-- untranslated -->
-    <string name="bonus_tower_only">Tower only</string> <!-- untranslated -->
+    <string name="bonus_tower_attack">+%1$d attacco</string>
+    <string name="bonus_tower_defense">+%1$d difesa</string>
+    <string name="bonus_tower_only">Solo nella Torre</string>
     <string name="snackbar_added_to_queue">Aggiunto alla coda: %1$s.</string>
     <string name="snackbar_queue_full">La coda è piena.</string>
     <string name="combat_start_failed">Impossibile avviare: %1$s</string>
@@ -2839,13 +2839,13 @@
     <string name="tower_milestone_cape">%1$s (mischia/forza/difesa +14, mira/magia +12) + 500,000 monete</string>
     <string name="tower_milestone_crossbow">%1$s (attacco distanza +78, forza distanza +52)</string>
     <string name="tower_milestone_staff">%1$s (attacco magico +95, danno magico +28, rune infinite) + 1,000,000 monete</string>
-    <string name="tower_milestone_attack_3">+3 attack, ranged and magic in the Tower</string> <!-- untranslated -->
-    <string name="tower_milestone_defense_5">+5 defense in the Tower</string> <!-- untranslated -->
-    <string name="tower_milestone_title_500" formatted="false">Title: Skybound + 1% tower coin drops</string> <!-- untranslated -->
-    <string name="tower_milestone_crown">Title: Sovereign of the Spire</string> <!-- untranslated -->
+    <string name="tower_milestone_attack_3">+3 attacco, a distanza e magia nella Torre</string>
+    <string name="tower_milestone_defense_5">+5 difesa nella Torre</string>
+    <string name="tower_milestone_title_500" formatted="false">Titolo: Sul Tetto del Mondo + 1% monete nella Torre</string>
+    <string name="tower_milestone_crown">Titolo: Sovrano della Guglia</string>
     <string name="tower_enemies_this_floor">Nemici</string>
     <string name="tower_enemy_strength">Forza nemica: %1$s%%</string>
-    <string name="tower_enemy_accuracy">Enemy accuracy: %1$s%%</string> <!-- untranslated -->
+    <string name="tower_enemy_accuracy">Precisione nemica: %1$s%%</string>
     <string name="tower_entry_card_desc">Nessun limite. Per quanto riuscirai a salire?</string>
     <string name="tower_collect_prompt">Raccogli le ricompense</string>
     <string name="tower_home_collect_hint">Apri la schermata della Torre per ottenere le ricompense</string>
@@ -3118,173 +3118,173 @@
     <string name="pet_warhound_desc" formatted="false">Un cane partecipe a innumerevoli guerre. Aumenta l\'XP da combattimento del 5%.</string>
 
     <!-- Enchanting (2.3.0) -->
-    <string name="enchanting_tab_scribe">Scribe</string> <!-- untranslated -->
-    <string name="enchanting_tab_enchant">Enchant</string> <!-- untranslated -->
+    <string name="enchanting_tab_scribe">Stila</string>
+    <string name="enchanting_tab_enchant">Incanta</string>
     <string name="enchanting_level">Livello %1$d</string>
-    <string name="enchanting_xp_to_next">%1$s XP to level %2$d</string> <!-- untranslated -->
+    <string name="enchanting_xp_to_next">%1$s XP per livello %2$d</string>
     <string name="enchanting_max_level">Livello massimo raggiunto</string>
-    <string name="enchanting_next_unlock">Next scroll: %1$s at level %2$d</string> <!-- untranslated -->
-    <string name="enchanting_all_unlocked">Every scroll tier unlocked</string> <!-- untranslated -->
-    <string name="enchanting_scribe_intro">Scribe scrolls from runes and logs, then spend them on the Enchant tab to enchant your gear.</string> <!-- untranslated -->
-    <string name="enchanting_scroll_xp">Level %1$d • %2$s XP each</string> <!-- untranslated -->
-    <string name="enchanting_owned">%1$s owned</string> <!-- untranslated -->
-    <string name="enchanting_can_scribe">Can scribe %1$s</string> <!-- untranslated -->
+    <string name="enchanting_next_unlock">Prossima: %1$s al livello %2$d</string>
+    <string name="enchanting_all_unlocked">Puoi stilare tutti i tipi di pergamena</string>
+    <string name="enchanting_scribe_intro">Stila pergamene magiche con rune e legna, poi utilizzale per incantare le tue armi, armature e utensili.</string>
+    <string name="enchanting_scroll_xp">Livello %1$d • %2$s XP cadauno</string>
+    <string name="enchanting_owned">hai: %1$s</string>
+    <string name="enchanting_can_scribe">Puoi stilare %1$s</string>
     <string name="enchanting_missing_materials">Materiali insufficienti</string>
-    <string name="enchanting_locked">Unlocks at level %1$d</string> <!-- untranslated -->
-    <string name="enchanting_have">have %1$s</string> <!-- untranslated -->
-    <string name="enchanting_isle_note">Enchanting is done on the mainland. Sail back to scribe scrolls.</string> <!-- untranslated -->
+    <string name="enchanting_locked">Disponibile al livello %1$d</string>
+    <string name="enchanting_have">hai %1$s</string>
+    <string name="enchanting_isle_note">Puoi incantare solo in madrepatria. Ritorna a casa per stilare pergamene.</string>
     <string name="enchant_filter_all">Tutti</string>
-    <string name="enchant_search_hint">Search gear</string> <!-- untranslated -->
-    <string name="enchant_filter_enchanted">Enchanted</string> <!-- untranslated -->
-    <string name="enchant_filter_unenchanted">Not enchanted</string> <!-- untranslated -->
-    <string name="enchant_sort_label">Sort</string> <!-- untranslated -->
-    <string name="enchant_sort_level">Level</string> <!-- untranslated -->
-    <string name="enchant_sort_name">Name</string> <!-- untranslated -->
-    <string name="enchant_sort_tier">Enchant</string> <!-- untranslated -->
-    <string name="enchant_no_match">No gear matches these filters.</string> <!-- untranslated -->
+    <string name="enchant_search_hint">Cerca tra i tuoi oggetti</string>
+    <string name="enchant_filter_enchanted">Incantato</string>
+    <string name="enchant_filter_unenchanted">Non Incantato</string>
+    <string name="enchant_sort_label">Ordina</string>
+    <string name="enchant_sort_level">Livello</string>
+    <string name="enchant_sort_name">Nome</string>
+    <string name="enchant_sort_tier">Incantamento</string>
+    <string name="enchant_no_match">Nessun oggetto ha queste caratteristiche.</string>
     <string name="enchant_stats_base">Base</string> <!-- untranslated -->
-    <string name="enchant_stats_enchanted">Enchanted</string> <!-- untranslated -->
-    <string name="gear_preset_section">Saved loadouts</string> <!-- untranslated -->
-    <string name="gear_preset_empty">Save your current gear, style, arrows and spell, then swap back to it in one tap.</string> <!-- untranslated -->
-    <string name="gear_preset_save_new">Save current gear</string> <!-- untranslated -->
-    <string name="gear_preset_load">Equip</string> <!-- untranslated -->
-    <string name="gear_preset_items">%1$d items</string> <!-- untranslated -->
-    <string name="gear_preset_overwrite">Save current gear here</string> <!-- untranslated -->
-    <string name="gear_preset_rename">Rename</string> <!-- untranslated -->
-    <string name="gear_preset_delete">Delete</string> <!-- untranslated -->
-    <string name="gear_preset_name_title">Name this loadout</string> <!-- untranslated -->
-    <string name="gear_preset_rename_title">Rename loadout</string> <!-- untranslated -->
-    <string name="gear_preset_name_hint">Max Defense</string> <!-- untranslated -->
-    <string name="gear_preset_delete_title">Delete %1$s?</string> <!-- untranslated -->
-    <string name="gear_preset_delete_body">This only removes the saved loadout. Your gear stays in your inventory.</string> <!-- untranslated -->
-    <string name="gear_preset_full">You can save up to %1$d loadouts.</string> <!-- untranslated -->
-    <string name="gear_preset_saved">Saved loadout %1$s</string> <!-- untranslated -->
-    <string name="gear_preset_loaded">Equipped %1$s</string> <!-- untranslated -->
-    <string name="gear_preset_loaded_skipped">Equipped %1$s. Skipped: %2$s</string> <!-- untranslated -->
-    <string name="skill_header_level_xp">Level %1$d  ·  %2$s XP to level %3$d</string> <!-- untranslated -->
-    <string name="skill_header_level_max">Level %1$d  ·  Max level</string> <!-- untranslated -->
-    <string name="skill_header_next_unlock">Next unlock: %1$s at level %2$d</string> <!-- untranslated -->
-    <string name="skill_row_lv">Lv</string> <!-- untranslated -->
-    <string name="skill_row_queue">Queue</string> <!-- untranslated -->
-    <string name="skill_row_make">Make ×%1$s</string> <!-- untranslated -->
-    <string name="skill_row_xp_each">%1$s XP each</string> <!-- untranslated -->
-    <string name="skill_row_can_make">Can make %1$s</string> <!-- untranslated -->
-    <string name="skill_row_unlocks_at">Unlocks at level %1$d</string> <!-- untranslated -->
-    <string name="skill_row_owned">Owned %1$s</string> <!-- untranslated -->
-    <string name="skill_row_material">%1$s ×%2$d  ·  have %3$s</string> <!-- untranslated -->
-    <string name="skill_row_needs">Needs %1$d %2$s</string> <!-- untranslated -->
-    <string name="skill_filter_craftable">Craftable</string> <!-- untranslated -->
-    <string name="skill_row_success">%1$d%% success</string> <!-- untranslated -->
+    <string name="enchant_stats_enchanted">Incantato</string>
+    <string name="gear_preset_section">Assetti memorizzati</string>
+    <string name="gear_preset_empty">Memorizza il tuo equipaggiamento, stile di combattimento, freccie e magie; poi, utilizzalo in ogni momento con un tocco.</string>
+    <string name="gear_preset_save_new">Salva assetto</string>
+    <string name="gear_preset_load">Usa</string>
+    <string name="gear_preset_items">%1$d oggetti</string>
+    <string name="gear_preset_overwrite">Memorizza assetto qui</string>
+    <string name="gear_preset_rename">Rinomina</string>
+    <string name="gear_preset_delete">Elimina</string>
+    <string name="gear_preset_name_title">Dai un nome a questo assetto</string>
+    <string name="gear_preset_rename_title">Rinomina assetto</string>
+    <string name="gear_preset_name_hint">Difesa massima</string>
+    <string name="gear_preset_delete_title">Eliminare %1$s?</string>
+    <string name="gear_preset_delete_body">Verrà eliminato solo l\'assetto salvato, i tuoi oggetti rimarranno al sicuro.</string>
+    <string name="gear_preset_full">Puoi avere al massimo %1$d assetti.</string>
+    <string name="gear_preset_saved">Salvato assetto %1$s</string>
+    <string name="gear_preset_loaded">Assetto %1$s in uso</string>
+    <string name="gear_preset_loaded_skipped">Assetto %1$s in uso. Ignorato: %2$s</string>
+    <string name="skill_header_level_xp">Livello %1$d  ·  %2$s XP per livello %3$d</string>
+    <string name="skill_header_level_max">Livello %1$d  ·  Massimo</string>
+    <string name="skill_header_next_unlock">Prossima attività: %1$s al livello %2$d</string>
+    <string name="skill_row_lv">Liv.</string>
+    <string name="skill_row_queue">Coda</string>
+    <string name="skill_row_make">Produce ×%1$s</string>
+    <string name="skill_row_xp_each">%1$s XP cad.</string>
+    <string name="skill_row_can_make">Puoi produrne %1$s</string>
+    <string name="skill_row_unlocks_at">Richiede liv. %1$d</string>
+    <string name="skill_row_owned">Ne hai %1$s</string>
+    <string name="skill_row_material">%1$s ×%2$d  ·  hai %3$s</string>
+    <string name="skill_row_needs">Richiede %1$d %2$s</string>
+    <string name="skill_filter_craftable">Realizzabile</string>
+    <string name="skill_row_success">%1$d%% di successo</string>
     <string name="enchant_section_weapons">Armi</string>
     <string name="enchant_section_armor">Armatura</string>
     <string name="enchant_section_tools">Strumenti</string>
-    <string name="enchant_equipped">Equipped</string> <!-- untranslated -->
-    <string name="enchant_none">No enchant yet</string> <!-- untranslated -->
-    <string name="enchant_empty">You don\'t own any gear that can be enchanted yet.</string> <!-- untranslated -->
-    <string name="enchant_locked_note">Heirloom and Elder gear can\'t be enchanted. Enchanting is how other gear catches up with them.</string> <!-- untranslated -->
-    <string name="enchant_tab_intro">Pick a piece of gear, spend a scroll, then keep whichever enchant you like better.</string> <!-- untranslated -->
-    <string name="enchant_current">Current enchant</string> <!-- untranslated -->
-    <string name="enchant_choose_scroll">Choose a scroll</string> <!-- untranslated -->
-    <string name="enchant_gem_title">Add a gem (optional)</string> <!-- untranslated -->
-    <string name="enchant_gem_none">No gem</string> <!-- untranslated -->
-    <string name="enchant_gem_floor">With %1$s, the roll lands in the top %2$d%% of its range.</string> <!-- untranslated -->
-    <string name="enchant_gem_floor_none">Rolls can land anywhere in the range. Add a gem to cut off the weaker results.</string> <!-- untranslated -->
-    <string name="enchant_gem_hint">Gems make rolls stronger but never choose the effect. The gem is used up with the scroll.</string> <!-- untranslated -->
-    <string name="enchant_possible_rolls">A %1$s scroll can roll</string> <!-- untranslated -->
-    <string name="enchant_button">Enchant (uses 1 %1$s scroll)</string> <!-- untranslated -->
-    <string name="enchant_no_scrolls">You have no scrolls of this tier. Scribe some on the Scribe tab.</string> <!-- untranslated -->
-    <string name="enchant_ironman_note">Ironmen never roll XP enchants.</string> <!-- untranslated -->
-    <string name="enchant_failed">Couldn\'t enchant that. Check you still have the item and a scroll.</string> <!-- untranslated -->
-    <string name="enchant_reveal_title">New enchant!</string> <!-- untranslated -->
-    <string name="enchant_old_label">Vecchio</string>
+    <string name="enchant_equipped">In uso</string>
+    <string name="enchant_none">Nessun incantamento</string>
+    <string name="enchant_empty">Non hai oggetti che possono essere incantati.</string>
+    <string name="enchant_locked_note">Oggetti Ancestrali o Cimelio non possono essere incantati. È così che gli altri oggetti possono raggiungerne il livello.</string>
+    <string name="enchant_tab_intro">Scegli un oggetto, una pergamena e seleziona le caratteristiche che preferisci.</string>
+    <string name="enchant_current">Incantamento</string>
+    <string name="enchant_choose_scroll">Scegli una pergamena</string>
+    <string name="enchant_gem_title">Aggiungi una gemma (facoltativo)</string>
+    <string name="enchant_gem_none">Non hai gemme</string>
+    <string name="enchant_gem_floor">Con %1$s, le caratteristiche sarnna le migliori %2$d%%.</string>
+    <string name="enchant_gem_floor_none">Una caratteristica può essere qualunque all\'interno del suo intervallo. Usa una gemma per eliminare le meno efficaci.</string>
+    <string name="enchant_gem_hint">Le gemme migliorano gli effetti ma non permettono di scegliere la caratteristica. La gemma verrà distrutta insieme alla pergamena.</string>
+    <string name="enchant_possible_rolls">Una pergamena %1$s può dare</string>
+    <string name="enchant_button">Incanta (usa 1 pergamena %1$s)</string>
+    <string name="enchant_no_scrolls">Non hai pergamene adatte a questo livello. Stilane una prima.</string>
+    <string name="enchant_ironman_note">I personaggi Superuomo non possono ottenere caratteristiche XP.</string>
+    <string name="enchant_failed">Non è stato possibile incantare. Assicurati di avere tutti gli oggetti necessari.</string>
+    <string name="enchant_reveal_title">Nuovo incantamento!</string>
+    <string name="enchant_old_label">Attuale</string>
     <string name="enchant_new_label">Nuovo</string>
-    <string name="enchant_keep_new">Keep new</string> <!-- untranslated -->
-    <string name="enchant_keep_old">Keep old</string> <!-- untranslated -->
-    <string name="enchant_keep_old_hint">Keeping the old enchant still uses up the scroll.</string> <!-- untranslated -->
-    <string name="enchant_range">Range %1$s</string> <!-- untranslated -->
-    <string name="enchant_range_value">+%1$d to %2$d%3$s</string> <!-- untranslated -->
-    <string name="enchant_effect_accuracy">+%1$d%% Accuracy</string> <!-- untranslated -->
-    <string name="enchant_effect_power">+%1$d%% Power</string> <!-- untranslated -->
+    <string name="enchant_keep_new">Usa il nuovo</string>
+    <string name="enchant_keep_old">Usa il precedente</string>
+    <string name="enchant_keep_old_hint">La pergamena verrà comunque distrutta.</string>
+    <string name="enchant_range">Intervallo %1$s</string>
+    <string name="enchant_range_value">+%1$d al %2$d%3$s</string>
+    <string name="enchant_effect_accuracy">+%1$d%% Precisione</string>
+    <string name="enchant_effect_power">+%1$d%% Potere</string>
     <string name="enchant_effect_defense">+%1$d%% Difesa</string>
-    <string name="enchant_effect_vitality">+%1$d Max HP</string> <!-- untranslated -->
-    <string name="enchant_effect_conservation">+%1$d%% Ammo saved</string> <!-- untranslated -->
-    <string name="enchant_effect_efficiency">+%1$d%% Efficiency</string> <!-- untranslated -->
+    <string name="enchant_effect_vitality">+%1$d PS max</string>
+    <string name="enchant_effect_conservation">+%1$d%% Munizioni conservate</string>
+    <string name="enchant_effect_efficiency">+%1$d%% Efficienza</string>
     <string name="enchant_effect_wisdom">+%1$d%% XP</string> <!-- untranslated -->
-    <string name="enchant_effect_empowered">Empowered: +%1$d%% all stats</string> <!-- untranslated -->
-    <string name="enchant_name_accuracy">Accuracy</string> <!-- untranslated -->
-    <string name="enchant_name_power">Power</string> <!-- untranslated -->
+    <string name="enchant_effect_empowered">Rafforzato: +%1$d%% su tutto</string>
+    <string name="enchant_name_accuracy">Precisione</string>
+    <string name="enchant_name_power">Potere</string>
     <string name="enchant_name_defense">Difesa</string>
     <string name="enchant_name_vitality">Vitalità</string>
     <string name="enchant_name_conservation">Conservazione</string>
     <string name="enchant_name_efficiency">Efficienza</string>
     <string name="enchant_name_wisdom">Saggezza</string>
-    <string name="enchant_name_empowered">Empowered</string> <!-- untranslated -->
-    <string name="enchant_desc_accuracy">Raises this item\'s attack bonuses, so you hit more often.</string> <!-- untranslated -->
-    <string name="enchant_desc_power">Raises this item\'s strength bonuses, so you hit harder.</string> <!-- untranslated -->
-    <string name="enchant_desc_defense">Raises this item\'s defense bonus, so enemies hit you less.</string> <!-- untranslated -->
-    <string name="enchant_desc_vitality">Adds max HP while you wear it.</string> <!-- untranslated -->
-    <string name="enchant_desc_conservation">More arrows or runes come back after a fight.</string> <!-- untranslated -->
-    <string name="enchant_desc_efficiency">Raises this tool\'s efficiency.</string> <!-- untranslated -->
-    <string name="enchant_desc_wisdom">More XP in this tool\'s skill.</string> <!-- untranslated -->
-    <string name="enchant_desc_empowered">Legendary only. Raises every bonus this item has, including a cape\'s XP bonus (on the Cape Rack too).</string> <!-- untranslated -->
-    <string name="enchant_quality_faint">Faint</string> <!-- untranslated -->
-    <string name="enchant_quality_steady">Steady</string> <!-- untranslated -->
+    <string name="enchant_name_empowered">Rafforzato</string>
+    <string name="enchant_desc_accuracy">Rende più precisi gli attacchi, permettendo di infliggere danni più spesso.</string>
+    <string name="enchant_desc_power">Permette di scagliare colpi più forti, provocando danni maggiori.</string>
+    <string name="enchant_desc_defense">Rinforza le tue difese, così i nemici ti colpiranno meno spesso.</string>
+    <string name="enchant_desc_vitality">Aumenta i tuoi PS massimi mentre lo stai utilizzando</string>
+    <string name="enchant_desc_conservation">Permette di recuperare un maggior numero di frecce o rune dopo una battaglia.</string>
+    <string name="enchant_desc_efficiency">Rende lo strumento più efficiente.</string>
+    <string name="enchant_desc_wisdom">Fa guadagnare più XP.</string>
+    <string name="enchant_desc_empowered">Solo Leggendario. Aumenta tutti i bonus, anche quello dei mantelli.</string>
+    <string name="enchant_quality_faint">Debole</string>
+    <string name="enchant_quality_steady">Stabile</string>
     <string name="enchant_quality_strong">Forte</string>
     <string name="enchant_quality_perfect">Perfetto</string>
-    <string name="enchant_fuse">Fuse</string> <!-- untranslated -->
-    <string name="enchant_fuse_title">Fuse %1$s scrolls</string> <!-- untranslated -->
-    <string name="enchant_fuse_body">Fuse %1$d %2$s scrolls into 1 %3$s scroll. You have %4$s, enough for %5$s.</string> <!-- untranslated -->
-    <string name="enchant_fuse_one">Fuse 1</string> <!-- untranslated -->
-    <string name="enchant_fuse_all">Fuse all (%1$s)</string> <!-- untranslated -->
-    <string name="enchant_fused">Made %1$d × %2$s</string> <!-- untranslated -->
-    <string name="enchant_fuse_locked">Reach level %1$d to fuse into %2$s scrolls.</string> <!-- untranslated -->
-    <string name="enchant_tier_minor">Minor</string> <!-- untranslated -->
-    <string name="enchant_tier_lesser">Lesser</string> <!-- untranslated -->
-    <string name="enchant_tier_greater">Greater</string> <!-- untranslated -->
-    <string name="enchant_tier_grand">Grand</string> <!-- untranslated -->
-    <string name="enchant_tier_mythic">Mythic</string> <!-- untranslated -->
-    <string name="enchant_tier_legendary">Legendary</string> <!-- untranslated -->
+    <string name="enchant_fuse">Unisci</string>
+    <string name="enchant_fuse_title">Unisci %1$s pergamene</string>
+    <string name="enchant_fuse_body">Unisci %1$d pergamene %2$s per creare una pergamena %3$s. Ne hai %4$s, abbastanza per %5$s.</string>
+    <string name="enchant_fuse_one">Unisci 1</string>
+    <string name="enchant_fuse_all">Unisci tutto (%1$s)</string>
+    <string name="enchant_fused">Creato %1$d × %2$s</string>
+    <string name="enchant_fuse_locked">Raggiungi il liv. %1$d per unire pergamene %2$s.</string>
+    <string name="enchant_tier_minor">Minore</string>
+    <string name="enchant_tier_lesser">Piccolo</string>
+    <string name="enchant_tier_greater">Grande</string>
+    <string name="enchant_tier_grand">Eccelso</string>
+    <string name="enchant_tier_mythic">Mitico</string>
+    <string name="enchant_tier_legendary">Leggendario</string>
 
     <!-- Petpedia (2.3.0) -->
-    <string name="label_petpedia">Petpedia</string> <!-- untranslated -->
-    <string name="petpedia_region_mainland">Mainland</string> <!-- untranslated -->
-    <string name="petpedia_number">#%1$02d</string>
-    <string name="petpedia_subtitle">%1$s • %2$s</string> <!-- untranslated -->
-    <string name="petpedia_entry">Entry</string> <!-- untranslated -->
-    <string name="petpedia_entry_locked">Find this pet to read its entry.</string> <!-- untranslated -->
-    <string name="petpedia_where_to_find">Where to Find</string> <!-- untranslated -->
+    <string name="label_petpedia">Compagni</string>
+    <string name="petpedia_region_mainland">Madrepatria</string>
+    <string name="petpedia_number">Nº%1$02d</string>
+    <string name="petpedia_subtitle">%1$s • %2$s</string>
+    <string name="petpedia_entry">Note</string>
+    <string name="petpedia_entry_locked">Incontra questo compagno per leggerne le informazioni</string>
+    <string name="petpedia_where_to_find">Dove si trova</string>
     <string name="petpedia_bonus">Bonus</string>
-    <string name="petpedia_base_stats">Base Stats</string> <!-- untranslated -->
+    <string name="petpedia_base_stats">Valori base</string>
     <string name="petpedia_evolutions">Evoluzioni</string>
     <string name="petpedia_unknown">\?\?\?</string>
-    <string name="petpedia_all_found">Every pet found!</string> <!-- untranslated -->
-    <string name="petpedia_filter_not_ascended">Not ascended</string> <!-- untranslated -->
-    <string name="petpedia_all_ascended">Every pet you own is fully ascended!</string> <!-- untranslated -->
-    <string name="pet_dragon_whelp_source">King Black Dragon raid (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_imp_pet_source">Demon Lord raid (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_baby_kraken_source">Kraken raid (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_rock_golem_source" formatted="false">Mining (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_ent_source" formatted="false">Woodcutting (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_tiny_templar_source" formatted="false">Fishing (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_tangleroot_source">Farming harvest (1/1,000 per harvest)</string> <!-- untranslated -->
-    <string name="pet_baby_balrog_source">Gothic Ember raid (1/200 per kill)</string> <!-- untranslated -->
-    <string name="pet_void_wisp_source">Void Sovereign raid (1/333 per kill)</string> <!-- untranslated -->
-    <string name="pet_graceling_sprite_source" formatted="false">Agility (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_shadow_fox_source" formatted="false">Thieving (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_ember_moth_source" formatted="false">Firemaking (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_herb_wisp_source" formatted="false">Herblore (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_rune_sprite_source" formatted="false">Runecrafting (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_gem_golem_source" formatted="false">Crafting (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_feather_drake_source" formatted="false">Fletching (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_forge_imp_source" formatted="false">Smithing (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_coin_drake_source" formatted="false">Mercantile (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_timber_sprite_source" formatted="false">Construction (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_juggling_imp_source">Carnival prize shop (4,000 tickets)</string> <!-- untranslated -->
-    <string name="pet_tower_pet_source">Infinite Tower milestone: Floor 100</string> <!-- untranslated -->
-    <string name="pet_solstice_sprite_source">Sol Invictus raid during the Sunspire Solstice event (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_lantern_wisp_source">The Hollow King raid during the Gloomharvest event (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_grave_sprout_source">Gloomharvest event reward at 250 tokens</string> <!-- untranslated -->
-    <string name="pet_golden_goose_source">Grand Monument stage 4 (Gilded)</string> <!-- untranslated -->
+    <string name="petpedia_all_found">Hai trovato tutti i compagni!</string>
+    <string name="petpedia_filter_not_ascended">Non asceso</string>
+    <string name="petpedia_all_ascended">Tutti i tuoi compagni sono ascesi!</string>
+    <string name="pet_dragon_whelp_source">Drago Nero Regale (1/100 per scalpo)</string>
+    <string name="pet_imp_pet_source">Signore dei Demoni (1/100 per scalpo)</string>
+    <string name="pet_baby_kraken_source">Kraken (1/100 per scalpo)</string>
+    <string name="pet_rock_golem_source" formatted="false">Estrazione (6% per sessione)</string>
+    <string name="pet_ent_source" formatted="false">Taglialegna (6% per sessione)</string>
+    <string name="pet_tiny_templar_source" formatted="false">Pesca (6% per sessione)</string>
+    <string name="pet_tangleroot_source">Agricoltura (1/1.000 per campo)</string>
+    <string name="pet_baby_balrog_source">Fiamma Gotica (1/200 per scalpo)</string>
+    <string name="pet_void_wisp_source">Sovrano del Vuoto (1/333 per scalpo)</string>
+    <string name="pet_graceling_sprite_source" formatted="false">Agilità (6% per sessione)</string>
+    <string name="pet_shadow_fox_source" formatted="false">Furto (6% per sessione)</string>
+    <string name="pet_ember_moth_source" formatted="false">Fuochista (6% per sessione)</string>
+    <string name="pet_herb_wisp_source" formatted="false">Erboristeria (6% per sessione)</string>
+    <string name="pet_rune_sprite_source" formatted="false">Incisione di Rune (6% per sessione)</string>
+    <string name="pet_gem_golem_source" formatted="false">Artigianato (6% per sessione)</string>
+    <string name="pet_feather_drake_source" formatted="false">Frecciaio (6% per sessione)</string>
+    <string name="pet_forge_imp_source" formatted="false">Fabbro (6% per sessione)</string>
+    <string name="pet_coin_drake_source" formatted="false">Mercantile (6% per sessione)</string>
+    <string name="pet_timber_sprite_source" formatted="false">Construzione (6% per sessione)</string>
+    <string name="pet_juggling_imp_source">Premio della fiera (4.000 biglietti)</string>
+    <string name="pet_tower_pet_source">Premio Torre dell\'Infinito: Piano 100</string>
+    <string name="pet_solstice_sprite_source">Sol Invictus, durante l\'evento Pinnacolo del Solstizio (1/100 per scalpo)</string>
+    <string name="pet_lantern_wisp_source">Il Re Vacuo, durante l\'evento Raccolto Oscuro (1/100 per scalpo)</string>
+    <string name="pet_grave_sprout_source">Premio Raccolto Oscuro con 250 gettoni</string>
+    <string name="pet_golden_goose_source">Indoratura Grande Monumento</string>
     <string name="pet_tidal_sprite_source">Beach &amp; Cliffs: Beach Marauders and Beach Leviathans (1/500 per kill)</string> <!-- untranslated -->
     <string name="pet_grove_fawn_source">Ancient Forest: Grove Stalkers and Grove Dryads (1/500 per kill)</string> <!-- untranslated -->
     <string name="pet_magma_salamander_source">Volcano Peak: Ash Beasts and Lava Wraiths (1/500 per kill)</string> <!-- untranslated -->
@@ -3806,14 +3806,14 @@
     <string name="story_island_name_button">Dai un nome</string>
     <string name="story_island_label">L\'isla di %1$s</string>
     <string name="shop_sell_blocked_keepsake">%1$s non può essere venduto.</string>
-    <string name="guild_name_enchanting">Enchanters Guild</string> <!-- untranslated -->
-    <string name="daily_verb_enchanting">Scribe</string> <!-- untranslated -->
-    <string name="pet_spellbound_owlet_name">Spellbound Owlet</string> <!-- untranslated -->
-    <string name="pet_spellbound_owlet_desc">A tiny owl that nests in old scrolls. Boosts your enchanting.</string> <!-- untranslated -->
-    <string name="pet_spellbound_owlet_source" formatted="false">Enchanting (6% chance per session)</string> <!-- untranslated -->
+    <string name="guild_name_enchanting">Gilda degli Scribi</string>
+    <string name="daily_verb_enchanting">Stila</string>
+    <string name="pet_spellbound_owlet_name">Civetta Papiro</string>
+    <string name="pet_spellbound_owlet_desc">Un piccolo rapace che fa il nido tra vecchie pergamene. Ti aiuta negli incantamenti.</string>
+    <string name="pet_spellbound_owlet_source" formatted="false">Incantamento (6% per sessione)</string>
     <string name="pet_spellbound_owlet_lore">It hoots in perfect rhyme and only at runes it approves of. Ink dries faster wherever it perches.</string> <!-- untranslated -->
-    <string name="pet_spellbound_owlet_stage2_name">Spellbound Owl</string> <!-- untranslated -->
-    <string name="pet_spellbound_owlet_stage3_name">Arcane Owl</string> <!-- untranslated -->
+    <string name="pet_spellbound_owlet_stage2_name">Gufo Papiro</string>
+    <string name="pet_spellbound_owlet_stage3_name">Gufo Arcano</string>
     <string name="prestige_path_enchanting_thrift">Thrift</string> <!-- untranslated -->
     <string name="prestige_path_enchanting_steady_hand">Salvage</string> <!-- untranslated -->
     <string name="prestige_path_enchanting_mastery">Mastery</string> <!-- untranslated -->
@@ -3835,7 +3835,7 @@
     <string name="achievement_enchant_99_name">Grand Enchanter</string> <!-- untranslated -->
     <string name="achievement_enchant_99_desc">Reach level 99 Enchanting</string> <!-- untranslated -->
     <string name="enchant_target_line">Roll onto</string> <!-- untranslated -->
-    <string name="enchant_line_n">Line %1$d</string> <!-- untranslated -->
+    <string name="enchant_line_n">Linea %1$d</string>
     <string name="enchant_second_line_hint">Mastery lets this Legendary-enchanted item hold two enchants. Replacing line 1 with a lower tier removes line 2.</string> <!-- untranslated -->
     <string name="enchant_steady_hand_refund">Salvage saved your scroll!</string> <!-- untranslated -->
 </resources>
