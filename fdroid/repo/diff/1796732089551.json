@@ -1,20 +1,20 @@
 {
   "repo": {
-    "timestamp": 1796766074415
+    "timestamp": 1796818458752
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1796766029830
+        "lastUpdated": 1796818413169
       },
       "versions": {
         "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537": null,
-        "5dd6c886e53bec03433a91d0e283765df6e17035892b4afb9703e243a30bf4ff": {
-          "added": 1796766029830,
+        "0d13d3bb2b9e113c9955e448d9e0bcc6611a0283b8d653685846fc451c2e7fae": {
+          "added": 1796818413169,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_232000.apk",
-            "sha256": "5dd6c886e53bec03433a91d0e283765df6e17035892b4afb9703e243a30bf4ff",
-            "size": 13550335
+            "name": "/com.tristinbaker.idlefantasy_233000.apk",
+            "sha256": "0d13d3bb2b9e113c9955e448d9e0bcc6611a0283b8d653685846fc451c2e7fae",
+            "size": 13552131
           },
           "manifest": {
             "nativecode": [
@@ -23,8 +23,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.3.2",
-            "versionCode": 232000,
+            "versionName": "2.3.3",
+            "versionCode": 233000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -59,7 +59,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• New Skill colours setting: per skill, by category, or your theme's colour (so custom themes apply)\n• Craft lists are more compact, and the skill header scrolls away while the filters stay pinned\n• Swipe left or right on a craft list to change category; the metal you picked stays selected\n• New Quests filter in craft menus shows only recipes a quest needs\n• Craft, Firemaking, Runecrafting and Prayer cards drop the Select button; just tap the card\n• Enchanting now has the Quests and Skill Tree b"
+            "en-US": "• Fixed Go to skill on enchanting quests and the Enchanters' Guild taking over the Quests or Home tab\n• Collect messages now include the Emerald sigil loot bonus, and quests count those extra items\n• Petpedia shows each pet's ascension stars, and a new Not ascended filter lists pets with tiers left to gain\n• Skill bonus lines on small screens now wrap between bonuses instead of in the middle of one\n• Skill and trade route cards no longer resize and jump when your queue fills up\n• Tower collect s"
           }
         }
       }
