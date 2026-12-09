@@ -1465,9 +1465,9 @@
     <string name="item_mythic_enchant_scroll_name">Pergamino de Encantamiento Mítico</string>
     <string name="item_mythic_enchant_scroll_desc">Un pergamino que arde sin quemarse. Úsalo en la pantalla de Encantamiento para sacar un encantamiento potente en una pieza de equipo.</string>
     <string name="item_legendary_enchant_scroll_name">Pergamino de Encantamiento Legendario</string>
-    <string name="item_legendary_enchant_scroll_desc">A golden scroll only a master can scribe. Spend it on the Enchanting screen to roll the strongest enchants in the game.</string> <!-- untranslated -->
+    <string name="item_legendary_enchant_scroll_desc">Un pergamino dorado que solo un maestro puede inscribir. Úsalo en la pantalla de Encantamiento para sacar los encantamientos más potentes del juego.</string>
     <string name="item_enchanting_cape_name">Capa de Encantamiento</string>
-    <string name="item_enchanting_cape_desc" formatted="false">Awarded for reaching level 99 Enchanting. Grants 10% more scrolls per session.</string> <!-- untranslated -->
+    <string name="item_enchanting_cape_desc" formatted="false">Se otorga por alcanzar el nivel 99 de Encantamiento. Otorga un 10% más de pergaminos por sesión.</string>
     <string name="item_enchanting_guild_cape_name">Capa del Gremio de Encantadores</string>
-    <string name="item_enchanting_guild_cape_desc" formatted="false">Awarded for reaching Enchanters Guild level 10. Grants 5% more scrolls per session.</string> <!-- untranslated -->
+    <string name="item_enchanting_guild_cape_desc" formatted="false">Se otorga por alcanzar el nivel 10 del Gremio de Encantadores. Otorga un 5% más de pergaminos por sesión.</string>
 </resources>
