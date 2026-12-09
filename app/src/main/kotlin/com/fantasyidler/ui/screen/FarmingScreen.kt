@@ -301,10 +301,7 @@ private fun FarmingSheetBody(
     Box(Modifier.fillMaxSize()) {
         if (state.isLoading) {
             CircularProgressIndicator(Modifier.align(Alignment.Center))
-        } else LazyColumn(
-            contentPadding = PaddingValues(bottom = 32.dp),
-            modifier        = Modifier.fillMaxSize(),
-        ) {
+        } else LazyColumn(modifier = Modifier.fillMaxSize()) {
             item {
                 Column {
                     FarmingHeader(state)
@@ -337,8 +334,6 @@ private fun FarmingSheetBody(
                     HoePlotCard(hoe, state.now, state.showSessionEndTime, viewModel::startHoeing, viewModel::stopHoeing)
                 }
             }
-
-            item { Spacer(Modifier.height(24.dp)) }
         }
     }
 

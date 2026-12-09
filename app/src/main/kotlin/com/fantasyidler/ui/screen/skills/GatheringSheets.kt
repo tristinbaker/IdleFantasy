@@ -59,7 +59,7 @@ internal fun MiningSheet(
 ) {
     val context = LocalContext.current
     val scrollState = rememberScrollState()
-    Column(Modifier.padding(bottom = 24.dp)) {
+    Column() {
         SkillSheetHeader(
             description = stringResource(R.string.skill_mining_desc),
             chips       = listOfNotNull(
@@ -109,7 +109,7 @@ internal fun WoodcuttingSheet(
 ) {
     val context = LocalContext.current
     val scrollState = rememberScrollState()
-    Column(Modifier.padding(bottom = 24.dp)) {
+    Column {
         SkillSheetHeader(
             description = stringResource(R.string.skill_woodcutting_desc),
             chips       = listOfNotNull(if (sessionDurationMs > 0) stringResource(R.string.skills_session_duration, sessionDurationMs / 60_000) else null),
@@ -156,7 +156,7 @@ internal fun FishingSheet(
 ) {
     val context = LocalContext.current
     val scrollState = rememberScrollState()
-    Column(Modifier.padding(bottom = 24.dp)) {
+    Column {
         SkillSheetHeader(
             description = stringResource(R.string.skill_fishing_desc),
             chips       = listOfNotNull(if (sessionDurationMs > 0) stringResource(R.string.skills_session_duration, sessionDurationMs / 60_000) else null),

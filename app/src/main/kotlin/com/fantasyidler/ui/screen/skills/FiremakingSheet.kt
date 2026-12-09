@@ -89,11 +89,7 @@ internal fun FiremakingSheet(
     val selectedLog = selectedKey?.let { availableLogs[it] }
     val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 32.dp),
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         if (selectedLog == null) {
             SkillSheetHeader(description = stringResource(R.string.skill_firemaking_desc))
             guildDailyButton?.invoke()

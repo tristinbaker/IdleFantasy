@@ -94,11 +94,7 @@ internal fun PrayerSheet(
     val selectedBone = selectedKey?.let { availableBones[it] }
     val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 32.dp),
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         if (selectedBone == null) {
             Column(
                 modifier = Modifier

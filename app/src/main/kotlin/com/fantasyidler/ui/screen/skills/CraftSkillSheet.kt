@@ -191,11 +191,7 @@ internal fun CraftSkillSheet(
             onBack            = craftingViewModel::dismissRecipe,
         )
     } else {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 32.dp),
-        ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             // Swipes step through categories; a tapped tier (metal) carries over when the new
             // category has it, so one metal can be followed across Tools, Weapons and Armour.
             val swipeEnabled = LocalTabSwipeEnabled.current && categories.size > 1
