@@ -1957,7 +1957,7 @@
     <string name="title_siege_lord_protector_requirement">Hold the town walls against a threat 90 warband</string> <!-- untranslated -->
     <string name="title_tower_skybound_name">Rumbo al Cielo</string>
     <string name="title_tower_skybound_requirement">Alcanza el piso 500 de la Torre Infinita</string>
-    <string name="title_tower_sovereign_name">Sovereign of the Spire</string> <!-- untranslated -->
+    <string name="title_tower_sovereign_name">Soberano de la Torre Infinita</string>
     <string name="title_tower_sovereign_requirement">Alcanza el piso 1.000 de la Torre Infinita</string>
     <string name="pet_arena_rest_note">Las heridas se mantienen entre sesiones. Las mascotas recuperan todo su HP descansando 2 horas, o dales una golosina cocinada para mascotas y cúralas al momento, dejándolas en estado Bien Alimentado (ataque y defensa extra) para su próximo combate.</string>
     <string name="pet_arena_resting">Descanso completo en %1$s</string>
@@ -2836,10 +2836,10 @@
     <string name="tower_milestone_cape">%1$s (ataque, fuerza y defensa +14; distancia y magia +12) + 500.000 monedas</string>
     <string name="tower_milestone_crossbow">%1$s (ataque a distancia +78, fuerza a distancia +52)</string>
     <string name="tower_milestone_staff">%1$s (ataque mágico +95, daño mágico +28, runas infinitas) + 1.000.000 monedas</string>
-    <string name="tower_milestone_attack_3">+3 attack, ranged and magic in the Tower</string> <!-- untranslated -->
+    <string name="tower_milestone_attack_3">+3 de ataque a distancia y mágico en la Torre</string>
     <string name="tower_milestone_defense_5">+5 de defensa en la Torre</string>
     <string name="tower_milestone_title_500" formatted="false">Título: Rumbo al Cielo + 1% de monedas de torre</string>
-    <string name="tower_milestone_crown">Title: Sovereign of the Spire</string> <!-- untranslated -->
+    <string name="tower_milestone_crown">Título: Soberano de la Torre Infinita</string>
     <string name="tower_enemies_this_floor">Enemigos</string>
     <string name="tower_enemy_strength">Fuerza enemiga: %1$s%%</string>
     <string name="tower_enemy_accuracy">Precisión enemiga: %1$s%%</string>
@@ -3132,8 +3132,8 @@
     <string name="enchanting_isle_note">Enchanting is done on the mainland. Sail back to scribe scrolls.</string> <!-- untranslated -->
     <string name="enchant_filter_all">Todos</string>
     <string name="enchant_search_hint">Buscar equipo</string>
-    <string name="enchant_filter_enchanted">Enchanted</string> <!-- untranslated -->
-    <string name="enchant_filter_unenchanted">Not enchanted</string> <!-- untranslated -->
+    <string name="enchant_filter_enchanted">Encantados</string>
+    <string name="enchant_filter_unenchanted">Sin encantar</string>
     <string name="enchant_sort_label">Ordenar</string>
     <string name="enchant_sort_level">Nivel</string>
     <string name="enchant_sort_name">Nombre</string>
@@ -3157,14 +3157,14 @@
     <string name="gear_preset_full">Puedes guardar hasta %1$d equipamientos.</string>
     <string name="gear_preset_saved">Equipamiento %1$s guardado</string>
     <string name="gear_preset_loaded">Has equipado %1$s</string>
-    <string name="gear_preset_loaded_skipped">Equipped %1$s. Skipped: %2$s</string> <!-- untranslated -->
+    <string name="gear_preset_loaded_skipped">Sin equipar: %2$s</string>
     <string name="skill_header_level_xp">Nivel %1$d  ·  %2$s XP para el nivel %3$d</string>
     <string name="skill_header_level_max">Nivel %1$d  ·  Nivel máximo</string>
     <string name="skill_header_next_unlock">Siguiente desbloqueo: %1$s en el nivel %2$d</string>
     <string name="skill_row_lv">Nv.</string>
-    <string name="skill_row_queue">Queue</string> <!-- untranslated -->
+    <string name="skill_row_queue">A la cola</string>
     <string name="skill_row_make">Fabricar ×%1$s</string>
-    <string name="skill_row_xp_each">%1$s XP each</string> <!-- untranslated -->
+    <string name="skill_row_xp_each">%1$s XP cada uno</string>
     <string name="skill_row_can_make">Puedes fabricar %1$s</string>
     <string name="skill_row_unlocks_at">Se desbloquea en el nivel %1$d</string>
     <string name="skill_row_owned">%1$s en propiedad</string>
