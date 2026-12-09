@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achievements — Idle Fantasy Wiki</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+  <script data-goatcounter="https://idlefantasy.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (function() {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+    <a class="site-title" href="index.html">
+      <span class="site-icon">&#9876;&#65039;</span>
+      Idle Fantasy Wiki
+    </a>
+    <span class="site-tagline">Community reference for all skills, combat, and crafting</span>
+    <div id="search" class="search">
+      <input id="search-input" class="search-input" type="search" placeholder="Search…"
+             autocomplete="off" spellcheck="false" aria-label="Search the wiki">
+      <ul id="search-results" class="search-results" hidden></ul>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+  </header>
+
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Wiki navigation">
+      <ul>
+<li><a href="Home.html">Home</a></li>
+<li class="nav-section"><span class="nav-label">Contributing</span><ul>
+<li><a href="getting_started_game.html">Getting Started - Game Contributions</a></li>
+<li><a href="getting_started_wiki.html">Getting Started - Wiki Contributions</a></li>
+<li><a href="wiki_page_types.html">Types of Wiki Pages</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Skills</span><ul>
+<li><a href="Skills.html">Skills</a></li>
+<li><a href="QuestIcons.html">Quest Icons</a></li>
+<li class="nav-section"><span class="nav-label">Gathering</span><ul>
+<li><a href="Mining.html">Mining</a></li>
+<li><a href="Fishing.html">Fishing</a></li>
+<li><a href="Woodcutting.html">Woodcutting</a></li>
+<li><a href="Farming.html">Farming</a></li>
+<li><a href="Thieving.html">Thieving</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Crafting</span><ul>
+<li><a href="Smithing.html">Smithing</a></li>
+<li><a href="Cooking.html">Cooking</a></li>
+<li><a href="Fletching.html">Fletching</a></li>
+<li><a href="Crafting.html">Crafting</a></li>
+<li><a href="Firemaking.html">Firemaking</a></li>
+<li><a href="Runecrafting.html">Runecrafting</a></li>
+<li><a href="Herblore.html">Herblore</a></li>
+<li><a href="Construction.html">Construction</a></li>
+<li><a href="Enchanting.html">Enchanting</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Support</span><ul>
+<li><a href="Prayer.html">Prayer</a></li>
+<li><a href="Mercantile.html">Mercantile</a></li>
+<li><a href="Agility.html">Agility</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="Slayer.html">Slayer</a></li>
+</ul></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Inventory</span><ul>
+<li><a href="Equipment.html">Equipment</a></li>
+<li><a href="Heirlooms.html">Heirlooms</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="CombatBasics.html">Combat Basics</a></li>
+<li><a href="Combat.html">Combat</a></li>
+<li><a href="Bosses.html">Bosses</a></li>
+<li><a href="Dungeons.html">Dungeons</a></li>
+<li><a href="Enemies.html">Enemies</a></li>
+<li><a href="Spells.html">Spells</a></li>
+<li><a href="Mercenaries.html">Mercenary Camp</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Town</span><ul>
+<li><a href="Shop.html">Shop</a></li>
+<li><a href="Workers.html">Workers</a></li>
+<li><a href="Guilds.html">Guilds</a></li>
+<li><a href="Buildings.html">Buildings</a></li>
+<li><a href="Carnival.html">Carnival</a></li>
+<li><a href="Sieges.html">Town Sieges</a></li>
+<li><a href="Housing.html">Housing</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Elder Isle</span><ul>
+<li><a href="ElderIsleOverview.html">Overview</a></li>
+<li><a href="ElderSkills.html">Elder Skills</a></li>
+<li><a href="SigilStones.html">Sigil Stones</a></li>
+<li><a href="ElderArmor.html">Elder Armor Set</a></li>
+<li><a href="ElderStory.html">Story & Lore</a></li>
+<li><a href="ElderDungeons.html">Isle Dungeons & Bosses</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Miscellaneous</span><ul>
+<li><a href="Expeditions.html">Expeditions</a></li>
+<li><a href="Pets.html">Pets</a></li>
+<li><a href="PetArena.html">Pet Arena</a></li>
+<li><a href="Quests.html">Quests</a></li>
+<li><a href="MainStory.html">Main Story</a></li>
+<li><a href="Titles.html">Titles</a></li>
+<li><a href="Achievements.html" class="active">Achievements</a></li>
+<li><a href="SeasonalEvents.html">Seasonal Events</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Guides</span><ul>
+<li><a href="how_to_make_guides.html">How to add strategy guides to the wiki</a></li>
+<li><a href="guide_the_infinite_tower.html">The Infinite Tower</a></li>
+</ul></li>
+</ul>
+    </nav>
+
+    <main class="content">
+      <h1 id="achievements">Achievements</h1>
+<p>Achievements are long-term goals tracked on the <strong>Achievements</strong> tab of your <strong>Profile</strong>. They unlock on their own the moment you meet the requirement, and the progress bar at the top shows how many of the 57 you have.</p>
+<h2 id="levelling">Levelling</h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr id="adventurer">
+<td>⚔️ Adventurer</td>
+<td>Reach total level 50</td>
+</tr>
+<tr id="journeyman">
+<td>🗺️ Journeyman</td>
+<td>Reach total level 100</td>
+</tr>
+<tr id="seasoned">
+<td>📈 Seasoned</td>
+<td>Reach total level 250</td>
+</tr>
+<tr id="veteran">
+<td>🏅 Veteran</td>
+<td>Reach total level 500</td>
+</tr>
+<tr id="master">
+<td>🥇 Master</td>
+<td>Reach total level 750</td>
+</tr>
+<tr id="legend">
+<td>🌟 Legend</td>
+<td>Reach total level 1000</td>
+</tr>
+<tr id="champion">
+<td>👑 Champion</td>
+<td>Reach total level 1500</td>
+</tr>
+<tr id="first_mastery">
+<td>💯 First Mastery</td>
+<td>Max any skill to level 99</td>
+</tr>
+<tr id="completionist">
+<td>🏆 Completionist</td>
+<td>Max all skills to level 99</td>
+</tr>
+</tbody>
+</table>
+<h2 id="combat">Combat</h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr id="fighter">
+<td>🗡️ Fighter</td>
+<td>Reach combat level 10</td>
+</tr>
+<tr id="warrior">
+<td>⚔️ Warrior</td>
+<td>Reach combat level 30</td>
+</tr>
+<tr id="champion">
+<td>🛡️ Champion</td>
+<td>Reach combat level 50</td>
+</tr>
+<tr id="elite">
+<td>💀 Elite</td>
+<td>Reach combat level 75</td>
+</tr>
+<tr id="hero">
+<td>👹 Hero</td>
+<td>Reach combat level 99</td>
+</tr>
+<tr id="max_combat">
+<td>🏆 Max Combat</td>
+<td>Reach the maximum combat level of 113</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quests">Quests</h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr id="quester">
+<td>📜 Quester</td>
+<td>Complete 1 quest</td>
+</tr>
+<tr id="dedicated">
+<td>📜 Dedicated</td>
+<td>Complete 5 quests</td>
+</tr>
+<tr id="quest_hound">
+<td>📚 Quest Hound</td>
+<td>Complete 25 quests</td>
+</tr>
+<tr id="quest_master">
+<td>🏅 Quest Master</td>
+<td>Complete 50 quests</td>
+</tr>
+<tr id="quest_champion">
+<td>🏆 Quest Champion</td>
+<td>Complete all quests</td>
+</tr>
+</tbody>
+</table>
+<h2 id="collection">Collection</h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr id="animal_friend">
+<td>🐾 Animal Friend</td>
+<td>Collect your first pet</td>
+</tr>
+<tr id="menagerie">
+<td>🦁 Menagerie</td>
+<td>Collect all pets</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prestige">Prestige</h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr id="first_reset">
+<td>⭐ First Reset</td>
+<td>Prestige any skill for the first time</td>
+</tr>
+<tr id="branching_out">
+<td>🌱 Branching Out</td>
+<td>Purchase your first prestige tree upgrade</td>
+</tr>
+<tr id="end_of_the_line">
+<td>🏁 End of the Line</td>
+<td>Purchase every upgrade in one prestige path</td>
+</tr>
+<tr id="clean_slate">
+<td>⭐⭐ Clean Slate</td>
+<td>Prestige all skills at least once</td>
+</tr>
+<tr id="mastered">
+<td>🌟 Mastered</td>
+<td>Purchase every upgrade in one skill's prestige tree</td>
+</tr>
+<tr id="true_prestige">
+<td>👑 True Prestige</td>
+<td>Reach Prestige 3 on every skill</td>
+</tr>
+</tbody>
+</table>
+<h2 id="town">Town</h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr id="first_renovation">
+<td>🏗️ First Renovation</td>
+<td>Upgrade any town building for the first time</td>
+</tr>
+<tr id="town_improver">
+<td>🏘️ Town Improver</td>
+<td>Upgrade every town building to at least Tier 1</td>
+</tr>
+<tr id="master_builder">
+<td>🏰 Master Builder</td>
+<td>Upgrade any single town building to the maximum tier</td>
+</tr>
+<tr id="town_of_legend">
+<td>👑 Town of Legend</td>
+<td>Upgrade every town building to the maximum tier</td>
+</tr>
+</tbody>
+</table>
+<h2 id="arena">Arena</h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr id="first_victory">
+<td>🏟️ First Victory</td>
+<td>Win your first Pet Arena battle</td>
+</tr>
+<tr id="something_is_happening">
+<td>✨ Something Is Happening</td>
+<td>Evolve a pet by reaching level 30</td>
+</tr>
+<tr id="best_friends">
+<td>💞 Best Friends</td>
+<td>Train a pet to level 99</td>
+</tr>
+<tr id="arena_champion">
+<td>🏅 Arena Champion</td>
+<td>Earn all 8 Pet Arena badges</td>
+</tr>
+<tr id="the_first_beast">
+<td>🐲 The First Beast</td>
+<td>Defeat Aetherion in the Ultimate Challenge</td>
+</tr>
+<tr id="seeing_double">
+<td>⭐ Seeing Double</td>
+<td>Ascend a pet with a duplicate drop</td>
+</tr>
+<tr id="peak_form">
+<td>🌟 Peak Form</td>
+<td>Fully ascend a pet to Legendary strength</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sieges">Sieges</h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr id="hold_the_line">
+<td>🏰 Hold the Line</td>
+<td>Hold the town walls in a siege</td>
+</tr>
+<tr id="not_a_scratch">
+<td>🧱 Not a Scratch</td>
+<td>Hold a siege with the wall at half its HP or more</td>
+</tr>
+<tr id="warlords_end">
+<td>⚔️ Warlord's End</td>
+<td>Slay a warlord leading a siege</td>
+</tr>
+<tr id="unbroken">
+<td>🛡️ Unbroken</td>
+<td>Hold the walls against a threat 25 warband</td>
+</tr>
+<tr id="the_last_bastion">
+<td>👑 The Last Bastion</td>
+<td>Hold the walls against a threat 50 warband</td>
+</tr>
+<tr id="guardian_of_the_realm">
+<td>⚜️ Guardian of the Realm</td>
+<td>Slay the Void Herald and earn the Guardian armor set</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tower">Tower</h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr id="first_step">
+<td>🗼 First Step</td>
+<td>Clear your first Infinite Tower floor</td>
+</tr>
+<tr id="tower_initiate">
+<td>🗼 Tower Initiate</td>
+<td>Reach floor 10 in the Infinite Tower</td>
+</tr>
+<tr id="climbing_higher">
+<td>🗼 Climbing Higher</td>
+<td>Reach floor 50 in the Infinite Tower</td>
+</tr>
+<tr id="century_climber">
+<td>🏆 Century Climber</td>
+<td>Reach floor 100 in the Infinite Tower</td>
+</tr>
+<tr id="void_conqueror">
+<td>👑 Void Conqueror</td>
+<td>Reach floor 250 in the Infinite Tower</td>
+</tr>
+<tr id="tower_legend">
+<td>🌟 Tower Legend</td>
+<td>Claim all 25 tower milestones</td>
+</tr>
+</tbody>
+</table>
+<h2 id="enchanting">Enchanting</h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to unlock</th>
+</tr>
+</thead>
+<tbody>
+<tr id="spark_of_magic">
+<td>✨ Spark of Magic</td>
+<td>Enchant a piece of gear</td>
+</tr>
+<tr id="flawless">
+<td>💫 Flawless</td>
+<td>Hold a Perfect enchant</td>
+</tr>
+<tr id="woven_in_light">
+<td>🛡️ Woven in Light</td>
+<td>Wear enchanted head, body, legs and boots</td>
+</tr>
+<tr id="legend_in_ink">
+<td>🌟 Legend in Ink</td>
+<td>Hold a Legendary enchant</td>
+</tr>
+<tr id="twice_blessed">
+<td>🔱 Twice Blessed</td>
+<td>Give an item a second enchant line</td>
+</tr>
+<tr id="grand_enchanter">
+<td>📜 Grand Enchanter</td>
+<td>Reach level 99 Enchanting</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hidden-achievements">Hidden achievements</h2>
+<p>There are also <strong>30 hidden achievements</strong>: odd challenges and milestones that only show their details once you've earned them. They sit in their own group and don't count toward the completion bar, so you can ignore them and still reach 100%.</p>
+<p>They aren't listed here so they stay a surprise. Every one of them can be earned by any character, ironmen included.</p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>All data is auto-generated from game files and stays up to date with the latest release.</span>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy/issues" target="_blank" rel="noopener">Report an issue</a>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="assets/search-index.js"></script>
+  <script>
+    (function() {
+      // ---- Dark mode ----
+      var themeBtn = document.getElementById('theme-toggle');
+      function updateThemeIcon() {
+        themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      }
+      updateThemeIcon();
+      themeBtn.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateThemeIcon();
+      });
+
+      // ---- Hamburger nav ----
+      var navToggle = document.getElementById('nav-toggle');
+      var sidebar   = document.getElementById('sidebar');
+      var backdrop  = document.getElementById('nav-backdrop');
+      function openNav() {
+        sidebar.classList.add('open');
+        backdrop.classList.add('visible');
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeNav() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('visible');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      navToggle.addEventListener('click', function() {
+        sidebar.classList.contains('open') ? closeNav() : openNav();
+      });
+      backdrop.addEventListener('click', closeNav);
+      sidebar.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A') closeNav();
+      });
+
+      // ---- Search ----
+      var searchBox     = document.getElementById('search');
+      var searchInput   = document.getElementById('search-input');
+      var searchResults = document.getElementById('search-results');
+      var searchIndex   = window.WIKI_SEARCH_INDEX || [];
+      var MAX_RESULTS   = 10;
+      var selected      = -1;
+
+      function hideResults() {
+        searchResults.hidden = true;
+        searchResults.innerHTML = '';
+        selected = -1;
+      }
+
+      // Lower score = better match. -1 = no match.
+      function scoreEntry(entry, query) {
+        var name = entry.n.toLowerCase();
+        if (name === query) return 0;
+        if (name.lastIndexOf(query, 0) === 0) return 1;
+        if (name.indexOf(' ' + query) !== -1) return 2;
+        if (name.indexOf(query) !== -1) return 3;
+        return -1;
+      }
+
+      function updateSelection() {
+        var items = searchResults.children;
+        for (var i = 0; i < items.length; i++)
+          items[i].classList.toggle('selected', i === selected);
+        if (selected >= 0 && items[selected])
+          items[selected].scrollIntoView({ block: 'nearest' });
+      }
+
+      function runSearch() {
+        var query = searchInput.value.trim().toLowerCase();
+        if (query.length < 2) { hideResults(); return; }
+        var matches = [];
+        for (var i = 0; i < searchIndex.length; i++) {
+          var s = scoreEntry(searchIndex[i], query);
+          if (s >= 0) matches.push([s, searchIndex[i]]);
+        }
+        matches.sort(function(a, b) {
+          return (a[0] - b[0])                       // better score first
+              || ((b[1].t || 0) - (a[1].t || 0))     // pages before item rows
+              || (a[1].n.length - b[1].n.length)     // shorter names first
+              || a[1].n.localeCompare(b[1].n);
+        });
+        searchResults.innerHTML = '';
+        if (!matches.length) {
+          var empty = document.createElement('li');
+          empty.className = 'search-empty';
+          empty.textContent = 'No results';
+          searchResults.appendChild(empty);
+        }
+        for (var j = 0; j < matches.length && j < MAX_RESULTS; j++) {
+          var entry = matches[j][1];
+          var li = document.createElement('li');
+          var a  = document.createElement('a');
+          a.href = entry.u;
+          var name = document.createElement('span');
+          name.textContent = entry.n;
+          a.appendChild(name);
+          if (entry.p) {
+            var context = document.createElement('span');
+            context.className = 'search-context';
+            context.textContent = entry.p;
+            a.appendChild(context);
+          }
+          li.appendChild(a);
+          searchResults.appendChild(li);
+        }
+        selected = -1;
+        searchResults.hidden = false;
+      }
+
+      searchInput.addEventListener('input', runSearch);
+      searchInput.addEventListener('focus', function() {
+        if (searchInput.value.trim().length >= 2) runSearch();
+      });
+
+      searchInput.addEventListener('keydown', function(e) {
+        var links = searchResults.querySelectorAll('li > a');
+        if (e.key === 'ArrowDown' && links.length) {
+          e.preventDefault();
+          selected = (selected + 1) % links.length;
+          updateSelection();
+        } else if (e.key === 'ArrowUp' && links.length) {
+          e.preventDefault();
+          selected = (selected - 1 + links.length) % links.length;
+          updateSelection();
+        } else if (e.key === 'Enter' && links.length) {
+          e.preventDefault();
+          links[selected >= 0 ? selected : 0].click();
+        } else if (e.key === 'Escape') {
+          hideResults();
+          searchInput.blur();
+        }
+      });
+
+      // Navigating to a row on the current page: hash change alone won't rerun
+      // :target styling reliably in every browser, so just close the dropdown.
+      searchResults.addEventListener('click', function(e) {
+        if (e.target.closest('a')) hideResults();
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!searchBox.contains(e.target)) hideResults();
+      });
+
+      // Press "/" anywhere to focus search
+      document.addEventListener('keydown', function(e) {
+        if (e.key === '/' && document.activeElement !== searchInput &&
+            !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

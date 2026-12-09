@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enchanting — Idle Fantasy Wiki</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+  <script data-goatcounter="https://idlefantasy.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (function() {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+    <a class="site-title" href="index.html">
+      <span class="site-icon">&#9876;&#65039;</span>
+      Idle Fantasy Wiki
+    </a>
+    <span class="site-tagline">Community reference for all skills, combat, and crafting</span>
+    <div id="search" class="search">
+      <input id="search-input" class="search-input" type="search" placeholder="Search…"
+             autocomplete="off" spellcheck="false" aria-label="Search the wiki">
+      <ul id="search-results" class="search-results" hidden></ul>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+  </header>
+
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Wiki navigation">
+      <ul>
+<li><a href="Home.html">Home</a></li>
+<li class="nav-section"><span class="nav-label">Contributing</span><ul>
+<li><a href="getting_started_game.html">Getting Started - Game Contributions</a></li>
+<li><a href="getting_started_wiki.html">Getting Started - Wiki Contributions</a></li>
+<li><a href="wiki_page_types.html">Types of Wiki Pages</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Skills</span><ul>
+<li><a href="Skills.html">Skills</a></li>
+<li><a href="QuestIcons.html">Quest Icons</a></li>
+<li class="nav-section"><span class="nav-label">Gathering</span><ul>
+<li><a href="Mining.html">Mining</a></li>
+<li><a href="Fishing.html">Fishing</a></li>
+<li><a href="Woodcutting.html">Woodcutting</a></li>
+<li><a href="Farming.html">Farming</a></li>
+<li><a href="Thieving.html">Thieving</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Crafting</span><ul>
+<li><a href="Smithing.html">Smithing</a></li>
+<li><a href="Cooking.html">Cooking</a></li>
+<li><a href="Fletching.html">Fletching</a></li>
+<li><a href="Crafting.html">Crafting</a></li>
+<li><a href="Firemaking.html">Firemaking</a></li>
+<li><a href="Runecrafting.html">Runecrafting</a></li>
+<li><a href="Herblore.html">Herblore</a></li>
+<li><a href="Construction.html">Construction</a></li>
+<li><a href="Enchanting.html" class="active">Enchanting</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Support</span><ul>
+<li><a href="Prayer.html">Prayer</a></li>
+<li><a href="Mercantile.html">Mercantile</a></li>
+<li><a href="Agility.html">Agility</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="Slayer.html">Slayer</a></li>
+</ul></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Inventory</span><ul>
+<li><a href="Equipment.html">Equipment</a></li>
+<li><a href="Heirlooms.html">Heirlooms</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="CombatBasics.html">Combat Basics</a></li>
+<li><a href="Combat.html">Combat</a></li>
+<li><a href="Bosses.html">Bosses</a></li>
+<li><a href="Dungeons.html">Dungeons</a></li>
+<li><a href="Enemies.html">Enemies</a></li>
+<li><a href="Spells.html">Spells</a></li>
+<li><a href="Mercenaries.html">Mercenary Camp</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Town</span><ul>
+<li><a href="Shop.html">Shop</a></li>
+<li><a href="Workers.html">Workers</a></li>
+<li><a href="Guilds.html">Guilds</a></li>
+<li><a href="Buildings.html">Buildings</a></li>
+<li><a href="Carnival.html">Carnival</a></li>
+<li><a href="Sieges.html">Town Sieges</a></li>
+<li><a href="Housing.html">Housing</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Elder Isle</span><ul>
+<li><a href="ElderIsleOverview.html">Overview</a></li>
+<li><a href="ElderSkills.html">Elder Skills</a></li>
+<li><a href="SigilStones.html">Sigil Stones</a></li>
+<li><a href="ElderArmor.html">Elder Armor Set</a></li>
+<li><a href="ElderStory.html">Story & Lore</a></li>
+<li><a href="ElderDungeons.html">Isle Dungeons & Bosses</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Miscellaneous</span><ul>
+<li><a href="Expeditions.html">Expeditions</a></li>
+<li><a href="Pets.html">Pets</a></li>
+<li><a href="PetArena.html">Pet Arena</a></li>
+<li><a href="Quests.html">Quests</a></li>
+<li><a href="MainStory.html">Main Story</a></li>
+<li><a href="Titles.html">Titles</a></li>
+<li><a href="Achievements.html">Achievements</a></li>
+<li><a href="SeasonalEvents.html">Seasonal Events</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Guides</span><ul>
+<li><a href="how_to_make_guides.html">How to add strategy guides to the wiki</a></li>
+<li><a href="guide_the_infinite_tower.html">The Infinite Tower</a></li>
+</ul></li>
+</ul>
+    </nav>
+
+    <main class="content">
+      <h1 id="enchanting">✨ Enchanting</h1>
+<p>Scribe enchantment scrolls from runes and logs, then spend them to enchant your weapons, armor and tools. Enchanting is how ordinary gear catches up with heirlooms and the Elder set, and a fully enchanted set is what it takes to reach the top of the Infinite Tower.</p>
+<p>Enchanting has two tabs: <strong>Scribe</strong>, where you train the skill, and <strong>Enchant</strong>, where you spend the scrolls on your gear. Enchanting is done on the mainland only.</p>
+<h2 id="scribing-scrolls">Scribing scrolls</h2>
+<p>Scribing works like any other crafting skill: pick a scroll, choose how many to make, and start a session. Each scroll takes 60 seconds and gives the XP below. This is the only way to earn Enchanting XP; spending scrolls on gear gives none.</p>
+<table>
+<thead>
+<tr>
+<th>Scroll</th>
+<th>Level</th>
+<th>Materials</th>
+<th>XP / Scroll</th>
+</tr>
+</thead>
+<tbody>
+<tr id="minor_enchantment_scroll">
+<td>Minor Enchantment Scroll</td>
+<td>1</td>
+<td>2× <a href="Woodcutting.html#logs">Logs</a>, 10× <a href="Runecrafting.html#air_rune">Air Rune</a></td>
+<td>60</td>
+</tr>
+<tr id="lesser_enchantment_scroll">
+<td>Lesser Enchantment Scroll</td>
+<td>20</td>
+<td>2× <a href="Woodcutting.html#oak_logs">Oak Logs</a>, 10× <a href="Runecrafting.html#water_rune">Water Rune</a></td>
+<td>300</td>
+</tr>
+<tr id="greater_enchantment_scroll">
+<td>Greater Enchantment Scroll</td>
+<td>40</td>
+<td>2× <a href="Woodcutting.html#maple_logs">Maple Logs</a>, 10× <a href="Runecrafting.html#fire_rune">Fire Rune</a></td>
+<td>1,200</td>
+</tr>
+<tr id="grand_enchantment_scroll">
+<td>Grand Enchantment Scroll</td>
+<td>60</td>
+<td>2× <a href="Woodcutting.html#yew_logs">Yew Logs</a>, 10× <a href="Runecrafting.html#chaos_rune">Chaos Rune</a></td>
+<td>4,000</td>
+</tr>
+<tr id="mythic_enchantment_scroll">
+<td>Mythic Enchantment Scroll</td>
+<td>80</td>
+<td>2× <a href="Woodcutting.html#magic_logs">Magic Logs</a>, 15× <a href="Runecrafting.html#death_rune">Death Rune</a></td>
+<td>9,000</td>
+</tr>
+<tr id="legendary_enchantment_scroll">
+<td>Legendary Enchantment Scroll</td>
+<td>99</td>
+<td>3× <a href="Woodcutting.html#redwood_logs">Redwood Logs</a>, 20× <a href="Runecrafting.html#blood_rune">Blood Rune</a></td>
+<td>15,000</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Enchanting Cape</strong> (level 99) makes 10% more scrolls per session, and the <strong>Enchanters Guild Cape</strong> (guild level 10) makes 5% more. The <a href="Pets.html#">Spellbound Owlet</a> pet can turn up while you scribe.</p>
+<h2 id="enchanting-gear">Enchanting gear</h2>
+<p>Pick a piece of gear you own, choose a scroll, and the game rolls a random enchant for it. You then choose <strong>Keep new</strong> or <strong>Keep old</strong>. Either way the scroll is used up. The roll is saved straight away, so closing the app before you choose loses nothing.</p>
+<p>Scroll levels only limit scribing and fusing: once you own a scroll, you can use it on any gear.</p>
+<p>Each item holds one enchant, and keeping a new roll replaces the old one. An enchant stays on the item for good: it follows the item when you take it off and put it back on, and it applies everywhere that item's stats are used.</p>
+<p><strong>What can't be enchanted:</strong> heirlooms and the Elder set. This is on purpose: maxed enchanting is how the rest of your gear gets past them.</p>
+<h3 id="what-an-enchant-can-roll">What an enchant can roll</h3>
+<p>The effect is picked at random from the list for that kind of gear, then the value is rolled inside the range for the scroll's tier.</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Rolls on</th>
+<th>Minor</th>
+<th>Lesser</th>
+<th>Greater</th>
+<th>Grand</th>
+<th>Mythic</th>
+<th>Legendary</th>
+</tr>
+</thead>
+<tbody>
+<tr id="accuracy">
+<td>Accuracy</td>
+<td>Weapons, armor</td>
+<td>2 to 4%</td>
+<td>4 to 7%</td>
+<td>7 to 10%</td>
+<td>10 to 14%</td>
+<td>14 to 18%</td>
+<td>18 to 22%</td>
+</tr>
+<tr id="power">
+<td>Power</td>
+<td>Weapons, armor</td>
+<td>2 to 4%</td>
+<td>4 to 7%</td>
+<td>7 to 10%</td>
+<td>10 to 14%</td>
+<td>14 to 18%</td>
+<td>18 to 22%</td>
+</tr>
+<tr id="defense">
+<td>Defense</td>
+<td>Armor</td>
+<td>2 to 4%</td>
+<td>4 to 7%</td>
+<td>7 to 10%</td>
+<td>10 to 14%</td>
+<td>14 to 18%</td>
+<td>18 to 22%</td>
+</tr>
+<tr id="max_hp">
+<td>Max HP</td>
+<td>Armor</td>
+<td>10 HP</td>
+<td>10 to 20 HP</td>
+<td>20 to 30 HP</td>
+<td>30 to 50 HP</td>
+<td>50 to 70 HP</td>
+<td>70 to 100 HP</td>
+</tr>
+<tr id="ammo_saved">
+<td>Ammo saved</td>
+<td>Ranged and magic weapons</td>
+<td>3 to 5%</td>
+<td>5 to 8%</td>
+<td>8 to 12%</td>
+<td>12 to 16%</td>
+<td>16 to 20%</td>
+<td>20 to 25%</td>
+</tr>
+<tr id="efficiency">
+<td>Efficiency</td>
+<td>Tools</td>
+<td>2 to 4%</td>
+<td>4 to 7%</td>
+<td>7 to 10%</td>
+<td>10 to 14%</td>
+<td>14 to 18%</td>
+<td>18 to 22%</td>
+</tr>
+<tr id="xp">
+<td>XP</td>
+<td>Tools (not ironman)</td>
+<td>1 to 2%</td>
+<td>2 to 3%</td>
+<td>3 to 5%</td>
+<td>5 to 7%</td>
+<td>7 to 9%</td>
+<td>9 to 12%</td>
+</tr>
+<tr id="empowered_all_stats">
+<td>Empowered (all stats)</td>
+<td>Any (Legendary only)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>25 to 40%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Accuracy, Power and Defense</strong> raise the item's own bonuses by that percentage, so they stay useful on any gear tier. Power covers melee strength, ranged strength and magic damage; Accuracy covers all three attack bonuses.</li>
+<li><strong>Max HP</strong> adds flat max HP while the armor is worn, always in steps of 10.</li>
+<li><strong>Ammo saved</strong> only rolls on ranged and magic weapons. It adds to your chance of getting arrows or runes back after a fight.</li>
+<li><strong>Efficiency and XP</strong> roll on tools. XP adds to the XP you earn in that tool's skill, and never rolls for ironmen.</li>
+<li><strong>Empowered</strong> is Legendary only: about 1 Legendary roll in 4 is Empowered instead of a normal effect, and it raises <strong>every</strong> bonus the item has by 25% to 40%. On a skill cape it also raises the cape's XP bonus, whether you wear it or keep it on the Cape Rack.</li>
+</ul>
+<h3 id="quality">Quality</h3>
+<p>Every roll shows how good it is for its tier:</p>
+<table>
+<thead>
+<tr>
+<th>Quality</th>
+<th>Where the roll landed</th>
+</tr>
+</thead>
+<tbody>
+<tr id="faint">
+<td>Faint</td>
+<td>Bottom 35% of the range</td>
+</tr>
+<tr id="steady">
+<td>Steady</td>
+<td>35% to 70%</td>
+</tr>
+<tr id="strong">
+<td>Strong</td>
+<td>70% to the top</td>
+</tr>
+<tr id="perfect">
+<td>Perfect</td>
+<td>The top value</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gems">Gems</h3>
+<p>Before rolling you can add a gem. The gem is used up with the scroll, and the roll then lands in the top part of the range. A gem never changes which effect you get, only how strong it is.</p>
+<table>
+<thead>
+<tr>
+<th>Gem</th>
+<th>Roll lands in</th>
+</tr>
+</thead>
+<tbody>
+<tr id="sapphire">
+<td>Sapphire</td>
+<td>Top 75% of the range</td>
+</tr>
+<tr id="emerald">
+<td>Emerald</td>
+<td>Top 55% of the range</td>
+</tr>
+<tr id="ruby">
+<td>Ruby</td>
+<td>Top 35% of the range</td>
+</tr>
+<tr id="diamond">
+<td>Diamond</td>
+<td>Top 15% of the range</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fusing-and-selling-scrolls">Fusing and selling scrolls</h3>
+<p>On the Enchant tab you can <strong>fuse 4 scrolls into 1 scroll of the next tier</strong>. Fusing needs the Enchanting level for the scroll you're making. Spare scrolls can also be sold in the shop for what their materials are worth, so leftovers are never wasted.</p>
+<h2 id="prestige">Prestige</h2>
+<p>Like other skills, Enchanting can be prestiged at level 99 (see <a href="Skills.html#">Skills</a>). Its tree has the usual XP path plus three of its own:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Upgrade</th>
+<th>Cost (points)</th>
+</tr>
+</thead>
+<tbody>
+<tr id="thrift">
+<td>Thrift</td>
+<td>10% of crafting materials are refunded.</td>
+<td>1</td>
+</tr>
+<tr id="thrift">
+<td>Thrift</td>
+<td>20% of crafting materials are refunded.</td>
+<td>2</td>
+</tr>
+<tr id="salvage">
+<td>Salvage</td>
+<td>15% chance that keeping your old enchant gives the scroll back.</td>
+<td>1</td>
+</tr>
+<tr id="salvage">
+<td>Salvage</td>
+<td>30% chance that keeping your old enchant gives the scroll back.</td>
+<td>2</td>
+</tr>
+<tr id="mastery">
+<td>Mastery</td>
+<td>Enchants you roll are 10% stronger.</td>
+<td>1</td>
+</tr>
+<tr id="mastery">
+<td>Mastery</td>
+<td>Enchants you roll are 20% stronger.</td>
+<td>1</td>
+</tr>
+<tr id="mastery">
+<td>Mastery</td>
+<td>Enchants you roll are 30% stronger.</td>
+<td>2</td>
+</tr>
+<tr id="mastery">
+<td>Mastery</td>
+<td>Items with a Legendary enchant can take a second enchant line.</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>With <strong>Mastery</strong> maxed, any item whose first enchant is Legendary can hold a <strong>second enchant line</strong>. Rolling a lower tier into the first line removes the second one, so keep line 1 Legendary.</p>
+<h2 id="quests-guild-and-rewards">Quests, guild and rewards</h2>
+<ul>
+<li>Enchanting has a quest chain on the <a href="Quests.html#">Quests</a> page, ending in the <strong>Master Enchanter</strong> title (<a href="Titles.html#">Titles</a>).</li>
+<li>The <strong>Enchanters Guild</strong> has its own quests and dailies (see <a href="Guilds.html#">Guilds</a>).</li>
+<li>There are dailies and weeklies for Enchanting, and six Enchanting achievements (see <a href="Achievements.html#">Achievements</a>).</li>
+</ul>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>All data is auto-generated from game files and stays up to date with the latest release.</span>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy/issues" target="_blank" rel="noopener">Report an issue</a>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="assets/search-index.js"></script>
+  <script>
+    (function() {
+      // ---- Dark mode ----
+      var themeBtn = document.getElementById('theme-toggle');
+      function updateThemeIcon() {
+        themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      }
+      updateThemeIcon();
+      themeBtn.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateThemeIcon();
+      });
+
+      // ---- Hamburger nav ----
+      var navToggle = document.getElementById('nav-toggle');
+      var sidebar   = document.getElementById('sidebar');
+      var backdrop  = document.getElementById('nav-backdrop');
+      function openNav() {
+        sidebar.classList.add('open');
+        backdrop.classList.add('visible');
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeNav() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('visible');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      navToggle.addEventListener('click', function() {
+        sidebar.classList.contains('open') ? closeNav() : openNav();
+      });
+      backdrop.addEventListener('click', closeNav);
+      sidebar.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A') closeNav();
+      });
+
+      // ---- Search ----
+      var searchBox     = document.getElementById('search');
+      var searchInput   = document.getElementById('search-input');
+      var searchResults = document.getElementById('search-results');
+      var searchIndex   = window.WIKI_SEARCH_INDEX || [];
+      var MAX_RESULTS   = 10;
+      var selected      = -1;
+
+      function hideResults() {
+        searchResults.hidden = true;
+        searchResults.innerHTML = '';
+        selected = -1;
+      }
+
+      // Lower score = better match. -1 = no match.
+      function scoreEntry(entry, query) {
+        var name = entry.n.toLowerCase();
+        if (name === query) return 0;
+        if (name.lastIndexOf(query, 0) === 0) return 1;
+        if (name.indexOf(' ' + query) !== -1) return 2;
+        if (name.indexOf(query) !== -1) return 3;
+        return -1;
+      }
+
+      function updateSelection() {
+        var items = searchResults.children;
+        for (var i = 0; i < items.length; i++)
+          items[i].classList.toggle('selected', i === selected);
+        if (selected >= 0 && items[selected])
+          items[selected].scrollIntoView({ block: 'nearest' });
+      }
+
+      function runSearch() {
+        var query = searchInput.value.trim().toLowerCase();
+        if (query.length < 2) { hideResults(); return; }
+        var matches = [];
+        for (var i = 0; i < searchIndex.length; i++) {
+          var s = scoreEntry(searchIndex[i], query);
+          if (s >= 0) matches.push([s, searchIndex[i]]);
+        }
+        matches.sort(function(a, b) {
+          return (a[0] - b[0])                       // better score first
+              || ((b[1].t || 0) - (a[1].t || 0))     // pages before item rows
+              || (a[1].n.length - b[1].n.length)     // shorter names first
+              || a[1].n.localeCompare(b[1].n);
+        });
+        searchResults.innerHTML = '';
+        if (!matches.length) {
+          var empty = document.createElement('li');
+          empty.className = 'search-empty';
+          empty.textContent = 'No results';
+          searchResults.appendChild(empty);
+        }
+        for (var j = 0; j < matches.length && j < MAX_RESULTS; j++) {
+          var entry = matches[j][1];
+          var li = document.createElement('li');
+          var a  = document.createElement('a');
+          a.href = entry.u;
+          var name = document.createElement('span');
+          name.textContent = entry.n;
+          a.appendChild(name);
+          if (entry.p) {
+            var context = document.createElement('span');
+            context.className = 'search-context';
+            context.textContent = entry.p;
+            a.appendChild(context);
+          }
+          li.appendChild(a);
+          searchResults.appendChild(li);
+        }
+        selected = -1;
+        searchResults.hidden = false;
+      }
+
+      searchInput.addEventListener('input', runSearch);
+      searchInput.addEventListener('focus', function() {
+        if (searchInput.value.trim().length >= 2) runSearch();
+      });
+
+      searchInput.addEventListener('keydown', function(e) {
+        var links = searchResults.querySelectorAll('li > a');
+        if (e.key === 'ArrowDown' && links.length) {
+          e.preventDefault();
+          selected = (selected + 1) % links.length;
+          updateSelection();
+        } else if (e.key === 'ArrowUp' && links.length) {
+          e.preventDefault();
+          selected = (selected - 1 + links.length) % links.length;
+          updateSelection();
+        } else if (e.key === 'Enter' && links.length) {
+          e.preventDefault();
+          links[selected >= 0 ? selected : 0].click();
+        } else if (e.key === 'Escape') {
+          hideResults();
+          searchInput.blur();
+        }
+      });
+
+      // Navigating to a row on the current page: hash change alone won't rerun
+      // :target styling reliably in every browser, so just close the dropdown.
+      searchResults.addEventListener('click', function(e) {
+        if (e.target.closest('a')) hideResults();
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!searchBox.contains(e.target)) hideResults();
+      });
+
+      // Press "/" anywhere to focus search
+      document.addEventListener('keydown', function(e) {
+        if (e.key === '/' && document.activeElement !== searchInput &&
+            !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

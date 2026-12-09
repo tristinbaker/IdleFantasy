@@ -62,6 +62,7 @@
 <li><a href="Runecrafting.html">Runecrafting</a></li>
 <li><a href="Herblore.html">Herblore</a></li>
 <li><a href="Construction.html">Construction</a></li>
+<li><a href="Enchanting.html">Enchanting</a></li>
 </ul></li>
 <li class="nav-section"><span class="nav-label">Support</span><ul>
 <li><a href="Prayer.html">Prayer</a></li>
@@ -105,9 +106,11 @@
 <li class="nav-section"><span class="nav-label">Miscellaneous</span><ul>
 <li><a href="Expeditions.html">Expeditions</a></li>
 <li><a href="Pets.html" class="active">Pets</a></li>
+<li><a href="PetArena.html">Pet Arena</a></li>
 <li><a href="Quests.html">Quests</a></li>
 <li><a href="MainStory.html">Main Story</a></li>
 <li><a href="Titles.html">Titles</a></li>
+<li><a href="Achievements.html">Achievements</a></li>
 <li><a href="SeasonalEvents.html">Seasonal Events</a></li>
 </ul></li>
 <li class="nav-section"><span class="nav-label">Guides</span><ul>
@@ -119,13 +122,26 @@
 
     <main class="content">
       <h1 id="pets">Pets</h1>
-<p>Pets are rare rewards found throughout the game: boss drops, skill session loot, and prizes from special content like the Carnival shop. Each pet provides a permanent passive bonus once collected.</p>
+<p>Pets are rare rewards found throughout the game: boss drops, skill session loot, and prizes from special content like the Carnival shop. Each pet gives a permanent bonus once you've found it, usually extra XP in one skill.</p>
+<p>Every pet you find also joins the <strong>Petpedia</strong> on your <strong>Profile</strong>. It lists every pet in the game with where to find it, its stats, its evolutions, its moves and a lore entry you unlock by finding it. Its filters show every pet, just the ones you're <strong>missing</strong>, or the ones you own that are <strong>not fully ascended</strong>.</p>
+<h2 id="pets-get-stronger">Pets get stronger</h2>
+<p>Pets aren't just a flat bonus any more. In the <a href="PetArena.html#">Pet Arena</a>:</p>
+<ul>
+<li>Pets <strong>level up</strong> by winning battles. A pet's bonus grows with its level, from the base bonus shown below at level 1 to <strong>double</strong> at level 99.</li>
+<li>Pets <strong>evolve</strong> at levels 30 and 60, gaining a new name and stronger stats.</li>
+<li>A <strong>duplicate</strong> drop of a pet you already own <strong>ascends</strong> it one tier, so it fights at the next rarity up, to Legendary at most. Pets you can only get once start at Legendary strength.</li>
+</ul>
+<p><strong>Ironman:</strong> an ironman's pets give no skill bonus, except the Aether Hatchling from the Pet Arena's Ultimate Challenge. Ironmen can still collect every pet and battle with them in the arena.</p>
+<h2 id="every-pet">Every pet</h2>
+<p>The bonus shown is the base bonus, at pet level 1. Type and rarity matter in the <a href="PetArena.html#">Pet Arena</a>.</p>
 <table>
 <thead>
 <tr>
 <th>Pet</th>
 <th>Source</th>
 <th>Bonus</th>
+<th>Rarity</th>
+<th>Type</th>
 <th>Description</th>
 </tr>
 </thead>
@@ -134,251 +150,332 @@
 <td>🕳️ Abyss Wisp</td>
 <td>Abyssal Depths elder-tier drop</td>
 <td>+10% <a href="Crafting.html#">Crafting</a> XP</td>
+<td>Rare</td>
+<td>Magic</td>
 <td>A cold silver light that drifted up from the Abyssal Depths and refused to sink back.</td>
 </tr>
 <tr id="aether_hatchling">
 <td>🥚 Aether Hatchling</td>
 <td>Pet Arena Ultimate Challenge (1/100 per win)</td>
 <td>+5% All XP</td>
+<td>Mythic</td>
+<td>Magic</td>
 <td>Hatched from the remains of the First Beast. Boosts all skill XP by 5%, and it is the one pet whose boost ironmen keep.</td>
 </tr>
 <tr id="ancient_turtle">
 <td>🐢 Ancient Turtle</td>
 <td>Beach elder-tier rare drop</td>
 <td>+10% Hitpoints XP</td>
+<td>Epic</td>
+<td>Melee</td>
 <td>A tiny turtle whose shell bears the same runes as the isle's seal. Older than it looks.</td>
 </tr>
 <tr id="baby_kraken">
 <td>🦑 Baby Kraken</td>
 <td>Kraken raid (1/100 per kill)</td>
 <td>+5% <a href="Cooking.html#">Cooking</a> XP</td>
+<td>Rare</td>
+<td>Melee</td>
 <td>A tiny kraken that improves your cooking abilities.</td>
 </tr>
 <tr id="bumblebee">
 <td>🐝 Bumblebee</td>
 <td>Bloomtide event reward (250 tokens)</td>
 <td>+5% <a href="Herblore.html#">Herblore</a> XP</td>
+<td>Uncommon</td>
+<td>Ranged</td>
 <td>A busy little bee that knows exactly which flowers make the best potions.</td>
 </tr>
 <tr id="cinder_hawk">
 <td>🦅 Cinder Hawk</td>
 <td>Volcano Peak elder-tier rare drop</td>
 <td>+10% Ranged XP</td>
+<td>Epic</td>
+<td>Ranged</td>
 <td>A bird of banked embers that circles the volcano and roosts on your shoulder between fights.</td>
 </tr>
 <tr id="coin_drake">
 <td>🪙 Coin Drake</td>
 <td>Mercantile (6% chance per session)</td>
 <td>+10% <a href="Mercantile.html#">Mercantile</a> XP</td>
+<td>Common</td>
+<td>Ranged</td>
 <td>A dragon hatchling raised on a diet of gold coins. It has an uncanny nose for profit.</td>
 </tr>
 <tr id="deepwater_serpent">
 <td>🐍 Deepwater Serpent</td>
 <td>Abyssal Depths elder-tier ultra-rare drop</td>
 <td>+10% Magic XP</td>
+<td>Legendary</td>
+<td>Magic</td>
 <td>A miniature cousin of the Sea Serpent, coiled around your wrist like a living bracelet.</td>
 </tr>
 <tr id="dragon_whelp">
 <td>🐉 Dragon Whelp</td>
 <td>King Black Dragon raid (1/100 per kill)</td>
 <td>+5% <a href="Combat.html#">Combat</a> XP</td>
+<td>Rare</td>
+<td>Melee</td>
 <td>A young dragon that boosts your combat prowess.</td>
 </tr>
 <tr id="elder_familiar">
 <td>🕯️ Elder Familiar</td>
 <td>The Last Elder — legendary drop</td>
 <td>+15% <a href="Combat.html#">Combat</a> XP</td>
+<td>Legendary</td>
+<td>Magic</td>
 <td>The Last Elder's dying companion, bound now to whoever felled its master. Its eyes still remember.</td>
 </tr>
 <tr id="ember_moth">
 <td>🦋 Ember Moth</td>
 <td>Firemaking (6% chance per session)</td>
 <td>+10% <a href="Firemaking.html#">Firemaking</a> XP</td>
+<td>Common</td>
+<td>Magic</td>
 <td>Drawn to flame for so long it became one. Its wings shimmer with residual heat.</td>
 </tr>
 <tr id="ent">
 <td>🌳 Ent</td>
 <td>Woodcutting (6% chance per session)</td>
 <td>+10% <a href="Woodcutting.html#">Woodcutting</a> XP</td>
+<td>Common</td>
+<td>Melee</td>
 <td>An ancient tree spirit that aids your woodcutting.</td>
 </tr>
 <tr id="feather_drake">
 <td>🪶 Feather Drake</td>
 <td>Fletching (6% chance per session)</td>
 <td>+10% <a href="Fletching.html#">Fletching</a> XP</td>
+<td>Common</td>
+<td>Ranged</td>
 <td>A miniature dragon made entirely of arrow fletching. Surprisingly aerodynamic.</td>
 </tr>
 <tr id="forge_imp">
 <td>⚒️ Forge Imp</td>
 <td>Smithing (6% chance per session)</td>
 <td>+10% <a href="Smithing.html#">Smithing</a> XP</td>
+<td>Common</td>
+<td>Melee</td>
 <td>A mischievous imp that lives inside the forge. Its heat-hardened hide is impervious to burns.</td>
 </tr>
 <tr id="frost_wyrmling">
 <td>🐲 Frost Wyrmling</td>
 <td>The Rime Wyrm raid (Frostfall event)</td>
 <td>+5% <a href="Combat.html#">Combat</a> XP</td>
+<td>Rare</td>
+<td>Melee</td>
 <td>A hatchling of the Rime Wyrm that followed you home, frosting everything it breathes on.</td>
 </tr>
 <tr id="gem_golem">
 <td>💎 Gem Golem</td>
 <td>Crafting (6% chance per session)</td>
 <td>+10% <a href="Crafting.html#">Crafting</a> XP</td>
+<td>Common</td>
+<td>Melee</td>
 <td>A tiny creature sculpted from gem shards and polishing dust. Keeps your tools sharp.</td>
 </tr>
 <tr id="golden_goose">
 <td>🪿 Golden Goose</td>
 <td>Grand Monument stage 4 (Gilded)</td>
 <td>+10% Coins</td>
+<td>Uncommon</td>
+<td>Ranged</td>
 <td>A regal goose that roosts atop the gilded Monument. Coins simply seem to find its keeper.</td>
 </tr>
 <tr id="gothic_emberling">
 <td>🔥 Gothic Emberling</td>
 <td>Gothic Ember raid (1/200 per kill)</td>
 <td>+5% Magic XP</td>
+<td>Epic</td>
+<td>Magic</td>
 <td>A tiny demon of fire and shadow that enhances your magic.</td>
 </tr>
 <tr id="graceling_sprite">
 <td>🧚 Graceling Sprite</td>
 <td>Agility (6% chance per session)</td>
 <td>+10% <a href="Agility.html#">Agility</a> XP</td>
+<td>Common</td>
+<td>Ranged</td>
 <td>A nimble fairy born from thousands of laps run in silence. Guides your feet with uncanny grace.</td>
 </tr>
 <tr id="grave_sprout">
 <td>🌱 Grave Sprout</td>
 <td>Gloomharvest event reward (125 tokens)</td>
 <td>+5% <a href="Farming.html#">Farming</a> XP</td>
+<td>Uncommon</td>
+<td>Melee</td>
 <td>A stubborn little seedling that took root in a barrow mound. It knows a thing or two about growing.</td>
 </tr>
 <tr id="grove_fawn">
 <td>🦌 Grove Fawn</td>
 <td>Ancient Forest elder-tier drop</td>
 <td>+10% <a href="Woodcutting.html#">Woodcutting</a> XP</td>
+<td>Rare</td>
+<td>Melee</td>
 <td>A young forest creature with rune-patterned fur, found among the ancient trees.</td>
 </tr>
 <tr id="herb_wisp">
 <td>🌿 Herb Wisp</td>
 <td>Herblore (6% chance per session)</td>
 <td>+10% <a href="Herblore.html#">Herblore</a> XP</td>
+<td>Common</td>
+<td>Magic</td>
 <td>A spirit born from the vapour of a thousand brewed potions. Its presence sharpens the mind.</td>
 </tr>
 <tr id="imp_pet">
 <td>😈 Imp Pet</td>
 <td>Demon Lord raid (1/100 per kill)</td>
 <td>+5% <a href="Prayer.html#">Prayer</a> XP</td>
+<td>Rare</td>
+<td>Magic</td>
 <td>A mischievous imp that enhances your prayer training.</td>
 </tr>
 <tr id="juggling_imp">
 <td>🤹 Juggling Imp</td>
 <td>Carnival prize shop (4,000 tickets)</td>
 <td>+3% All XP</td>
+<td>Uncommon</td>
+<td>Ranged</td>
 <td>A mischievous imp that juggles your worries away. Boosts all skill XP by 3%.</td>
 </tr>
 <tr id="lantern_wisp">
 <td>🎃 Lantern Wisp</td>
 <td>The Hollow King raid (Gloomharvest event)</td>
 <td>+5% <a href="Combat.html#">Combat</a> XP</td>
+<td>Rare</td>
+<td>Magic</td>
 <td>A grinning gourd-light that escaped the Hollow King's crown and now lights your way to battle.</td>
 </tr>
 <tr id="magma_salamander">
 <td>🦎 Magma Salamander</td>
 <td>Volcano Peak elder-tier drop</td>
 <td>+10% <a href="Combat.html#">Combat</a> XP</td>
+<td>Rare</td>
+<td>Melee</td>
 <td>A heat-forged lizard that thrives in Volcano Peak's cracks. Its skin is always faintly warm.</td>
 </tr>
 <tr id="petal_sprite">
 <td>🌺 Petal Sprite</td>
 <td>The Thorn Queen raid (Bloomtide event)</td>
 <td>+5% <a href="Combat.html#">Combat</a> XP</td>
+<td>Rare</td>
+<td>Ranged</td>
 <td>A blossom spirit shaken loose from the Thorn Queen's crown. It dances ahead of you into battle.</td>
 </tr>
 <tr id="rock_golem">
 <td>🗿 Rock Golem</td>
 <td>Mining (6% chance per session)</td>
 <td>+10% <a href="Mining.html#">Mining</a> XP</td>
+<td>Common</td>
+<td>Melee</td>
 <td>A living rock formation that enhances your mining prowess.</td>
 </tr>
 <tr id="rune_sprite">
 <td>🔮 Rune Sprite</td>
 <td>Runecrafting (6% chance per session)</td>
 <td>+10% <a href="Runecrafting.html#">Runecrafting</a> XP</td>
+<td>Common</td>
+<td>Magic</td>
 <td>A crystallised fragment of magical energy that escaped the Runecrafting altar.</td>
 </tr>
 <tr id="shadow_fox">
 <td>🦊 Shadow Fox</td>
 <td>Thieving (6% chance per session)</td>
 <td>+10% <a href="Thieving.html#">Thieving</a> XP</td>
+<td>Common</td>
+<td>Ranged</td>
 <td>A cunning fox that materialised from the shadows of a thousand pickpocket attempts.</td>
 </tr>
 <tr id="snowhare">
 <td>🐇 Snowhare</td>
 <td>Frostfall event reward (250 tokens)</td>
 <td>+5% <a href="Fishing.html#">Fishing</a> XP</td>
+<td>Uncommon</td>
+<td>Ranged</td>
 <td>A snow-white hare that sniffs out the best fishing holes in the ice.</td>
 </tr>
 <tr id="solstice_sprite">
 <td>🔥 Solstice Sprite</td>
 <td>Sol Invictus raid (1/100 per kill during the Summer Solstice event)</td>
 <td>+5% <a href="Combat.html#">Combat</a> XP</td>
+<td>Rare</td>
+<td>Magic</td>
 <td>A tiny ember spirit from the Sunspire Solstice event that boosts your combat prowess.</td>
 </tr>
 <tr id="spellbound_owlet">
 <td>🦉 Spellbound Owlet</td>
 <td>Enchanting (6% chance per session)</td>
-<td>+10% Enchanting XP</td>
+<td>+10% <a href="Enchanting.html#">Enchanting</a> XP</td>
+<td>Common</td>
+<td>Magic</td>
 <td>A tiny owl that nests in old scrolls. Boosts your enchanting.</td>
 </tr>
 <tr id="stone_guardian">
 <td>🗿 Stone Guardian</td>
 <td>Infinite Tower milestone: Floor 100</td>
 <td>+5% <a href="Combat.html#">Combat</a> XP</td>
+<td>Uncommon</td>
+<td>Melee</td>
 <td>An ancient stone golem that guards the tower's secrets. Boosts combat XP.</td>
 </tr>
 <tr id="sunbird_chick">
 <td>🐤 Sunbird Chick</td>
 <td>Sunspire Solstice event reward (250 tokens)</td>
 <td>+5% <a href="Firemaking.html#">Firemaking</a> XP</td>
+<td>Uncommon</td>
+<td>Ranged</td>
 <td>A fluffy chick hatched in the embers of the solstice bonfire. It loves a good blaze.</td>
 </tr>
 <tr id="tangleroot">
 <td>🌿 Tangleroot</td>
 <td>Farming harvest (1/1000 per harvest)</td>
 <td>+10% <a href="Farming.html#">Farming</a> XP</td>
+<td>Rare</td>
+<td>Magic</td>
 <td>A magical plant creature that enhances your farming.</td>
 </tr>
 <tr id="tidal_sprite">
 <td>🌊 Tidal Sprite</td>
 <td>Beach elder-tier drop</td>
 <td>+10% <a href="Fishing.html#">Fishing</a> XP</td>
+<td>Rare</td>
+<td>Ranged</td>
 <td>A shimmering water spirit born from the surf of Beach &amp; Cliffs. Never seems to fully dry.</td>
 </tr>
 <tr id="timber_sprite">
 <td>🪵 Timber Sprite</td>
 <td>Construction (6% chance per session)</td>
 <td>+10% <a href="Construction.html#">Construction</a> XP</td>
+<td>Common</td>
+<td>Melee</td>
 <td>A wood spirit awakened from sawdust and lumber. It knows exactly where every nail should go.</td>
 </tr>
 <tr id="tiny_templar">
 <td>🐟 Tiny Templar</td>
 <td>Fishing (6% chance per session)</td>
 <td>+10% <a href="Fishing.html#">Fishing</a> XP</td>
+<td>Common</td>
+<td>Ranged</td>
 <td>A small fish that boosts your fishing expertise.</td>
 </tr>
 <tr id="void_wisp">
 <td>💫 Void Wisp</td>
 <td>Void Sovereign raid (1/333 per kill)</td>
 <td>+5% <a href="Combat.html#">Combat</a> XP</td>
+<td>Epic</td>
+<td>Magic</td>
 <td>A fragment of the Void Sovereign's essence, bound to those who bested its master. Amplifies combat experience.</td>
 </tr>
 <tr id="warhound">
 <td>🐕 Warhound</td>
 <td>Siege warlords (1/40 per warlord slain)</td>
 <td>+5% <a href="Combat.html#">Combat</a> XP</td>
+<td>Rare</td>
+<td>Melee</td>
 <td>A scarred war dog that followed a fallen warlord home. Boosts combat XP by 5%.</td>
 </tr>
 </tbody>
 </table>
-<p>Pets are displayed on your <strong>Profile</strong> screen.</p>
     </main>
   </div>
 

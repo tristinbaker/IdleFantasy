@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet Arena — Idle Fantasy Wiki</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+  <script data-goatcounter="https://idlefantasy.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (function() {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+    <a class="site-title" href="index.html">
+      <span class="site-icon">&#9876;&#65039;</span>
+      Idle Fantasy Wiki
+    </a>
+    <span class="site-tagline">Community reference for all skills, combat, and crafting</span>
+    <div id="search" class="search">
+      <input id="search-input" class="search-input" type="search" placeholder="Search…"
+             autocomplete="off" spellcheck="false" aria-label="Search the wiki">
+      <ul id="search-results" class="search-results" hidden></ul>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+  </header>
+
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Wiki navigation">
+      <ul>
+<li><a href="Home.html">Home</a></li>
+<li class="nav-section"><span class="nav-label">Contributing</span><ul>
+<li><a href="getting_started_game.html">Getting Started - Game Contributions</a></li>
+<li><a href="getting_started_wiki.html">Getting Started - Wiki Contributions</a></li>
+<li><a href="wiki_page_types.html">Types of Wiki Pages</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Skills</span><ul>
+<li><a href="Skills.html">Skills</a></li>
+<li><a href="QuestIcons.html">Quest Icons</a></li>
+<li class="nav-section"><span class="nav-label">Gathering</span><ul>
+<li><a href="Mining.html">Mining</a></li>
+<li><a href="Fishing.html">Fishing</a></li>
+<li><a href="Woodcutting.html">Woodcutting</a></li>
+<li><a href="Farming.html">Farming</a></li>
+<li><a href="Thieving.html">Thieving</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Crafting</span><ul>
+<li><a href="Smithing.html">Smithing</a></li>
+<li><a href="Cooking.html">Cooking</a></li>
+<li><a href="Fletching.html">Fletching</a></li>
+<li><a href="Crafting.html">Crafting</a></li>
+<li><a href="Firemaking.html">Firemaking</a></li>
+<li><a href="Runecrafting.html">Runecrafting</a></li>
+<li><a href="Herblore.html">Herblore</a></li>
+<li><a href="Construction.html">Construction</a></li>
+<li><a href="Enchanting.html">Enchanting</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Support</span><ul>
+<li><a href="Prayer.html">Prayer</a></li>
+<li><a href="Mercantile.html">Mercantile</a></li>
+<li><a href="Agility.html">Agility</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="Slayer.html">Slayer</a></li>
+</ul></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Inventory</span><ul>
+<li><a href="Equipment.html">Equipment</a></li>
+<li><a href="Heirlooms.html">Heirlooms</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="CombatBasics.html">Combat Basics</a></li>
+<li><a href="Combat.html">Combat</a></li>
+<li><a href="Bosses.html">Bosses</a></li>
+<li><a href="Dungeons.html">Dungeons</a></li>
+<li><a href="Enemies.html">Enemies</a></li>
+<li><a href="Spells.html">Spells</a></li>
+<li><a href="Mercenaries.html">Mercenary Camp</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Town</span><ul>
+<li><a href="Shop.html">Shop</a></li>
+<li><a href="Workers.html">Workers</a></li>
+<li><a href="Guilds.html">Guilds</a></li>
+<li><a href="Buildings.html">Buildings</a></li>
+<li><a href="Carnival.html">Carnival</a></li>
+<li><a href="Sieges.html">Town Sieges</a></li>
+<li><a href="Housing.html">Housing</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Elder Isle</span><ul>
+<li><a href="ElderIsleOverview.html">Overview</a></li>
+<li><a href="ElderSkills.html">Elder Skills</a></li>
+<li><a href="SigilStones.html">Sigil Stones</a></li>
+<li><a href="ElderArmor.html">Elder Armor Set</a></li>
+<li><a href="ElderStory.html">Story & Lore</a></li>
+<li><a href="ElderDungeons.html">Isle Dungeons & Bosses</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Miscellaneous</span><ul>
+<li><a href="Expeditions.html">Expeditions</a></li>
+<li><a href="Pets.html">Pets</a></li>
+<li><a href="PetArena.html" class="active">Pet Arena</a></li>
+<li><a href="Quests.html">Quests</a></li>
+<li><a href="MainStory.html">Main Story</a></li>
+<li><a href="Titles.html">Titles</a></li>
+<li><a href="Achievements.html">Achievements</a></li>
+<li><a href="SeasonalEvents.html">Seasonal Events</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Guides</span><ul>
+<li><a href="how_to_make_guides.html">How to add strategy guides to the wiki</a></li>
+<li><a href="guide_the_infinite_tower.html">The Infinite Tower</a></li>
+</ul></li>
+</ul>
+    </nav>
+
+    <main class="content">
+      <h1 id="pet-arena">Pet Arena</h1>
+<p>The Pet Arena is where the pets you've collected fight, level up and evolve. Open it from <strong>Home</strong>. Arena battles run in their own slot, so they keep going alongside your own sessions and your Inn workers.</p>
+<h2 id="table-of-contents">Table of contents</h2>
+<ul>
+<li><a href="#your-team">Your team</a></li>
+<li><a href="#levels-and-evolution">Levels and evolution</a></li>
+<li><a href="#ascension">Ascension</a></li>
+<li><a href="#health-rest-and-treats">Health, rest and treats</a></li>
+<li><a href="#wild-zones">Wild zones</a><ul>
+<li><a href="#sunny-meadow">🌻 Sunny Meadow</a></li>
+<li><a href="#whispering-thicket">🌲 Whispering Thicket</a></li>
+<li><a href="#glimmer-caverns">💎 Glimmer Caverns</a></li>
+<li><a href="#ashen-wastes">🌋 Ashen Wastes</a></li>
+<li><a href="#abyssal-rift">🌀 Abyssal Rift</a></li>
+</ul>
+</li>
+<li><a href="#trainers">Trainers</a></li>
+<li><a href="#the-ultimate-challenge">The Ultimate Challenge</a></li>
+<li><a href="#the-queue">The queue</a></li>
+<li><a href="#ironman">Ironman</a></li>
+<li><a href="#achievements-and-titles">Achievements and titles</a></li>
+</ul>
+<h2 id="your-team">Your team</h2>
+<p>Pick up to <strong>3 pets</strong> for your arena team. Every pet you own can fight, whatever its skill bonus. Each pet has a <strong>type</strong>:</p>
+<blockquote>
+<p>Melee beats Ranged, Ranged beats Magic, Magic beats Melee.</p>
+</blockquote>
+<p>A pet hits <strong>25% harder</strong> against a type it beats and <strong>20% softer</strong> against a type that beats it. Rarer pets fight with higher stats, and evolving raises them again.</p>
+<p>Tap a pet in the arena to see its moves, its matchups and its tier.</p>
+<h2 id="levels-and-evolution">Levels and evolution</h2>
+<p>Pets earn XP by winning battles, up to <strong>level 99</strong>. Every pet on the team gets the XP for each win.</p>
+<ul>
+<li>At <strong>level 30</strong> a pet evolves into its second form, and at <strong>level 60</strong> into its third. Each form has its own name and stronger stats.</li>
+<li>A pet's skill bonus grows as it levels: the base bonus at level 1, rising to <strong>double</strong> at level 99. A pet that gives +5% XP gives +10% once it reaches 99.</li>
+</ul>
+<p>The <a href="Pets.html#">Pets</a> list (and the Petpedia on your Profile) shows each pet's evolved names once you've found it.</p>
+<h2 id="ascension">Ascension</h2>
+<p>Getting a <strong>duplicate</strong> of a pet you already own ascends it one tier, so it fights at the next rarity up: Common, Uncommon, Rare, Epic, then Legendary. Stars next to a pet's name show its ascensions. Once it fights at Legendary strength, further duplicates do nothing.</p>
+<ul>
+<li>Pets you can only ever get once (single-source pets) start at Legendary strength.</li>
+<li>Mythic pets sit above the ladder and never change.</li>
+<li>The Carnival's Juggling Imp can be bought again to ascend it.</li>
+<li>The Petpedia's <strong>Not ascended</strong> filter lists the pets you own that still have tiers to gain.</li>
+</ul>
+<h2 id="health-rest-and-treats">Health, rest and treats</h2>
+<p>Pets keep their wounds after a fight. A knocked-out pet rests back to full in <strong>2 hours</strong>, faster if it was only hurt.</p>
+<p><strong>Treats</strong> heal pets and make them <strong>Well Fed</strong>, which raises their attack and defense for their next battle. Treats are cooked from crops with <a href="Cooking.html#">Cooking</a>, and the arena's <strong>Treats</strong> tab shows what you have.</p>
+<table>
+<thead>
+<tr>
+<th>Treat</th>
+<th>Cooked from</th>
+<th>Heals</th>
+<th>Well Fed (attack and defense)</th>
+</tr>
+</thead>
+<tbody>
+<tr id="carrot_treat">
+<td>Carrot Treat</td>
+<td>Carrot</td>
+<td>15% of max HP</td>
+<td>+3%</td>
+</tr>
+<tr id="pumpkin_treat">
+<td>Pumpkin Treat</td>
+<td>Pumpkin</td>
+<td>25% of max HP</td>
+<td>+5%</td>
+</tr>
+<tr id="strawberry_treat">
+<td>Strawberry Treat</td>
+<td>Strawberry</td>
+<td>35% of max HP</td>
+<td>+7%</td>
+</tr>
+<tr id="dragon_fruit_treat">
+<td>Dragon Fruit Treat</td>
+<td>Dragon Fruit</td>
+<td>45% of max HP</td>
+<td>+10%</td>
+</tr>
+<tr id="starfruit_treat">
+<td>Starfruit Treat</td>
+<td>Starfruit</td>
+<td>60% of max HP</td>
+<td>+15%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Auto-feed</strong> (on the Treats tab) feeds hurt pets your treats before each battle until they're full. You choose which treats it may use and in what order.</p>
+<h2 id="wild-zones">Wild zones</h2>
+<p>A wild zone battle runs for up to an hour of back-to-back fights. HP carries over from fight to fight, and each win restores half of every pet's max HP. Wild creatures are close to your team's average level, inside the zone's range.</p>
+<p>About <strong>1 wild battle in 20</strong> is an <strong>Alpha</strong>: a lone creature 5 levels higher and much stronger, worth double XP, and it always drops the zone's rarest item.</p>
+<h3 id="sunny-meadow">🌻 Sunny Meadow</h3>
+<ul>
+<li><strong>Levels:</strong> 1 to 15</li>
+<li><strong>Badges needed:</strong> 0</li>
+<li><strong>Creatures:</strong> 🦗 Meadow Hopper (Ranged), 🐞 Thornbug (Melee), 🌼 Puff Sprite (Magic)</li>
+<li><strong>Coins per win:</strong> 5 to 25</li>
+<li><strong>Drops per win:</strong> Cowhide ×1 to 2 (25%), Wool ×1 to 2 (25%), Feather ×1 to 4 (25%), Bones ×1 (20%), Sapphire ×1 (1%)</li>
+</ul>
+<h3 id="whispering-thicket">🌲 Whispering Thicket</h3>
+<ul>
+<li><strong>Levels:</strong> 12 to 35</li>
+<li><strong>Badges needed:</strong> 1</li>
+<li><strong>Creatures:</strong> 🐗 Bramble Boar (Melee), 🦔 Quill Hog (Ranged), ✨ Glade Wisp (Magic)</li>
+<li><strong>Coins per win:</strong> 15 to 60</li>
+<li><strong>Drops per win:</strong> Leather ×1 to 2 (20%), Troll Hide ×1 (12%), Spider Silk ×1 to 3 (25%), Big Bones ×1 (15%), Emerald ×1 (1%), Magic Herb ×1 (4%)</li>
+</ul>
+<h3 id="glimmer-caverns">💎 Glimmer Caverns</h3>
+<ul>
+<li><strong>Levels:</strong> 30 to 55</li>
+<li><strong>Badges needed:</strong> 3</li>
+<li><strong>Creatures:</strong> 🦂 Crystal Crawler (Melee), 🦇 Cave Screecher (Ranged), 🌫️ Glimmer Shade (Magic)</li>
+<li><strong>Coins per win:</strong> 40 to 120</li>
+<li><strong>Drops per win:</strong> Hellhound Hide ×1 (15%), Troll Hide ×1 to 2 (12%), Dragon Hide ×1 (5%), Big Bones ×1 to 2 (15%), Ruby ×1 (1%), Magic Herb ×1 (5%)</li>
+</ul>
+<h3 id="ashen-wastes">🌋 Ashen Wastes</h3>
+<ul>
+<li><strong>Levels:</strong> 50 to 75</li>
+<li><strong>Badges needed:</strong> 5</li>
+<li><strong>Creatures:</strong> 🦏 Cinder Brute (Melee), 🐆 Ash Stalker (Ranged), 🔥 Ember Sylph (Magic)</li>
+<li><strong>Coins per win:</strong> 80 to 250</li>
+<li><strong>Drops per win:</strong> Dragon Hide ×1 (15%), Serpent Hide ×1 (10%), Shadow Silk ×1 (10%), Dragon Bone ×1 (10%), Diamond ×1 (0.8%), Spirit Herb ×1 (4%)</li>
+</ul>
+<h3 id="abyssal-rift">🌀 Abyssal Rift</h3>
+<ul>
+<li><strong>Levels:</strong> 72 to 99</li>
+<li><strong>Badges needed:</strong> 7</li>
+<li><strong>Creatures:</strong> 🦈 Void Maw (Melee), 🦅 Rift Raptor (Ranged), 👁️ Abyss Seer (Magic)</li>
+<li><strong>Coins per win:</strong> 150 to 400</li>
+<li><strong>Drops per win:</strong> Wyvern Hide ×1 (10%), Serpent Hide ×1 (10%), Shadow Silk ×1 to 2 (10%), Dragon Bone ×1 to 2 (12%), Diamond ×1 (1.2%), Spirit Herb ×1 (5%)</li>
+</ul>
+<h2 id="trainers">Trainers</h2>
+<p>Each trainer fights at a fixed level with a fixed team. Your <strong>first win</strong> against a trainer earns their <strong>badge</strong> and a reward. After that you can rematch them for XP, and challenge them <strong>×1 to ×100</strong> times in a row like a boss; a loss ends the run. Trainers unlock one at a time, and zones need badges to enter.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Trainer</th>
+<th>Level</th>
+<th>Team</th>
+<th>Badge</th>
+<th>First-win reward</th>
+</tr>
+</thead>
+<tbody>
+<tr id="1">
+<td>1</td>
+<td>🧒 Pip the Beastkeeper</td>
+<td>10</td>
+<td>🐞 Thornbug (Melee), 🦗 Meadow Hopper (Ranged)</td>
+<td>🌱 Sprout Badge</td>
+<td>2,000 coins, Carrot Treat ×10</td>
+</tr>
+<tr id="2">
+<td>2</td>
+<td>🧝 Marla of the Glade</td>
+<td>20</td>
+<td>🐗 Bramble Boar (Melee), ✨ Glade Wisp (Magic)</td>
+<td>🍃 Leaf Badge</td>
+<td>5,000 coins, Leather ×20</td>
+</tr>
+<tr id="3">
+<td>3</td>
+<td>🧔 Brannoc the Tamer</td>
+<td>30</td>
+<td>🐗 Bramble Boar (Melee), 🦔 Quill Hog (Ranged), ✨ Glade Wisp (Magic)</td>
+<td>🗿 Stone Badge</td>
+<td>10,000 coins, Troll Hide ×20</td>
+</tr>
+<tr id="4">
+<td>4</td>
+<td>🏹 Sable the Hunter</td>
+<td>42</td>
+<td>🦂 Crystal Crawler (Melee), 🦇 Cave Screecher (Ranged), 🌫️ Glimmer Shade (Magic)</td>
+<td>🐺 Fang Badge</td>
+<td>20,000 coins, Hellhound Hide ×20, Spider Silk ×30</td>
+</tr>
+<tr id="5">
+<td>5</td>
+<td>🧙 Ignatia Ashborn</td>
+<td>55</td>
+<td>🦏 Cinder Brute (Melee), 🐆 Ash Stalker (Ranged), 🔥 Ember Sylph (Magic)</td>
+<td>🔥 Ember Badge</td>
+<td>40,000 coins, Dragon Hide ×25</td>
+</tr>
+<tr id="6">
+<td>6</td>
+<td>🦉 Corvin Duskmantle</td>
+<td>68</td>
+<td>🔥 Ember Sylph (Magic), 🦏 Cinder Brute (Melee), 🌫️ Glimmer Shade (Magic)</td>
+<td>🌑 Shadow Badge</td>
+<td>60,000 coins, Shadow Silk ×25, Serpent Hide ×15</td>
+</tr>
+<tr id="7">
+<td>7</td>
+<td>🧜 Thalassa Deepcaller</td>
+<td>80</td>
+<td>🦈 Void Maw (Melee), 🦅 Rift Raptor (Ranged), 👁️ Abyss Seer (Magic)</td>
+<td>🌊 Tide Badge</td>
+<td>100,000 coins, Wyvern Hide ×20, Diamond ×3</td>
+</tr>
+<tr id="8">
+<td>8</td>
+<td>👑 Grandmaster Orrin</td>
+<td>95</td>
+<td>👁️ Abyss Seer (Magic), 🦈 Void Maw (Melee), 🦅 Rift Raptor (Ranged)</td>
+<td>👑 Crown Badge</td>
+<td>250,000 coins, Starfruit Treat ×10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-ultimate-challenge">The Ultimate Challenge</h2>
+<p>Once you hold all 8 badges, you can take on <strong>Aetherion, the First Beast</strong>: level 99, 15,300 HP, against a Challenge team of <strong>8 of your pets</strong>.</p>
+<ul>
+<li>It changes type as the fight goes on, so no single type counters it the whole way.</li>
+<li>Every few turns it strikes your whole team at once.</li>
+<li>It <strong>enrages</strong> if the fight runs long, and its aura cancels Well Fed.</li>
+</ul>
+<p>Every win pays out a big haul of coins and rare materials, and each win has a <strong>1 in 100</strong> chance to drop the <strong>Aether Hatchling</strong>, the rarest pet in the game.</p>
+<h2 id="the-queue">The queue</h2>
+<p>Line up arena fights and they run one after another, with one combined results screen at the end. The queue shows roughly how long each fight and the whole queue will take. It keeps going while you play another character or while the app is closed, and catches up on any fights it missed.</p>
+<h2 id="ironman">Ironman</h2>
+<p>Ironmen can use the Pet Arena in full and keep its loot. The one difference is skill bonuses: an ironman's pets give <strong>no</strong> skill bonus, except the <strong>Aether Hatchling</strong>.</p>
+<h2 id="achievements-and-titles">Achievements and titles</h2>
+<p>The Arena group on the <a href="Achievements.html#">Achievements</a> page covers your first win, evolving, a level 99 pet, every badge, the Ultimate Challenge and ascension. Holding every badge earns the <strong>Arena Champion</strong> title, and beating the Ultimate Challenge earns <strong>Slayer of the First Beast</strong> (<a href="Titles.html#">Titles</a>).</p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>All data is auto-generated from game files and stays up to date with the latest release.</span>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy/issues" target="_blank" rel="noopener">Report an issue</a>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="assets/search-index.js"></script>
+  <script>
+    (function() {
+      // ---- Dark mode ----
+      var themeBtn = document.getElementById('theme-toggle');
+      function updateThemeIcon() {
+        themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      }
+      updateThemeIcon();
+      themeBtn.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateThemeIcon();
+      });
+
+      // ---- Hamburger nav ----
+      var navToggle = document.getElementById('nav-toggle');
+      var sidebar   = document.getElementById('sidebar');
+      var backdrop  = document.getElementById('nav-backdrop');
+      function openNav() {
+        sidebar.classList.add('open');
+        backdrop.classList.add('visible');
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeNav() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('visible');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      navToggle.addEventListener('click', function() {
+        sidebar.classList.contains('open') ? closeNav() : openNav();
+      });
+      backdrop.addEventListener('click', closeNav);
+      sidebar.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A') closeNav();
+      });
+
+      // ---- Search ----
+      var searchBox     = document.getElementById('search');
+      var searchInput   = document.getElementById('search-input');
+      var searchResults = document.getElementById('search-results');
+      var searchIndex   = window.WIKI_SEARCH_INDEX || [];
+      var MAX_RESULTS   = 10;
+      var selected      = -1;
+
+      function hideResults() {
+        searchResults.hidden = true;
+        searchResults.innerHTML = '';
+        selected = -1;
+      }
+
+      // Lower score = better match. -1 = no match.
+      function scoreEntry(entry, query) {
+        var name = entry.n.toLowerCase();
+        if (name === query) return 0;
+        if (name.lastIndexOf(query, 0) === 0) return 1;
+        if (name.indexOf(' ' + query) !== -1) return 2;
+        if (name.indexOf(query) !== -1) return 3;
+        return -1;
+      }
+
+      function updateSelection() {
+        var items = searchResults.children;
+        for (var i = 0; i < items.length; i++)
+          items[i].classList.toggle('selected', i === selected);
+        if (selected >= 0 && items[selected])
+          items[selected].scrollIntoView({ block: 'nearest' });
+      }
+
+      function runSearch() {
+        var query = searchInput.value.trim().toLowerCase();
+        if (query.length < 2) { hideResults(); return; }
+        var matches = [];
+        for (var i = 0; i < searchIndex.length; i++) {
+          var s = scoreEntry(searchIndex[i], query);
+          if (s >= 0) matches.push([s, searchIndex[i]]);
+        }
+        matches.sort(function(a, b) {
+          return (a[0] - b[0])                       // better score first
+              || ((b[1].t || 0) - (a[1].t || 0))     // pages before item rows
+              || (a[1].n.length - b[1].n.length)     // shorter names first
+              || a[1].n.localeCompare(b[1].n);
+        });
+        searchResults.innerHTML = '';
+        if (!matches.length) {
+          var empty = document.createElement('li');
+          empty.className = 'search-empty';
+          empty.textContent = 'No results';
+          searchResults.appendChild(empty);
+        }
+        for (var j = 0; j < matches.length && j < MAX_RESULTS; j++) {
+          var entry = matches[j][1];
+          var li = document.createElement('li');
+          var a  = document.createElement('a');
+          a.href = entry.u;
+          var name = document.createElement('span');
+          name.textContent = entry.n;
+          a.appendChild(name);
+          if (entry.p) {
+            var context = document.createElement('span');
+            context.className = 'search-context';
+            context.textContent = entry.p;
+            a.appendChild(context);
+          }
+          li.appendChild(a);
+          searchResults.appendChild(li);
+        }
+        selected = -1;
+        searchResults.hidden = false;
+      }
+
+      searchInput.addEventListener('input', runSearch);
+      searchInput.addEventListener('focus', function() {
+        if (searchInput.value.trim().length >= 2) runSearch();
+      });
+
+      searchInput.addEventListener('keydown', function(e) {
+        var links = searchResults.querySelectorAll('li > a');
+        if (e.key === 'ArrowDown' && links.length) {
+          e.preventDefault();
+          selected = (selected + 1) % links.length;
+          updateSelection();
+        } else if (e.key === 'ArrowUp' && links.length) {
+          e.preventDefault();
+          selected = (selected - 1 + links.length) % links.length;
+          updateSelection();
+        } else if (e.key === 'Enter' && links.length) {
+          e.preventDefault();
+          links[selected >= 0 ? selected : 0].click();
+        } else if (e.key === 'Escape') {
+          hideResults();
+          searchInput.blur();
+        }
+      });
+
+      // Navigating to a row on the current page: hash change alone won't rerun
+      // :target styling reliably in every browser, so just close the dropdown.
+      searchResults.addEventListener('click', function(e) {
+        if (e.target.closest('a')) hideResults();
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!searchBox.contains(e.target)) hideResults();
+      });
+
+      // Press "/" anywhere to focus search
+      document.addEventListener('keydown', function(e) {
+        if (e.key === '/' && document.activeElement !== searchInput &&
+            !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
