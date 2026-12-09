@@ -184,8 +184,8 @@ private fun TradeRouteRow(
         }
         Spacer(Modifier.width(8.dp))
         SkillActionPill(
+            // Keeps its label when the queue is full so the card doesn't resize (issue #2223).
             text    = when {
-                blockedByQueue -> queueFullMessage
                 sessionActive  -> stringResource(R.string.mercantile_queue_label)
                 else           -> stringResource(R.string.mercantile_dispatch_label)
             },

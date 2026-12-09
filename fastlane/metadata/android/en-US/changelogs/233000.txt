@@ -1,0 +1,7 @@
+• Fixed Go to skill on enchanting quests and the Enchanters' Guild taking over the Quests or Home tab
+• Collect messages now include the Emerald sigil loot bonus, and quests count those extra items
+• Petpedia shows each pet's ascension stars, and a new Not ascended filter lists pets with tiers left to gain
+• Skill bonus lines on small screens now wrap between bonuses instead of in the middle of one
+• Skill and trade route cards no longer resize and jump when your queue fills up
+• Tower collect summaries now show the food, arrows and runes you used
+• Fixed the Tower floor 250 milestone listing the wrong Void Staff stats

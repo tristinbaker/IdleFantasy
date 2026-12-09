@@ -2838,7 +2838,7 @@
     <string name="tower_milestone_sword">%1$s (mischia +72, forza +75)</string>
     <string name="tower_milestone_cape">%1$s (mischia/forza/difesa +14, mira/magia +12) + 500,000 monete</string>
     <string name="tower_milestone_crossbow">%1$s (attacco distanza +78, forza distanza +52)</string>
-    <string name="tower_milestone_staff">%1$s (attacco magico +68, danno magico +18, rune infinite) + 1,000,000 monete</string>
+    <string name="tower_milestone_staff">%1$s (attacco magico +95, danno magico +28, rune infinite) + 1,000,000 monete</string>
     <string name="tower_milestone_attack_3">+3 attack, ranged and magic in the Tower</string> <!-- untranslated -->
     <string name="tower_milestone_defense_5">+5 defense in the Tower</string> <!-- untranslated -->
     <string name="tower_milestone_title_500" formatted="false">Title: Skybound + 1% tower coin drops</string> <!-- untranslated -->
@@ -3258,6 +3258,8 @@
     <string name="petpedia_evolutions">Evoluzioni</string>
     <string name="petpedia_unknown">\?\?\?</string>
     <string name="petpedia_all_found">Every pet found!</string> <!-- untranslated -->
+    <string name="petpedia_filter_not_ascended">Not ascended</string> <!-- untranslated -->
+    <string name="petpedia_all_ascended">Every pet you own is fully ascended!</string> <!-- untranslated -->
     <string name="pet_dragon_whelp_source">King Black Dragon raid (1/100 per kill)</string> <!-- untranslated -->
     <string name="pet_imp_pet_source">Demon Lord raid (1/100 per kill)</string> <!-- untranslated -->
     <string name="pet_baby_kraken_source">Kraken raid (1/100 per kill)</string> <!-- untranslated -->

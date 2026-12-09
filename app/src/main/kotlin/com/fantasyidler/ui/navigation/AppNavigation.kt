@@ -151,11 +151,11 @@ fun AppNavigation(
     val currentDestination = backStackEntry?.destination
 
     val tabSubScreens: Map<String, Set<String>> = mapOf(
-        "home"   to setOf("shop", "settings", "inn", Screen.WorkerSkills.route, "guild_hall", "guild_detail/{guild}", "church", "slayer", "carnival", Screen.SeasonalEvent.route, Screen.Skills.openSkillRoute, Screen.Combat.startWithTab(CombatTabName.DUNGEONS)),
+        "home"   to setOf("shop", "settings", "inn", Screen.WorkerSkills.route, "guild_hall", "guild_detail/{guild}", "church", "slayer", "carnival", Screen.SeasonalEvent.route, Screen.Skills.openSkillRoute, Screen.Enchanting.route, Screen.Combat.startWithTab(CombatTabName.DUNGEONS)),
         "skills" to setOf("farming", "mercantile", Screen.Slayer.route, Screen.Enchanting.route, Screen.BoneAltar.route, Screen.PrestigeDetail.route),
         "combat" to setOf(Screen.Tower.route),
         "profile" to setOf(Screen.Combat.startWithTab(CombatTabName.GEAR), Screen.PrestigeDetail.route),
-        "quests" to setOf(Screen.Skills.openSkillRoute, Screen.Slayer.route, Screen.Combat.route),
+        "quests" to setOf(Screen.Skills.openSkillRoute, Screen.Slayer.route, Screen.Enchanting.route, Screen.Combat.route),
     )
 
     Scaffold(
@@ -166,7 +166,7 @@ fun AppNavigation(
             ) {
                 Screen.bottomNavItems.forEach { screen ->
                     val onTabRoot = currentDestination?.hierarchy?.any { it.route == screen.route } == true
-                    val onSkillsDeepLink = screen is Screen.Skills && currentDestination?.route == Screen.Skills.openSkillRoute
+                    val onSkillsDeepLink = screen is Screen.Skills && currentDestination?.route in setOf(Screen.Skills.openSkillRoute, Screen.Enchanting.route)
                     val selected = onTabRoot || onSkillsDeepLink
 
                     val isHome = screen is Screen.Home

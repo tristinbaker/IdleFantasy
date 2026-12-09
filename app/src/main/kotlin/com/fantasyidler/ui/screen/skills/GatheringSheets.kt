@@ -271,10 +271,11 @@ internal fun ActivityRow(
         when {
             isStarting -> CircularProgressIndicator(modifier = Modifier.size(20.dp))
             !unlocked  -> SkillUnlocksAt(levelRequired)
+            // A full queue greys the pill but keeps its label: a wider "Queue is full." pill
+            // squeezed every card taller and jumped the list under the player's finger (issue #2223).
             else       -> SkillActionPill(
                 text    = when {
-                    isQueueFull      -> stringResource(R.string.snackbar_queue_full)
-                    hasActiveSession -> stringResource(R.string.skill_row_queue)
+                    hasActiveSession || isQueueFull -> stringResource(R.string.skill_row_queue)
                     else             -> stringResource(R.string.btn_start)
                 },
                 enabled = !isQueueFull,

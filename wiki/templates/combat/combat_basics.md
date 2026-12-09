@@ -10,6 +10,16 @@ When your character takes on a dungeon, they fight a steady stream of enemies un
 
 More on each dungeon is in {dungeons_link}.
 
+## The Infinite Tower
+
+The Infinite Tower is a climb of **1,000 floors**. You clear a floor by surviving its session, and each floor is harder than the last. Dying sends your current floor back to your last checkpoint (every 25 floors), but your best floor never goes down.
+
+- **Milestones** reward your best floor: the Tower armour set and weapons up to floor 250, then Tower XP, Tower-only attack and defense, and coin drop bonuses every 100 floors from 300 to 900.
+- Past floor 250, enemies hit more and more often. Coins (and, except for ironmen, XP) per kill grow too, up to +75% at floor 1,000.
+- Floors 500 and 1,000 award titles, and reaching floor 1,000 puts a crown on your character.
+
+Only the best enchanted gear reaches the top. See {tower_guide_link} for a full strategy guide.
+
 ## Bosses
 
 When your character takes on a boss, they fight until they die, time runs out, or the boss is defeated.
@@ -26,6 +36,7 @@ Raids are special bosses that your character can only beat with the help of merc
 - Bows, arrows and magic staffs: {fletching_link}
 - Necklaces, rings, hide armour (ranged) and cloth armour (magic): {crafting_link}
 - Runes, which most magic staffs need to cast spells: {runecrafting_link}
+- Enchants that raise any weapon, armor or tool's stats: {enchanting_link}
 
 ## Potions
 

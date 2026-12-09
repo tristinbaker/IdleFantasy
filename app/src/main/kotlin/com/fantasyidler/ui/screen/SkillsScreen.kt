@@ -1210,7 +1210,8 @@ internal fun SkillRow(
                         if (toolEfficiency > 1.0f) stringResource(R.string.skills_tool_bonus, "%.2f".format(toolEfficiency)) else null,
                         if (blessingXpPct > 0) stringResource(R.string.skills_blessing_bonus, blessingXpPct) else null,
                         if (petBoostPct > 0) stringResource(R.string.skills_pet_bonus, petBoostPct) else null,
-                    ).joinToString("  ·  "),
+                    // Wrap only between bonuses on narrow phones, never mid-bonus (issue #2222).
+                    ).joinToString("\u00A0 ·  ") { it.replace(' ', '\u00A0') },
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

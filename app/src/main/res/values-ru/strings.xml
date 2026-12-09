@@ -2860,7 +2860,7 @@
     <string name="tower_milestone_sword">%1$s (атака +72, сила +75)</string>
     <string name="tower_milestone_cape">%1$s (атака/сила/защита +14, стрельба/магия +12) + 500 000 монет</string>
     <string name="tower_milestone_crossbow">%1$s (атака стрельбы +78, сила стрельбы +52)</string>
-    <string name="tower_milestone_staff">%1$s (магическая атака +68, магический урон +18, бесконечные руны) + 1 000 000 монет</string>
+    <string name="tower_milestone_staff">%1$s (магическая атака +95, магический урон +28, бесконечные руны) + 1 000 000 монет</string>
     <string name="tower_milestone_attack_3">+3 attack, ranged and magic in the Tower</string> <!-- untranslated -->
     <string name="tower_milestone_defense_5">+5 defense in the Tower</string> <!-- untranslated -->
     <string name="tower_milestone_title_500" formatted="false">Title: Skybound + 1% tower coin drops</string> <!-- untranslated -->
@@ -3280,6 +3280,8 @@
     <string name="petpedia_evolutions">Evolutions</string> <!-- untranslated -->
     <string name="petpedia_unknown">\?\?\?</string> <!-- untranslated -->
     <string name="petpedia_all_found">Every pet found!</string> <!-- untranslated -->
+    <string name="petpedia_filter_not_ascended">Not ascended</string> <!-- untranslated -->
+    <string name="petpedia_all_ascended">Every pet you own is fully ascended!</string> <!-- untranslated -->
     <string name="pet_dragon_whelp_source">King Black Dragon raid (1/100 per kill)</string> <!-- untranslated -->
     <string name="pet_imp_pet_source">Demon Lord raid (1/100 per kill)</string> <!-- untranslated -->
     <string name="pet_baby_kraken_source">Kraken raid (1/100 per kill)</string> <!-- untranslated -->

@@ -596,7 +596,7 @@ internal fun rarityName(rarity: String): String = stringResource(when (rarity) {
 })
 
 /** "★★☆☆": tiers gained from duplicates out of those still open; empty when duplicates can't raise it. */
-private fun ascensionStars(ascension: Int, max: Int): String =
+internal fun ascensionStars(ascension: Int, max: Int): String =
     if (max <= 0) "" else "★".repeat(ascension.coerceIn(0, max)) + "☆".repeat((max - ascension).coerceAtLeast(0))
 
 @Composable

@@ -240,6 +240,7 @@ fun ProfileScreen(
                         allPets           = viewModel.allPets,
                         ownedPetIds       = state.ownedPetIds,
                         petXp             = state.petXp,
+                        petAscension      = state.petAscension,
                         elderIsleUnlocked = state.elderIsleUnlocked,
                     )
                     7    -> ArmoryTab(viewModel = armoryVm)
