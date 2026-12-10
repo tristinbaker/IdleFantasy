@@ -6,25 +6,25 @@
     <string name="skill_mining_name">Bergbau</string>
     <string name="skill_mining_desc">Baue wertvolle Erze ab. Mit etwas Glück findest du dabei auch Edelsteine.</string>
     <string name="skill_fishing_name">Angeln</string>
-    <string name="skill_fishing_desc">Fangt Fische und andere Schätze aus dem Wasser.</string>
+    <string name="skill_fishing_desc">Fange Fische und andere Schätze aus dem Wasser.</string>
     <string name="skill_woodcutting_name">Holzfällerei</string>
-    <string name="skill_woodcutting_desc">Fällt Bäume und sammelt verschiedene Holzarten.</string>
+    <string name="skill_woodcutting_desc">Fälle Bäume und sammle verschiedene Holzarten.</string>
     <string name="skill_farming_name">Landwirtschaft</string>
     <string name="skill_farming_desc">Pflanze und ernte auf deinen Feldern.</string>
-    <string name="skill_firemaking_name">Feuer machen</string>
-    <string name="skill_firemaking_desc">Verbrenne Holzscheite aus deinem Inventar. Dabei entsteht Asche, die du für Gebete, als Dünger oder zum Herstellen von Runen und Tränken verwenden kannst.</string>
+    <string name="skill_firemaking_name">Feuermachen</string>
+    <string name="skill_firemaking_desc">Verbrenne Holzscheite aus deinem Inventar, um Feuermachen-EP zu erhalten. Für jedes verbrannte Holzscheit erhältst du außerdem Asche, die du in der Fertigkeit Gebete verstreuen kannst, um zusätzliche Gebets-EP zu erhalten.</string>
     <string name="skill_agility_name">Geschicklichkeit</string>
-    <string name="skill_agility_desc">Trainiere deine Geschicklichkeit, um die Dauer aller Aktivitäten zu verkürzen. Auf Level 99 verkürzt sich die Dauer um %1$d Minuten (60 Min. → %2$d Min.).</string>
+    <string name="skill_agility_desc">Trainiere deine Geschicklichkeit, um die Dauer aller Aktivitäten zu verkürzen. Auf Level 99 verkürzt sich die Dauer um %1$d Minuten (60 Min. → %2$d Min.). Die Verkürzung steigt mit jedem Level gleichmäßig an.</string>
 
     <!-- Crafting skills -->
     <string name="skill_smithing_name">Schmieden</string>
-    <string name="skill_smithing_desc">Schmelzt Erze und Edelmetalle zu Barren und schmiedet mächtige Ausrüstung, hilfreiche Werkzeuge und Bauteile aus Metall.</string>
+    <string name="skill_smithing_desc">Schmelze Erze und Edelmetalle zu Barren und schmiede daraus mächtige Ausrüstung, hilfreiche Werkzeuge und Bauteile aus Metall.</string>
     <string name="skill_cooking_name">Kochen</string>
-    <string name="skill_cooking_desc">Verarbeitet rohe Zutaten zu Speisen, die im Kampf Lebenspunkte wiederherstellen.</string>
+    <string name="skill_cooking_desc">Verarbeite rohe Zutaten zu Speisen, die im Kampf deine Lebenspunkte wiederherstellen.</string>
     <string name="skill_fletching_name">Herstellen</string>
-    <string name="skill_fletching_desc">Stellt Pfeil und Bogen, oder Baumaterial aus Holz und Metallteilen her.</string>
+    <string name="skill_fletching_desc">Stelle aus Holzscheiten und Metallteilen Bögen und Pfeile her.</string>
     <string name="skill_crafting_name">Schmuckfertigung</string>
-    <string name="skill_crafting_desc">Fertigt Schmuck und andere handgefertigte Gegenstände aus edlen Materialien an.</string>
+    <string name="skill_crafting_desc">Fertige aus edlen Materialien Schmuck und andere handgefertigte Gegenstände an.</string>
     <string name="skill_runecrafting_name">Runenherstellung</string>
     <string name="skill_runecrafting_desc">Stelle aus Runenessenz magische Runen her, die du zum Zaubern verwenden kannst.</string>
     <string name="skill_herblore_name">Kräuterkunde</string>
@@ -42,9 +42,9 @@
     <string name="skill_magic_name">Magie</string>
     <string name="skill_magic_desc">Nutze Runen, um mächtige Zauber zu wirken. Mit steigendem Level schaltest du stärkere Zauber frei.</string>
     <string name="skill_hitpoints_name">Lebenspunkte</string>
-    <string name="skill_hitpoints_desc">Deine gesamten Lebenspunkte. Je höher der Wert, desto länger hältst du im Kampf durch.</string>
+    <string name="skill_hitpoints_desc">Deine gesamten Lebenspunkte. Je höher dein Level, desto länger hältst du im Kampf durch.</string>
     <string name="skill_prayer_name">Gebete</string>
-    <string name="skill_prayer_desc">Vergrabt Knochen oder verstreut Asche, um mächtige Gebete freizuschalten.</string>
+    <string name="skill_prayer_desc">Vergrabe Knochen oder verstreue Asche, um mächtige Gebete freizuschalten.</string>
 
     <!-- ===== Skill unlock sheet labels ===== -->
     <string name="label_lv">Lv %1$d</string>
