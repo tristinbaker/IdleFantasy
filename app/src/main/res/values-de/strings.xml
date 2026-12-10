@@ -76,10 +76,10 @@
     <string name="label_completion_progress">%1$d / %2$d %3$s</string>
     <string name="achievements_progress_bar">erhalten</string>
     <string name="bestiary_progress_bar">angetroffen</string>
-    <string name="bestiary_always_drops">Lässt immer fallen</string>
+    <string name="bestiary_always_drops">Garantierte Beute</string>
     <string name="bestiary_rare_drops">Seltene Beute</string>
     <string name="bestiary_common_loot">Gewöhnliche Beute</string>
-    <string name="bestiary_pet_drop">Haustier gefunden</string>
+    <string name="bestiary_pet_drop">Haustier-Beute</string>
     <string name="bestiary_atk_def">Ang-Abw</string>
     <string name="bestiary_str_def">Stä-Abw</string>
     <string name="bestiary_rng_def">Fern-Abw</string>
