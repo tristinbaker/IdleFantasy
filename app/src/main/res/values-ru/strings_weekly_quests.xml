@@ -61,8 +61,8 @@
     <string name="quest_weekly_farmer_desc">Соберите 30 урожаев на этой неделе.</string>
     <string name="quest_weekly_guild_supporter_name">Помощник гильдии</string>
     <string name="quest_weekly_guild_supporter_desc">Выполните 20 ежедневных поручений гильдии на этой неделе.</string>
-    <string name="quest_weekly_scribe_minor_name">Ink and Ink Again</string> <!-- untranslated -->
-    <string name="quest_weekly_scribe_minor_desc">Scribe 300 Minor Enchantment Scrolls this week.</string> <!-- untranslated -->
-    <string name="quest_weekly_scribe_mythic_name">Burning Pages</string> <!-- untranslated -->
-    <string name="quest_weekly_scribe_mythic_desc">Scribe 150 Mythic Enchantment Scrolls this week.</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_minor_name">Чернила и ещё раз чернила</string>
+    <string name="quest_weekly_scribe_minor_desc">На этой неделе изготовить 300 свитков незначительного зачарования.</string>
+    <string name="quest_weekly_scribe_mythic_name">Горящие страницы</string>
+    <string name="quest_weekly_scribe_mythic_desc">На этой неделе изготовьте 150 свитков мифического зачарования.</string>
 </resources>
