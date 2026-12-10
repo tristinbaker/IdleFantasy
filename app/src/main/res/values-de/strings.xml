@@ -2621,8 +2621,8 @@
     <string name="armory_source_fletching">Bogenbau</string>
     <string name="armory_source_prestige_locked">%1$s (erfordert die Prestige Boni %2$s und %3$s)</string>
     <string name="armory_source_prestige_locked_any">%1$s (erfordert den Prestige Bonus %2$s)</string>
-    <string name="armory_source_drop_always">Fallengelassen von %1$s (Immer)</string>
-    <string name="armory_source_drop_chance">Fallengelassen von %1$s (%2$s)</string>
+    <string name="armory_source_drop_always">Beute von %1$s (immer)</string>
+    <string name="armory_source_drop_chance">Beute von %1$s (%2$s)</string>
     <string name="armory_source_drop">Fallengelassen von %1$s</string>
     <string name="armory_source_shop">Krämer</string>
     <string name="armory_source_daily_bonus">Seltene Belohnung für den Abschluss aller täglichen Aufgaben</string>
@@ -3416,7 +3416,7 @@
     <!-- Translator note: %1$d = points the reset would award right now -->
     <string name="prestige_button_with_points">Führe jetzt einen Prestige durch um +%1$d Punkte zu erhalten</string>
     <!-- Translator note: %1$d = current skill level -->
-    <string name="prestige_requires_99">Erreiche Level 99 um einen Prestige durchzuführen (aktuell %1$d).</string>
+    <string name="prestige_requires_99">Erreiche Level 99, um einen Prestige-Aufstieg durchzuführen (aktuell %1$d).</string>
     <string name="prestige_maxed_cap">Maximales Prestige Level erreicht. Jeder Punkt, den man in dieser Fähigkeit erlangen kann ist deiner.</string>
     <string name="skills_prestige_max">★×%1$d (Max)</string>
     <!-- Translator note: %1$s = skill name, %2$d = points awarded -->
@@ -3595,7 +3595,7 @@
     <!-- Translator note: %1$d = the heirloom item\'s current level (1-99) -->
     <string name="heirloom_level_label">Erbstück Lv. %1$d</string>
     <!-- Translator note: %1$s = a skill name, used twice -->
-    <string name="heirloom_desc">Wächst mit %1$s EP bis Stufe 99. Seine Stärke skaliert zudem mit deiner %1$s-Stufe und erreicht ihre volle Wirkung auf Stufe 85. Die angezeigten Werte entsprechen seinem vollen Potenzial.</string>
+    <string name="heirloom_desc">Wächst mit %1$s-EP bis Stufe 99. Seine Stärke skaliert zudem mit deiner %1$s-Stufe und erreicht ihre volle Wirkung auf Stufe 85. Die angezeigten Werte entsprechen seinem vollen Potenzial.</string>
     <string name="shop_sell_blocked_heirloom">%1$s ist ein Erbstück und kann nicht verkauft werden.</string>
     <!-- Translator note: %1$s = a dungeon or boss name -->
     <string name="repeat_blocked_level">Dein Kampflevel ist zu niedrig, um %1$s zu wiederholen.</string>
