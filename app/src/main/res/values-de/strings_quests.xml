@@ -9,7 +9,7 @@
     <string name="quest_mining_2_name">Bergbau II</string>
     <string name="quest_mining_2_objective">Baut 750 Eisenerze ab</string>
     <string name="quest_mining_3_name">Bergbau III</string>
-    <string name="quest_mining_3_objective">Baut 1100 Kohlenerze ab</string>
+    <string name="quest_mining_3_objective">Baut 1100 Kohle ab</string>
     <string name="quest_mining_4_name">Bergbau IV</string>
     <string name="quest_mining_4_objective">Baut 1650 Mithrilerze ab</string>
     <string name="quest_mining_5_name">Bergbau V</string>
@@ -18,17 +18,17 @@
     <string name="quest_mining_6_objective">Baut 3650 Runiterze ab</string>
 
     <!-- Woodcutting -->
-    <string name="quest_woodcutting_1_name">Holzbearbeitung I</string>
+    <string name="quest_woodcutting_1_name">Holzfällerei I</string>
     <string name="quest_woodcutting_1_objective">Fällt 500 Baumstämme</string>
-    <string name="quest_woodcutting_2_name">Holzbearbeitung II</string>
+    <string name="quest_woodcutting_2_name">Holzfällerei II</string>
     <string name="quest_woodcutting_2_objective">Fällt 750 Eichenstämme</string>
-    <string name="quest_woodcutting_3_name">Holzbearbeitung III</string>
+    <string name="quest_woodcutting_3_name">Holzfällerei III</string>
     <string name="quest_woodcutting_3_objective">Fällt 1100 Weidenstämme</string>
-    <string name="quest_woodcutting_4_name">Holzbearbeitung IV</string>
+    <string name="quest_woodcutting_4_name">Holzfällerei IV</string>
     <string name="quest_woodcutting_4_objective">Fällt 1650 Ahornstämme</string>
-    <string name="quest_woodcutting_5_name">Holzbearbeitung V</string>
+    <string name="quest_woodcutting_5_name">Holzfällerei V</string>
     <string name="quest_woodcutting_5_objective">Fällt 2450 Eibenstämme</string>
-    <string name="quest_woodcutting_6_name">Holzbearbeitung VI</string>
+    <string name="quest_woodcutting_6_name">Holzfällerei VI</string>
     <string name="quest_woodcutting_6_objective">Fällt 3650 magische Baumstämme</string>
 
     <!-- Fishing -->
@@ -60,17 +60,17 @@
     <string name="quest_smithing_6_objective">Schmelzt 3650 Runitbarren</string>
 
     <!-- Cooking - Fish -->
-    <string name="quest_cooking_fish_1_name">Braten – Fisch I</string>
+    <string name="quest_cooking_fish_1_name">Kochen – Fisch I</string>
     <string name="quest_cooking_fish_1_objective">Bratet 500 Fische</string>
-    <string name="quest_cooking_fish_2_name">Braten - Fisch II</string>
+    <string name="quest_cooking_fish_2_name">Kochen – Fisch II</string>
     <string name="quest_cooking_fish_2_objective">Bratet 750 Fische</string>
-    <string name="quest_cooking_fish_3_name">Braten - Fisch III</string>
+    <string name="quest_cooking_fish_3_name">Kochen – Fisch III</string>
     <string name="quest_cooking_fish_3_objective">Bratet 1100 Fische</string>
-    <string name="quest_cooking_fish_4_name">Braten - Fisch IV</string>
+    <string name="quest_cooking_fish_4_name">Kochen – Fisch IV</string>
     <string name="quest_cooking_fish_4_objective">Bratet 1650 Fische</string>
-    <string name="quest_cooking_fish_5_name">Braten - Fisch V</string>
+    <string name="quest_cooking_fish_5_name">Kochen – Fisch V</string>
     <string name="quest_cooking_fish_5_objective">Bratet 2450 Fische</string>
-    <string name="quest_cooking_fish_6_name">Braten - Fisch VI</string>
+    <string name="quest_cooking_fish_6_name">Kochen – Fisch VI</string>
     <string name="quest_cooking_fish_6_objective">Bratet 3650 Fische</string>
 
     <!-- Cooking - Beef -->
@@ -112,17 +112,17 @@
     <string name="quest_fletching_6_objective">Stellt 3650 Runitpfeile her</string>
 
     <!-- Prayer -->
-    <string name="quest_prayer_1_name">Gebete I</string>
+    <string name="quest_prayer_1_name">Gebet I</string>
     <string name="quest_prayer_1_objective">Vergrabt 500 Knochen</string>
-    <string name="quest_prayer_2_name">Gebete II</string>
+    <string name="quest_prayer_2_name">Gebet II</string>
     <string name="quest_prayer_2_objective">Vergrabt 750 Knochen</string>
-    <string name="quest_prayer_3_name">Gebete III</string>
+    <string name="quest_prayer_3_name">Gebet III</string>
     <string name="quest_prayer_3_objective">Vergrabt 1100 Knochen</string>
-    <string name="quest_prayer_4_name">Gebete IV</string>
+    <string name="quest_prayer_4_name">Gebet IV</string>
     <string name="quest_prayer_4_objective">Vergrabt 1650 Knochen</string>
-    <string name="quest_prayer_5_name">Gebete V</string>
+    <string name="quest_prayer_5_name">Gebet V</string>
     <string name="quest_prayer_5_objective">Vergrabt 2450 Knochen</string>
-    <string name="quest_prayer_6_name">Gebete VI</string>
+    <string name="quest_prayer_6_name">Gebet VI</string>
     <string name="quest_prayer_6_objective">Vergrabt 3650 Knochen</string>
 
     <!-- Slayer -->
@@ -138,18 +138,18 @@
     <string name="quest_combat_kills_5_objective">Besiegt 450 Gegner</string>
     <string name="quest_combat_kills_6_name">Bluträcher VI</string>
     <string name="quest_combat_kills_6_objective">Besiegt 650 Gegner</string>
-    <string name="quest_slayer_1_name">Trophäenjäger I</string>
-    <string name="quest_slayer_1_objective">Schließe 5 Trophäenjagd-Aufträge ab</string>
-    <string name="quest_slayer_2_name">Trophäenjäger II</string>
-    <string name="quest_slayer_2_objective">Schließe 15 Trophäenjagd-Aufträge ab</string>
-    <string name="quest_slayer_3_name">Trophäenjäger III</string>
-    <string name="quest_slayer_3_objective">Schließe 40 Trophäenjagd-Aufträge ab</string>
-    <string name="quest_slayer_4_name">Trophäenjäger IV</string>
-    <string name="quest_slayer_4_objective">Schließe 100 Trophäenjagd-Aufträge ab</string>
-    <string name="quest_slayer_5_name">Trophäenjäger V</string>
-    <string name="quest_slayer_5_objective">Schließe 250 Trophäenjagd-Aufträge ab</string>
-    <string name="quest_slayer_6_name">Trophäenjäger VI</string>
-    <string name="quest_slayer_6_objective">Schließe 500 Trophäenjagd-Aufträge ab</string>
+    <string name="quest_slayer_1_name">Monsterjäger I</string>
+    <string name="quest_slayer_1_objective">Schließe 5 Monsterjagd-Aufträge ab</string>
+    <string name="quest_slayer_2_name">Monsterjäger II</string>
+    <string name="quest_slayer_2_objective">Schließe 15 Monsterjagd-Aufträge ab</string>
+    <string name="quest_slayer_3_name">Monsterjäger III</string>
+    <string name="quest_slayer_3_objective">Schließe 40 Monsterjagd-Aufträge ab</string>
+    <string name="quest_slayer_4_name">Monsterjäger IV</string>
+    <string name="quest_slayer_4_objective">Schließe 100 Monsterjagd-Aufträge ab</string>
+    <string name="quest_slayer_5_name">Monsterjäger V</string>
+    <string name="quest_slayer_5_objective">Schließe 250 Monsterjagd-Aufträge ab</string>
+    <string name="quest_slayer_6_name">Monsterjäger VI</string>
+    <string name="quest_slayer_6_objective">Schließe 500 Monsterjagd-Aufträge ab</string>
 
     <!-- Dungeon exploration -->
     <string name="quest_dungeon_farm_1_name">Verlies-Erforscher I</string>
@@ -172,24 +172,24 @@
     <string name="quest_dungeon_dragon_1_objective">Schließt den Drachenhort fünfmal ab</string>
 
     <!-- Crafting -->
-    <string name="quest_crafting_1_name">Kunstfertig I</string>
+    <string name="quest_crafting_1_name">Handwerk I</string>
     <string name="quest_crafting_1_objective">Fertigt 100 Silberringe an</string>
-    <string name="quest_crafting_2_name">Kunstfertig II</string>
+    <string name="quest_crafting_2_name">Handwerk II</string>
     <string name="quest_crafting_2_objective">Fertigt 250 Goldringe an</string>
-    <string name="quest_crafting_3_name">Kunstfertig III</string>
+    <string name="quest_crafting_3_name">Handwerk III</string>
     <string name="quest_crafting_3_objective">Fertigt 500 Platinringe an</string>
-    <string name="quest_crafting_4_name">Kunstfertig IV</string>
+    <string name="quest_crafting_4_name">Handwerk IV</string>
     <string name="quest_crafting_4_objective">Fertigt 750 Silber-Saphirringe an</string>
-    <string name="quest_crafting_5_name">Kunstfertig V</string>
+    <string name="quest_crafting_5_name">Handwerk V</string>
     <string name="quest_crafting_5_objective">Fertigt 1000 Gold-Saphirringe an</string>
-    <string name="quest_crafting_6_name">Kunstfertig VI</string>
+    <string name="quest_crafting_6_name">Handwerk VI</string>
     <string name="quest_crafting_6_objective">Fertigt 1500 Platin-Diamantringe an</string>
 
     <!-- Monster slayer chains -->
-    <string name="quest_goblin_slayer_1_name">Kobold-Jäger I</string>
-    <string name="quest_goblin_slayer_1_objective">Besiegt 50 Kobolde</string>
-    <string name="quest_goblin_slayer_2_name">Kobold-Jäger II</string>
-    <string name="quest_goblin_slayer_2_objective">Besiegt 100 Kobolde</string>
+    <string name="quest_goblin_slayer_1_name">Goblin-Jäger I</string>
+    <string name="quest_goblin_slayer_1_objective">Besiegt 50 Goblins</string>
+    <string name="quest_goblin_slayer_2_name">Goblin-Jäger II</string>
+    <string name="quest_goblin_slayer_2_objective">Besiegt 100 Goblins</string>
     <string name="quest_spider_slayer_1_name">Spinnen-Jäger I</string>
     <string name="quest_spider_slayer_1_objective">Besiegt 40 Riesenspinnen</string>
     <string name="quest_spider_slayer_2_name">Spinnen-Jäger II</string>
@@ -219,19 +219,19 @@
 
     <!-- Combat style challenges -->
     <string name="quest_melee_warrior_1_name">Nahkämpfer I</string>
-    <string name="quest_melee_warrior_1_objective">Schließt die Koboldhöhle ausschließlich mit Nahkampfwaffen ab</string>
+    <string name="quest_melee_warrior_1_objective">Schließt die Goblinhöhle ausschließlich mit Nahkampfwaffen ab</string>
     <string name="quest_melee_warrior_2_name">Nahkämpfer II</string>
     <string name="quest_melee_warrior_2_objective">Schließt das Räuberlager ausschließlich mit Nahkampfwaffen ab</string>
     <string name="quest_melee_warrior_3_name">Nahkämpfer III</string>
     <string name="quest_melee_warrior_3_objective">Schließt die Festungsruinen ausschließlich mit Nahkampfwaffen ab</string>
-    <string name="quest_ranger_elite_1_name">Waldhüter I</string>
-    <string name="quest_ranger_elite_1_objective">Schließt die Koboldhöhle ausschließlich mit Fernkampfwaffen ab</string>
-    <string name="quest_ranger_elite_2_name">Waldhüter II</string>
+    <string name="quest_ranger_elite_1_name">Elite-Schütze I</string>
+    <string name="quest_ranger_elite_1_objective">Schließt die Goblinhöhle ausschließlich mit Fernkampfwaffen ab</string>
+    <string name="quest_ranger_elite_2_name">Elite-Schütze II</string>
     <string name="quest_ranger_elite_2_objective">Schließt das Räuberlager ausschließlich mit Fernkampfwaffen ab</string>
-    <string name="quest_ranger_elite_3_name">Waldhüter III</string>
+    <string name="quest_ranger_elite_3_name">Elite-Schütze III</string>
     <string name="quest_ranger_elite_3_objective">Schließt die Festungsruinen ausschließlich mit Fernkampfwaffen ab</string>
     <string name="quest_mage_master_1_name">Magiermeister I</string>
-    <string name="quest_mage_master_1_objective">Schließt die Koboldhöhle ausschließlich mit Magie ab</string>
+    <string name="quest_mage_master_1_objective">Schließt die Goblinhöhle ausschließlich mit Magie ab</string>
     <string name="quest_mage_master_2_name">Magiermeister II</string>
     <string name="quest_mage_master_2_objective">Schließt das Räuberlager ausschließlich mit Magie ab</string>
     <string name="quest_mage_master_3_name">Magiermeister III</string>
@@ -251,7 +251,7 @@
     <string name="quest_treasure_hunter_1_name">Schatzsucher I</string>
     <string name="quest_treasure_hunter_1_objective">Sammelt 20 Spinnenseiden im Kampf</string>
     <string name="quest_treasure_hunter_2_name">Schatzsucher II</string>
-    <string name="quest_treasure_hunter_2_objective">Sammelt 10 Kobold-Rüstungen im Kampf</string>
+    <string name="quest_treasure_hunter_2_objective">Sammelt 10 Goblinrüstungen im Kampf</string>
     <string name="quest_treasure_hunter_3_name">Schatzsucher III</string>
     <string name="quest_treasure_hunter_3_objective">Sammelt 5 Dämonenhörner im Kampf</string>
     <string name="quest_treasure_hunter_4_name">Schatzsucher IV</string>
@@ -283,7 +283,7 @@
     <string name="quest_runecrafting_5_name">Runenherstellung V</string>
     <string name="quest_runecrafting_5_objective">Stellt 2450 Runen des Verstandes her</string>
     <string name="quest_runecrafting_6_name">Runenherstellung VI</string>
-    <string name="quest_runecrafting_6_objective">Stellt 3650 Chaosrunen</string>
+    <string name="quest_runecrafting_6_objective">Stellt 3650 Chaosrunen her</string>
 
     <!-- Herblore -->
     <string name="quest_herblore_1_name">Kräuterkunde I</string>
@@ -309,7 +309,7 @@
     <string name="quest_construction_4_name">Bauwesen IV</string>
     <string name="quest_construction_4_objective">Baut 50 Ahornkommoden</string>
     <string name="quest_construction_5_name">Bauwesen V</string>
-    <string name="quest_construction_5_objective">Baut 25 Magischer Throne</string>
+    <string name="quest_construction_5_objective">Baut 25 magische Throne</string>
     <string name="quest_construction_upgrade_inn_name">Renoviere die Schänke</string>
     <string name="quest_construction_upgrade_inn_objective">Verbessere die Schänke mindestens einmal</string>
     <string name="quest_construction_upgrade_guild_name">Erweitere das Gildenhaus</string>
@@ -384,7 +384,7 @@
     <string name="quest_kbd_slayer_4_name">Schlächter des Königs der Schwarzdrachen IV</string>
     <string name="quest_kbd_slayer_4_objective">Besiegt den König der Schwarzdrachen 50 Mal</string>
     <string name="quest_demon_slayer_4_name">Dämonschlächter IV</string>
-    <string name="quest_demon_slayer_4_objective">Besiegt Dämonenfürst 50 Mal</string>
+    <string name="quest_demon_slayer_4_objective">Besiegt den Dämonenfürsten 50 Mal</string>
     <string name="quest_kraken_killer_1_name">Krakenmörder I</string>
     <string name="quest_kraken_killer_1_objective">Besiegt den Kraken</string>
     <string name="quest_kraken_killer_2_name">Krakenmörder II</string>
@@ -394,20 +394,20 @@
     <string name="quest_kraken_killer_4_name">Krakenmörder IV</string>
     <string name="quest_kraken_killer_4_objective">Besiegt den Kraken 50 Mal</string>
     <string name="quest_balrog_bane_1_name">Bezwinger der Gotischen Glut I</string>
-    <string name="quest_balrog_bane_1_objective">Besiege die Gotische Glut.</string>
+    <string name="quest_balrog_bane_1_objective">Besiegt die Gotische Glut.</string>
     <string name="quest_balrog_bane_2_name">Bezwinger der Gotischen Glut II</string>
-    <string name="quest_balrog_bane_2_objective">Besiege die Gotische Glut 5-mal.</string>
+    <string name="quest_balrog_bane_2_objective">Besiegt die Gotische Glut 5-mal.</string>
     <string name="quest_balrog_bane_3_name">Bezwinger der Gotischen Glut III</string>
-    <string name="quest_balrog_bane_3_objective">Besiege die Gotische Glut 25-mal.</string>
+    <string name="quest_balrog_bane_3_objective">Besiegt die Gotische Glut 25-mal.</string>
     <string name="quest_balrog_bane_4_name">Bezwinger der Gotischen Glut IV</string>
-    <string name="quest_balrog_bane_4_objective">Besiege die Gotische Glut 50-mal.</string>
-    <string name="quest_sovereign_slayer_1_name">Schlächter des Gebieter I</string>
+    <string name="quest_balrog_bane_4_objective">Besiegt die Gotische Glut 50-mal.</string>
+    <string name="quest_sovereign_slayer_1_name">Bezwinger des Gebieters I</string>
     <string name="quest_sovereign_slayer_1_objective">Besiegt den Gebieter der Leere</string>
-    <string name="quest_sovereign_slayer_2_name">Schlächter des Gebieter II</string>
+    <string name="quest_sovereign_slayer_2_name">Bezwinger des Gebieters II</string>
     <string name="quest_sovereign_slayer_2_objective">Besiegt den Gebieter der Leere 5 Mal</string>
-    <string name="quest_sovereign_slayer_3_name">Schlächter des Gebieter III</string>
+    <string name="quest_sovereign_slayer_3_name">Bezwinger des Gebieters III</string>
     <string name="quest_sovereign_slayer_3_objective">Besiegt den Gebieter der Leere 25 Mal</string>
-    <string name="quest_sovereign_slayer_4_name">Schlächter des Gebieter IV</string>
+    <string name="quest_sovereign_slayer_4_name">Bezwinger des Gebieters IV</string>
     <string name="quest_sovereign_slayer_4_objective">Besiegt den Gebieter der Leere 50 Mal</string>
 
     <!-- Combat style challenges extended -->
@@ -415,9 +415,9 @@
     <string name="quest_melee_warrior_4_objective">Schließt die Orkfestung ausschließlich mit Nahkampfwaffen ab</string>
     <string name="quest_melee_warrior_5_name">Nahkämpfer V</string>
     <string name="quest_melee_warrior_5_objective">Schließt den Drachenhort ausschließlich mit Nahkampfwaffen ab</string>
-    <string name="quest_ranger_elite_4_name">Waldhüter IV</string>
+    <string name="quest_ranger_elite_4_name">Elite-Schütze IV</string>
     <string name="quest_ranger_elite_4_objective">Schließt die Orkfestung ausschließlich mit Fernkampfwaffen ab</string>
-    <string name="quest_ranger_elite_5_name">Waldhüter V</string>
+    <string name="quest_ranger_elite_5_name">Elite-Schütze V</string>
     <string name="quest_ranger_elite_5_objective">Schließt den Drachenhort ausschließlich mit Fernkampfwaffen ab</string>
     <string name="quest_mage_master_4_name">Magiermeister IV</string>
     <string name="quest_mage_master_4_objective">Schließt die Orkfestung ausschließlich mit Magie ab</string>
@@ -432,9 +432,9 @@
 
     <!-- Treasure Hunter extended -->
     <string name="quest_treasure_hunter_5_name">Schatzsucher V</string>
-    <string name="quest_treasure_hunter_5_objective">Erhaltet 10 Höllenhund-Reißzähne aus Kämpfen</string>
+    <string name="quest_treasure_hunter_5_objective">Sammelt 10 Höllenhund-Reißzähne im Kampf</string>
     <string name="quest_treasure_hunter_6_name">Schatzsucher VI</string>
-    <string name="quest_treasure_hunter_6_objective">Erhaltet 15 Trollknochen aus Kämpfen</string>
+    <string name="quest_treasure_hunter_6_objective">Sammelt 15 Trollknochen im Kampf</string>
 
     <!-- Daily quest verbs -->
     <string name="daily_verb_mining">Schürft</string>
@@ -476,23 +476,23 @@
     <string name="quest_daily_mine_coal_objective">Schürft 300 Kohle.</string>
     <string name="quest_daily_mine_mithril_objective">Schürft 50 Mithrilerz.</string>
     <string name="quest_daily_mine_runite_objective">Schürft 20 Runiterz.</string>
-    <string name="quest_daily_fish_salmon_objective">Fangt 120 Lachs.</string>
+    <string name="quest_daily_fish_salmon_objective">Fangt 120 Lachse.</string>
     <string name="quest_daily_fish_lobster_objective">Fangt 60 Hummer.</string>
-    <string name="quest_daily_fish_swordfish_objective">Fangt 30 Schwertfisch.</string>
+    <string name="quest_daily_fish_swordfish_objective">Fangt 30 Schwertfische.</string>
     <string name="quest_daily_fish_shark_objective">Fangt 15 Haie.</string>
     <string name="quest_daily_wc_oak_objective">Fällt 100 Eichenstämme.</string>
     <string name="quest_daily_wc_willow_objective">Fällt 70 Weidenstämme.</string>
     <string name="quest_daily_wc_yew_objective">Fällt 25 Eibenstämme.</string>
-    <string name="quest_daily_wc_magic_objective">Fällt 10 Magische Baumstämme.</string>
+    <string name="quest_daily_wc_magic_objective">Fällt 10 magische Baumstämme.</string>
     <string name="quest_daily_smith_iron_objective">Schmiedet 40 Eisenbarren.</string>
     <string name="quest_daily_smith_mithril_objective">Schmiedet 15 Mithrilbarren.</string>
     <string name="quest_daily_smith_adamantite_objective">Schmiedet 10 Adamantitbarren.</string>
     <string name="quest_daily_smith_runite_objective">Schmiedet 5 Runitbarren.</string>
     <string name="quest_daily_cook_trout_objective">Kocht 100 Forellen.</string>
-    <string name="quest_daily_cook_salmon_objective">Kocht 80 Lachs.</string>
+    <string name="quest_daily_cook_salmon_objective">Kocht 80 Lachse.</string>
     <string name="quest_daily_cook_lobster_objective">Kocht 40 Hummer.</string>
-    <string name="quest_daily_cook_swordfish_objective">Kocht 20 Schwertfisch.</string>
-    <string name="quest_daily_kill_goblin_objective">Besiegt 80 Kobolde.</string>
+    <string name="quest_daily_cook_swordfish_objective">Kocht 20 Schwertfische.</string>
+    <string name="quest_daily_kill_goblin_objective">Besiegt 80 Goblins.</string>
     <string name="quest_daily_kill_bandit_objective">Besiegt 50 Räuber.</string>
     <string name="quest_daily_kill_demon_objective">Besiegt 20 kleine Dämonen.</string>
     <string name="quest_daily_kill_dragon_objective">Besiegt 10 Drachen.</string>
@@ -500,12 +500,12 @@
     <!-- Quest objective verb strings for craft skills -->
     <string name="daily_verb_crafting">Fertigt</string>
     <string name="daily_verb_firemaking">Verbrennt</string>
-    <string name="daily_verb_fletching">Befiedert</string>
+    <string name="daily_verb_fletching">Fertigt</string>
     <string name="daily_verb_herblore">Braut</string>
-    <string name="daily_verb_runecrafting">Runenherstellung:</string>
+    <string name="daily_verb_runecrafting">Stellt</string>
     <string name="daily_verb_prayer">Vergrabt</string>
     <string name="daily_verb_construction">Baut</string>
-    <string name="daily_verb_farming">Ernte</string>
+    <string name="daily_verb_farming">Erntet</string>
 
     <!-- Quest objective format strings -->
     <string name="quest_obj_gather">%1$s %2$d %3$s</string>
@@ -522,7 +522,7 @@
     <string name="quest_obj_dungeon_magic_only">Schließt %1$s nur mit Magie ab</string>
     <string name="quest_obj_dungeon_no_food">Schließt %1$s ohne Nahrung ab</string>
     <string name="quest_obj_collect">Sammelt %1$d %2$s im Kampf</string>
-    <string name="quest_obj_slayer_task">Schließt %1$d Trophäenjäger-Aufträge ab</string>
+    <string name="quest_obj_slayer_task">Schließt %1$d Monsterjäger-Aufträge ab</string>
 
     <string name="skilling_dungeon_shattered_spire_note_1">Verkohlter Stein und geschmolzenes Glas, so weit das Auge reicht. Was auch immer hier geschehen ist, es war eine Katastrophe.</string>
     <string name="skilling_dungeon_shattered_spire_note_2">Eine herausgerissene Seite aus einem Forschungstagebuch: \'Das Konvergenzexperiment übertrifft alle Prognosen. Wir müssen weitermachen.\'</string>
@@ -533,61 +533,61 @@
     <string name="skilling_dungeon_abyssal_lagoon_note_2">Fische, die aus der Tiefe gezogen werden, leuchten schwach und lösen sich innerhalb weniger Minuten auf. Was hat sich von ihnen ernährt?</string>
     <string name="skilling_dungeon_abyssal_lagoon_note_3">Eine herausgerissene Karte markiert diese Lagune mit einem einzigen Wort: \'NICHT ANGELN.\' Eine Erklärung fehlt.</string>
     <string name="skilling_dungeon_abyssal_lagoon_note_4">Etwas steigt an die Oberfläche und sinkt wieder hinab. Gewaltig. Uralten Ursprungs. Neugierig.</string>
-    <string name="skilling_dungeon_abyssal_lagoon_note_5">Das dunkle Wasser teilt sich. Die Abgrundtiefen Ruinen ragen darunter auf – gewaltig, fremdartig und unvorstellbar alt.</string>
-    <string name="skilling_dungeon_sunken_grotto_note_1">Fremdartige Steinpfeiler ragen aus dem Grottenboden mit einer Schrift graviert, die kein lebender Gelehrte lesen kann.</string>
+    <string name="skilling_dungeon_abyssal_lagoon_note_5">Das dunkle Wasser teilt sich. Die Ruinen des Abgrunds ragen darunter auf – gewaltig, fremdartig und unvorstellbar alt.</string>
+    <string name="skilling_dungeon_sunken_grotto_note_1">Fremdartige Steinpfeiler ragen aus dem Grottenboden mit einer Schrift graviert, die kein lebender Gelehrter lesen kann.</string>
     <string name="skilling_dungeon_sunken_grotto_note_2">Die Fische zerstieben ohne Warnung — etwas Großes schwimmt unten vorbei.</string>
     <string name="skilling_dungeon_sunken_grotto_note_3">Ein durchnässtes Journal treibt dahin: \'Der Tempel, den sie unter Wasser fanden, wurde nicht aufgegeben. Er hat gewartet.\'</string>
     <string name="skilling_dungeon_sunken_grotto_note_4">Ein untergetauchter Torbogen pulsiert in schwachem uralten Licht. Die Strömung zieht zu ihm hin.</string>
-    <string name="skilling_dungeon_sunken_grotto_note_5">Der Torbogen ist frei. Der überflutete Tempel liegt dahinter — etwas Altes beobachtet von dort.</string>
-    <string name="skilling_dungeon_dwarven_depths_note_1">Uralte runengravierte Wände pulsieren schwach. Die Zwerge, die diesen Platz erbauten sind schon lange fort.</string>
-    <string name="skilling_dungeon_dwarven_depths_note_2">Eine kolossale Esse steht an Ende der Passage. Irgendwie brennen ihre Feuer immer noch nach Jahrhunderten.</string>
-    <string name="skilling_dungeon_dwarven_depths_note_3">In den Alkoven stehen schlafende Eisengolems. Ihre Augen flackern, wenn Du in der Nähe Erze förderst.</string>
-    <string name="skilling_dungeon_dwarven_depths_note_4">Die Runen der Schmiede sind eine Warnung — Etwas wurde hier gebunden und es wird unruhig.</string>
-    <string name="skilling_dungeon_dwarven_depths_note_5">Die Golems erwachen zu vollem Leben. The Uralte Schmiede erwacht — ihre Wächter warten auf diejenigen, die mutig genug sind, sie zu betreten.</string>
+    <string name="skilling_dungeon_sunken_grotto_note_5">Der Torbogen ist frei. Dahinter liegt der überflutete Tempel – etwas Uraltes beobachtet dich aus seinem Inneren.</string>
+    <string name="skilling_dungeon_dwarven_depths_note_1">Uralte runengravierte Wände pulsieren schwach. Die Zwerge, die diesen Ort erbauten, sind schon lange fort.</string>
+    <string name="skilling_dungeon_dwarven_depths_note_2">Eine kolossale Esse steht am Ende des Gangs. Irgendwie brennen ihre Feuer immer noch nach Jahrhunderten.</string>
+    <string name="skilling_dungeon_dwarven_depths_note_3">In den Alkoven stehen schlafende Eisengolems. Ihre Augen flackern, wenn du in der Nähe Erze abbaust.</string>
+    <string name="skilling_dungeon_dwarven_depths_note_4">Die Runen der Esse sind eine Warnung – etwas wurde hier gebunden und wird unruhig.</string>
+    <string name="skilling_dungeon_dwarven_depths_note_5">Die Golems erwachen zu vollem Leben. Die Uralte Schmiede erwacht — ihre Wächter warten auf diejenigen, die mutig genug sind, sie zu betreten.</string>
     <string name="skilling_dungeon_corrupted_canopy_note_1">Die Bäume hier bluten Schatten, wo sie gefällt werden. Das Holz windet sich und widersetzt sich der Klinge.</string>
     <string name="skilling_dungeon_corrupted_canopy_note_2">Ein Schattenwesen beobachtet alles aus dem Blätterdach. Es greift nicht an – es beobachtet nur.</string>
     <string name="skilling_dungeon_corrupted_canopy_note_3">Durch die gewundenen Stämme sind Steine von Heiligtümern zu sehen. Dort lebt noch immer etwas.</string>
     <string name="skilling_dungeon_corrupted_canopy_note_4">Die Verderbnis breitet sich aus, während du arbeitest. Das Blätterdach hungert nach etwas Unbenanntem.</string>
     <string name="skilling_dungeon_corrupted_canopy_note_5">Das Blätterdach teilt sich. Das verdorbene Heiligtum erhebt sich aus dem Schattenwald – seine Tore sind offen und wartend.</string>
-    <string name="skilling_dungeon_whispering_grove_note_1">Hier flüstern die Bäume in einer Sprache älter als all bekannten Mundarten.</string>
-    <string name="skilling_dungeon_whispering_grove_note_2">Steiniger Grund sichtbar zwischen den Wurzeln — die Reste von etwas, das lange vor dem Wald erbaut wurde.</string>
-    <string name="skilling_dungeon_whispering_grove_note_3">Die Warnung eines Druiden eingraviert in die Borke: \'Die Waldlichtung im Hainherzen ist nicht mehr was sie war. Bleib weg.\'</string>
+    <string name="skilling_dungeon_whispering_grove_note_1">Hier flüstern die Bäume in einer Sprache, die älter ist als jede bekannte Sprache.</string>
+    <string name="skilling_dungeon_whispering_grove_note_2">Steinfundamente sind zwischen den Wurzeln zu erkennen — die Reste von etwas, das lange vor dem Wald erbaut wurde.</string>
+    <string name="skilling_dungeon_whispering_grove_note_3">Die Warnung eines Druiden ist in die Rinde geritzt: \'Die Lichtung im Herzen des Hains ist nicht mehr das, was sie einmal war. Bleib weg.\'</string>
     <string name="skilling_dungeon_whispering_grove_note_4">Verdorbene Weinranken bewegen sich auf dich zu, sobald du hackst. Der Hain widersteht deiner Anwesenheit.</string>
     <string name="skilling_dungeon_whispering_grove_note_5">Eine Lücke im Kronendach enthüllt Ruinen im Hainherzen. Die uralten Waldruinen rufen zur Erforschung auf.</string>
-    <string name="skilling_dungeon_thieves_den_note_1">Eine zerknitterte Seite aus einem Kassenbuch: Namen, Daten und Zahlen. Jemand hat über längere Zeit Zahlungen an eine Person namens Aufseher erfasst.</string>
+    <string name="skilling_dungeon_thieves_den_note_1">Eine zerknitterte Seite aus einem Kassenbuch: Namen, Daten und Zahlen. Jemand hat über Jahre hinweg Zahlungen an eine Person namens Aufseher erfasst.</string>
     <string name="skilling_dungeon_thieves_den_note_2">In die Wand geritzt: \'Wer sich bewährt, dem steht das Sanktum offen. Stellt keine Fragen.\'</string>
     <string name="skilling_dungeon_thieves_den_note_3">Ein zerrissener Brief warnt ein Mitglied davor, sich den östlichen Tunneln zu nähern. Ein Grund wird nicht genannt.</string>
     <string name="skilling_dungeon_thieves_den_note_4">Ein Fragment einer Karte mit Wachssiegel. Das Siegel ist unbekannt – ein Schatten hinter einer verschlossenen Tür.</string>
     <string name="skilling_dungeon_thieves_den_note_5">Der letzte Gang öffnet sich zu einer gewölbten Kammer. Am anderen Ende trägt eine verstärkte Tür dasselbe Siegel. Dahinter liegt das Gaunersanktum.</string>
     <string name="skilling_dungeon_crumbling_watchtower_note_1">Frische Seilspuren an den Fenstersimsen. Jemand benutzt diesen Turm regelmäßig.</string>
-    <string name="skilling_dungeon_crumbling_watchtower_note_2">Ein geheimes Versteck in einer zerbröckelter Mauer: Dietriche, eine kurze Klinge und ein kodiertes Buch.</string>
-    <string name="skilling_dungeon_crumbling_watchtower_note_3">Das Buch ist eine Liste gestohlener Güter und Teilzahlungen. Die Schurken operieren von irgendwo unter dem Hügel aus.</string>
-    <string name="skilling_dungeon_crumbling_watchtower_note_4">Eine Falltüre im Boden, frisch geölt, ihre Scharniere geräuschlos. Abdrücke abgenutzter Schuhe umringen sie.</string>
-    <string name="skilling_dungeon_crumbling_watchtower_note_5">Die Falltüre öffnet sich zu einer gemeißelten Steintreppe, die tief in die Erde führt. Die Schattenhöhle wartet unten.</string>
+    <string name="skilling_dungeon_crumbling_watchtower_note_2">Ein geheimes Versteck in einer bröckeligen Mauer: Dietriche, eine kurze Klinge und ein kodiertes Buch.</string>
+    <string name="skilling_dungeon_crumbling_watchtower_note_3">Das Buch enthält eine Liste gestohlener Waren und aufgeteilter Bezahlungen. Die Schurken operieren von irgendwo unter dem Hügel aus.</string>
+    <string name="skilling_dungeon_crumbling_watchtower_note_4">Eine Falltür im Boden, frisch geölt, ihre Scharniere geräuschlos. Abdrücke abgenutzter Schuhe umringen sie.</string>
+    <string name="skilling_dungeon_crumbling_watchtower_note_5">Die Falltür öffnet sich zu einer gemeißelten Steintreppe, die tief in die Erde führt. Die Schattenhöhle wartet unten.</string>
     <string name="skilling_dungeon_copper_caverns_note_1">Schrammen markieren die Tunnelwände, zu tief und zu breit für jede Hacke.</string>
-    <string name="skilling_dungeon_copper_caverns_note_2">Altes Minenwerkzeug, verdreht und verbogen. Was immer hier in aller Eile zurückgelassen wurde.</string>
-    <string name="skilling_dungeon_copper_caverns_note_3">Die zerissene Notiz eines Minenarbeiters: \'Wir sind zu etwas nach unten durchgebrochen. Der Vorarbeiter versiegelte den unteren Schacht. Er wollte nicht sagen warum.\'</string>
+    <string name="skilling_dungeon_copper_caverns_note_2">Altes Minenwerkzeug, verdreht und verbogen. Wer oder was auch immer hier war, ist in aller Eile verschwunden.</string>
+    <string name="skilling_dungeon_copper_caverns_note_3">Die zerrissene Notiz eines Minenarbeiters: \'Wir sind zu etwas nach unten durchgebrochen. Der Vorarbeiter versiegelte den unteren Schacht. Er wollte nicht sagen warum.\'</string>
     <string name="skilling_dungeon_copper_caverns_note_4">Erschütterungen von unten. Staub fällt von der Decke in langsamen Wellen. Etwas rührt sich.</string>
-    <string name="skilling_dungeon_copper_caverns_note_5">Der verschlossene Schacht gibt nach. Eine riesige Höhle öffnet sich darunter — die zusammengefallene Mine liegt vor uns.</string>
+    <string name="skilling_dungeon_copper_caverns_note_5">Der versiegelte Schacht gibt nach. Eine riesige Höhle öffnet sich darunter — die zusammengefallene Mine liegt vor uns.</string>
     <string name="skilling_dungeon_shadow_vault_note_1">Ein Dossier über jeden bedeutenden Händler der Stadt. Jemand trägt diese Informationen schon seit Jahren zusammen.</string>
     <string name="skilling_dungeon_shadow_vault_note_2">Eine Tresortür steht einen Spalt offen. Dahinter befinden sich Kisten mit gestohlenen Waffen, Rüstungen und versiegelten Schriftrollenbehältern.</string>
     <string name="skilling_dungeon_shadow_vault_note_3">Ein Schriftrollenbehälter unterscheidet sich von den anderen. Er trägt das Siegel der königlichen Schatzkammer. Er ist leer.</string>
     <string name="skilling_dungeon_shadow_vault_note_4">Ein privates Tagebuch: \'Die Schattengilde ist nicht einfach nur eine Gilde. Sie ist eine Regierung. Sie haben uns schon immer beobachtet.\'</string>
     <string name="skilling_dungeon_shadow_vault_note_5">Der tiefste Tresor ist nicht verschlossen. Er wird bewacht. Was darin wartet, ist das größte Geheimnis der Gilde – und ihre gefährlichsten Beschützer.</string>
     <string name="quest_enchanting_1_name">Verzauberung I</string>
-    <string name="quest_enchanting_1_objective">Verfasse 25 Schriftrollen für schwache Verzauberungen.</string>
+    <string name="quest_enchanting_1_objective">Schreibt 25 Schriftrollen mit schwachen Verzauberungen.</string>
     <string name="quest_enchanting_2_name">Verzauberung II</string>
-    <string name="quest_enchanting_2_objective">Verfasse 50 Schriftrollen für geringe Verzauberungen.</string>
+    <string name="quest_enchanting_2_objective">Schreibt 50 Schriftrollen mit geringfügigen Verzauberungen.</string>
     <string name="quest_enchanting_3_name">Verzauberung III</string>
-    <string name="quest_enchanting_3_objective">Verfasse 75 Schriftrollen für mächtige Verzauberungen.</string>
+    <string name="quest_enchanting_3_objective">Schreibt 75 Schriftrollen mit mächtigen Verzauberungen.</string>
     <string name="quest_enchanting_4_name">Verzauberung IV</string>
-    <string name="quest_enchanting_4_objective">Verfasse 100 Schriftrollen für große Verzauberungen.</string>
+    <string name="quest_enchanting_4_objective">Schreibt 100 Schriftrollen mit großen Verzauberungen.</string>
     <string name="quest_enchanting_5_name">Verzauberung V</string>
-    <string name="quest_enchanting_5_objective">Verfasse 150 Schriftrollen für mythische Verzauberungen.</string>
+    <string name="quest_enchanting_5_objective">Schreibt 150 Schriftrollen mit mythischen Verzauberungen.</string>
     <string name="quest_enchanting_6_name">Verzauberung VI</string>
-    <string name="quest_enchanting_6_objective">Verfasse 50 Schriftrollen für legendäre Verzauberungen.</string>
+    <string name="quest_enchanting_6_objective">Schreibt 50 Schriftrollen mit legendären Verzauberungen.</string>
     <string name="quest_daily_scribe_minor_name">Schriftrollenübung</string>
-    <string name="quest_daily_scribe_minor_objective">Verfasse 40 Schriftrollen für schwache Verzauberungen.</string>
+    <string name="quest_daily_scribe_minor_objective">Schreibt 40 Schriftrollen mit schwachen Verzauberungen.</string>
     <string name="quest_daily_scribe_grand_name">Großauftrag</string>
-    <string name="quest_daily_scribe_grand_objective">Verfasse 30 Schriftrollen für große Verzauberungen.</string>
+    <string name="quest_daily_scribe_grand_objective">Schreibt 30 Schriftrollen mit großen Verzauberungen.</string>
 </resources>
