@@ -1467,7 +1467,7 @@
     <string name="item_legendary_enchant_scroll_name">Schriftrolle für legendäre Verzauberungen</string>
     <string name="item_legendary_enchant_scroll_desc">Eine goldene Schriftrolle, die nur ein Meister verfassen kann. Verwende sie im Verzauberungsmenü, um die stärksten Verzauberungen im Spiel zu erhalten.</string>
     <string name="item_enchanting_cape_name">Verzauberungsumhang</string>
-    <string name="item_enchanting_cape_desc" formatted="false">Verliehen beim Erreichen von Verzauberungsstufe 99. Gewährt 10 % mehr Schriftrollen pro Session.</string>
+    <string name="item_enchanting_cape_desc" formatted="false">Verliehen für das Erreichen von Level 99 in Verzauberung. Gewährt 10 % mehr Schriftrollen pro Session.</string>
     <string name="item_enchanting_guild_cape_name">Umhang der Verzauberergilde</string>
     <string name="item_enchanting_guild_cape_desc" formatted="false">Verliehen beim Erreichen von Level 10 in der Verzauberergilde. Gewährt 5 % mehr Schriftrollen pro Session.</string>
 </resources>
