@@ -2840,12 +2840,12 @@
     <string name="tower_milestone_crossbow">%1$s (Fernkampf Angriff +78, Fernkampf Stärke +52)</string>
     <string name="tower_milestone_staff">%1$s (Magie Angriff +95, Magie Schaden +28, unendlich Runen) + 1 000 000 Münzen</string>
     <string name="tower_milestone_attack_3">+3 Angriff, Fernkampf und Magie im Turm</string>
-    <string name="tower_milestone_defense_5">+5 defense in the Tower</string> <!-- untranslated -->
-    <string name="tower_milestone_title_500" formatted="false">Title: Skybound + 1% tower coin drops</string> <!-- untranslated -->
-    <string name="tower_milestone_crown">Title: Sovereign of the Spire</string> <!-- untranslated -->
+    <string name="tower_milestone_defense_5">+5 Verteidigung im Turm</string>
+    <string name="tower_milestone_title_500" formatted="false">Titel: Himmelsstürmer + 1 % Turm-Münzbeute</string>
+    <string name="tower_milestone_crown">Titel: Herrscher der Turmspitze</string>
     <string name="tower_enemies_this_floor">Gegner</string>
     <string name="tower_enemy_strength">Gegner-Stärke: %1$s%%</string>
-    <string name="tower_enemy_accuracy">Enemy accuracy: %1$s%%</string> <!-- untranslated -->
+    <string name="tower_enemy_accuracy">Gegnerische Treffergenauigkeit: %1$s%%</string>
     <string name="tower_entry_card_desc">Endlose Etagen. Wie weit könnt Ihr ihn erklimmen?</string>
     <string name="tower_collect_prompt">Sammelt die Beute Eures Turmbesuchs ein</string>
     <string name="tower_home_collect_hint">Betretet den Turm um Eure Beute einzusammeln</string>
@@ -3025,7 +3025,7 @@
     <string name="title_master_farmer_requirement">Höchststufe der Bauerngilde erreichen</string>
     <string name="settings_art_credits">Kunst-Credits</string>
     <string name="settings_art_credits_desc">Die Künstler hinter der Kunst dieses Spiels</string>
-    <string name="settings_credit_story_title">Main Story</string> <!-- untranslated -->
+    <string name="settings_credit_story_title">Hauptgeschichte</string>
     <string name="settings_credit_story_subtitle">Geschrieben von Josh “Bathtub Skeleton” Junnier</string>
     <string name="settings_credit_banners_title">Saisonbanner</string>
     <string name="settings_credit_banners_subtitle">Kunst von Wenrexa</string>
@@ -3033,7 +3033,7 @@
 
     <string name="settings_credit_characters_title">Charakter Sprites</string>
     <string name="settings_credit_characters_subtitle">Kunst von Pixylac</string>
-    <string name="settings_credit_bosses_title">Boss Sprites</string> <!-- untranslated -->
+    <string name="settings_credit_bosses_title">Boss-Grafiken</string>
     <string name="settings_credit_bosses_subtitle">Kunst von Meg</string>
     <string name="settings_credit_house_title">Inneneinrichtung</string>
 
@@ -3062,7 +3062,7 @@
     <string name="pet_baby_balrog_desc">Ein kleiner Dämon aus Feuer und Schatten, der deine Magie verstärkt.</string>
     <string name="pet_void_wisp_name">Leeren</string>
     <string name="pet_void_wisp_desc">Ein Fragment der Essenz des Leerenbotschafters, an jene gebunden, die seinen Meister besiegten. Vermehrt Kampf-Erfahrung.</string>
-    <string name="pet_graceling_sprite_name">Graceling Sprite</string> <!-- untranslated -->
+    <string name="pet_graceling_sprite_name">Anmutiger Irrwisch</string>
     <string name="pet_graceling_sprite_desc">Eine flinke, aus tausenden in Stille gelaufenen Runden geborene Fee. Leitet deine Füße mit unheimlicher Gnade.</string>
     <string name="pet_shadow_fox_name">Schattenfuchs</string>
     <string name="pet_shadow_fox_desc">Ein listiger Fuchs, aus den Schatten unzähliger Taschendiebstähle materialisiert.</string>
@@ -3086,7 +3086,7 @@
     <string name="pet_juggling_imp_desc" formatted="false">Ein verspielter Kobold, der deine Sorgen wegjongliert. Er erhöht jedes Fähigkeiten-EP um 3%.</string>
     <string name="pet_tower_pet_name">Steinwächter</string>
     <string name="pet_tower_pet_desc">Ein uralter Steingolem, der die Geheimnisse des Turms bewacht. Erhöht Kampf-EP.</string>
-    <string name="pet_solstice_sprite_name">Solstice Sprite</string> <!-- untranslated -->
+    <string name="pet_solstice_sprite_name">Sonnenwenden-Irrwisch</string>
     <string name="pet_solstice_sprite_desc">Ein kleiner Glutgeist aus dem Sonnenwende-Sommerturm-Event, der dein Können im Kampf verbessert.</string>
     <string name="pet_lantern_wisp_name">Laternengeist</string>
     <string name="pet_lantern_wisp_desc">Eine grinsende Kürbislaterne, die aus der Krone des hohlen Königs entkommen ist und dir nun auf dem Weg in die Schlacht leuchtet.</string>
@@ -3096,76 +3096,76 @@
     <string name="pet_golden_goose_desc">Eine königliche Gans, die auf dem vergoldeten Monument nistet. Münzen scheinen einfach ihren Hüter zu finden.</string>
 
     <!-- Elder Isle pets: 7 dungeon drops + 1 raid-boss drop -->
-    <string name="pet_tidal_sprite_name">Tidal Sprite</string> <!-- untranslated -->
+    <string name="pet_tidal_sprite_name">Gezeiten-Irrwisch</string>
     <string name="pet_tidal_sprite_desc">Ein Schimmernder Wassergeist, geboren aus der Brandung von Strand und Klippen. Scheint nie zu trocknen</string>
     <string name="pet_grove_fawn_name">Hainrehkitz</string>
     <string name="pet_grove_fawn_desc">Eine junge Waldkreatur mit runengemustertem Fell, gefunden zwischen den Urwaldbäumen.</string>
     <string name="pet_magma_salamander_name">Magmasalamander</string>
-    <string name="pet_magma_salamander_desc">A heat-forged lizard that thrives in Volcano Peak\'s cracks. Its skin is always faintly warm.</string> <!-- untranslated -->
+    <string name="pet_magma_salamander_desc">Eine durch Hitze geschmiedete Echse, die in den Rissen des Vulkangipfels gedeiht. Ihre Haut ist immer leicht warm.</string>
     <string name="pet_abyss_wisp_name">Abyss Irrlicht</string>
-    <string name="pet_abyss_wisp_desc">A cold silver light that drifted up from the Abyssal Depths and refused to sink back.</string> <!-- untranslated -->
+    <string name="pet_abyss_wisp_desc">Ein kaltes, silbernes Licht, das aus den Tiefen des Abgrunds aufstieg und sich weigerte, wieder hinabzusinken.</string>
     <string name="pet_ancient_turtle_name">Uralte Schildkröte</string>
     <string name="pet_ancient_turtle_desc">Eine winzige Schildkröte, deren Panzer dieselben Runen trägt wie das Siegel der Insel. Älter, als sie aussieht.</string>
     <string name="pet_cinder_hawk_name">Zunderfalke</string>
-    <string name="pet_cinder_hawk_desc">A bird of banked embers that circles the volcano and roosts on your shoulder between fights.</string> <!-- untranslated -->
+    <string name="pet_cinder_hawk_desc">Ein Vogel aus glimmender Glut, der den Vulkan umkreist und zwischen Kämpfen auf deiner Schulter rastet.</string>
     <string name="pet_deepwater_serpent_name">Tiefwasserschlange</string>
     <string name="pet_deepwater_serpent_desc">Ein kleiner Vetter der Seeschlange, wickelt sich um dein Handgelenk wie ein lebendiger Armreif.</string>
     <string name="pet_elder_familiar_name">Ältestenhaustier</string>
-    <string name="pet_elder_familiar_desc">The Last Elder\'s dying companion, bound now to whoever felled its master. Its eyes still remember.</string> <!-- untranslated -->
-    <string name="pet_aether_hatchling_name">Aether Hatchling</string> <!-- untranslated -->
-    <string name="pet_aether_hatchling_desc" formatted="false">Hatched from the remains of the First Beast. Boosts all skill XP by 5%, and it is the one pet whose boost ironmen keep.</string> <!-- untranslated -->
-    <string name="pet_warhound_name">Warhound</string> <!-- untranslated -->
-    <string name="pet_warhound_desc" formatted="false">A scarred war dog that followed a fallen warlord home. Boosts combat XP by 5%.</string> <!-- untranslated -->
+    <string name="pet_elder_familiar_desc">Der sterbende Gefährte des letzten Ältesten, nun an denjenigen gebunden, der seinen Meister zu Fall brachte. Seine Augen erinnern sich noch.</string>
+    <string name="pet_aether_hatchling_name">Äther-Schlüpfling</string>
+    <string name="pet_aether_hatchling_desc" formatted="false">Aus den Überresten des Ersten Tieres geschlüpft. Erhöht die EP aller Fähigkeiten um 5 % und ist das einzige Haustier, dessen Bonus Ironman-Charaktere behalten.</string>
+    <string name="pet_warhound_name">Kriegshund</string>
+    <string name="pet_warhound_desc" formatted="false">Ein vernarbter Kriegshund, der einem gefallenen Kriegsherrn nach Hause folgte. Erhöht die Kampf-EP um 5 %.</string>
 
     <!-- Enchanting (2.3.0) -->
-    <string name="enchanting_tab_scribe">Scribe</string> <!-- untranslated -->
-    <string name="enchanting_tab_enchant">Enchant</string> <!-- untranslated -->
-    <string name="enchanting_level">Level %1$d</string> <!-- untranslated -->
-    <string name="enchanting_xp_to_next">%1$s XP to level %2$d</string> <!-- untranslated -->
-    <string name="enchanting_max_level">Max level reached</string> <!-- untranslated -->
-    <string name="enchanting_next_unlock">Next scroll: %1$s at level %2$d</string> <!-- untranslated -->
-    <string name="enchanting_all_unlocked">Every scroll tier unlocked</string> <!-- untranslated -->
-    <string name="enchanting_scribe_intro">Scribe scrolls from runes and logs, then spend them on the Enchant tab to enchant your gear.</string> <!-- untranslated -->
-    <string name="enchanting_scroll_xp">Level %1$d • %2$s XP each</string> <!-- untranslated -->
-    <string name="enchanting_owned">%1$s owned</string> <!-- untranslated -->
-    <string name="enchanting_can_scribe">Can scribe %1$s</string> <!-- untranslated -->
-    <string name="enchanting_missing_materials">Not enough materials</string> <!-- untranslated -->
-    <string name="enchanting_locked">Unlocks at level %1$d</string> <!-- untranslated -->
-    <string name="enchanting_have">have %1$s</string> <!-- untranslated -->
-    <string name="enchanting_isle_note">Enchanting is done on the mainland. Sail back to scribe scrolls.</string> <!-- untranslated -->
-    <string name="enchant_filter_all">All</string> <!-- untranslated -->
-    <string name="enchant_search_hint">Search gear</string> <!-- untranslated -->
-    <string name="enchant_filter_enchanted">Enchanted</string> <!-- untranslated -->
-    <string name="enchant_filter_unenchanted">Not enchanted</string> <!-- untranslated -->
-    <string name="enchant_sort_label">Sort</string> <!-- untranslated -->
-    <string name="enchant_sort_level">Level</string> <!-- untranslated -->
-    <string name="enchant_sort_name">Name</string> <!-- untranslated -->
-    <string name="enchant_sort_tier">Enchant</string> <!-- untranslated -->
-    <string name="enchant_no_match">No gear matches these filters.</string> <!-- untranslated -->
-    <string name="enchant_stats_base">Base</string> <!-- untranslated -->
-    <string name="enchant_stats_enchanted">Enchanted</string> <!-- untranslated -->
-    <string name="gear_preset_section">Saved loadouts</string> <!-- untranslated -->
-    <string name="gear_preset_empty">Save your current gear, style, arrows and spell, then swap back to it in one tap.</string> <!-- untranslated -->
-    <string name="gear_preset_save_new">Save current gear</string> <!-- untranslated -->
-    <string name="gear_preset_load">Equip</string> <!-- untranslated -->
-    <string name="gear_preset_items">%1$d items</string> <!-- untranslated -->
-    <string name="gear_preset_overwrite">Save current gear here</string> <!-- untranslated -->
-    <string name="gear_preset_rename">Rename</string> <!-- untranslated -->
-    <string name="gear_preset_delete">Delete</string> <!-- untranslated -->
-    <string name="gear_preset_name_title">Name this loadout</string> <!-- untranslated -->
-    <string name="gear_preset_rename_title">Rename loadout</string> <!-- untranslated -->
-    <string name="gear_preset_name_hint">Max Defense</string> <!-- untranslated -->
-    <string name="gear_preset_delete_title">Delete %1$s?</string> <!-- untranslated -->
-    <string name="gear_preset_delete_body">This only removes the saved loadout. Your gear stays in your inventory.</string> <!-- untranslated -->
-    <string name="gear_preset_full">You can save up to %1$d loadouts.</string> <!-- untranslated -->
-    <string name="gear_preset_saved">Saved loadout %1$s</string> <!-- untranslated -->
-    <string name="gear_preset_loaded">Equipped %1$s</string> <!-- untranslated -->
-    <string name="gear_preset_loaded_skipped">Equipped %1$s. Skipped: %2$s</string> <!-- untranslated -->
-    <string name="skill_header_level_xp">Level %1$d  ·  %2$s XP to level %3$d</string> <!-- untranslated -->
-    <string name="skill_header_level_max">Level %1$d  ·  Max level</string> <!-- untranslated -->
-    <string name="skill_header_next_unlock">Next unlock: %1$s at level %2$d</string> <!-- untranslated -->
-    <string name="skill_row_lv">Lv</string> <!-- untranslated -->
-    <string name="skill_row_queue">Queue</string> <!-- untranslated -->
+    <string name="enchanting_tab_scribe">Schriftrollen herstellen</string>
+    <string name="enchanting_tab_enchant">Verzaubern</string>
+    <string name="enchanting_level">Level %1$d</string>
+    <string name="enchanting_xp_to_next">Noch %1$s EP bis Level %2$d</string>
+    <string name="enchanting_max_level">Maximales Level erreicht</string>
+    <string name="enchanting_next_unlock">Nächste Schriftrolle: %1$s auf Level %2$d</string>
+    <string name="enchanting_all_unlocked">Alle Schriftrollenstufen freigeschaltet</string>
+    <string name="enchanting_scribe_intro">Stelle aus Runen und Holzscheiten Schriftrollen her und verwende sie anschließend im Reiter „Verzaubern“, um deine Ausrüstung zu verzaubern.</string>
+    <string name="enchanting_scroll_xp">Level %1$d • %2$s EP pro Stück</string>
+    <string name="enchanting_owned">%1$s im Besitz</string>
+    <string name="enchanting_can_scribe">Kann %1$s herstellen</string>
+    <string name="enchanting_missing_materials">Nicht genügend Materialien</string>
+    <string name="enchanting_locked">Wird auf Level %1$d freigeschaltet</string>
+    <string name="enchanting_have">vorhanden: %1$s</string>
+    <string name="enchanting_isle_note">Verzauberungen werden auf dem Festland vorgenommen. Kehre zurück, um Schriftrollen herzustellen.</string>
+    <string name="enchant_filter_all">Alle</string>
+    <string name="enchant_search_hint">Ausrüstung suchen</string>
+    <string name="enchant_filter_enchanted">Verzaubert</string>
+    <string name="enchant_filter_unenchanted">Nicht verzaubert</string>
+    <string name="enchant_sort_label">Sortieren</string>
+    <string name="enchant_sort_level">Level</string>
+    <string name="enchant_sort_name">Name</string>
+    <string name="enchant_sort_tier">Verzauberungsstufe</string>
+    <string name="enchant_no_match">Keine Ausrüstung entspricht diesen Filtern.</string>
+    <string name="enchant_stats_base">Basis</string>
+    <string name="enchant_stats_enchanted">Verzaubert</string>
+    <string name="gear_preset_section">Gespeicherte Ausrüstungssets</string>
+    <string name="gear_preset_empty">Speichere deine aktuelle Ausrüstung, deinen Stil, deine Pfeile und deinen Zauber und wechsle mit einem Fingertipp wieder zu diesem Set.</string>
+    <string name="gear_preset_save_new">Aktuelle Ausrüstung speichern</string>
+    <string name="gear_preset_load">Anlegen</string>
+    <string name="gear_preset_items">%1$d Gegenstände</string>
+    <string name="gear_preset_overwrite">Aktuelle Ausrüstung hier speichern</string>
+    <string name="gear_preset_rename">Umbenennen</string>
+    <string name="gear_preset_delete">Löschen</string>
+    <string name="gear_preset_name_title">Ausrüstungsset benennen</string>
+    <string name="gear_preset_rename_title">Ausrüstungsset umbenennen</string>
+    <string name="gear_preset_name_hint">Maximale Verteidigung</string>
+    <string name="gear_preset_delete_title">%1$s löschen?</string>
+    <string name="gear_preset_delete_body">Dadurch wird nur das gespeicherte Ausrüstungsset entfernt. Deine Ausrüstung bleibt im Inventar.</string>
+    <string name="gear_preset_full">Du kannst bis zu %1$d Ausrüstungssets speichern.</string>
+    <string name="gear_preset_saved">Ausrüstungsset %1$s gespeichert</string>
+    <string name="gear_preset_loaded">%1$s angelegt</string>
+    <string name="gear_preset_loaded_skipped">%1$s angelegt. Übersprungen: %2$s</string>
+    <string name="skill_header_level_xp">Level %1$d  ·  Noch %2$s EP bis Level %3$d</string>
+    <string name="skill_header_level_max">Level %1$d  ·  Maximales Level</string>
+    <string name="skill_header_next_unlock">Nächste Freischaltung: %1$s auf Level %2$d</string>
+    <string name="skill_row_lv">Lvl.</string>
+    <string name="skill_row_queue">Warteschlange</string>
     <string name="skill_row_make">Make ×%1$s</string> <!-- untranslated -->
     <string name="skill_row_xp_each">%1$s XP each</string> <!-- untranslated -->
     <string name="skill_row_can_make">Can make %1$s</string> <!-- untranslated -->
