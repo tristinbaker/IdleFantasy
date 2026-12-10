@@ -575,7 +575,7 @@
     <string name="crop_spirit_herb_name">Heilkraut</string>
     <string name="crop_spirit_herb_desc">Ein seltenes Kraut, das in der fortgeschrittenen Kräuterkunde verwendet wird.</string>
     <string name="crop_celestial_bloom_name">Himmlische Blüte</string>
-    <string name="crop_celestial_bloom_desc">Eine ätherische Blume die in meisterlichen Tränken verwendet wird.</string>
+    <string name="crop_celestial_bloom_desc">Eine ätherische Blume, die in meisterlichen Tränken verwendet wird.</string>
     <string name="crop_starfruit_name">Sternfrucht</string>
     <string name="crop_void_lotus_name">Lotus der Leere</string>
     <string name="crop_void_lotus_desc">Eine geheimnisvolle Lotusblume, die in den seltensten Mixturen verwendet wird.</string>
@@ -668,7 +668,7 @@
     <string name="item_strongmans_sigil_name">Siegel des Machthabers</string>
     <string name="item_strongmans_sigil_desc">Ein schwerer eiserner Ring, in den das Zeichen des Champions des Machthabers eingeätzt ist. Erhöht Stärke.</string>
     <string name="item_carnival_cape_name">Jahrmarkt-Umhang</string>
-    <string name="item_carnival_cape_desc" formatted="false">Ein farbenfroher Umhang, der von Karnevalsmeistern getragen wird. Gewährt 5% mehr Tickets aus Karnevalsaktivitäten.</string>
+    <string name="item_carnival_cape_desc" formatted="false">Ein farbenfroher Umhang, der von Karnevalsmeistern getragen wird. Gewährt 5 % mehr Tickets aus Karnevalsaktivitäten.</string>
 
     <!-- Herblore potions -->
     <string name="item_attack_brew_name">Angriffs-Gebräu</string>
@@ -741,37 +741,37 @@
 
     <!-- ===== Seed names ===== -->
     <string name="item_potato_seed_name">Kartoffelsamen</string>
-    <string name="item_potato_seed_desc">Pflanze, um Kartoffeln wachsen zu lassen. Wächst in 2h.\n\nBenötigt Landwirtschaft-Level 1.</string>
+    <string name="item_potato_seed_desc">Pflanze, um Kartoffeln wachsen zu lassen. Wächst in 2 Std.\n\nBenötigt Landwirtschaft-Level 1.</string>
     <string name="item_onion_seed_name">Zwiebelsamen</string>
-    <string name="item_onion_seed_desc">Pflanze, um Zwiebeln wachsen zu lassen. Wächst in 3h.\n\nBenötigt Landwirtschaft-Level 5.</string>
+    <string name="item_onion_seed_desc">Pflanze, um Zwiebeln wachsen zu lassen. Wächst in 3 Std.\n\nBenötigt Landwirtschaft-Level 5.</string>
     <string name="item_cabbage_seed_name">Kohlsamen</string>
     <string name="item_cabbage_seed_desc">Pflanze diesen Samen, um Kohl anzubauen. Die Pflanze wächst in 4 Std.\n\nBenötigt Landwirtschafts-Level 10.</string>
     <string name="item_carrot_seed_name">Karottensamen</string>
-    <string name="item_carrot_seed_desc">Pflanze, um Karotten wachsen zu lassen. Wächst in 5h.\n\nBenötigt Landwirtschaft-Level 15.</string>
+    <string name="item_carrot_seed_desc">Pflanze, um Karotten wachsen zu lassen. Wächst in 5 Std.\n\nBenötigt Landwirtschaft-Level 15.</string>
     <string name="item_tomato_seed_name">Tomatensamen</string>
-    <string name="item_tomato_seed_desc">Pflanze, um Tomaten wachsen zu lassen. Wächst in 6h.\n\nBenötigt Landwirtschaft-Level 20.</string>
+    <string name="item_tomato_seed_desc">Pflanze, um Tomaten wachsen zu lassen. Wächst in 6 Std.\n\nBenötigt Landwirtschaft-Level 20.</string>
     <string name="item_corn_seed_name">Maissamen</string>
-    <string name="item_corn_seed_desc">Pflanze, um Mais wachsen zu lassen. Wächst in 7h.\n\nBenötigt Landwirtschaft-Level 25.</string>
+    <string name="item_corn_seed_desc">Pflanze, um Mais wachsen zu lassen. Wächst in 7 Std.\n\nBenötigt Landwirtschaft-Level 25.</string>
     <string name="item_pumpkin_seed_name">Kürbissamen</string>
-    <string name="item_pumpkin_seed_desc">Pflanze, um Kürbisse wachsen zu lassen. Wächst in 9h.\n\nBenötigt Landwirtschaft-Level 30.</string>
+    <string name="item_pumpkin_seed_desc">Pflanze, um Kürbisse wachsen zu lassen. Wächst in 9 Std.\n\nBenötigt Landwirtschaft-Level 30.</string>
     <string name="item_watermelon_seed_name">Wassermelonensamen</string>
-    <string name="item_watermelon_seed_desc">Pflanze, um Wassermelonen wachsen zu lassen. Wächst in 10h.\n\nBenötigt Landwirtschaft-Level 35.</string>
+    <string name="item_watermelon_seed_desc">Pflanze, um Wassermelonen wachsen zu lassen. Wächst in 10 Std.\n\nBenötigt Landwirtschaft-Level 35.</string>
     <string name="item_strawberry_seed_name">Erdbeersamen</string>
-    <string name="item_strawberry_seed_desc">Pflanze, um Erdbeeren wachsen zu lassen. Wächst in 11h.\n\nBenötigt Landwirtschaft-Level 40.</string>
+    <string name="item_strawberry_seed_desc">Pflanze, um Erdbeeren wachsen zu lassen. Wächst in 11 Std.\n\nBenötigt Landwirtschaft-Level 40.</string>
     <string name="item_magic_herb_seed_name">Zauberkrautsamen</string>
-    <string name="item_magic_herb_seed_desc">Pflanze, um magische Kräuter wachsen zu lassen. Wächst in 13h.\n\nBenötigt Landwirtschaft-Level 50.</string>
+    <string name="item_magic_herb_seed_desc">Pflanze, um magische Kräuter wachsen zu lassen. Wächst in 13 Std.\n\nBenötigt Landwirtschaft-Level 50.</string>
     <string name="item_dragon_fruit_seed_name">Drachenfruchtsamen</string>
-    <string name="item_dragon_fruit_seed_desc">Pflanze, um Drachenfrüchte wachsen zu lassen. Wächst in 14h.\n\nBenötigt Landwirtschaft-Level 55.</string>
+    <string name="item_dragon_fruit_seed_desc">Pflanze, um Drachenfrüchte wachsen zu lassen. Wächst in 14 Std.\n\nBenötigt Landwirtschaft-Level 55.</string>
     <string name="item_golden_wheat_seed_name">Goldweizensamen</string>
-    <string name="item_golden_wheat_seed_desc">Pflanze, um goldenen Weizen wachsen zu lassen. Wächst in 16h.\n\nBenötigt Landwirtschaft-Level 65.</string>
+    <string name="item_golden_wheat_seed_desc">Pflanze, um goldenen Weizen wachsen zu lassen. Wächst in 16 Std.\n\nBenötigt Landwirtschaft-Level 65.</string>
     <string name="item_spirit_seed_name">Heilkrautsamen</string>
-    <string name="item_spirit_seed_desc">Pflanze, um Geisterkräuter wachsen zu lassen. Wächst in 19h.\n\nBenötigt Landwirtschaft-Level 75.</string>
+    <string name="item_spirit_seed_desc">Pflanze, um Geisterkräuter wachsen zu lassen. Wächst in 19 Std.\n\nBenötigt Landwirtschaft-Level 75.</string>
     <string name="item_celestial_bloom_seed_name">Samen der Himmlischen Blüte</string>
-    <string name="item_celestial_bloom_seed_desc">Pflanze, um himmlische Blumen wachsen zu lassen. Wächst in 21h.\n\nBenötigt Landwirtschaft-Level 85.</string>
+    <string name="item_celestial_bloom_seed_desc">Pflanze, um himmlische Blumen wachsen zu lassen. Wächst in 21 Std.\n\nBenötigt Landwirtschaft-Level 85.</string>
     <string name="item_starfruit_seed_name">Sternfruchtsamen</string>
-    <string name="item_starfruit_seed_desc">Pflanze, um Sternenfrüchte wachsen zu lassen. Wächst in 23h.\n\nBenötigt Landwirtschaft-Level 95.</string>
+    <string name="item_starfruit_seed_desc">Pflanze, um Sternenfrüchte wachsen zu lassen. Wächst in 23 Std.\n\nBenötigt Landwirtschaft-Level 95.</string>
     <string name="item_void_lotus_seed_name">Samen des Leeren Lotus</string>
-    <string name="item_void_lotus_seed_desc">Pflanze, um Leerenlotus wachsen zu lassen. Wächst in 24h.\n\nBenötigt Landwirtschaft-Level 99.</string>
+    <string name="item_void_lotus_seed_desc">Pflanze, um Leerenlotus wachsen zu lassen. Wächst in 24 Std.\n\nBenötigt Landwirtschaft-Level 99.</string>
 
 
     <!-- Additional item/boss/food names (English placeholders) -->
@@ -1108,53 +1108,53 @@
     <string name="item_tower_cape_name">Umhang des Turms</string>
     <string name="item_tower_cape_desc">Ein fließender Umhang, der die Energie des Turms ausstrahlt.</string>
     <string name="item_mining_cape_desc" formatted="false">Umhang des Bergbau</string>
-    <string name="item_construction_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Baumeistergilde verliehen. Gewährt 5% mehr Möbel pro Aktivität.</string>
-    <string name="item_mining_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Bergbaugilde verliehen. Gewährt 5% mehr Erz pro Aktivität.</string>
+    <string name="item_construction_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Baumeistergilde verliehen. Gewährt 5 % mehr Möbel pro Aktivität.</string>
+    <string name="item_mining_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Bergbaugilde verliehen. Gewährt 5 % mehr Erz pro Aktivität.</string>
     <string name="item_fishing_cape_desc" formatted="false">Umhang der Anglerei</string>
-    <string name="item_fishing_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Anglergilde vergeben. Gewährt 5% mehr Fisch pro Aktivität.</string>
-    <string name="item_woodcutting_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 im Holzfällen vergeben. Gewährt 10% mehr Holzscheite pro Aktivität.</string>
-    <string name="item_woodcutting_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Holzfällergilde vergeben. Gewährt 5% mehr Holz pro Aktivität.</string>
-    <string name="item_farming_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Landwirtschaft verliehen. Gewährt 10% mehr Ernte pro Aktivität.</string>
-    <string name="item_farming_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Bauerngilde verliehen. Gewährt 5% mehr Ertrag pro Ernte.</string>
+    <string name="item_fishing_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Anglergilde vergeben. Gewährt 5 % mehr Fisch pro Aktivität.</string>
+    <string name="item_woodcutting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Holzfällen vergeben. Gewährt 10 % mehr Holzscheite pro Aktivität.</string>
+    <string name="item_woodcutting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Holzfällergilde vergeben. Gewährt 5 % mehr Holz pro Aktivität.</string>
+    <string name="item_farming_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Landwirtschaft verliehen. Gewährt 10 % mehr Ernte pro Aktivität.</string>
+    <string name="item_farming_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Bauerngilde verliehen. Gewährt 5 % mehr Ertrag pro Ernte.</string>
     <string name="item_thieving_cape_name">Umhang des Diebstahls</string>
-    <string name="item_thieving_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Stehlen vergeben. Gewährt 10% mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
-    <string name="item_thieving_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Diebesgilde vergeben. Gewährt 5% mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
-    <string name="item_smithing_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Schmieden vergeben. Gewährt 10% mehr Gegenstände pro Aktivität.</string>
-    <string name="item_smithing_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Schmiedegilde vergeben. Gewährt 5% mehr Gegenstände pro Aktivität.</string>
-    <string name="item_cooking_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Kochen vergeben. Gewährt 10% mehr Nahrung pro Aktivität.</string>
-    <string name="item_cooking_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Küchengilde vergeben. Gewährt 5% mehr Nahrung pro Aktivität.</string>
-    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Pfeilbau vergeben. Gewährt 10% mehr Pfeile pro Aktivität.</string>
-    <string name="item_fletching_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Pfeilmacher vergeben. Gewährt 5% mehr Pfeile pro Aktivität.</string>
-    <string name="item_crafting_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Schmuckfertigung vergeben. Gewährt 10% mehr Gegenstände pro Aktivität.</string>
-    <string name="item_crafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Kunsthandwerksgilde vergeben. Gewährt 5% mehr Pfeile pro Aktivität.</string>
-    <string name="item_firemaking_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Feuermachen vergeben. Gewährt 10% mehr Asche pro Aktivität.</string>
-    <string name="item_firemaking_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Feuermacher vergeben. Gewährt 5% mehr Asche pro Aktivität.</string>
-    <string name="item_runecrafting_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in der Runenherstellung vergeben. Gewährt 10% mehr Runen pro Aktivität.</string>
-    <string name="item_runecrafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 in der Gilde der Runenhersteller vergeben. Gewährt 5% mehr Runen pro Aktivität.</string>
+    <string name="item_thieving_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stehlen vergeben. Gewährt 10 % mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
+    <string name="item_thieving_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Diebesgilde vergeben. Gewährt 5 % mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
+    <string name="item_smithing_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Schmieden vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_smithing_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Schmiedegilde vergeben. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_cooking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Kochen vergeben. Gewährt 10 % mehr Nahrung pro Aktivität.</string>
+    <string name="item_cooking_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Küchengilde vergeben. Gewährt 5 % mehr Nahrung pro Aktivität.</string>
+    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Pfeilbau vergeben. Gewährt 10 % mehr Pfeile pro Aktivität.</string>
+    <string name="item_fletching_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Pfeilmacher vergeben. Gewährt 5 % mehr Pfeile pro Aktivität.</string>
+    <string name="item_crafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Schmuckfertigung vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_crafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kunsthandwerksgilde vergeben. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_firemaking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Feuermachen vergeben. Gewährt 10 % mehr Asche pro Aktivität.</string>
+    <string name="item_firemaking_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Feuermacher vergeben. Gewährt 5 % mehr Asche pro Aktivität.</string>
+    <string name="item_runecrafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Runenherstellung vergeben. Gewährt 10 % mehr Runen pro Aktivität.</string>
+    <string name="item_runecrafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 in der Gilde der Runenhersteller vergeben. Gewährt 5 % mehr Runen pro Aktivität.</string>
     <string name="item_herblore_cape_name">Umhang der Kräuterkunde</string>
-    <string name="item_herblore_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Kräuterkunde vergeben. Gewährt 10% mehr Tränke pro Sitzung.</string>
-    <string name="item_herblore_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 in der Alchemistengilde vergeben. Gewährt 5% mehr Tränke pro Aktivität.</string>
+    <string name="item_herblore_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Kräuterkunde vergeben. Gewährt 10 % mehr Tränke pro Session.</string>
+    <string name="item_herblore_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 in der Alchemistengilde vergeben. Gewährt 5 % mehr Tränke pro Aktivität.</string>
     <string name="item_construction_cape_name">Umhang des Bauen</string>
-    <string name="item_construction_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Bauen vergeben. Gewährt 10% mehr Gegenstände pro Aktivität.</string>
-    <string name="item_prayer_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Gebete vergeben. Verstärkt deinen aktiven Segen um 10%.</string>
-    <string name="item_prayer_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Betenden vergeben. Verstärkt deinen aktiven Segen um 5%.</string>
+    <string name="item_construction_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Bauen vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_prayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Gebete vergeben. Verstärkt deinen aktiven Segen um 10 %.</string>
+    <string name="item_prayer_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Betenden vergeben. Verstärkt deinen aktiven Segen um 5 %.</string>
     <string name="item_mercantile_cape_name">Umhang der Händler</string>
-    <string name="item_mercantile_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 im Handel vergeben. Gewährt 10% bessere Ladenpreise und Handelserträge.</string>
-    <string name="item_mercantile_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Handelsgilde verliehen. Gewährt 5% bessere Ladenpreise und Handelserträge.</string>
-    <string name="item_agility_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Beweglichkeit vergeben. Gewährt 10% mehr EP pro Aktivität.</string>
-    <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Geschickten vergeben. Gewährt 5% mehr EP pro Aktivität.</string>
+    <string name="item_mercantile_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Handel vergeben. Gewährt 10 % bessere Ladenpreise und Handelserträge.</string>
+    <string name="item_mercantile_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Handelsgilde verliehen. Gewährt 5 % bessere Ladenpreise und Handelserträge.</string>
+    <string name="item_agility_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Beweglichkeit vergeben. Gewährt 10 % mehr EP pro Aktivität.</string>
+    <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Geschickten vergeben. Gewährt 5 % mehr EP pro Aktivität.</string>
     <string name="item_slayer_cape_name">Umhang der Trophäenjäger</string>
-    <string name="item_slayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Trophäenjagd vergeben. Gewährt 10% mehr Trophäenjagd-Punkte.</string>
-    <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Angriff vergeben. Gewährt 10% mehr Angriff-EP pro Aktivität.</string>
-    <string name="item_strength_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Stärke vergeben. Gewährt 10% mehr Stärke-EP pro Aktivität.</string>
-    <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Verteidigung verliehen. Gewährt 10% mehr Verteidigungs-EP pro Session.</string>
-    <string name="item_warriors_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Kriegergilde vergeben. Gewährt einen Bonus von 5% auf Angriff-, Stärke- und Verteidigung-EP.</string>
-    <string name="item_ranged_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 im Fernkampf vergeben. Gewährt einen Bonus von 10% auf die Fernkampf-EP.</string>
-    <string name="item_archers_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Bogenschützen verliehen. Gewährt einen Bonus von 5% auf Fernkampf-EP.</string>
-    <string name="item_magic_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Magie vergeben. Gewährt einen Bonus von 10% auf Magie-EP.</string>
-    <string name="item_mages_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Magiergilde vergeben. Gewährt einen Bonus von 5% auf Magie-EP.</string>
-    <string name="item_slayer_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Trophäenjägergilde vergeben. Gewährt einen Bonus von 5% auf Trophäenjagd-EP.</string>
-    <string name="item_hp_cape_desc" formatted="false">Wird für das Erreichen von 99 in Lebenspunkte vergeben. Gewährt einen Bonus von 10% auf die Lebenspunkte-EP.</string>
+    <string name="item_slayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Trophäenjagd vergeben. Gewährt 10 % mehr Trophäenjagd-Punkte.</string>
+    <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Angriff vergeben. Gewährt 10 % mehr Angriff-EP pro Aktivität.</string>
+    <string name="item_strength_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stärke vergeben. Gewährt 10 % mehr Stärke-EP pro Aktivität.</string>
+    <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Verteidigung verliehen. Gewährt 10 % mehr Verteidigungs-EP pro Session.</string>
+    <string name="item_warriors_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kriegergilde vergeben. Gewährt einen Bonus von 5 % auf Angriff-, Stärke- und Verteidigung-EP.</string>
+    <string name="item_ranged_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Fernkampf vergeben. Gewährt einen Bonus von 10 % auf die Fernkampf-EP.</string>
+    <string name="item_archers_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Bogenschützen verliehen. Gewährt einen Bonus von 5 % auf Fernkampf-EP.</string>
+    <string name="item_magic_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Magie vergeben. Gewährt einen Bonus von 10 % auf Magie-EP.</string>
+    <string name="item_mages_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Magiergilde vergeben. Gewährt einen Bonus von 5 % auf Magie-EP.</string>
+    <string name="item_slayer_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Trophäenjägergilde vergeben. Gewährt einen Bonus von 5 % auf Trophäenjagd-EP.</string>
+    <string name="item_hp_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Lebenspunkten vergeben. Gewährt einen Bonus von 10 % auf die Lebenspunkte-EP.</string>
     <string name="item_deep_iron_pickaxe_desc">Geschmiedet aus Erz, das in den tiefsten Schächten des eingestürzten Bergwerks gefunden wurde. Trifft mit unheimlicher Präzision.</string>
     <string name="item_dwarven_pickaxe_desc">Eine meisterhaft gefertigte Zwergen-Spitzhacke. Das beste Bergbauwerkzeug, das je hergestellt wurde.</string>
     <string name="item_forge_pickaxe_desc">Gehärtet in den Flammen der Uralten Schmiede selbst. Die seltenste und mächtigste Spitzhacke, die es gibt.</string>
@@ -1255,7 +1255,7 @@
     <string name="item_fire_wave_name">Feuerwelle</string>
     <string name="item_fire_wave_desc">Ein verheerender Feuerzauber, der über deinen Gegner hinwegfegt.</string>
     <string name="item_mind_strike_name">Schlag des Verstandes</string>
-    <string name="item_mind_strike_desc">Ein einfacher Gendakenzauber, der deinen Gegner trifft.</string>
+    <string name="item_mind_strike_desc">Ein einfacher Gedankenzauber, der deinen Gegner trifft.</string>
     <string name="item_mind_bolt_name">Blitz des Verstandes</string>
     <string name="item_mind_bolt_desc">Ein moderater Gedankenzauber, der deinen Gegner durchbohrt.</string>
     <string name="item_mind_blast_name">Sturm des Verstandes</string>
@@ -1469,5 +1469,5 @@
     <string name="item_enchanting_cape_name">Verzauberungsumhang</string>
     <string name="item_enchanting_cape_desc" formatted="false">Verliehen beim Erreichen von Verzauberungsstufe 99. Gewährt 10 % mehr Schriftrollen pro Session.</string>
     <string name="item_enchanting_guild_cape_name">Umhang der Verzauberergilde</string>
-    <string name="item_enchanting_guild_cape_desc" formatted="false">Verliehen beim Erreichen von Stufe 10 in der Verzauberergilde. Gewährt 5 % mehr Schriftrollen pro Session.</string>
+    <string name="item_enchanting_guild_cape_desc" formatted="false">Verliehen beim Erreichen von Level 10 in der Verzauberergilde. Gewährt 5 % mehr Schriftrollen pro Session.</string>
 </resources>
