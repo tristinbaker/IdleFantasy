@@ -1671,13 +1671,13 @@
     <string name="town_building_current_tier">Stufe %1$d / %2$d</string>
     <string name="town_building_maxed_label">Vollständig ausgebaut</string>
     <string name="town_upgrade_next_label">Nächstes Upgrade</string>
-    <string name="town_upgrade_constr_req">Bauen Lv. %1$d erforderlich</string>
+    <string name="town_upgrade_constr_req">Bauen-Level %1$d erforderlich</string>
     <string name="town_upgrade_cost">Kosten: %1$s Münzen</string>
     <string name="town_builder_discount">Rabatt des Erbauers: %1$d%% günstiger</string>
     <string name="town_upgrade_materials_header">Materialien:</string>
     <string name="town_upgrade_btn">Verbessern</string>
     <string name="town_upgrade_success">Gebäude ausgebaut!</string>
-    <string name="town_upgrade_fail_level">Bauen Lv. %1$d erforderlich</string>
+    <string name="town_upgrade_fail_level">Bauen-Level %1$d erforderlich</string>
     <string name="town_upgrade_fail_coins">Nicht genug Münzen</string>
     <string name="town_upgrade_fail_mats">Zu wenig Materialien</string>
     <string name="town_inn_active_bonus">+%1$d%% Arbeiter-EP pro Session</string>
@@ -2809,7 +2809,7 @@
 
     <string name="tower_title">Ewiger Turm</string>
     <string name="tower_floor_label" formatted="false">Etage %d</string>
-    <string name="tower_floor_desc">Unendlicher Turm Etage %1$d</string>
+    <string name="tower_floor_desc">Etage %1$d des Unendlichen Turms</string>
     <string name="tower_best_floor" formatted="false">Höchstwert: Etage %d</string>
     <string name="tower_start_btn" formatted="false">Versuche Etage %d</string>
     <string name="tower_milestones">Meilensteine</string>
