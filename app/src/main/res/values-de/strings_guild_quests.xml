@@ -319,7 +319,7 @@
     <string name="quest_farming_daily_1f_name">Kartoffellieferreserve</string>
     <string name="quest_farming_daily_1g_name">Zwiebellieferreserve</string>
     <string name="quest_farming_daily_4a_name">Erdbeerernte</string>
-    <string name="quest_farming_daily_4b_name">Kürbиslieferung</string>
+    <string name="quest_farming_daily_4b_name">Kürbislieferung</string>
     <string name="quest_farming_daily_4c_name">Wassermelonenlieferung</string>
     <string name="quest_farming_daily_4d_name">Portion magischer Kräuter</string>
     <string name="quest_farming_daily_4e_name">Drachenfruchtlieferung</string>
@@ -541,7 +541,7 @@
     <string name="quest_slayer_daily_3c_name">Die lange Jagd</string>
     <string name="quest_slayer_daily_3d_name">Gilden Champion</string>
     <string name="quest_slayer_daily_4a_name">Befehle des Meisters</string>
-    <string name="quest_slayer_daily_4b_name">Ausrottung</string>
+    <string name="quest_slayer_daily_4b_name">Das große Aussterben</string>
     <string name="quest_slayer_daily_4c_name">Keine Ruhe für Jäger</string>
     <string name="quest_slayer_daily_4d_name">Legende der Jagd</string>
     <string name="quest_smithing_daily_1a_name">Bronze-Charge</string>
@@ -641,7 +641,7 @@
     <string name="quest_woodcutting_daily_7d_name">Mammutbaumvorrat</string>
     <string name="quest_woodcutting_daily_7e_name">Meisterhaftes Bauholz</string>
     <string name="quest_woodcutting_daily_7f_name">Reserve magischer Hölzer</string>
-    <string name="quest_woodcutting_daily_7g_name">Mammutbaum-Erntereserve</string>
+    <string name="quest_woodcutting_daily_7g_name">Mammutbaumlieferreserve</string>
     <string name="quest_enchanting_guild_1_name">Fahle Tinte</string>
     <string name="quest_enchanting_guild_2_name">Sichere Feder</string>
     <string name="quest_enchanting_guild_3_name">Grüne Glyphen</string>
