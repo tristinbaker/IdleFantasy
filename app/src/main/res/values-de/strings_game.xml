@@ -8,36 +8,36 @@
     <string name="game_max_level">Maximales Level erreicht!</string>
 
     <!-- ===== Session result summaries ===== -->
-    <string name="game_session_results_title">Aktivitäts-Ergebnisse</string>
+    <string name="game_session_results_title">Session-Ergebnisse</string>
     <!-- Translator note: %1$s = skill display name -->
-    <string name="game_session_summary_header">%1$s Aktivität beendet</string>
+    <string name="game_session_summary_header">%1$s-Session abgeschlossen</string>
     <!-- Translator note: %1$s = formatted XP amount (e.g. "1,234") -->
     <string name="game_session_xp_total">+%1$s EP verdient</string>
     <string name="game_session_no_items">Keine Gegenstände gesammelt</string>
-    <string name="game_session_no_level_ups">Während dieser Aktivität gab es keine Levelaufstiege</string>
+    <string name="game_session_no_level_ups">In dieser Session gab es keine Levelaufstiege</string>
     <!-- Translator note: %1$d = number of level ups -->
     <string name="game_session_level_up_count">%1$d Level aufgestiegen!</string>
 
     <!-- ===== Combat messages ===== -->
     <!-- Translator note: %1$s = player or enemy name, %2$d = damage amount -->
-    <string name="game_combat_hit">%1$s hat %2$d Schaden erhalten.</string>
+    <string name="game_combat_hit">%1$s verursacht %2$d Schaden.</string>
     <string name="game_combat_miss">%1$s verfehlt!</string>
     <!-- Translator note: %1$s = enemy display name -->
     <string name="game_combat_enemy_defeated">%1$s besiegt!</string>
     <!-- Translator note: %1$d = HP restored -->
     <string name="game_combat_food_eaten">Gegessen — %1$d LP wiederhergestellt.</string>
-    <string name="game_combat_player_died">Ihr seid gestorben!</string>
+    <string name="game_combat_player_died">Ihr wurdet besiegt.</string>
     <string name="game_dungeon_cleared">Verlies abgeschlossen!</string>
     <!-- Translator note: %1$s = dungeon display name -->
-    <string name="game_dungeon_summary">%1$s vollständig.</string>
+    <string name="game_dungeon_summary">%1$s abgeschlossen.</string>
 
     <!-- ===== Farming messages ===== -->
     <!-- Translator note: %1$s = crop display name -->
     <string name="game_farming_planted">%1$s ausgesät.</string>
     <!-- Translator note: %1$s = crop display name, %2$d = yield quantity -->
-    <string name="game_farming_harvested">%2$d %1$s geerntet .</string>
+    <string name="game_farming_harvested">%2$d %1$s geerntet.</string>
     <string name="game_farming_all_harvested">Alle reifen Pflanzen sind geerntet.</string>
-    <string name="game_farming_patch_cleared">Acker freigegeben.</string>
+    <string name="game_farming_patch_cleared">Anbaufläche geräumt.</string>
     <string name="game_farming_not_ready">Diese Ernte ist noch nicht reif.</string>
     <!-- Translator note: %1$s = crop display name, %2$s = time remaining -->
     <string name="game_farming_ready_in">%1$s ist fertig in %2$s.</string>
@@ -74,7 +74,7 @@
 
     <!-- ===== Arena messages ===== -->
     <!-- Translator note: %1$s = opponent display name -->
-    <string name="game_arena_challenged">Herausgefordert durch %1$s!</string>
+    <string name="game_arena_challenged">Ihr wurdet von %1$s herausgefordert!</string>
     <string name="game_arena_victory">Sieg!</string>
     <string name="game_arena_defeat">Verloren.</string>
     <!-- Translator note: %1$d = coins won -->
@@ -82,9 +82,9 @@
 
     <!-- ===== Easter egg / dig ===== -->
     <string name="game_dig_you_dig">Ihr grabt tiefer in die Erde…</string>
-    <string name="game_dig_nothing">Ihr findet nichts als Dreck.</string>
+    <string name="game_dig_nothing">Ihr findet nichts als Erde.</string>
     <!-- Translator note: %1$s = item display name -->
-    <string name="game_dig_found">Ihr entdeckt ein %1$s!</string>
+    <string name="game_dig_found">Ihr findet %1$s!</string>
     <!-- Translator note: %1$d = current hole depth in metres -->
     <string name="game_dig_depth">Das Loch ist %1$d Meter tief.</string>
     <string name="game_dig_cooldown">Ihr habt heute bereits gegraben. Kommt morgen wieder.</string>
