@@ -890,7 +890,7 @@
     <!-- Translator note: %1$s = seed name -->
     <string name="farming_no_seeds_inventory">Nicht genug %1$s im Inventar</string>
     <!-- Translator note: %1$d = count, %2$s = seed name -->
-    <string name="farming_planted">%1$d %2$s ausgesäht</string>
+    <string name="farming_planted">%1$d %2$s ausgesät</string>
 
     <!-- ===== QuestsScreen ===== -->
     <string name="quests_none_in_category">Keine Quests in dieser Kategorie.</string>
