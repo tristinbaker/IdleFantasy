@@ -4,17 +4,17 @@
 
     <!-- Gathering skills -->
     <string name="skill_mining_name">Bergbau</string>
-    <string name="skill_mining_desc">Fördert wertvolle Erze unter der Erde und mit etwas Glück fallen euch dabei Edelsteine in die Hände.</string>
+    <string name="skill_mining_desc">Baue wertvolle Erze ab. Mit etwas Glück findest du dabei auch Edelsteine.</string>
     <string name="skill_fishing_name">Angeln</string>
     <string name="skill_fishing_desc">Fangt Fische und andere Schätze aus dem Wasser.</string>
     <string name="skill_woodcutting_name">Holzfällerei</string>
     <string name="skill_woodcutting_desc">Fällt Bäume und sammelt verschiedene Holzarten.</string>
     <string name="skill_farming_name">Landwirtschaft</string>
-    <string name="skill_farming_desc">Pflanzt und erntet auf Euren Äckern.</string>
+    <string name="skill_farming_desc">Pflanze und ernte auf deinen Feldern.</string>
     <string name="skill_firemaking_name">Feuer machen</string>
-    <string name="skill_firemaking_desc">Verbrennt Holzscheite aus Eurem Inventar. Jedes verbrannte Holz hinterlässt Asche, die Ihr für Gebete, als Dünger oder bei der Runen- und Trankherstellung nutzen könnt.</string>
+    <string name="skill_firemaking_desc">Verbrenne Holzscheite aus deinem Inventar. Dabei entsteht Asche, die du für Gebete, als Dünger oder zum Herstellen von Runen und Tränken verwenden kannst.</string>
     <string name="skill_agility_name">Geschicklichkeit</string>
-    <string name="skill_agility_desc">Übt Euch in Geschicklichkeit, um die Dauer aller Aktivitäten zu verkürzen. Auf Stufe 99 verkürzt sich die Dauer um %1$d Minuten (60 Min. → %2$d Min.).</string>
+    <string name="skill_agility_desc">Trainiere deine Geschicklichkeit, um die Dauer aller Aktivitäten zu verkürzen. Auf Level 99 verkürzt sich die Dauer um %1$d Minuten (60 Min. → %2$d Min.).</string>
 
     <!-- Crafting skills -->
     <string name="skill_smithing_name">Schmieden</string>
@@ -26,23 +26,23 @@
     <string name="skill_crafting_name">Schmuckfertigung</string>
     <string name="skill_crafting_desc">Fertigt Schmuck und andere handgefertigte Gegenstände aus edlen Materialien an.</string>
     <string name="skill_runecrafting_name">Runenherstellung</string>
-    <string name="skill_runecrafting_desc">Stellt magische Runen aus Runenessenz her, die Ihr beim Zaubern verwenden könnt.</string>
+    <string name="skill_runecrafting_desc">Stelle aus Runenessenz magische Runen her, die du zum Zaubern verwenden kannst.</string>
     <string name="skill_herblore_name">Kräuterkunde</string>
-    <string name="skill_herblore_desc">Braut Tränke aus gesammelten Kräutern und Reagenzien aus Verliesen, um Eure Kampfwerte zu verbessern.</string>
+    <string name="skill_herblore_desc">Braue aus gesammelten Kräutern und Reagenzien aus Verliesen Tränke, die deine Kampfwerte verbessern.</string>
 
     <!-- Combat skills -->
     <string name="skill_attack_name">Angriff</string>
-    <string name="skill_attack_desc">Verbessert die Zielgenauigkeit eures Nahkampfes und erhöht Eure Trefferchance.</string>
+    <string name="skill_attack_desc">Verbessere deine Nahkampf-Treffgenauigkeit und erhöhe deine Trefferchance.</string>
     <string name="skill_strength_name">Stärke</string>
-    <string name="skill_strength_desc">Erhöht Euren maximalen Nahkampfschaden pro Treffer.</string>
+    <string name="skill_strength_desc">Erhöhe deinen maximalen Nahkampfschaden pro Treffer.</string>
     <string name="skill_defense_name">Verteidigung</string>
-    <string name="skill_defense_desc">Verringert den Schaden, den Ihr durch gegnerische Angriffe erleidet.</string>
+    <string name="skill_defense_desc">Verringere den Schaden, den du durch gegnerische Angriffe erleidest.</string>
     <string name="skill_ranged_name">Fernkampf</string>
-    <string name="skill_ranged_desc">Bekämpft Eure Gegner aus sicherer Entfernung mit Pfeil und Bogen.</string>
+    <string name="skill_ranged_desc">Bekämpfe deine Gegner mit Pfeil und Bogen aus sicherer Entfernung.</string>
     <string name="skill_magic_name">Magie</string>
-    <string name="skill_magic_desc">Nutzt Runen, um mächtige Zaubersprüche zu wirken. Mit steigender Stufe schaltet Ihr stärkere Zaubersprüche frei.</string>
+    <string name="skill_magic_desc">Nutze Runen, um mächtige Zauber zu wirken. Mit steigendem Level schaltest du stärkere Zauber frei.</string>
     <string name="skill_hitpoints_name">Lebenspunkte</string>
-    <string name="skill_hitpoints_desc">Eure Gesamtgesundheit. Je höher der Wert, desto länger haltet Ihr im Kampf durch.</string>
+    <string name="skill_hitpoints_desc">Deine gesamten Lebenspunkte. Je höher der Wert, desto länger hältst du im Kampf durch.</string>
     <string name="skill_prayer_name">Gebete</string>
     <string name="skill_prayer_desc">Vergrabt Knochen oder verstreut Asche, um mächtige Gebete freizuschalten.</string>
 
@@ -81,7 +81,7 @@
     <string name="agility_intermediate_course_name">Fortgeschrittenenkurs</string>
     <string name="agility_intermediate_course_desc">Ein mittelschwerer Parcours mit kniffligen Hindernissen.</string>
     <string name="agility_advanced_course_name">Erweiterungskurs</string>
-    <string name="agility_advanced_course_desc">Ein anspruchsvoller Parcours, der Eure Geschicklichkeit auf die Probe stellt.</string>
+    <string name="agility_advanced_course_desc">Ein anspruchsvoller Parcours, der deine Geschicklichkeit auf die Probe stellt.</string>
     <string name="agility_expert_course_name">Expertenkurs</string>
     <string name="agility_expert_course_desc">Ein Parcours für Experten mit gefährlichen Hindernissen.</string>
     <string name="agility_elite_course_name">Elite-Kurs</string>
@@ -91,7 +91,7 @@
     <string name="agility_veteran_course_name">Veteranenkurs</string>
     <string name="agility_veteran_course_desc">Ein Trainingsgelände für Veteranen mit knallharten Herausforderungen.</string>
     <string name="agility_champion_course_name">Championkurs</string>
-    <string name="agility_champion_course_desc">Ein Kurs auf Meisterschaftsniveau, der Euch an Eure Grenzen bringen wird.</string>
+    <string name="agility_champion_course_desc">Ein Parcours auf Meisterniveau, der dich an deine Grenzen bringt.</string>
     <string name="agility_heroic_course_name">Heldenkurs</string>
     <string name="agility_heroic_course_desc">Ein heldenhafter Weg, den nur die Besten zu beschreiten wagen.</string>
     <string name="agility_legendary_course_name">Legendärer Kurs</string>
