@@ -338,7 +338,7 @@
     <string name="item_runite_pickaxe_name">Runitspitzhacke</string>
     <string name="item_runite_pickaxe_desc">Die beste Spitzhacke, die es für den Bergbau gibt.</string>
     <string name="item_divine_pickaxe_name">Göttliche Spitzhacke</string>
-    <string name="item_divine_pickaxe_desc">Eine Spitzhacke die in göttliches Licht getaucht wurde. Stein teilt sich vor ihr wie Wasser.</string>
+    <string name="item_divine_pickaxe_desc">Eine Spitzhacke, die in göttliches Licht getaucht wurde. Stein teilt sich vor ihr wie Wasser.</string>
 
     <!-- Tools — axes -->
     <string name="item_bronze_axe_name">Bronzeaxt</string>
