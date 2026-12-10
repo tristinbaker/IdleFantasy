@@ -745,7 +745,7 @@
     <string name="item_onion_seed_name">Zwiebelsamen</string>
     <string name="item_onion_seed_desc">Pflanze, um Zwiebeln wachsen zu lassen. Wächst in 3h.\n\nBenötigt Landwirtschaft-Level 5.</string>
     <string name="item_cabbage_seed_name">Kohlsamen</string>
-    <string name="item_cabbage_seed_desc">Pflanze, um Blattsalat wachsen zu lassen. Wächst in 4h.\n\nBenötigt Landwirtschaft-Level 10.</string>
+    <string name="item_cabbage_seed_desc">Pflanze diesen Samen, um Kohl anzubauen. Die Pflanze wächst in 4 Std.\n\nBenötigt Landwirtschafts-Level 10.</string>
     <string name="item_carrot_seed_name">Karottensamen</string>
     <string name="item_carrot_seed_desc">Pflanze, um Karotten wachsen zu lassen. Wächst in 5h.\n\nBenötigt Landwirtschaft-Level 15.</string>
     <string name="item_tomato_seed_name">Tomatensamen</string>
@@ -789,15 +789,15 @@
     <string name="item_agility_cape_name">Beweglichkeitsumhang</string>
     <string name="item_agility_guild_cape_name">Beweglichkeitsgildenumhang</string>
     <string name="item_amulet_of_fury_name">Amulett der Wut</string>
-    <string name="item_amulet_of_fury_desc">Ein mächtiges Amulett, das Boni für alle Kampfstile gewährt. Zum Kauf ist Handel-Level 80 erforderlich.</string>
+    <string name="item_amulet_of_fury_desc">Ein mächtiges Amulett, das Boni auf alle Kampfstile gewährt. Zum Kauf ist Level 80 in Handel erforderlich.</string>
     <string name="item_amulet_of_strength_name">Amulett der Stärke</string>
-    <string name="item_amulet_of_strength_desc">Erhöht den Nahkampf-Stärkebonus. Zum Kauf ist Handel-Level 20 erforderlich.</string>
+    <string name="item_amulet_of_strength_desc">Erhöht den Stärkebonus im Nahkampf. Zum Kauf ist Level 20 in Handel erforderlich.</string>
     <string name="item_amulet_of_the_kraken_name">Amulett des Kraken</string>
     <string name="item_arcane_grappling_hook_name">Arkaner Greifhaken</string>
     <string name="item_arcane_staff_name">Arkaner Stab</string>
     <string name="item_archers_guild_cape_name">Bogenschützengildenumhang</string>
     <string name="item_archers_ring_name">Ring des Bogenschützen</string>
-    <string name="item_archers_ring_desc">Erhöht Zielgenauigkeit im Fernkampf. Zum Kauf ist Handel-Level 60 erforderlich.</string>
+    <string name="item_archers_ring_desc">Erhöht die Treffgenauigkeit im Fernkampf. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="item_attack_cape_name">Angriffsumhang</string>
     <string name="item_baby_kraken_name">Babykrake</string>
     <string name="item_balrog_name">Gothische Glut, Uralte Flamme aus der Tiefe</string>
@@ -805,7 +805,7 @@
     <string name="item_balrog_wings_name">Flügel der Gothischen Glut</string>
     <string name="item_beef_name">Schnitzel</string>
     <string name="item_berserker_ring_name">Berserkerring</string>
-    <string name="item_berserker_ring_desc">Erhöht Stärke im Nahkampf. Zum Kauf ist Handel-Level 60 erforderlich.</string>
+    <string name="item_berserker_ring_desc">Erhöht die Stärke im Nahkampf. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="item_blessed_fishing_rod_name">Gesegnete Angelrute</string>
     <string name="item_bronze_arrow_tip_name">Pfeilspitzen aus Bronze</string>
     <string name="item_bronze_boots_name">Bronzene Stiefel</string>
@@ -903,7 +903,7 @@
     <string name="item_mithril_square_shield_name">Quadratischer Mithril-Schild</string>
     <string name="item_mutton_name">Gekochter Hammel</string>
     <string name="item_necklace_of_anguish_name">Halskette der Qual</string>
-    <string name="item_necklace_of_anguish_desc">Bietet ausgezeichnete Boni für Fernkampfangriffe. Zum Kauf ist Handel-Level 99 erforderlich.</string>
+    <string name="item_necklace_of_anguish_desc">Bietet hervorragende Boni für Fernkampfangriffe. Zum Kauf ist Level 99 in Handel erforderlich.</string>
     <string name="item_oak_shortbow_name">Eichen-Kurzbogen</string>
     <string name="item_prayer_cape_name">Betendenumhang</string>
     <string name="item_prayer_guild_cape_name">Betendengildenumhang</string>
@@ -912,12 +912,12 @@
     <string name="item_ring_of_dragons_might_name">Ring der Macht des Drachen</string>
     <string name="item_ring_of_flame_name">Ring der Flamme</string>
     <string name="item_ring_of_recoil_name">Ring des Rückstoßes</string>
-    <string name="item_ring_of_recoil_desc">Ein Ring mit einem gezackten, verstärkten Band. Zum Kauf ist Handel-Level 20 erforderlich.</string>
+    <string name="item_ring_of_recoil_desc">Ein Ring mit einem gezackten, verstärkten Band. Zum Kauf ist Level 20 in Handel erforderlich.</string>
     <string name="item_ring_of_suffering_name">Ring des Leidens</string>
-    <string name="item_ring_of_suffering_desc">Ein starker Ring, der Verteidigung signifikant erhöht. Zum Kauf ist Handel-Level 80 erforderlich.</string>
+    <string name="item_ring_of_suffering_desc">Ein mächtiger Ring, der die Verteidigung deutlich erhöht. Zum Kauf ist Level 80 in Handel erforderlich.</string>
     <string name="item_ring_of_the_seas_name">Ring der Meere</string>
     <string name="item_ring_of_wealth_name">Ring des Reichtums</string>
-    <string name="item_ring_of_wealth_desc">Ein Ring mit einem glänzenden violetten Edelstein. Zum Kauf ist Handel-Level 40 erforderlich.</string>
+    <string name="item_ring_of_wealth_desc">Ein Ring mit einem glänzenden violetten Edelstein. Zum Kauf ist Level 40 in Handel erforderlich.</string>
     <string name="item_rock_golem_name">Steingolem</string>
     <string name="item_rogues_lockpick_name">Gaunerdietrich</string>
     <string name="item_runecrafting_cape_name">Umhang der Runenherstellung</string>
@@ -934,7 +934,7 @@
     <string name="item_runite_square_shield_name">Quadratischer Runit-Schild</string>
     <string name="item_sanctum_axe_name">Heilige Axt</string>
     <string name="item_seers_ring_name">Ring des Sehers</string>
-    <string name="item_seers_ring_desc">Erhöht die Magie-Zielgenauigkeit. Zum Kauf ist Handel-Level 60 erforderlich.</string>
+    <string name="item_seers_ring_desc">Erhöht die magische Treffgenauigkeit. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="item_shadow_dagger_name">Schattendolch</string>
     <string name="item_shadow_grappling_hook_name">Greifhaken der Schatten</string>
     <string name="item_shadow_lockpick_name">Dietrich der Schatten</string>
@@ -963,7 +963,7 @@
     <string name="item_thieving_guild_cape_name">Umhang der Diebesgilde</string>
     <string name="item_tiny_templar_name">Kleiner Templer</string>
     <string name="item_tormented_necklace_name">Halskette der Pein</string>
-    <string name="item_tormented_necklace_desc">Bietet außergewöhnliche Magie-Boni. Zum Kauf ist Handel-Level 99 erforderlich.</string>
+    <string name="item_tormented_necklace_desc">Bietet außergewöhnliche Magieboni. Zum Kauf ist Level 99 in Handel erforderlich.</string>
     <string name="item_trident_of_the_seas_name">Dreizack der Meere</string>
     <string name="item_warriors_guild_cape_name">Umhang der Kriegergilde</string>
     <string name="item_willow_shortbow_name">Weiden-Kurzbogen</string>
@@ -1147,7 +1147,7 @@
     <string name="item_slayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Trophäenjagd vergeben. Gewährt 10% mehr Trophäenjagd-Punkte.</string>
     <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Angriff vergeben. Gewährt 10% mehr Angriff-EP pro Aktivität.</string>
     <string name="item_strength_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Stärke vergeben. Gewährt 10% mehr Stärke-EP pro Aktivität.</string>
-    <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Verteidung vergeben. Gewährt 10% mehr Verteidigung-EP pro Aktivität.</string>
+    <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Verteidigung verliehen. Gewährt 10% mehr Verteidigungs-EP pro Session.</string>
     <string name="item_warriors_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Kriegergilde vergeben. Gewährt einen Bonus von 5% auf Angriff-, Stärke- und Verteidigung-EP.</string>
     <string name="item_ranged_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 im Fernkampf vergeben. Gewährt einen Bonus von 10% auf die Fernkampf-EP.</string>
     <string name="item_archers_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Bogenschützen verliehen. Gewährt einen Bonus von 5% auf Fernkampf-EP.</string>
@@ -1287,11 +1287,11 @@
     <string name="item_blood_wave_name">Blutwelle</string>
     <string name="item_blood_wave_desc">Ein verheerender Blutzauber, der über deinen Gegner hinwegfegt.</string>
     <string name="item_spirit_herb_name">Heilkraut</string>
-    <string name="item_spirit_herb_desc">Ein seltenes Kraut, das in der fortgeschrittenen Kräuterkunde verwendet wird. Zum Kauf ist Handel-Level 20 erforderlich.</string>
+    <string name="item_spirit_herb_desc">Ein seltenes Kraut, das in der fortgeschrittenen Kräuterkunde verwendet wird. Zum Kauf ist Level 20 in Handel erforderlich.</string>
     <string name="item_celestial_bloom_name">Himmlische Blüte</string>
-    <string name="item_celestial_bloom_desc">Eine ätherische Blume die in meisterlichen Tränken verwendet wird. Zum Kauf ist Handel-Level 40 erforderlich.</string>
+    <string name="item_celestial_bloom_desc">Eine ätherische Blume, die für meisterhafte Tränke verwendet wird. Zum Kauf ist Level 40 in Handel erforderlich.</string>
     <string name="item_void_lotus_name">Lotus der Leere</string>
-    <string name="item_void_lotus_desc">Eine geheimnisvolle Lotusblume, die in den seltensten Mixturen verwendet wird. Zum Kauf ist Handel-Level 60 erforderlich.</string>
+    <string name="item_void_lotus_desc">Eine geheimnisvolle Lotusblume, die für besonders seltene Mixturen verwendet wird. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="crop_magic_bean_name">Zauberbohne</string>
 
     <!-- Seasonal rotation gear -->
