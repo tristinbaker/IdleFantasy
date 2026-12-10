@@ -6,19 +6,19 @@
     <string name="item_tin_ore_name">Zinnerz</string>
     <string name="item_tin_ore_desc">Gewöhnliches Erz. Kombiniert es mit Kupfererz, um Bronzebarren zu schmelzen.</string>
     <string name="item_iron_ore_name">Eisenerz</string>
-    <string name="item_iron_ore_desc">Vielseitiges Erz, das zur Herstellung von Eisen- und Stahlstangen verwendet wird.</string>
+    <string name="item_iron_ore_desc">Vielseitiges Erz, aus dem Eisen- und Stahlbarren geschmolzen werden.</string>
     <string name="item_coal_name">Kohle</string>
     <string name="item_coal_desc">Wird als Brennstoff beim Schmelzen von Stahl und Barren höherer Güte verwendet.</string>
     <string name="item_silver_ore_name">Silbererz</string>
-    <string name="item_silver_ore_desc">Edelmetall, aus dem Silberbarren und Schmuck hergestellt werden.</string>
+    <string name="item_silver_ore_desc">Wertvolles Erz, aus dem Silberbarren und Schmuck hergestellt werden.</string>
     <string name="item_gold_ore_name">Golderz</string>
-    <string name="item_gold_ore_desc">Edelmetall, aus dem Goldbarren und Schmuck hergestellt werden.</string>
+    <string name="item_gold_ore_desc">Wertvolles Erz, aus dem Goldbarren und Schmuck hergestellt werden.</string>
     <string name="item_mithril_ore_name">Mithrilerz</string>
     <string name="item_mithril_ore_desc">Ein seltenes Erz mit magischen Eigenschaften.</string>
     <string name="item_adamantite_ore_name">Adamantiterz</string>
     <string name="item_adamantite_ore_desc">Ein extrem hartes und sehr seltenes Erz.</string>
     <string name="item_platinum_ore_name">Platinerz</string>
-    <string name="item_platinum_ore_desc">Ein seltenes Erz aus dem Platinbarren hergestellt werden.</string>
+    <string name="item_platinum_ore_desc">Ein seltenes Platinerz, aus dem Platinbarren hergestellt werden.</string>
     <string name="item_runite_ore_name">Runiterz</string>
     <string name="item_runite_ore_desc">Das seltenste abbaubare Erz, das für die stärkste Ausrüstung verwendet wird.</string>
     <string name="item_rune_essence_name">Runenessenz</string>
@@ -58,7 +58,7 @@
     <string name="item_log_name">Holzscheite</string>
     <string name="item_log_desc">Einfache Holzscheite von gewöhnlichen Bäumen. Wird zum Feuermachen und zur Pfeilherstellung verwendet.</string>
     <string name="item_oak_log_name">Eichenholzscheite</string>
-    <string name="item_oak_log_desc">Holzscheite aus Eichenholz</string>
+    <string name="item_oak_log_desc">Holzscheite von Eichen.</string>
     <string name="item_willow_log_name">Weidenholzscheite</string>
     <string name="item_willow_log_desc">Leichte Holzscheite aus Weidenholz.</string>
     <string name="item_maple_log_name">Ahornholzscheite</string>
@@ -156,7 +156,7 @@
     <string name="item_bronze_2h_sword_name">Zweihändiges Schwert aus Bronze</string>
     <string name="item_bronze_2h_sword_desc">Ein zweihändiges Bronzeschwert. Hoher Schaden, langsame Geschwindigkeit.</string>
     <string name="item_bronze_warhammer_name">Bronzener Kriegshammer</string>
-    <string name="item_bronze_warhammer_desc">Ein schwerer einhändiger Bronzhammer.</string>
+    <string name="item_bronze_warhammer_desc">Ein schwerer, einhändiger Kriegshammer aus Bronze.</string>
     <string name="item_bronze_battleaxe_name">Bronzene Streitaxt</string>
     <string name="item_bronze_battleaxe_desc">Eine furchteinflößende einhändige Bronzesaxt.</string>
     <string name="item_bronze_dagger_name">Bronzedolch</string>
@@ -204,7 +204,7 @@
     <string name="item_adamantite_sword_name">Adamantitschwert</string>
     <string name="item_adamantite_sword_desc">Ein außergewöhnlich hartes Einhandschwert.</string>
     <string name="item_adamantite_scimitar_name">Adamantit-Krummsäbel</string>
-    <string name="item_adamantite_scimitar_desc">Eine unglaublich harte, gebogene Klinge mit hervorragendem Festigkeitsbonus.</string>
+    <string name="item_adamantite_scimitar_desc">Eine unglaublich harte, gebogene Klinge mit hervorragendem Stärkebonus.</string>
     <string name="item_adamantite_2h_sword_name">Zweihändiges Schwert aus Adamantit</string>
     <string name="item_adamantite_2h_sword_desc">Ein aus Adamantit geschmiedetes Zweihandschwert.</string>
     <string name="item_adamantite_warhammer_name">Adamantit-Kriegshammer</string>
@@ -514,9 +514,9 @@
     <string name="item_dragon_scale_desc">Eine harte Schuppe eines grünen Drachen. Selten und wertvoll.</string>
     <string name="item_coins_name">Münzen</string>
     <string name="item_coins_desc">Die Währung des Königreichs. Beim Krämer einlösbar.</string>
-    <string name="item_goblin_mail_name">Kobold-Rüstung</string>
+    <string name="item_goblin_mail_name">Goblinrüstung</string>
     <string name="item_goblin_mail_desc">Von Kobolden fallengelassene, ramponierte Rüstung. Lässt sich gut verkaufen.</string>
-    <string name="item_imp_hide_name">Wichtelhaut</string>
+    <string name="item_imp_hide_name">Koboldhaut</string>
     <string name="item_imp_hide_desc">Lederartige Haut eines Wichtels.</string>
     <string name="item_spider_silk_name">Spinnenseide</string>
     <string name="item_spider_silk_desc">Feine Seide, gesponnen von Riesenspinnen. Für Handwerker sehr wertvoll.</string>
@@ -1327,13 +1327,13 @@
     <string name="item_wyvern_hide_desc">Frostharte Haut eines Frostwyverns. Zu einer Fernkampf-Rüstung verarbeitet.</string>
     <string name="item_shadow_silk_name">Schattenseide</string>
     <string name="item_shadow_silk_desc">Seide, gesponnen aus lebendigem Schatten. Zu magischen Gewändern verwoben.</string>
-    <string name="item_cloth_name">Kleidung</string>
+    <string name="item_cloth_name">Stoff</string>
     <string name="item_cloth_desc">Einfacher Stoff aus Wolle. Zu magischen Gewändern vernäht.</string>
-    <string name="item_silk_cloth_name">Seidenkleidung</string>
+    <string name="item_silk_cloth_name">Seidenstoff</string>
     <string name="item_silk_cloth_desc">Feiner Stoff, gesponnen aus Spinnenseide. Zu magischen Gewändern vernäht.</string>
     <string name="item_leather_coif_name">Lederhaube</string>
     <string name="item_leather_coif_desc">Leichte Fernkampfrüstung aus Leder.</string>
-    <string name="item_leather_body_name">Ledergehäuse</string>
+    <string name="item_leather_body_name">Lederwams</string>
     <string name="item_leather_body_desc">Leichte Fernkampfrüstung aus Leder.</string>
     <string name="item_leather_chaps_name">Lederchaps</string>
     <string name="item_leather_chaps_desc">Leichte Fernkampfrüstung aus Leder.</string>
@@ -1341,15 +1341,15 @@
     <string name="item_leather_boots_desc">Leichte Fernkampfrüstung aus Leder.</string>
     <string name="item_hardleather_coif_name">Harte Lederhaube</string>
     <string name="item_hardleather_coif_desc">Leichte Fernkampfrüstung aus hartem Leder.</string>
-    <string name="item_hardleather_body_name">Harter Lederkörper</string>
+    <string name="item_hardleather_body_name">Wams aus hartem Leder</string>
     <string name="item_hardleather_body_desc">Leichte Fernkampfrüstung aus hartem Leder.</string>
-    <string name="item_hardleather_chaps_name">Chaps aus hartem Leder</string>
+    <string name="item_hardleather_chaps_name">Beinschutz aus hartem Leder</string>
     <string name="item_hardleather_chaps_desc">Leichte Fernkampfrüstung aus hartem Leder.</string>
     <string name="item_hardleather_boots_name">Stiefel aus hartem Leder</string>
     <string name="item_hardleather_boots_desc">Leichte Fernkampfrüstung aus hartem Leder.</string>
     <string name="item_trollhide_coif_name">Trollfell-Haube</string>
     <string name="item_trollhide_coif_desc">Leichte Fernkampfrüstung aus Trollfell.</string>
-    <string name="item_trollhide_body_name">Trollfell-Rüstung</string>
+    <string name="item_trollhide_body_name">Trollfell-Wams</string>
     <string name="item_trollhide_body_desc">Leichte Fernkampfrüstung aus Trollfell.</string>
     <string name="item_trollhide_chaps_name">Trollfell-Beinschutz</string>
     <string name="item_trollhide_chaps_desc">Leichte Fernkampfrüstung aus Trollfell.</string>
@@ -1357,7 +1357,7 @@
     <string name="item_trollhide_boots_desc">Leichte Fernkampfrüstung aus Trollfell.</string>
     <string name="item_hellhound_coif_name">Höllenhundfell-Haube</string>
     <string name="item_hellhound_coif_desc">Leichte Fernkampfrüstung aus Höllenhundfell.</string>
-    <string name="item_hellhound_body_name">Höllenhundfell-Rüstung</string>
+    <string name="item_hellhound_body_name">Höllenhundfell-Wams</string>
     <string name="item_hellhound_body_desc">Leichte Fernkampfrüstung aus Höllenhundfell.</string>
     <string name="item_hellhound_chaps_name">Höllenhundfell-Beinschutz</string>
     <string name="item_hellhound_chaps_desc">Leichte Fernkampfrüstung aus Höllenhundfell.</string>
@@ -1365,7 +1365,7 @@
     <string name="item_hellhound_boots_desc">Leichte Fernkampfrüstung aus Höllenhundfell.</string>
     <string name="item_dragonhide_coif_name">Drachenhaut-Haube</string>
     <string name="item_dragonhide_coif_desc">Leichte Fernkampfrüstung aus Drachenhaut.</string>
-    <string name="item_dragonhide_body_name">Drachenhaut-Rüstung</string>
+    <string name="item_dragonhide_body_name">Drachenhaut-Wams</string>
     <string name="item_dragonhide_body_desc">Leichte Fernkampfrüstung aus Drachenhaut.</string>
     <string name="item_dragonhide_chaps_name">Drachenhaut-Beinschutz</string>
     <string name="item_dragonhide_chaps_desc">Leichte Fernkampfrüstung aus Drachenhaut.</string>
@@ -1373,7 +1373,7 @@
     <string name="item_dragonhide_boots_desc">Leichte Fernkampfrüstung aus Drachenhaut.</string>
     <string name="item_serpentskin_coif_name">Schlangenhaut-Haube</string>
     <string name="item_serpentskin_coif_desc">Leichte Fernkampfrüstung aus Schlangenhaut.</string>
-    <string name="item_serpentskin_body_name">Schlangenhaut-Rüstung</string>
+    <string name="item_serpentskin_body_name">Schlangenhaut-Wams</string>
     <string name="item_serpentskin_body_desc">Leichte Fernkampfrüstung aus Schlangenhaut.</string>
     <string name="item_serpentskin_chaps_name">Schlangenhaut-Beinschutz</string>
     <string name="item_serpentskin_chaps_desc">Leichte Fernkampfrüstung aus Schlangenhaut.</string>
@@ -1381,7 +1381,7 @@
     <string name="item_serpentskin_boots_desc">Leichte Fernkampfrüstung aus Schlangenhaut.</string>
     <string name="item_wyvernhide_coif_name">Wyvernhaut-Haube</string>
     <string name="item_wyvernhide_coif_desc">Leichte Fernkampfrüstung aus Wyvernhaut.</string>
-    <string name="item_wyvernhide_body_name">Wyvernhaut-Rüstung</string>
+    <string name="item_wyvernhide_body_name">Wyvernhaut-Wams</string>
     <string name="item_wyvernhide_body_desc">Leichte Fernkampfrüstung aus Wyvernhaut.</string>
     <string name="item_wyvernhide_chaps_name">Wyvernhaut-Beinschutz</string>
     <string name="item_wyvernhide_chaps_desc">Leichte Fernkampfrüstung aus Wyvernhaut.</string>
@@ -1444,23 +1444,23 @@
     <string name="item_celestial_boots_name">Himmlische Stiefel</string>
     <string name="item_celestial_boots_desc">Ein Teil einer Himmelsrobe, aus Schattenseide und Blutrunen gewebt.</string>
     <!-- Pet treats (2.1.0) -->
-    <string name="item_carrot_treat_name">Karrotten-Leckerli</string>
-    <string name="item_carrot_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 15% seiner LP zu heilen und mache es satt (+3% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
+    <string name="item_carrot_treat_name">Karotten-Leckerli</string>
+    <string name="item_carrot_treat_desc" formatted="false">Ein gekochtes Leckerli für Haustiere. Füttere es einem Haustier in der Haustierarena, um 15 % seiner LP wiederherzustellen und es für den nächsten Kampf zu stärken (+3 % Angriff und Verteidigung).</string>
     <string name="item_pumpkin_treat_name">Kürbis-Leckerli</string>
-    <string name="item_pumpkin_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 25% seiner LP zu heilen und mache es satt (+5% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
+    <string name="item_pumpkin_treat_desc" formatted="false">Ein gekochtes Leckerli für Haustiere. Füttere es einem Haustier in der Haustierarena, um 25 % seiner LP wiederherzustellen und es für den nächsten Kampf zu stärken (+5 % Angriff und Verteidigung).</string>
     <string name="item_strawberry_treat_name">Erdbeer-Leckerli</string>
-    <string name="item_strawberry_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 35% seiner LP zu heilen und mache es satt (+7% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
+    <string name="item_strawberry_treat_desc" formatted="false">Ein gekochtes Leckerli für Haustiere. Füttere es einem Haustier in der Haustierarena, um 35 % seiner LP wiederherzustellen und es für den nächsten Kampf zu stärken (+7 % Angriff und Verteidigung).</string>
     <string name="item_dragon_fruit_treat_name">Drachenfrucht-Leckerli</string>
-    <string name="item_dragon_fruit_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 45% seiner LP zu heilen und mache es satt (+10% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
+    <string name="item_dragon_fruit_treat_desc" formatted="false">Ein gekochtes Leckerli für Haustiere. Füttere es einem Haustier in der Haustierarena, um 45 % seiner LP wiederherzustellen und es für den nächsten Kampf zu stärken (+10 % Angriff und Verteidigung).</string>
     <string name="item_starfruit_treat_name">Sternfrucht-Leckerli</string>
-    <string name="item_starfruit_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 60% seiner LP zu heilen und mache es satt (+15% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
+    <string name="item_starfruit_treat_desc" formatted="false">Ein gekochtes Leckerli für Haustiere. Füttere es einem Haustier in der Haustierarena, um 60 % seiner LP wiederherzustellen und es für den nächsten Kampf zu stärken (+15 % Angriff und Verteidigung).</string>
     <string name="item_minor_enchant_scroll_name">Schriftrolle für schwache Verzauberungen</string>
     <string name="item_minor_enchant_scroll_desc">Eine schwach leuchtende Schriftrolle. Verwende sie im Verzauberungsmenü, um einen Ausrüstungsgegenstand mit einer schwachen Verzauberung zu versehen.</string>
     <string name="item_lesser_enchant_scroll_name">Schriftrolle für geringe Verzauberungen</string>
     <string name="item_lesser_enchant_scroll_desc">Eine mit grüner Tinte beschriebene Schriftrolle. Verwende sie im Verzauberungsmenü, um einen Ausrüstungsgegenstand mit einer mäßigen Verzauberung zu versehen.</string>
     <string name="item_greater_enchant_scroll_name">Schriftrolle für mächtige Verzauberungen</string>
     <string name="item_greater_enchant_scroll_desc">Eine Schriftrolle, die beim Halten summt. Verwende sie im Verzauberungsmenü, um einen Ausrüstungsgegenstand mit einer soliden Verzauberung zu versehen.</string>
-    <string name="item_grand_enchant_scroll_name">Schriftrolle für große Verzauberungen</string>
+    <string name="item_grand_enchant_scroll_name">Große Verzauberungsschriftrolle</string>
     <string name="item_grand_enchant_scroll_desc">Eine violette, machtvolle Schriftrolle. Verwende sie im Verzauberungsmenü, um einen Ausrüstungsgegenstand mit einer starken Verzauberung zu versehen.</string>
     <string name="item_mythic_enchant_scroll_name">Schriftrolle für mythische Verzauberungen</string>
     <string name="item_mythic_enchant_scroll_desc">Eine Schriftrolle, die brennt, ohne zu verbrennen. Verwende sie im Verzauberungsmenü, um einen Ausrüstungsgegenstand mit einer mächtigen Verzauberung zu versehen.</string>
