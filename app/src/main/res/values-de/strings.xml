@@ -1097,7 +1097,7 @@
     <string name="guild_combat_mages">Magie</string>
     <string name="guild_rep_label">%1$d / %2$d Tagesaufgaben</string>
     <string name="guild_quest_complete">Quest abgeschlossen: %1$s</string>
-    <string name="guild_daily_complete">Tägliche Belohnung beansprucht!</string>
+    <string name="guild_daily_complete">Tagesbelohnung erhalten!</string>
     <string name="guild_name_mining">Bergbaugilde</string>
     <string name="guild_name_fishing">Anglergilde</string>
     <string name="guild_name_woodcutting">Holzfällergilde</string>
@@ -1979,7 +1979,7 @@
     <string name="pet_arena_zone_alpha">Alpha (etwa jeder 20. Kampf): stärker und lässt garantiert %1$s fallen</string>
     <string name="pet_arena_trainer_team">Team</string>
     <string name="pet_arena_trainer_reward">Erster Sieg: %1$s</string>
-    <string name="pet_arena_trainer_rematch">Rückkampf für EP</string>
+    <string name="pet_arena_trainer_rematch">Erneut kämpfen (EP)</string>
     <string name="pet_battle_msg_alpha">Ein Alpha-%1$s ist erschienen!</string>
     <string name="pet_battle_status_alpha">ALPHA</string>
     <string name="pet_battle_watch">Kampf ansehen</string>
