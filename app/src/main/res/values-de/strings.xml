@@ -558,35 +558,35 @@
     <string name="cloud_sync_undo_desc">Stellt die Spielstände wieder her, die sich vor dem letzten Cloud-Download auf diesem Gerät befanden</string>
     <string name="cloud_sync_btn_undo">Rückgängig</string>
     <string name="cloud_sync_undo_done">Die vorherigen Spielstände dieses Geräts wurden wiederhergestellt</string>
-    <string name="cloud_sync_turn_off">Turn off sync</string> <!-- untranslated -->
-    <string name="cloud_sync_turn_off_desc">This device keeps its saves</string> <!-- untranslated -->
-    <string name="cloud_sync_btn_turn_off">Turn off</string> <!-- untranslated -->
-    <string name="cloud_sync_turn_off_title">Turn off sync?</string> <!-- untranslated -->
-    <string name="cloud_sync_turn_off_body">This device stops syncing and keeps its saves. Deleting from the server also removes the cloud copy, which stops every linked device from syncing.</string> <!-- untranslated -->
-    <string name="cloud_sync_turn_off_delete">Delete from server</string> <!-- untranslated -->
-    <string name="cloud_sync_turned_off">Sync is off</string> <!-- untranslated -->
-    <string name="cloud_sync_downloaded">Loaded your saves from %1$s, played %2$s ago</string> <!-- untranslated -->
-    <string name="cloud_sync_unlinked">Sync was turned off from another device, so this one stopped syncing</string> <!-- untranslated -->
-    <string name="cloud_sync_conflict_title">Which saves do you want to keep?</string> <!-- untranslated -->
-    <string name="cloud_sync_conflict_body">This device and the cloud both have progress the other doesn\'t. The saves you don\'t keep stay on this device as a backup, under Settings, Cloud save sync, Undo last download.</string> <!-- untranslated -->
-    <string name="cloud_sync_conflict_cloud">Cloud: %1$s, played %2$s ago</string> <!-- untranslated -->
-    <string name="cloud_sync_conflict_local">This device</string> <!-- untranslated -->
-    <string name="cloud_sync_conflict_slot">Slot %1$d: %2$s, total level %3$s, %4$s coins</string> <!-- untranslated -->
-    <string name="cloud_sync_conflict_empty">No saves</string> <!-- untranslated -->
-    <string name="cloud_sync_unnamed">Unnamed hero</string> <!-- untranslated -->
-    <string name="cloud_sync_keep_cloud">Keep cloud</string> <!-- untranslated -->
-    <string name="cloud_sync_keep_local">Keep this device</string> <!-- untranslated -->
-    <string name="cloud_sync_server">Sync server</string> <!-- untranslated -->
-    <string name="cloud_sync_server_official">Official server</string> <!-- untranslated -->
-    <string name="cloud_sync_server_custom">My own server</string> <!-- untranslated -->
-    <string name="cloud_sync_server_locked">Turn sync off to change the server</string> <!-- untranslated -->
-    <string name="cloud_sync_btn_change">Change</string> <!-- untranslated -->
-    <string name="cloud_sync_server_body">Every device that shares these saves must use the same server. You can run your own with the sync-server folder in the Idle Fantasy source code.</string> <!-- untranslated -->
-    <string name="cloud_sync_server_url">Server address</string> <!-- untranslated -->
+    <string name="cloud_sync_turn_off">Synchronisierung deaktivieren</string>
+    <string name="cloud_sync_turn_off_desc">Die Spielstände auf diesem Gerät bleiben erhalten</string>
+    <string name="cloud_sync_btn_turn_off">Deaktivieren</string>
+    <string name="cloud_sync_turn_off_title">Synchronisierung deaktivieren?</string>
+    <string name="cloud_sync_turn_off_body">Dieses Gerät beendet die Synchronisierung und behält seine Spielstände. Wenn du die Daten auf dem Server löschst, wird auch die Cloud-Kopie entfernt. Dadurch wird die Synchronisierung auf allen verknüpften Geräten beendet.</string>
+    <string name="cloud_sync_turn_off_delete">Auf dem Server löschen</string>
+    <string name="cloud_sync_turned_off">Synchronisierung ist deaktiviert</string>
+    <string name="cloud_sync_downloaded">Spielstände von %1$s geladen, zuletzt gespielt vor %2$s</string>
+    <string name="cloud_sync_unlinked">Die Synchronisierung wurde auf einem anderen Gerät deaktiviert. Dieses Gerät synchronisiert daher nicht mehr.</string>
+    <string name="cloud_sync_conflict_title">Welche Spielstände möchtest du behalten?</string>
+    <string name="cloud_sync_conflict_body">Dieses Gerät und die Cloud enthalten jeweils Fortschritte, die auf der anderen Seite fehlen. Die nicht ausgewählten Spielstände bleiben als Sicherungskopie auf diesem Gerät erhalten. Du findest sie unter Einstellungen > Cloud-Spielstand-Synchronisierung > Letzten Download rückgängig machen.</string>
+    <string name="cloud_sync_conflict_cloud">Cloud: %1$s, zuletzt gespielt vor %2$s</string>
+    <string name="cloud_sync_conflict_local">Dieses Gerät</string>
+    <string name="cloud_sync_conflict_slot">Speicherplatz %1$d: %2$s, Gesamtlevel %3$s, %4$s Münzen</string>
+    <string name="cloud_sync_conflict_empty">Keine Spielstände</string>
+    <string name="cloud_sync_unnamed">Unbenannter Held</string>
+    <string name="cloud_sync_keep_cloud">Cloud behalten</string>
+    <string name="cloud_sync_keep_local">Dieses Gerät behalten</string>
+    <string name="cloud_sync_server">Synchronisierungsserver</string>
+    <string name="cloud_sync_server_official">Offizieller Server</string>
+    <string name="cloud_sync_server_custom">Eigener Server</string>
+    <string name="cloud_sync_server_locked">Deaktiviere die Synchronisierung, um den Server zu ändern</string>
+    <string name="cloud_sync_btn_change">Ändern</string>
+    <string name="cloud_sync_server_body">Alle Geräte, die diese Spielstände gemeinsam nutzen, müssen denselben Server verwenden. Du kannst einen eigenen Server mit dem Ordner sync-server im Quellcode von Idle Fantasy betreiben.</string>
+    <string name="cloud_sync_server_url">Serveradresse</string>
     <string name="cloud_sync_server_not_https">Die Adresse muß mit \'https://\' beginnen</string>
-    <string name="cloud_sync_server_unreachable">No Idle Fantasy sync server answered at that address</string> <!-- untranslated -->
-    <string name="cloud_sync_server_saved">Sync server saved</string> <!-- untranslated -->
-    <string name="cloud_sync_server_line">Server: %1$s</string> <!-- untranslated -->
+    <string name="cloud_sync_server_unreachable">Unter dieser Adresse wurde kein Idle-Fantasy-Synchronisierungsserver gefunden</string>
+    <string name="cloud_sync_server_saved">Synchronisierungsserver gespeichert</string>
+    <string name="cloud_sync_server_line">Server: %1$s</string>
     <string name="settings_backup_title">Automatische Sicherung</string>
     <string name="settings_backup_folder">Verzeichnis für Sicherung</string>
     <string name="settings_backup_no_folder">Kein Verzeichnis ausgewählt</string>
@@ -600,7 +600,7 @@
     <string name="settings_backup_at_5am">um 05:00 Uhr</string>
     <string name="settings_backup_now">Jetzt sichern</string>
     <string name="settings_backup_status">Letzte Sicherung</string>
-    <string name="settings_backup_last_at">Last backup: %1$s</string> <!-- untranslated -->
+    <string name="settings_backup_last_at">Letzte Sicherung: %1$s</string>
     <string name="settings_backup_never">Es wurde noch nie ein Backup erstellt</string>
     <string name="settings_backup_failed_with">Fehlgeschlagen: %1$s</string>
     <string name="settings_backup_success">Sicherung durchgeführt.</string>
@@ -921,7 +921,7 @@
     <string name="appearance_hair_color">Haarfarbe</string>
     <string name="appearance_beard">Bart</string>
     <string name="appearance_beard_color">Bartfarbe</string>
-    <string name="appearance_show_crown">Show crown</string> <!-- untranslated -->
+    <string name="appearance_show_crown">Krone anzeigen</string>
     <string name="appearance_save">Aussehen speichern</string>
 
     <!-- ===== OnboardingScreen ===== -->
@@ -1531,21 +1531,21 @@
 
     <!-- Skills screen localisation -->
     <string name="farming_ready_in">Fertig in %1$s</string>
-    <string name="farming_hoe_title">Hoe a new plot</string> <!-- untranslated -->
-    <string name="farming_hoe_desc">Spend 3 days breaking new ground for an extra plot. Planting pauses until it\'s done, but crops already growing can still be harvested.</string> <!-- untranslated -->
-    <string name="farming_hoe_progress">%1$d of %2$d hoed</string> <!-- untranslated -->
-    <string name="farming_hoe_start">Start hoeing</string> <!-- untranslated -->
-    <string name="farming_hoe_confirm_title">Hoe a new plot?</string> <!-- untranslated -->
-    <string name="farming_hoe_confirm_body">You won\'t be able to plant anything for 3 days. Crops already in the ground keep growing and can still be harvested.</string> <!-- untranslated -->
-    <string name="farming_hoe_in_progress">Hoeing plot %1$d</string> <!-- untranslated -->
-    <string name="farming_hoe_stop">Stop</string> <!-- untranslated -->
-    <string name="farming_hoe_stop_title">Stop hoeing?</string> <!-- untranslated -->
-    <string name="farming_hoe_stop_body">Progress on this plot is lost, and you can plant again right away.</string> <!-- untranslated -->
-    <string name="farming_planting_paused">Planting paused while you hoe a new plot</string> <!-- untranslated -->
-    <string name="notif_plot_hoed_title">New plot ready!</string> <!-- untranslated -->
-    <string name="notif_plot_hoed_body">Your new farming plot is hoed and ready to plant.</string> <!-- untranslated -->
-    <string name="notif_pet_arena_paused_title">Pet Arena paused</string> <!-- untranslated -->
-    <string name="notif_pet_arena_paused_body">Your next fight couldn\'t start, usually because your team needs rest. Open the Pet Arena to carry on.</string> <!-- untranslated -->
+    <string name="farming_hoe_title">Neue Anbaufläche umgraben</string>
+    <string name="farming_hoe_desc">Lege in 3 Tagen eine neue Anbaufläche an. Währenddessen kannst du nichts pflanzen, aber bereits wachsende Pflanzen weiterhin ernten.</string>
+    <string name="farming_hoe_progress">%1$d von %2$d umgegraben</string>
+    <string name="farming_hoe_start">Umgraben beginnen</string>
+    <string name="farming_hoe_confirm_title">Neue Anbaufläche umgraben?</string>
+    <string name="farming_hoe_confirm_body">Du kannst 3 Tage lang nichts pflanzen. Bereits ausgesäte Pflanzen wachsen weiter und können geerntet werden.</string>
+    <string name="farming_hoe_in_progress">Anbaufläche %1$d wird umgegraben</string>
+    <string name="farming_hoe_stop">Abbrechen</string>
+    <string name="farming_hoe_stop_title">Umgraben abbrechen?</string>
+    <string name="farming_hoe_stop_body">Der Fortschritt für diese Anbaufläche geht verloren. Du kannst sofort wieder pflanzen.</string>
+    <string name="farming_planting_paused">Pflanzen pausiert, während du eine neue Anbaufläche umgräbst</string>
+    <string name="notif_plot_hoed_title">Neue Anbaufläche bereit!</string>
+    <string name="notif_plot_hoed_body">Deine neue Anbaufläche ist umgegraben und bereit zum Bepflanzen.</string>
+    <string name="notif_pet_arena_paused_title">Haustier-Arena pausiert</string>
+    <string name="notif_pet_arena_paused_body">Der nächste Kampf konnte nicht beginnen. Meist müssen sich deine Haustiere erst erholen. Öffne die Haustier-Arena, um fortzufahren.</string>
     <string name="trade_route_local_market_name">Lokaler Markt</string>
     <string name="trade_route_river_trading_post_name">Flusshandelsposten</string>
     <string name="trade_route_eastern_caravan_name">Ostkarawane</string>
@@ -1641,8 +1641,8 @@
 
     <!-- Construction skill -->
     <string name="skill_construction_name">Bauen</string>
-    <string name="skill_enchanting_name">Enchanting</string> <!-- untranslated -->
-    <string name="skill_enchanting_desc">Scribe enchantment scrolls from runes and logs, then spend them to enchant your weapons, armor and tools. Add a gem to an enchant for a better roll.</string> <!-- untranslated -->
+    <string name="skill_enchanting_name">Verzauberung</string>
+    <string name="skill_enchanting_desc">Stelle aus Runen und Holzscheiten Verzauberungs-Schriftrollen her und verwende sie, um deine Waffen, Rüstungen und Werkzeuge zu verzaubern. Füge einer Verzauberung einen Edelstein hinzu, um ein besseres Ergebnis zu erzielen.</string>
     <string name="skill_construction_desc">Baut Möbel aus Brettern und Nägeln für EP. Höhere Baustufen ermöglichen prächtigere Gebäude für bleibende Vorteile.</string>
 
     <!-- Thieving skill -->
@@ -1713,12 +1713,12 @@
     <string name="town_artisans_workshop_active_bonus">%1$d%% Chance, sekundäre Herstellungsmaterialien einzusparen</string>
     <string name="town_building_chronos_spire_name">Chronos-Turm</string>
     <string name="town_building_dock_name">Dock</string>
-    <string name="town_building_siege_walls_name">Town Walls</string> <!-- untranslated -->
-    <string name="town_building_siege_barracks_name">Barracks</string> <!-- untranslated -->
-    <string name="town_building_siege_archer_tower_name">Archer Tower</string> <!-- untranslated -->
-    <string name="town_building_siege_oil_cauldron_name">Oil Cauldron</string> <!-- untranslated -->
-    <string name="town_building_siege_spike_pit_name">Spike Pit</string> <!-- untranslated -->
-    <string name="town_building_siege_mage_tower_name">Mage Tower</string> <!-- untranslated -->
+    <string name="town_building_siege_walls_name">Stadtmauern</string>
+    <string name="town_building_siege_barracks_name">Kaserne</string>
+    <string name="town_building_siege_archer_tower_name">Bogenschützenturm</string>
+    <string name="town_building_siege_oil_cauldron_name">Ölkessel</string>
+    <string name="town_building_siege_spike_pit_name">Stachelgrube</string>
+    <string name="town_building_siege_mage_tower_name">Magierturm</string>
     <string name="town_dock_no_bonus">Verbessert Euch, um zu neuen Landen zu segeln</string>
     <string name="town_dock_t1_bonus">Schaltet die Segelreise zur Ältesteninsel frei</string>
     <string name="elder_isle_title">Ältesteninsel</string>
@@ -1745,7 +1745,7 @@
     <string name="elder_isle_welcome_body">Das salzige Sprühwasser schwindet und der Nebel hebt sich. Vor uns: eine knochenweiße Küste, ein Dschungel übersät mit fahlen Runen und weiter im Lande kräuselt sich Rauch von einem Hügel, der nicht rauchen sollte. Die alten Segelleute haben Recht, etwas Uraltes lebt immer noch hier.\n\nIhre Festland Fähigkeiten, Boosts und Ausrüstungen bleiben an Bord. Alles was Ihr auf der Insel levelt oder herstellt wird separat festgehalten. Ältesten Ausrüstung wird mitgenommen zum Festland. Festland Fähigkeiten zählen hier nichts.\n\nStartet mit dem Fähigkeiten Reiter. Beginnt mit Bergbau oder Holzfällereri, um Inselmaterialien zu sammeln. Dann prüft den Aufgaben Reiter für euer erstes Ziel und öffnet den Weisheitsmeister in der Stadt wenn ihr ein neues Fragment freigeschaltet habt.</string>
     <string name="elder_isle_welcome_cta">Trete an Land</string>
     <string name="elder_isle_stub_skills">Die Fähigkeiten der Ältesten werden derzeit festgelegt. Die vollständigen Fähigkeitspfade werden in einer späteren Version verfügbar sein.</string>
-    <string name="elder_isle_stub_combat">Elder dungeons and the Last Elder fight are being drawn up. Later build.</string> <!-- untranslated -->
+    <string name="elder_isle_stub_combat">Die Verliese der Ältesteninsel und der letzte Kampf gegen den Ältesten sind in Planung. Verfügbar in einem späteren Update.</string>
     <string name="elder_isle_stub_quests">Insel Aufgaben werden hier erscheinen, sobald die zugehörige Geschichte erscheint.</string>
     <string name="elder_isle_stub_profile">Insel Boni und Ausrüstungalayouts werden mit dem Fähigkeitenpfade Update erscheinen.</string>
     <string name="elder_isle_skills_title">Fähigkeiten der Ältesten</string>
@@ -1853,7 +1853,7 @@
     <string name="item_magma_salamander_name">Magmasalamander</string>
     <string name="item_abyss_wisp_name">Abyss Irrlicht</string>
     <string name="item_ancient_turtle_name">Uralte Schildkröte</string>
-    <string name="item_cinder_hawk_name">Cinder Hawk</string> <!-- untranslated -->
+    <string name="item_cinder_hawk_name">Aschefalke</string>
     <string name="item_deepwater_serpent_name">Tiefwasserschlange</string>
     <string name="item_elder_familiar_name">Ältestenhaustier</string>
 
