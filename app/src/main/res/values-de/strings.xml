@@ -1494,7 +1494,7 @@
     <string name="prestige_max">Max. Prestige</string>
     <string name="prestige_confirm_title" formatted="false">Prestige %s?</string>
     <string name="prestige_confirm_message_xp">Euer %1$s-Level wird auf 1 zurückgesetzt, Ihr werdet allerdings dauerhaft +%2$d%% EP-Bonus für diese Fähigkeit erhalten.</string>
-    <string name="prestige_confirm_message_stat">Euer %1$s-Level wird auf 1 zurückgesetzt, Ihr werdet allerdings einen dauerhaften Bonus von +%2$d%% EP-Bonus für diese Fähigkeit erhalten.</string>
+    <string name="prestige_confirm_message_stat">Euer %1$s-Level wird auf 1 zurückgesetzt, Ihr erhaltet allerdings dauerhaft einen Bonus von +%2$d%% auf Eure Werte.</string>
     <string name="prestige_confirm_message_agility">Euer %1$s-Level wird auf 1 zurückgesetzt, Ihr werdet allerdings einen dauerhaften Bonus von +%2$d%% EP erhalten, und Eure Sitzungsdauer wird weiter sinken — auf Level 99 dauert eine Sitzung dann %3$d Min. statt %4$d Min.</string>
     <string name="prestige_confirm_message_mercantile">Euer %1$s-Level wird auf 1 zurückgesetzt, Ihr werdet allerdings einen dauerhaften Bonus von +%2$d%% EP erhalten, plus zusätzlich +%2$d%% mehr Münzrückgabe von Handelsrouten.</string>
 
@@ -3678,15 +3678,15 @@
     <string name="seasonal_bounty_frost_stew_name">Koche Fisch für die lange Nacht</string>
     <string name="seasonal_bounty_frost_stew_hint">Kochen</string>
     <string name="seasonal_bounty_frost_sprites_name">Vertreibe die Frostgeister</string>
-    <string name="seasonal_bounty_frost_sprites_hint">Nur im Reifödland zu finden</string>
+    <string name="seasonal_bounty_frost_sprites_hint">Nur im Reifödnis zu finden</string>
     <string name="seasonal_bounty_frost_wolves_name">Vertreibe die Schneewölfe</string>
-    <string name="seasonal_bounty_frost_wolves_hint">Nur im Reifödland zu finden</string>
+    <string name="seasonal_bounty_frost_wolves_hint">Nur im Reifödnis zu finden</string>
     <string name="seasonal_bounty_frost_trolls_name">Zerschlage die Eistrolle</string>
-    <string name="seasonal_bounty_frost_trolls_hint">Nur im Reifödland zu finden</string>
+    <string name="seasonal_bounty_frost_trolls_hint">Nur im Reifödnis zu finden</string>
     <string name="seasonal_bounty_frost_yetis_name">Jage Gletscheryetis</string>
-    <string name="seasonal_bounty_frost_yetis_hint">Nur in den Gletscherspalten zu finden</string>
+    <string name="seasonal_bounty_frost_yetis_hint">Nur in den Gletscherhöhlen zu finden</string>
     <string name="seasonal_bounty_frost_revenants_name">Zerschlage die Reifrevenanten</string>
-    <string name="seasonal_bounty_frost_revenants_hint">Nur im Reifödland zu finden (selten)</string>
+    <string name="seasonal_bounty_frost_revenants_hint">Nur im Reifödnis zu finden (selten)</string>
     <string name="seasonal_bounty_frost_tithe_coal_name">Zehnt: Spendet Kohle für die Herdstellen</string>
     <string name="seasonal_bounty_frost_tithe_coal_hint">Wird direkt aus dem Inventar gespendet</string>
     <string name="seasonal_bounty_frost_tithe_willow_name">Zehnt: Spendet Weiden-Scheite</string>
