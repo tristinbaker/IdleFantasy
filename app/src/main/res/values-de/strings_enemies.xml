@@ -109,7 +109,7 @@
 
     <!-- ===== Event dungeon names ===== -->
     <string name="dungeon_sunspire_name">Sonnenturm</string>
-    <string name="dungeon_sunspire_desc">Eine Ruine eines Sonnenturms, die zur Sonnenwende aufgebrochen ist und Hitzgeister in die Umgebung freisetzt. Teil des Sonnenwendfest-Events.</string>
+    <string name="dungeon_sunspire_desc">Eine Ruine eines Sonnenturms, die zur Sonnenwende aufgebrochen ist und Hitzegeister in die Umgebung freisetzt. Teil des Sonnenwendfest-Events.</string>
     <string name="dungeon_hollowfen_name">Hohlmoor</string>
     <string name="dungeon_hollowfen_desc">Ein nebelverhangener Sumpf mit versunkenen Grabhügeln, in dem die Toten der Ernte umherwandeln. Teil des Düsterernte-Events.</string>
     <string name="dungeon_cloud_kingdom_name">Wolkenkönigreich</string>
