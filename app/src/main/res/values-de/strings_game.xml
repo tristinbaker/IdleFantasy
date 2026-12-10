@@ -16,7 +16,7 @@
     <string name="game_session_no_items">Keine Gegenstände gesammelt</string>
     <string name="game_session_no_level_ups">In dieser Session gab es keine Levelaufstiege</string>
     <!-- Translator note: %1$d = number of level ups -->
-    <string name="game_session_level_up_count">%1$d Level aufgestiegen!</string>
+    <string name="game_session_level_up_count">Levelaufstiege: %1$d</string>
 
     <!-- ===== Combat messages ===== -->
     <!-- Translator note: %1$s = player or enemy name, %2$d = damage amount -->
@@ -25,8 +25,8 @@
     <!-- Translator note: %1$s = enemy display name -->
     <string name="game_combat_enemy_defeated">%1$s besiegt!</string>
     <!-- Translator note: %1$d = HP restored -->
-    <string name="game_combat_food_eaten">Gegessen — %1$d LP wiederhergestellt.</string>
-    <string name="game_combat_player_died">Ihr wurdet besiegt.</string>
+    <string name="game_combat_food_eaten">Gegessen – %1$d LP wiederhergestellt.</string>
+    <string name="game_combat_player_died">Du wurdest besiegt.</string>
     <string name="game_dungeon_cleared">Verlies abgeschlossen!</string>
     <!-- Translator note: %1$s = dungeon display name -->
     <string name="game_dungeon_summary">%1$s abgeschlossen.</string>
@@ -40,7 +40,7 @@
     <string name="game_farming_patch_cleared">Anbaufläche geräumt.</string>
     <string name="game_farming_not_ready">Diese Ernte ist noch nicht reif.</string>
     <!-- Translator note: %1$s = crop display name, %2$s = time remaining -->
-    <string name="game_farming_ready_in">%1$s ist fertig in %2$s.</string>
+    <string name="game_farming_ready_in">%1$s ist in %2$s erntereif.</string>
 
     <!-- ===== Crafting messages ===== -->
     <!-- Translator note: %1$d = quantity crafted, %2$s = item display name -->
@@ -60,9 +60,9 @@
 
     <!-- ===== Quest messages ===== -->
     <!-- Translator note: %1$s = quest display name -->
-    <string name="game_quest_started">Mission gestartet: %1$s</string>
-    <string name="game_quest_completed">Mission abgeschlossen: %1$s</string>
-    <string name="game_quest_abandoned">Mission abgebrochen.</string>
+    <string name="game_quest_started">Quest gestartet: %1$s</string>
+    <string name="game_quest_completed">Quest abgeschlossen: %1$s</string>
+    <string name="game_quest_abandoned">Quest abgebrochen.</string>
     <!-- Translator note: %1$d = current progress, %2$d = target amount -->
     <string name="game_quest_progress">Fortschritt: %1$d / %2$d</string>
 
@@ -74,20 +74,20 @@
 
     <!-- ===== Arena messages ===== -->
     <!-- Translator note: %1$s = opponent display name -->
-    <string name="game_arena_challenged">Ihr wurdet von %1$s herausgefordert!</string>
+    <string name="game_arena_challenged">Du wurdest von %1$s herausgefordert!</string>
     <string name="game_arena_victory">Sieg!</string>
     <string name="game_arena_defeat">Verloren.</string>
     <!-- Translator note: %1$d = coins won -->
     <string name="game_arena_coins_won">%1$d Münzen gewonnen.</string>
 
     <!-- ===== Easter egg / dig ===== -->
-    <string name="game_dig_you_dig">Ihr grabt tiefer in die Erde…</string>
-    <string name="game_dig_nothing">Ihr findet nichts als Erde.</string>
+    <string name="game_dig_you_dig">Du gräbst tiefer in der Erde …</string>
+    <string name="game_dig_nothing">Du findest nichts als Erde.</string>
     <!-- Translator note: %1$s = item display name -->
-    <string name="game_dig_found">Ihr findet %1$s!</string>
+    <string name="game_dig_found">Du findest %1$s!</string>
     <!-- Translator note: %1$d = current hole depth in metres -->
     <string name="game_dig_depth">Das Loch ist %1$d Meter tief.</string>
-    <string name="game_dig_cooldown">Ihr habt heute bereits gegraben. Kommt morgen wieder.</string>
+    <string name="game_dig_cooldown">Du hast heute bereits gegraben. Komm morgen wieder.</string>
 
     <!-- ===== Equipment slot names ===== -->
     <string name="equip_slot_weapon_atk">Waffe (Angriff)</string>
