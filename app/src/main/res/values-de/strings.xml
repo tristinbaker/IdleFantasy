@@ -262,8 +262,8 @@
         <item quantity="other">%1$d Getötet</item>
     </plurals>
     <plurals name="plural_quests_completed">
-        <item quantity="one">%1$d Mission erledigt</item>
-        <item quantity="other">%1$d Missionen erledigt</item>
+        <item quantity="one">%1$d Quest erledigt</item>
+        <item quantity="other">%1$d Quests erledigt</item>
     </plurals>
 
     <!-- ===== Error messages ===== -->
@@ -640,8 +640,8 @@
     <string name="queue_item_qty_with_output">×%1$d → %2$d Gegenstände</string>
     <!-- Translator note: %1$d = number of sessions to collect -->
     <plurals name="plural_collect_sessions">
-        <item quantity="one">Sammelt %1$d Belohnung für Eure Aktivität ein</item>
-        <item quantity="other">Sammelt %1$d Belohnungen für Eure Aktivitäten ein</item>
+        <item quantity="one">Hol %1$d Belohnung für deine Aktivität ab</item>
+        <item quantity="other">Hol %1$d Belohnungen für deine Aktivitäten ab</item>
     </plurals>
 
     <!-- ===== CombatScreen ===== -->
@@ -723,11 +723,11 @@
         <item>%1$s schmust sich liebevoll an.</item>
         <item>%1$s gibt einen fröhlichen Laut von sich!</item>
         <item>%1$s macht einen kleinen Freudentanz!</item>
-        <item>%1$s strahlt Euch an.</item>
+        <item>%1$s strahlt dich an.</item>
         <item>%1$s will mehr Streicheleinheiten!</item>
         <item>%1$s ist überglücklich!</item>
         <item>%1$s liebt die Aufmerksamkeit!</item>
-        <item>%1$s verspricht, weiter fleißig für Euch zu arbeiten.</item>
+        <item>%1$s verspricht, weiterhin fleißig für dich zu arbeiten.</item>
     </string-array>
     <string name="profile_equip_best">Beste Ausrüstung ausstatten</string>
     <string name="profile_equip_best_tools">Beste Werkzeuge ausstatten</string>
@@ -1554,7 +1554,7 @@
     <string name="trade_route_northern_ports_name">Nördliche Häfen</string>
     <string name="trade_route_local_market_desc">Handelt mit gewöhnlichen Gütern auf dem lokalen Markt. Die Erträge sind bescheiden, aber variabel.</string>
     <string name="trade_route_river_trading_post_desc">Befördert Waren entlang der Flusshandelsroute. Die Gewinne sind unvorhersehbar, aber oft lohnend.</string>
-    <string name="trade_route_eastern_caravan_desc">Schließt euch einer Kaufmannskarawane nach Osten an. Die lange Reise zahlt sich aus, wenn der Deal klappt.</string>
+    <string name="trade_route_eastern_caravan_desc">Schließ dich einer Kaufmannskarawane nach Osten an. Die lange Reise lohnt sich, wenn der Handel gelingt.</string>
     <string name="trade_route_grand_exchange_desc">Handelt an der legendären Großen Börse, wo Vermögen gemacht und verloren werden.</string>
     <string name="trade_route_merchants_quarter_desc">Handelt mit seltenen Gütern im prestigeträchtigen Händlerviertel.</string>
     <string name="trade_route_northern_ports_desc">Bringt wertvolle Fracht in die nördlichen Hafenstädte. Hohes Risiko, hohe Belohnung.</string>
@@ -2496,7 +2496,7 @@
     <string name="carnival_ticket_yield">~%1$d Lose/Sitzung</string>
     <string name="carnival_queue">Sitzung einreihen</string>
     <string name="carnival_ring_toss">Ringewerfen</string>
-    <string name="carnival_active_ring_desc">Macht Euren Wurf, wenn der Zeiger auf die goldene Zielzone zeigt.</string>
+    <string name="carnival_active_ring_desc">Wirf, sobald der Zeiger auf die goldene Zielzone zeigt.</string>
     <string name="carnival_ring_target_hint" formatted="false">Zielt auf die Mitte (45%–55%)</string>
     <string name="carnival_throw">Werfen!</string>
     <string name="carnival_hammer_strike">Hammerschlag</string>
@@ -2915,7 +2915,7 @@
     <string name="seasonal_event_gloomharvest_name">Düsterernte</string>
     <string name="seasonal_event_gloomharvest_banner">Teilgenommen an der Düsterernte %1$d</string>
     <string name="seasonal_minigame_lantern_lights_name">Laternenlichter</string>
-    <string name="seasonal_minigame_sequence_hint">Merkt euch die Laternen und tippt sie in der richtigen Reihenfolge an. Erreicht Runde %1$d von %2$d für einen Token!</string>
+    <string name="seasonal_minigame_sequence_hint">Merk dir die Laternen und tippe sie in der richtigen Reihenfolge an. Erreiche Runde %1$d von %2$d, um einen Token zu erhalten!</string>
     <string name="seasonal_minigame_sequence_success">Gut erinnert! +1 Token.</string>
     <string name="seasonal_minigame_sequence_round">Runde %1$d / %2$d</string>
     <string name="seasonal_minigame_watch">Gut aufpassen!</string>
@@ -3181,7 +3181,7 @@
     <string name="enchant_equipped">Ausgerüstet</string>
     <string name="enchant_none">Noch keine Verzauberung</string>
     <string name="enchant_empty">Du besitzt noch keine Ausrüstung, die verzaubert werden kann.</string>
-    <string name="enchant_locked_note">Erbstücke und Ausrüstung der Ältesten können nicht verzaubert werden. Durch Verzauberungen kann andere Ausrüstung zu ihnen aufschließen.</string>
+    <string name="enchant_locked_note">Erbstücke und Ausrüstung der Ältesten lassen sich nicht verzaubern. Mit Verzauberungen kannst du andere Ausrüstung jedoch auf ihr Niveau bringen.</string>
     <string name="enchant_tab_intro">Wähle ein Ausrüstungsteil aus, verwende eine Schriftrolle und behalte anschließend die Verzauberung, die dir besser gefällt.</string>
     <string name="enchant_current">Aktuelle Verzauberung</string>
     <string name="enchant_choose_scroll">Schriftrolle auswählen</string>
