@@ -83,9 +83,9 @@
     <string name="dungeon_spider_den_name">Spinnenhöhle</string>
     <string name="dungeon_spider_den_desc">Eine mit Spinnweben gefüllte Höhle, in der es von giftigen Spinnen nur so wimmelt. Nehmt unbedingt ein Gegengift mit!</string>
     <string name="dungeon_bandit_camp_name">Räuberlager</string>
-    <string name="dungeon_bandit_camp_desc">Ein Versteck für Räuber und Schurken in der Wildnis. Passt auf Euren Geldbeutel auf!</string>
+    <string name="dungeon_bandit_camp_desc">Ein Versteck für Räuber und Schurken in der Wildnis. Pass auf deinen Geldbeutel auf!</string>
     <string name="dungeon_undead_crypt_name">Gruft der Untoten</string>
-    <string name="dungeon_undead_crypt_desc">Eine uralte Begräbnisstätte, in der die Toten keine Ruhe finden. Hütet Euch vor der dunklen Magie!</string>
+    <string name="dungeon_undead_crypt_desc">Eine uralte Begräbnisstätte, in der die Toten keine Ruhe finden. Hüte dich vor der dunklen Magie!</string>
     <string name="dungeon_fortress_ruins_name">Festungsruinen</string>
     <string name="dungeon_fortress_ruins_desc">Die zerfallenden Überreste einer alten Burg, die heute von Rittern und Soldaten bewacht wird.</string>
     <string name="dungeon_orc_stronghold_name">Orkfestung</string>
@@ -139,7 +139,7 @@
     <string name="boss_obsidian_colossus_name">Obsidiankoloss</string>
     <string name="boss_obsidian_colossus_desc">Ein Berg voller Zorn. Kein einzelner Held hat ihm jemals mehr als eine Narbe zugefügt. Bringt eine Gruppe mit.</string>
     <string name="boss_brood_empress_name">Brutkaiserin</string>
-    <string name="boss_brood_empress_desc">Die Mutter des Schwarms zwischen den Sternen. Ihre Brut hat ganze Armeen ausgelöscht – Eure sollte Euch besser gut bezahlen.</string>
+    <string name="boss_brood_empress_desc">Die Mutter des Schwarms zwischen den Sternen. Ihre Brut hat ganze Armeen ausgelöscht – deine sollte dich besser gut bezahlen.</string>
     <string name="boss_the_world_ender_name">Weltenzerstörer</string>
     <string name="boss_the_world_ender_desc">Wenn er sich regt, setzen Königreiche ihre Testamente auf. Vier Namen auf dem Vertrag – und die Bezahlung muss stimmen.</string>
 
