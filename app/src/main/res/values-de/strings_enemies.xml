@@ -81,7 +81,7 @@
     <string name="dungeon_goblin_cave_name">Koboldhöhle</string>
     <string name="dungeon_goblin_cave_desc">Eine dunkle Höhle, in der es von Kobolden und Riesenratten wimmelt. Ein guter Ort für angehende Abenteurer, um zu trainieren.</string>
     <string name="dungeon_spider_den_name">Spinnenhöhle</string>
-    <string name="dungeon_spider_den_desc">Eine mit Spinnweben gefüllte Höhle, in der es von giftigen Spinnen nur so wimmelt. Nehmt unbedingt ein Gegengift mit!</string>
+    <string name="dungeon_spider_den_desc">Eine mit Spinnweben gefüllte Höhle, in der es von giftigen Spinnen nur so wimmelt. Nimm unbedingt ein Gegengift mit!</string>
     <string name="dungeon_bandit_camp_name">Räuberlager</string>
     <string name="dungeon_bandit_camp_desc">Ein Versteck für Räuber und Schurken in der Wildnis. Pass auf deinen Geldbeutel auf!</string>
     <string name="dungeon_undead_crypt_name">Gruft der Untoten</string>
@@ -109,7 +109,7 @@
 
     <!-- ===== Event dungeon names ===== -->
     <string name="dungeon_sunspire_name">Sonnenturm</string>
-    <string name="dungeon_sunspire_desc">Eine Ruine eines Sonnenturms, die zur Sonnenwende aufgerissen wurde und Hitzegeister in der Umgebung freisetzt. Teil des Sonnenwendfest-Events.</string>
+    <string name="dungeon_sunspire_desc">Die Ruinen eines Sonnenturms, der zur Sonnenwende aufgebrochen wurde und nun Hitzegeister in der Umgebung freisetzt. Teil des Sonnenwendfest-Events.</string>
     <string name="dungeon_hollowfen_name">Hohlmoor</string>
     <string name="dungeon_hollowfen_desc">Ein nebelverhangener Sumpf mit versunkenen Grabhügeln, in dem die Erntetoten umherwandeln. Teil des Düsterernte-Events.</string>
     <string name="dungeon_cloud_kingdom_name">Wolkenkönigreich</string>
@@ -137,11 +137,11 @@
     <string name="boss_the_vault_guardian_name">Der Tresorwächter</string>
     <string name="boss_the_vault_guardian_desc">Ein Koloss aus lebendigem Gold, erweckt durch das Entzünden der Ewigen Flamme. Nur Besucher des Großen Denkmals dürfen sich ihm stellen.</string>
     <string name="boss_obsidian_colossus_name">Obsidiankoloss</string>
-    <string name="boss_obsidian_colossus_desc">Ein Berg voller Zorn. Kein einzelner Held hat ihm jemals mehr als eine Narbe zugefügt. Bringt eine Gruppe mit.</string>
+    <string name="boss_obsidian_colossus_desc">Ein Berg voller Zorn. Kein einzelner Held hat ihm jemals mehr als eine Narbe zugefügt. Bring eine Gruppe mit.</string>
     <string name="boss_brood_empress_name">Brutkaiserin</string>
-    <string name="boss_brood_empress_desc">Die Mutter des Schwarms zwischen den Sternen. Ihre Brut hat ganze Armeen ausgelöscht – deine sollte dich besser gut bezahlen.</string>
+    <string name="boss_brood_empress_desc">Die Mutter des Schwarms zwischen den Sternen. Ihre Brut hat ganze Armeen ausgelöscht – die Bezahlung für deine Gruppe sollte also stimmen.</string>
     <string name="boss_the_world_ender_name">Weltenzerstörer</string>
-    <string name="boss_the_world_ender_desc">Wenn er sich regt, setzen Königreiche ihre Testamente auf. Vier Namen auf dem Vertrag – und die Bezahlung muss stimmen.</string>
+    <string name="boss_the_world_ender_desc">Wenn er sich regt, setzen Königreiche ihre Testamente auf. Vier Namen auf dem Vertrag – oder keiner kehrt zurück.</string>
 
     <!-- ===== Expedition-unlocked dungeon names ===== -->
     <string name="dungeon_collapsed_mine_name">Eingestürzte Mine</string>
@@ -155,7 +155,7 @@
     <string name="dungeon_ancient_forge_name">Alte Schmiede</string>
     <string name="dungeon_ancient_forge_desc">Eine riesige Zwergenschmiede, die seit Jahrhunderten ununterbrochen brennt. Feuerelementare und Schmiedewächter schützen ihre Geheimnisse.</string>
     <string name="dungeon_arcane_ruins_name">Arkane Ruinen</string>
-    <string name="dungeon_arcane_ruins_desc">Die funktionalen unterirdischen Kammern eines zerstörten Zaubererturms. Magische Konstrukte und verzauberte Wächter patrouillieren noch immer durch die Hallen.</string>
+    <string name="dungeon_arcane_ruins_desc">Die noch intakten unterirdischen Kammern eines zerstörten Zaubererturms. Magische Konstrukte und verzauberte Wächter patrouillieren noch immer durch die Hallen.</string>
     <string name="dungeon_corrupted_sanctum_name">Verdorbenes Heiligtum</string>
     <string name="dungeon_corrupted_sanctum_desc">Ein schattendurchtränktes Heiligtum im Herzen des verdorbenen Kronendaches. Dunkle Priester und verdorbene Bestien bewachen ein altes Böses.</string>
     <string name="dungeon_drowned_temple_name">Versunkener Tempel</string>
@@ -183,11 +183,11 @@
     <string name="dungeon_volcano_peak_name">Vulkangipfel</string>
     <string name="dungeon_volcano_peak_desc">Der rauchende Bergrücken der Insel, einst ein Altar der Ältesten. Aschebestien und Lava-Wiedergänger bewachen den Ort der Versiegelung. Bei jedem erfolgreichen Abschluss besteht die Chance, Uralte Siegel zu erhalten.</string>
     <string name="dungeon_abyssal_depths_name">Abyssale Tiefen</string>
-    <string name="dungeon_abyssal_depths_desc">Eine überflutete Druckkammer am Fuß der Insel, in der der letzte Älteste wartet. Abgrundschrecken und Leerenseraphe patrouillieren auf dem Weg dorthin. Jeder erfolgreiche Abschluss bringt Uralte Siegel ein.</string>
+    <string name="dungeon_abyssal_depths_desc">Eine überflutete Druckkammer am Fuß der Insel, in der der letzte Älteste wartet. Abgrundschrecken und Leerenseraphe bewachen den Weg dorthin. Jeder erfolgreiche Abschluss bringt Uralte Siegel ein.</string>
 
     <!-- Elder Isle raid bosses -->
     <string name="boss_sea_serpent_name">Seeschlange</string>
-    <string name="boss_sea_serpent_desc">Der Endgegner der Seereise. Eine von Runen gezeichnete Schlange, die die Insel umkreist und jeden zurückschickt, den sie nicht ertränkt. Besiegt sie einmal, um die Option „In See stechen“ dauerhaft freizuschalten.</string>
+    <string name="boss_sea_serpent_desc">Der Endgegner der Seereise. Eine von Runen gezeichnete Schlange, die die Insel umkreist und jeden zurückschickt, den sie nicht ertränkt. Besiege sie einmal, um die Option „In See stechen“ dauerhaft freizuschalten.</string>
     <string name="boss_last_elder_name">Der letzte Älteste</string>
     <string name="boss_last_elder_desc">Der letzte der Ältesten, versiegelt am Grund der Abgrundtiefen. Nur mit einem vollständigen Ältesten-Set lässt sich der Kampf überstehen.</string>
 
