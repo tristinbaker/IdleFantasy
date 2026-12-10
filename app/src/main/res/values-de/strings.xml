@@ -3452,27 +3452,27 @@
     <string name="prestige_buy">Für %1$d Punkte kaufen</string>
 
     <!-- Prestige effect descriptions -->
-    <string name="prestige_effect_xp_pct">+%1$d%% EP in dieser Fähigkeiten.</string>
-    <string name="prestige_effect_yield_pct">+%1$d%% Gegenstände von den Aktivitäten dieser Fähigkeit.</string>
+    <string name="prestige_effect_xp_pct">+%1$d%% EP für diese Fähigkeit.</string>
+    <string name="prestige_effect_yield_pct">+%1$d%% Gegenstände bei Sessions mit dieser Fähigkeit.</string>
     <!-- Translator note: %1$s = yield percent per interval (may be fractional) -->
-    <string name="prestige_effect_flow_rate">Flow-Zustand: +%1$s%% Gegenstände (keine EP) für jeweils 60 Minuten Flow-Zeit, bis zu +100%%. Die Flow-Zeit entspricht der Länge der Sitzung × (1 + den Sitzungen dieser Fähigkeit unmittelbar davor in „Letzte Aktivitäten“).</string>
+    <string name="prestige_effect_flow_rate">Flow-Zustand: +%1$s%% Gegenstände (keine EP) je 60 Minuten Flow-Zeit, maximal +100%%. Die Flow-Zeit berechnet sich aus der Session-Dauer × (1 + der Anzahl der unmittelbar davor in „Letzte Aktivitäten“ aufgeführten Sessions dieser Fähigkeit).</string>
     <!-- Translator note: %1$d = minutes removed from the flow interval -->
     <string name="prestige_effect_flow_interval_reduction">Die Bonusstufen des Flow-Zustands werden jeweils %1$d Minuten früher erreicht (normalerweise alle 60 Minuten).</string>
     <string name="prestige_effect_combat_stat_flat">+%1$d effektive Stufen im Kampf.</string>
     <!-- Translator note: %1$s = minutes (may be fractional) -->
     <string name="prestige_effect_session_floor_min">Aktivitäten sind auf Stufe 99 um %1$s Minuten kürzer.</string>
     <string name="prestige_effect_cape_scaling">Die Umhang-Boni für diese Fertigkeit werden mit ×%1$d multipliziert.</string>
-    <string name="prestige_effect_bonus_roll_pct">+%1$d%% Edelstein Funndchance während des Bergbaus.</string>
+    <string name="prestige_effect_bonus_roll_pct">+%1$d%% Chance, beim Bergbau Edelsteine zu finden.</string>
     <string name="prestige_effect_coin_pct">+%1$d%% Münzen durch diese Fertigkeit.</string>
     <string name="prestige_effect_crop_rotation_pct">+%1$d%% Ertrag bei Anbau einer anderen Pflanze als bei der letzten Ernte.</string>
     <string name="prestige_effect_crop_rotation_always">Der Fruchtwechselbonus gilt für jede Kultur, ein Fruchtwechsel ist nicht erforderlich.</string>
     <string name="prestige_effect_tool_eff_pct">Werkzeugeffizienz +%1$d%%.</string>
     <string name="prestige_effect_per_level_bonus">+%1$s Werkzeug- oder Kampfbonus pro Stufe dieser Fertigkeit.</string>
-    <string name="prestige_effect_success_chance_pct">Taschendiebstahl Erfolgschance +%1$d%%.</string>
+    <string name="prestige_effect_success_chance_pct">Erfolgschance beim Taschendiebstahl: +%1$d%%.</string>
     <string name="prestige_effect_reclaim_pct">+%1$d%% Chance, verbrauchte Pfeile und Runen nach dem Kampf zurückzubekommen.</string>
     <string name="prestige_effect_heal_pct">Nahrung heilt im Kampf um +%1$d%% mehr.</string>
     <string name="prestige_effect_death_keep_pct">Behalte bei einer Niederlage zusätzlich %1$d%% an EP und Beute.</string>
-    <string name="prestige_effect_queue_slot">+%1$d Warteschlangenplätze.</string>
+    <string name="prestige_effect_queue_slot">Zusätzliche Plätze in der Session-Warteschlange: %1$d.</string>
     <string name="prestige_effect_pet_boost_pct">Boni durch Haustiere für diese Fähigkeit sind %1$d%% stärker.</string>
     <string name="prestige_effect_blessing_duration_pct">Kirchliche Segen halten %1$d%% länger an.</string>
     <string name="prestige_effect_blessing_cost_pct">Kirchliche Segen kosten %1$d%% weniger Knochen.</string>
@@ -3484,7 +3484,7 @@
     <string name="prestige_effect_double_hit_pct">%1$d%% Chance, einen zweiten Nahkampftreffer zu machen.</string>
     <string name="prestige_effect_second_chance">Verfehlte Nahkampfangriffe werden einmalig neu gewürfelt.</string>
     <string name="prestige_effect_foretell_slots">+%1$d Plätze in Vorhersage-Liste vom Trophäenjäger.</string>
-    <string name="prestige_effect_slayer_multi_task">Getötrte Monster aus Verliesen zählen für die passenden aktiven Aufgaben.</string>
+    <string name="prestige_effect_slayer_multi_task">Im Verlies besiegte Monster zählen auch für passende vorhergesagte Trophäenjagd-Aufgaben.</string>
     <string name="prestige_effect_unlock_recipe">Schaltet das Rezept für %1$s-Bogenbau frei.</string>
 
     <!-- New distinctive base path names (variety pass) -->
