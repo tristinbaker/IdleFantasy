@@ -2740,7 +2740,7 @@
     <string name="monument_feed_all_confirm_title">Alles opfern?</string>
     <string name="monument_feed_all_confirm_message">Alle deine Münzen (%1$s) der Ewigen Flamme opfern? Das kann nicht rückgängig gemacht werden.</string>
     <string name="monument_flame_locked">Errichtet erst die vier Stufen, um die Flamme zu speisen</string>
-    <string name="monument_flame_complete">Die Ewige Flamme brennt. Die Stadt wird euren Namen nie vergessen.</string>
+    <string name="monument_flame_complete">Die Ewige Flamme brennt. Die Stadt wird deinen Namen nie vergessen.</string>
     <string name="monument_touch_title">Tägliche Berührung</string>
     <string name="monument_touch_btn">Monument berühren</string>
     <string name="monument_touched_today">Heute bereits berührt. Das Monument summt zufrieden.</string>
@@ -2748,7 +2748,7 @@
     <string name="monument_touch_blessing_extended">Das Monument verlängert deinen Segen um zwei Stunden.</string>
     <string name="monument_touch_items">Das Monument gewährt: %1$s</string>
     <string name="monument_contributed">Die Flamme lodert heller!</string>
-    <string name="monument_flame_lit">Die Ewige Flamme ist entzündet! Der Tresorwächter erwartet euch.</string>
+    <string name="monument_flame_lit">Die Ewige Flamme ist entzündet! Der Tresorwächter erwartet dich.</string>
     <string name="monument_stage_built">Stufe fertiggestellt!</string>
     <string name="monument_goose_joined">Stufe fertiggestellt! Die Goldene Gans nistet sich ein.</string>
     <string name="monument_not_enough_coins">Nicht genug Münzen.</string>
