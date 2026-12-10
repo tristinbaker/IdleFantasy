@@ -489,21 +489,21 @@
 
     <!-- ===== Miscellaneous drops ===== -->
     <string name="item_ashes_name">Asche</string>
-    <string name="item_ashes_desc">Verbrannte Reste von normalen Holzscheiten. Verstreut sie in der Fertigkeit Gebete, um Gebets-EP zu erhalten.</string>
+    <string name="item_ashes_desc">Verbrannte Reste von normalen Holzscheiten. Verstreue sie in der Fertigkeit Gebete, um Gebets-EP zu erhalten.</string>
     <string name="item_oak_ashes_name">Eichenasche</string>
-    <string name="item_oak_ashes_desc">Verbrannte Reste von Eichenstämmen. Verstreut sie, um mehr Gebets-EP zu erhalten als mit gewöhnlicher Asche.</string>
+    <string name="item_oak_ashes_desc">Verbrannte Reste von Eichenstämmen. Verstreue sie, um mehr Gebets-EP zu erhalten als mit gewöhnlicher Asche.</string>
     <string name="item_willow_ashes_name">Weidenasche</string>
-    <string name="item_willow_ashes_desc">Verbrannte Reste von Weidenstämmen. Verstreut sie, um Gebets-EP zu erhalten.</string>
+    <string name="item_willow_ashes_desc">Verbrannte Reste von Weidenstämmen. Verstreue sie, um Gebets-EP zu erhalten.</string>
     <string name="item_maple_ashes_name">Ahornasche</string>
-    <string name="item_maple_ashes_desc">Verbrannte Reste von Ahornholzstämmen. Verstreut sie, um Gebets-EP zu erhalten.</string>
+    <string name="item_maple_ashes_desc">Verbrannte Reste von Ahornholzstämmen. Verstreue sie, um Gebets-EP zu erhalten.</string>
     <string name="item_yew_ashes_name">Eibenasche</string>
-    <string name="item_yew_ashes_desc">Verbrannte Reste von Eibenstämmen. Verstreut sie, um reichlich Gebets-EP zu erhalten.</string>
+    <string name="item_yew_ashes_desc">Verbrannte Reste von Eibenstämmen. Verstreue sie, um reichlich Gebets-EP zu erhalten.</string>
     <string name="item_magic_ashes_name">Magische Asche</string>
-    <string name="item_magic_ashes_desc">Verbrannte Reste von magischen Holzscheiten. Verstreut sie, um reichlich Gebets-EP zu erhalten.</string>
+    <string name="item_magic_ashes_desc">Verbrannte Reste von magischen Holzscheiten. Verstreue sie, um reichlich Gebets-EP zu erhalten.</string>
     <string name="item_redwood_ashes_name">Mammutbaumasche</string>
-    <string name="item_redwood_ashes_desc">Verbrannte Reste von Mammutbaumstämmen. Verstreut sie, um die meisten Gebets-EP aller Asche-Arten zu erhalten.</string>
+    <string name="item_redwood_ashes_desc">Verbrannte Reste von Mammutbaumstämmen. Verstreue sie, um die meisten Gebets-EP aller Asche-Arten zu erhalten.</string>
     <string name="item_bones_name">Knochen</string>
-    <string name="item_bones_desc">Knochen eines kleinen Lebewesens. Vergrabt sie, um Gebets-EP zu erhalten.</string>
+    <string name="item_bones_desc">Knochen eines kleinen Lebewesens. Vergrabe sie, um Gebets-EP zu erhalten.</string>
     <string name="item_big_bones_name">Große Knochen</string>
     <string name="item_big_bones_desc">Größere Knochen. Verleihen mehr Gebets-EP, wenn sie vergraben werden.</string>
     <string name="item_giant_bones_name">Riesige Knochen</string>
