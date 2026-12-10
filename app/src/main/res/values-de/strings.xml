@@ -1494,7 +1494,7 @@
     <string name="prestige_max">Max. Prestige</string>
     <string name="prestige_confirm_title" formatted="false">Prestige %s?</string>
     <string name="prestige_confirm_message_xp">Dein %1$s-Level wird auf 1 zurückgesetzt. Dafür erhältst du dauerhaft einen EP-Bonus von +%2$d%% für diese Fähigkeit.</string>
-    <string name="prestige_confirm_message_stat">Dein %1$s-Level wird auf 1 zurückgesetzt. Dafür erhältst du dauerhaft einen Bonus von +%2$d%% auf deine Werte.</string>
+    <string name="prestige_confirm_message_stat">Dein %1$s-Level wird auf 1 zurückgesetzt. Dafür erhältst du dauerhaft einen Bonus von +%2$d auf deine Werte.</string>
     <string name="prestige_confirm_message_agility">Dein %1$s-Level wird auf 1 zurückgesetzt. Dafür erhältst du dauerhaft einen EP-Bonus von +%2$d%%, und deine Session-Dauer sinkt weiter – auf Level 99 dauert eine Session dann %3$d Min. statt %4$d Min.</string>
     <string name="prestige_confirm_message_mercantile">Dein %1$s-Level wird auf 1 zurückgesetzt. Dafür erhältst du dauerhaft einen EP-Bonus von +%2$d%% und zusätzlich +%2$d%% mehr Münzen aus Handelsrouten.</string>
 
