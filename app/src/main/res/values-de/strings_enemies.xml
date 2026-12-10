@@ -2,7 +2,7 @@
 <resources>
     <!-- ===== Enemy names ===== -->
     <string name="enemy_giant_rat_name">Riesenratte</string>
-    <string name="enemy_goblin_name">Kobold</string>
+    <string name="enemy_goblin_name">Goblin</string>
     <string name="enemy_skeleton_name">Skelett</string>
     <string name="enemy_zombie_name">Zombie</string>
     <string name="enemy_bandit_name">Räuber</string>
@@ -16,8 +16,8 @@
     <string name="enemy_hellhound_name">Höllenhund</string>
     <string name="enemy_troll_name">Bergtroll</string>
     <string name="enemy_demon_name">Kleiner Dämon</string>
-    <string name="enemy_dragon_name">Grüner Drachen</string>
-    <string name="enemy_imp_name">Wichtel</string>
+    <string name="enemy_dragon_name">Grüner Drache</string>
+    <string name="enemy_imp_name">Kobold</string>
     <string name="enemy_chicken_name">Huhn</string>
     <string name="enemy_sheep_name">Schaf</string>
     <string name="enemy_cow_name">Kuh</string>
@@ -30,11 +30,11 @@
     <string name="enemy_iron_golem_name">Eisengolem</string>
     <string name="enemy_forge_demon_name">Schmiededämon</string>
     <string name="enemy_dwarven_guardian_name">Zwergenwächter</string>
-    <string name="enemy_drowned_cultist_name">ertrunkener Kultist</string>
+    <string name="enemy_drowned_cultist_name">Ertrunkener Kultist</string>
     <string name="enemy_sea_spirit_name">Meeresgeist</string>
     <string name="enemy_cursed_fisherman_name">Verfluchter Fischer</string>
     <string name="enemy_abyssal_leech_name">Abgrundegel</string>
-    <string name="enemy_deep_horror_name">Unergründlicher Schrecken</string>
+    <string name="enemy_deep_horror_name">Tiefenschrecken</string>
     <string name="enemy_void_guardian_name">Leerenwächter</string>
     <string name="enemy_corrupted_druid_name">Verdorbener Druide</string>
     <string name="enemy_vine_beast_name">Rankenbestie</string>
@@ -43,7 +43,7 @@
     <string name="enemy_twisted_treant_name">Verdrehter Baumhirte</string>
     <string name="enemy_corrupted_mage_name">Verdorbener Magier</string>
     <string name="enemy_cutpurse_name">Taschendieb</string>
-    <string name="enemy_arcane_construct_name">Uraltes Konstrukt</string>
+    <string name="enemy_arcane_construct_name">Arkanes Konstrukt</string>
     <string name="enemy_storm_imp_name">Sturmwicht</string>
     <string name="enemy_sky_serpent_name">Himmelsschlange</string>
     <string name="enemy_cloud_giant_name">Wolkenriese</string>
@@ -101,7 +101,7 @@
     <string name="dungeon_ancient_temple_name">Antiker Tempel</string>
     <string name="dungeon_ancient_temple_desc">Ein antiker Tempel, der von den mächtigsten Wesen des Reiches bewacht wird. Nur die stärksten Krieger wagen es, ihn zu betreten.</string>
     <string name="dungeon_void_rift_name">Leerenriss</string>
-    <string name="dungeon_void_rift_desc">Ein Riss in der Realität, durch den Leerenwesen in die Sterblichenwelt eindringen.</string>
+    <string name="dungeon_void_rift_desc">Ein Riss in der Realität, durch den Leerenwesen in die Welt der Sterblichen eindringen.</string>
     <string name="dungeon_frozen_citadel_name">Gefrorene Zitadelle</string>
     <string name="dungeon_frozen_citadel_desc">Eine uralte Festung, die von einem Gletscher eingeschlossen ist und deren Verteidiger in ewiger Wacht eingefroren sind.</string>
     <string name="dungeon_abyssal_throne_name">Abyssthron</string>
@@ -109,13 +109,13 @@
 
     <!-- ===== Event dungeon names ===== -->
     <string name="dungeon_sunspire_name">Sonnenturm</string>
-    <string name="dungeon_sunspire_desc">Eine Ruine eines Sonnenturms, die zur Sonnenwende aufgebrochen ist und Hitzegeister in die Umgebung freisetzt. Teil des Sonnenwendfest-Events.</string>
+    <string name="dungeon_sunspire_desc">Eine Ruine eines Sonnenturms, die zur Sonnenwende aufgerissen wurde und Hitzegeister in der Umgebung freisetzt. Teil des Sonnenwendfest-Events.</string>
     <string name="dungeon_hollowfen_name">Hohlmoor</string>
-    <string name="dungeon_hollowfen_desc">Ein nebelverhangener Sumpf mit versunkenen Grabhügeln, in dem die Toten der Ernte umherwandeln. Teil des Düsterernte-Events.</string>
+    <string name="dungeon_hollowfen_desc">Ein nebelverhangener Sumpf mit versunkenen Grabhügeln, in dem die Erntetoten umherwandeln. Teil des Düsterernte-Events.</string>
     <string name="dungeon_cloud_kingdom_name">Wolkenkönigreich</string>
     <string name="dungeon_cloud_kingdom_desc">Ein Reich über den Wolken, erreichbar durch das Erklimmen einer legendären Bohnenranke. Riesen durchstreifen gewaltige, schwebende Inseln, Himmelsschlangen gleiten zwischen den Wolkenbänken dahin, und Sturmkobolde knistern vor unruhiger Energie. Nur wenige haben es gesehen. Noch weniger sind zurückgekehrt, um davon zu berichten.</string>
     <string name="dungeon_blightwood_name">Der Verdorbene Wald</string>
-    <string name="dungeon_blightwood_desc">Ein verrotteter Forst tief hinter dem \"Hollowfen\", wo sich die stärksten Horrormonster der Düsterernte versammeln. Teil des Düsterernte Events.</string>
+    <string name="dungeon_blightwood_desc">Ein verrotteter Forst tief hinter dem Hohlmoor, in dem sich die schrecklichsten Kreaturen der Düsterernte versammeln. Teil des Düsterernte-Events.</string>
 
     <!-- ===== Raid bosses ===== -->
     <string name="boss_king_black_dragon_name">König der Schwarzdrachen</string>
@@ -138,20 +138,20 @@
     <string name="boss_the_vault_guardian_desc">Ein Koloss aus lebendigem Gold, erweckt durch das Entzünden der Ewigen Flamme. Nur Besucher des Großen Denkmals dürfen sich ihm stellen.</string>
     <string name="boss_obsidian_colossus_name">Obsidiankoloss</string>
     <string name="boss_obsidian_colossus_desc">Ein Berg voller Zorn. Kein einzelner Held hat ihm jemals mehr als eine Narbe zugefügt. Bringt eine Gruppe mit.</string>
-    <string name="boss_brood_empress_name">Schwarmkaiserin</string>
-    <string name="boss_brood_empress_desc">Die Mutter des Schwarms zwischen den Sternen. Ihre Brut hat ganze Armeen ausgelöscht – deine sollte besser gut bezahlt werden.</string>
+    <string name="boss_brood_empress_name">Brutkaiserin</string>
+    <string name="boss_brood_empress_desc">Die Mutter des Schwarms zwischen den Sternen. Ihre Brut hat ganze Armeen ausgelöscht – Eure sollte Euch besser gut bezahlen.</string>
     <string name="boss_the_world_ender_name">Weltenzerstörer</string>
-    <string name="boss_the_world_ender_desc">Wenn er sich regt, setzen Königreiche ihre Testamente auf. Vier Namen auf dem Vertrag – oder niemand kehrt zurück.</string>
+    <string name="boss_the_world_ender_desc">Wenn er sich regt, setzen Königreiche ihre Testamente auf. Vier Namen auf dem Vertrag – und die Bezahlung muss stimmen.</string>
 
     <!-- ===== Expedition-unlocked dungeon names ===== -->
     <string name="dungeon_collapsed_mine_name">Eingestürzte Mine</string>
-    <string name="dungeon_collapsed_mine_desc">Eine riesige Höhle unter den Kupferminen. Höhlentrolle und Steingolem heimsuchen das Trümmerfeld, und Riesenspinnen spinnen Netze in den eingestürzten Schächten.</string>
+    <string name="dungeon_collapsed_mine_desc">Eine riesige Höhle unter den Kupferminen. Höhlentrolle und Steingolems hausen zwischen den Trümmern, und Riesenspinnen spinnen Netze in den eingestürzten Schächten.</string>
     <string name="dungeon_shadow_den_name">Schattenhöhle</string>
     <string name="dungeon_shadow_den_desc">Ein Netz unterirdischer Kammern, das von der Diebesgilde der Region genutzt wird. Schurken, Assassinen und Schattenwesen lauern in jeder Ecke.</string>
-    <string name="dungeon_abyssal_ruins_name">Abgrundtiefe Ruinen</string>
-    <string name="dungeon_abyssal_ruins_desc">Alte Ruinen, die gleichzeitig ober- und unterhalb der Sterblichkeitsebene existieren. Seltsame, abgründige Kreaturen tauchen in die Realität ein und verschwinden wieder.</string>
+    <string name="dungeon_abyssal_ruins_name">Ruinen des Abgrunds</string>
+    <string name="dungeon_abyssal_ruins_desc">Uralte Ruinen, die gleichzeitig oberhalb und unterhalb der Ebene der Sterblichen existieren. Seltsame Kreaturen des Abgrunds tauchen aus der Realität auf und verschwinden wieder.</string>
     <string name="dungeon_ancient_forest_ruins_name">Alte Waldruinen</string>
-    <string name="dungeon_ancient_forest_ruins_desc">Steinruinen, die vom Urwald verschluckt wurden, jetzt von wilden Kreaturen und rachsüchtigen Geistern der Druiden heimgesucht.</string>
+    <string name="dungeon_ancient_forest_ruins_desc">Steinruinen, die vom Urwald verschluckt wurden und nun von wilden Kreaturen sowie den rachsüchtigen Geistern von Druiden heimgesucht werden.</string>
     <string name="dungeon_ancient_forge_name">Alte Schmiede</string>
     <string name="dungeon_ancient_forge_desc">Eine riesige Zwergenschmiede, die seit Jahrhunderten ununterbrochen brennt. Feuerelementare und Schmiedewächter schützen ihre Geheimnisse.</string>
     <string name="dungeon_arcane_ruins_name">Arkane Ruinen</string>
@@ -163,7 +163,7 @@
     <string name="dungeon_rogue_sanctum_name">Gaunersanktum</string>
     <string name="dungeon_rogue_sanctum_desc">Das innere Refugium der Gilde, zugänglich nur für bewährte Mitglieder.</string>
     <string name="dungeon_guild_of_shadows_name">Schattengilde</string>
-    <string name="dungeon_guild_of_shadows_desc">Das innerste Heiligtum der Diebsgilde, bewacht von ihren gefährlichsten Vollstreckern.</string>
+    <string name="dungeon_guild_of_shadows_desc">Das innerste Heiligtum der Diebesgilde, bewacht von ihren erfahrensten Vollstreckern.</string>
 
     <!-- Elder Isle enemies (two per dungeon) -->
     <string name="enemy_beach_marauder_name">Strandplünderer</string>
@@ -187,9 +187,9 @@
 
     <!-- Elder Isle raid bosses -->
     <string name="boss_sea_serpent_name">Seeschlange</string>
-    <string name="boss_sea_serpent_desc">Der Seereise Endgegner. Eine Schlange übersät mit Runennarben, die die Insel umkreist und jeden zurückschickt, den sie nicht ertränkt. Besiege sie einmal um permanent die Seeschiffahrt frei zu schalten.</string>
+    <string name="boss_sea_serpent_desc">Der Endgegner der Seereise. Eine von Runen gezeichnete Schlange, die die Insel umkreist und jeden zurückschickt, den sie nicht ertränkt. Besiegt sie einmal, um die Option „In See stechen“ dauerhaft freizuschalten.</string>
     <string name="boss_last_elder_name">Der letzte Älteste</string>
-    <string name="boss_last_elder_desc">Der letzte der Ältesten, versiegelt am Grund der Abgrundtiefen. Nur mit einem vollständigen Ältesten-Set kann man den Kampf überstehen.</string>
+    <string name="boss_last_elder_desc">Der letzte der Ältesten, versiegelt am Grund der Abgrundtiefen. Nur mit einem vollständigen Ältesten-Set lässt sich der Kampf überstehen.</string>
 
     <!-- Frostfall and Bloomtide -->
     <string name="enemy_frost_sprite_name">Frostgeist</string>
