@@ -336,7 +336,7 @@
     <string name="settings_compact_numbers">Nummern abkürzen</string>
     <string name="settings_compact_numbers_desc">Große Mengenangaben abkürzen (z. B. 2,46M statt 2.461.940).</string>
     <string name="settings_home_screen">Startbildschirm</string>
-    <string name="settings_home_screen_desc">Wählt aus, was auf dem Startbildschirm angezeigt wird</string>
+    <string name="settings_home_screen_desc">Wähle aus, was auf dem Startbildschirm angezeigt wird.</string>
     <string name="settings_recent_activity">Protokoll der letzten Aktivitäten</string>
     <string name="settings_recent_activity_desc">Schaltfläche „Letzte Aktivität" in der Kopfzeile der Startseite anzeigen</string>
     <string name="settings_journal_button">Journal-Schaltfläche</string>
@@ -372,12 +372,12 @@
     <string name="label_daily_reset">Wird um %1$s zurückgesetzt</string>
     <string name="label_weekly_reset">Wird montags um %1$s zurückgesetzt</string>
     <string name="weekly_bonus_title">Wöchentlicher Bonus!</string>
-    <string name="weekly_bonus_claim">Fordert wöchentlichen Bonus ein</string>
-    <string name="label_daily_info_pity">Jede tägliche Aufgabe wird mit Münzen entlohnt. Außerdem gibt es dabei immer eine Chance von 1 zu %1$d einen Teil der Zwergen-Ausrüstung zu erhalten welches du noch nicht besitzt. Jeder erfolgreiche Abschluss ohne Fallenlassen verbessert die Gewinnchancen; ein Fallenlassen setzt sie wieder auf 1 zu 100 zurück.</string>
-    <string name="label_daily_info_pity_divine">Für jede tägliche Quest erhältst du Münzen als Belohnung. Bei jeder Quest besteht außerdem eine Chance von 1 zu %1$d, dass ein Teil der göttlichen Ausrüstung, das du noch nicht besitzt, als Beute fällt. Mit jedem Versuch, bei dem keine Beute fällt, steigen die Chancen; fällt eine Beute, werden sie wieder auf 1 zu 100 zurückgesetzt.</string>
-    <string name="label_daily_info_complete">Jede tägliche Aufgabe wird mit Münzen entlohnt. Du besitzt bereits alle Teile der Zwergen-Ausrüstung!</string>
-    <string name="label_weekly_info">Jede wöchentliche Herausforderung belohnt dich je nach Schwierigkeitsgrad mit Münzen. Wenn du alle 5 Herausforderungen meisterst, erhältst du einen Bonus: 100.000 Münzen oder mit einer Chance von %1$s ein Teil göttlicher Ausrüstung.</string>
-    <string name="label_weekly_info_complete">Jede wöchentliche Herausforderung belohnt dich je nach Schwierigkeitsgrad mit Münzen. Wenn du alle 5 Herausforderungen meisterst, erhältst du einen Bonus von 100.000 Münzen. Du besitzt bereits die gesamte göttliche Ausrüstung!</string>
+    <string name="weekly_bonus_claim">Wöchentlichen Bonus abholen</string>
+    <string name="label_daily_info_pity">Jede tägliche Quest bringt dir Münzen ein. Außerdem besteht bei jeder Quest eine Chance von 1 zu %1$d, ein Teil der Zwergenausrüstung zu erhalten, das du noch nicht besitzt. Jeder Abschluss ohne Beute erhöht die Chance; sobald Beute fällt, wird sie auf 1 zu 100 zurückgesetzt.</string>
+    <string name="label_daily_info_pity_divine">Jede tägliche Quest bringt dir Münzen ein. Außerdem besteht bei jeder Quest eine Chance von 1 zu %1$d, ein Teil der göttlichen Ausrüstung zu erhalten, das du noch nicht besitzt. Jeder Abschluss ohne Beute erhöht die Chance; sobald Beute fällt, wird sie auf 1 zu 100 zurückgesetzt.</string>
+    <string name="label_daily_info_complete">Jede tägliche Quest bringt dir Münzen ein. Du besitzt bereits alle Teile der Zwergen- und der göttlichen Ausrüstung!</string>
+    <string name="label_weekly_info">Jede wöchentliche Herausforderung bringt dir je nach erforderlichem Level Münzen ein. Wenn du alle 5 Herausforderungen abschließt, erhältst du einen Bonus: 100.000 Münzen oder eine Chance von %1$s auf ein Teil göttlicher Ausrüstung.</string>
+    <string name="label_weekly_info_complete">Jede wöchentliche Herausforderung bringt dir je nach erforderlichem Level Münzen ein. Wenn du alle 5 Herausforderungen abschließt, erhältst du einen Bonus von 100.000 Münzen. Du besitzt bereits alle Teile der göttlichen Ausrüstung!</string>
     <string name="label_daily_reward_pity">2 000 Münzen (1/%1$d: Zwergen-Ausrüstung)</string>
     <string name="label_daily_reward_pity_divine">2.000 Münzen (1/%1$d: Heilige Ausrüstung)</string>
     <string name="label_daily_reward_complete">2 000 Münzen</string>
