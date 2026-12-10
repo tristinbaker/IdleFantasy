@@ -3231,73 +3231,73 @@
     <string name="enchant_quality_steady">Solide</string>
     <string name="enchant_quality_strong">Stark</string>
     <string name="enchant_quality_perfect">Perfekt</string>
-    <string name="enchant_fuse">Fuse</string> <!-- untranslated -->
-    <string name="enchant_fuse_title">Fuse %1$s scrolls</string> <!-- untranslated -->
-    <string name="enchant_fuse_body">Fuse %1$d %2$s scrolls into 1 %3$s scroll. You have %4$s, enough for %5$s.</string> <!-- untranslated -->
-    <string name="enchant_fuse_one">Fuse 1</string> <!-- untranslated -->
-    <string name="enchant_fuse_all">Fuse all (%1$s)</string> <!-- untranslated -->
-    <string name="enchant_fused">Made %1$d × %2$s</string> <!-- untranslated -->
-    <string name="enchant_fuse_locked">Reach level %1$d to fuse into %2$s scrolls.</string> <!-- untranslated -->
-    <string name="enchant_tier_minor">Minor</string> <!-- untranslated -->
-    <string name="enchant_tier_lesser">Lesser</string> <!-- untranslated -->
-    <string name="enchant_tier_greater">Greater</string> <!-- untranslated -->
-    <string name="enchant_tier_grand">Grand</string> <!-- untranslated -->
-    <string name="enchant_tier_mythic">Mythic</string> <!-- untranslated -->
-    <string name="enchant_tier_legendary">Legendary</string> <!-- untranslated -->
+    <string name="enchant_fuse">Verschmelzen</string>
+    <string name="enchant_fuse_title">%1$s-Schriftrollen verschmelzen</string>
+    <string name="enchant_fuse_body">Verschmelze %1$d %2$s-Schriftrollen zu 1 %3$s-Schriftrolle. Du besitzt %4$s, genug für %5$s.</string>
+    <string name="enchant_fuse_one">1 verschmelzen</string>
+    <string name="enchant_fuse_all">Alle verschmelzen (%1$s)</string>
+    <string name="enchant_fused">%1$d × %2$s hergestellt</string>
+    <string name="enchant_fuse_locked">Erreiche Level %1$d, um %2$s-Schriftrollen herzustellen.</string>
+    <string name="enchant_tier_minor">Gering</string>
+    <string name="enchant_tier_lesser">Niedrig</string>
+    <string name="enchant_tier_greater">Erhöht</string>
+    <string name="enchant_tier_grand">Groß</string>
+    <string name="enchant_tier_mythic">Mythisch</string>
+    <string name="enchant_tier_legendary">Legendär</string>
 
     <!-- Petpedia (2.3.0) -->
-    <string name="label_petpedia">Petpedia</string> <!-- untranslated -->
-    <string name="petpedia_region_mainland">Mainland</string> <!-- untranslated -->
-    <string name="petpedia_number">#%1$02d</string> <!-- untranslated -->
-    <string name="petpedia_subtitle">%1$s • %2$s</string> <!-- untranslated -->
-    <string name="petpedia_entry">Entry</string> <!-- untranslated -->
-    <string name="petpedia_entry_locked">Find this pet to read its entry.</string> <!-- untranslated -->
-    <string name="petpedia_where_to_find">Where to Find</string> <!-- untranslated -->
-    <string name="petpedia_bonus">Bonus</string> <!-- untranslated -->
-    <string name="petpedia_base_stats">Base Stats</string> <!-- untranslated -->
-    <string name="petpedia_evolutions">Evolutions</string> <!-- untranslated -->
-    <string name="petpedia_unknown">\?\?\?</string> <!-- untranslated -->
-    <string name="petpedia_all_found">Every pet found!</string> <!-- untranslated -->
-    <string name="petpedia_filter_not_ascended">Not ascended</string> <!-- untranslated -->
-    <string name="petpedia_all_ascended">Every pet you own is fully ascended!</string> <!-- untranslated -->
-    <string name="pet_dragon_whelp_source">King Black Dragon raid (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_imp_pet_source">Demon Lord raid (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_baby_kraken_source">Kraken raid (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_rock_golem_source" formatted="false">Mining (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_ent_source" formatted="false">Woodcutting (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_tiny_templar_source" formatted="false">Fishing (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_tangleroot_source">Farming harvest (1/1,000 per harvest)</string> <!-- untranslated -->
-    <string name="pet_baby_balrog_source">Gothic Ember raid (1/200 per kill)</string> <!-- untranslated -->
-    <string name="pet_void_wisp_source">Void Sovereign raid (1/333 per kill)</string> <!-- untranslated -->
-    <string name="pet_graceling_sprite_source" formatted="false">Agility (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_shadow_fox_source" formatted="false">Thieving (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_ember_moth_source" formatted="false">Firemaking (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_herb_wisp_source" formatted="false">Herblore (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_rune_sprite_source" formatted="false">Runecrafting (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_gem_golem_source" formatted="false">Crafting (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_feather_drake_source" formatted="false">Fletching (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_forge_imp_source" formatted="false">Smithing (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_coin_drake_source" formatted="false">Mercantile (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_timber_sprite_source" formatted="false">Construction (6% chance per session)</string> <!-- untranslated -->
-    <string name="pet_juggling_imp_source">Carnival prize shop (4,000 tickets)</string> <!-- untranslated -->
-    <string name="pet_tower_pet_source">Infinite Tower milestone: Floor 100</string> <!-- untranslated -->
-    <string name="pet_solstice_sprite_source">Sol Invictus raid during the Sunspire Solstice event (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_lantern_wisp_source">The Hollow King raid during the Gloomharvest event (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_grave_sprout_source">Gloomharvest event reward at 250 tokens</string> <!-- untranslated -->
-    <string name="pet_golden_goose_source">Grand Monument stage 4 (Gilded)</string> <!-- untranslated -->
-    <string name="pet_tidal_sprite_source">Beach &amp; Cliffs: Beach Marauders and Beach Leviathans (1/500 per kill)</string> <!-- untranslated -->
-    <string name="pet_grove_fawn_source">Ancient Forest: Grove Stalkers and Grove Dryads (1/500 per kill)</string> <!-- untranslated -->
-    <string name="pet_magma_salamander_source">Volcano Peak: Ash Beasts and Lava Wraiths (1/500 per kill)</string> <!-- untranslated -->
-    <string name="pet_abyss_wisp_source">Abyssal Depths: Abyssal Horrors and Void Seraphs (1/500 per kill)</string> <!-- untranslated -->
-    <string name="pet_ancient_turtle_source">Beach &amp; Cliffs: Beach Marauders (1/2,000) and Beach Leviathans (1/1,250)</string> <!-- untranslated -->
-    <string name="pet_cinder_hawk_source">Volcano Peak: Ash Beasts (1/1,667) and Lava Wraiths (1/1,250)</string> <!-- untranslated -->
-    <string name="pet_deepwater_serpent_source">Abyssal Depths: Abyssal Horrors (1/5,000) and Void Seraphs (1/3,333)</string> <!-- untranslated -->
-    <string name="pet_elder_familiar_source">The Last Elder raid (1/50 per kill)</string> <!-- untranslated -->
-    <string name="pet_sunbird_chick_source">Sunspire Solstice event reward at 250 tokens</string> <!-- untranslated -->
-    <string name="pet_frost_wyrmling_source">The Rime Wyrm raid during the Frostfall event (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_snowhare_source">Frostfall event reward at 250 tokens</string> <!-- untranslated -->
-    <string name="pet_petal_sprite_source">The Thorn Queen raid during the Bloomtide event (1/100 per kill)</string> <!-- untranslated -->
-    <string name="pet_bumblebee_source">Bloomtide event reward at 250 tokens</string> <!-- untranslated -->
+    <string name="label_petpedia">Haustierlexikon</string>
+    <string name="petpedia_region_mainland">Festland</string>
+    <string name="petpedia_number">#%1$02d</string>
+    <string name="petpedia_subtitle">%1$s • %2$s</string>
+    <string name="petpedia_entry">Eintrag</string>
+    <string name="petpedia_entry_locked">Finde dieses Haustier, um seinen Eintrag zu lesen.</string>
+    <string name="petpedia_where_to_find">Fundort</string>
+    <string name="petpedia_bonus">Bonus</string>
+    <string name="petpedia_base_stats">Grundwerte</string>
+    <string name="petpedia_evolutions">Entwicklungen</string>
+    <string name="petpedia_unknown">???</string>
+    <string name="petpedia_all_found">Alle Haustiere gefunden!</string>
+    <string name="petpedia_filter_not_ascended">Nicht aufgestiegen</string>
+    <string name="petpedia_all_ascended">Alle deine Haustiere sind vollständig aufgestiegen!</string>
+    <string name="pet_dragon_whelp_source">Raid gegen den Schwarzen Königsdrachen (1/100 pro Kill)</string>
+    <string name="pet_imp_pet_source">Dämonenfürst-Raid (1/100 pro Kill)</string>
+    <string name="pet_baby_kraken_source">Kraken-Raid (1/100 pro Kill)</string>
+    <string name="pet_rock_golem_source" formatted="false">Bergbau (6 % Chance pro Sitzung)</string>
+    <string name="pet_ent_source" formatted="false">Holzfällen (6 % Chance pro Sitzung)</string>
+    <string name="pet_tiny_templar_source" formatted="false">Angeln (6 % Chance pro Sitzung)</string>
+    <string name="pet_tangleroot_source">Landwirtschaftliche Ernte (1/1.000 pro Ernte)</string>
+    <string name="pet_baby_balrog_source">Gothic-Ember-Raid (1/200 pro Kill)</string>
+    <string name="pet_void_wisp_source">Raid gegen den Leerenherrscher (1/333 pro Kill)</string>
+    <string name="pet_graceling_sprite_source" formatted="false">Beweglichkeit (6 % Chance pro Sitzung)</string>
+    <string name="pet_shadow_fox_source" formatted="false">Diebstahl (6 % Chance pro Sitzung)</string>
+    <string name="pet_ember_moth_source" formatted="false">Feuermachen (6 % Chance pro Sitzung)</string>
+    <string name="pet_herb_wisp_source" formatted="false">Kräuterkunde (6 % Chance pro Sitzung)</string>
+    <string name="pet_rune_sprite_source" formatted="false">Runenfertigung (6 % Chance pro Sitzung)</string>
+    <string name="pet_gem_golem_source" formatted="false">Handwerk (6 % Chance pro Sitzung)</string>
+    <string name="pet_feather_drake_source" formatted="false">Pfeilherstellung (6 % Chance pro Sitzung)</string>
+    <string name="pet_forge_imp_source" formatted="false">Schmieden (6 % Chance pro Sitzung)</string>
+    <string name="pet_coin_drake_source" formatted="false">Handel (6 % Chance pro Sitzung)</string>
+    <string name="pet_timber_sprite_source" formatted="false">Baukunst (6 % Chance pro Sitzung)</string>
+    <string name="pet_juggling_imp_source">Jahrmarkt-Preisladen (4.000 Tickets)</string>
+    <string name="pet_tower_pet_source">Meilenstein im Unendlichen Turm: Etage 100</string>
+    <string name="pet_solstice_sprite_source">Sol-Invictus-Raid während des Sonnenwenden-Events (1/100 pro Kill)</string>
+    <string name="pet_lantern_wisp_source">Raid gegen den Hohlen König während des Dämmerernte-Events (1/100 pro Kill)</string>
+    <string name="pet_grave_sprout_source">Belohnung des Dämmerernte-Events bei 250 Marken</string>
+    <string name="pet_golden_goose_source">Großes Monument, Stufe 4 (Vergoldet)</string>
+    <string name="pet_tidal_sprite_source">Strand und Klippen: Strandmarodeure und Strand-Leviathane (1/500 pro Kill)</string>
+    <string name="pet_grove_fawn_source">Alter Wald: Hainpirscher und Hain-Dryaden (1/500 pro Kill)</string>
+    <string name="pet_magma_salamander_source">Vulkangipfel: Aschebestien und Lavaerscheinungen (1/500 pro Kill)</string>
+    <string name="pet_abyss_wisp_source">Abgrundtiefen: Abgrundschrecken und Leerenseraphim (1/500 pro Kill)</string>
+    <string name="pet_ancient_turtle_source">Strand und Klippen: Strandmarodeure (1/2.000) und Strand-Leviathane (1/1.250)</string>
+    <string name="pet_cinder_hawk_source">Vulkangipfel: Aschebestien (1/1.667) und Lavaerscheinungen (1/1.250)</string>
+    <string name="pet_deepwater_serpent_source">Abgrundtiefen: Abgrundschrecken (1/5.000) und Leerenseraphim (1/3.333)</string>
+    <string name="pet_elder_familiar_source">Raid gegen den letzten Ältesten (1/50 pro Kill)</string>
+    <string name="pet_sunbird_chick_source">Belohnung des Sonnenwenden-Events bei 250 Marken</string>
+    <string name="pet_frost_wyrmling_source">Raid gegen den Reifwyrm während des Frostfall-Events (1/100 pro Kill)</string>
+    <string name="pet_snowhare_source">Belohnung des Frostfall-Events bei 250 Marken</string>
+    <string name="pet_petal_sprite_source">Raid gegen die Dornenkönigin während des Blütentide-Events (1/100 pro Kill)</string>
+    <string name="pet_bumblebee_source">Belohnung des Blütentide-Events bei 250 Marken</string>
     <string name="pet_aether_hatchling_source">Pet Arena Ultimate Challenge (1/100 per win)</string> <!-- untranslated -->
     <string name="pet_warhound_source">Siege warlords (1/40 per warlord slain)</string> <!-- untranslated -->
     <string name="pet_dragon_whelp_lore">It practises its roar on sleeping adventurers. The smoke rings it puffs grow hotter with every fight it watches.</string> <!-- untranslated -->
