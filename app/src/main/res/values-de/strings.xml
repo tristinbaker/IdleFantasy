@@ -417,7 +417,7 @@
     <string name="settings_reset_desc">Alle Fähigkeiten, Gegenstände, Quests und Münzen löschen</string>
     <string name="settings_reset_btn">Zurücksetzen</string>
     <string name="reset_confirm1_title">Den gesamten Spielfortschritt zurücksetzen?</string>
-    <string name="reset_confirm1_body">Dadurch werden alle Fertigkeits-EP, Gegenstände, Münzen und der Missionsfortschritt gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
+    <string name="reset_confirm1_body">Dadurch werden alle Fertigkeits-EP, Gegenstände, Münzen und der Questfortschritt gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
     <string name="reset_confirm2_title">Bist du sicher?</string>
     <string name="reset_confirm2_body">Alles geht verloren. Du musst ganz von vorne anfangen.</string>
     <string name="reset_confirm2_btn">Ja, alles zurücksetzen</string>
@@ -1439,7 +1439,7 @@
     <string name="house_item_lamp">Wandlaterne</string>
     <string name="slayer_title">Meister der Trophäenjagd</string>
     <string name="slayer_card_desc">Aufträge und Belohnungen für Trophäenjagd</string>
-    <string name="slayer_desc">Beendet Aufträge, um Trophäenjagd-EP und Punkte zu verdienen. Erhaltet dafür exklusive Ausrüstung im Kontor des Trophäenjäger.</string>
+    <string name="slayer_desc">Schließe Aufträge ab, um Trophäenjagd-EP und Punkte zu verdienen. Gib die Punkte im Kontor aus, um exklusive Ausrüstung zu erhalten.</string>
     <string name="slayer_level_label">Level %1$d</string>
     <string name="slayer_xp_label">%1$s EP</string>
     <string name="slayer_points">%1$d Pkt.</string>
@@ -3436,8 +3436,8 @@
     <string name="prestige_path_auto_label">Verdient durch Erhöhung des Ansehens</string>
     <string name="prestige_node_auto_earned">Verdient durch Ansehen %1$d.</string>
     <string name="prestige_node_auto_pending">Automatisch frei bei Ansehen %1$d.</string>
-    <string name="prestige_button_xp_only">Erhöhe dein Ansehen für den nächsten XP Rang.</string>
-    <string name="prestige_confirm_message_xp_only">Dein %1$s Level wird auf 1 gesetzt und der nächste XP Rang wird automatisch geöffnet. Ausrüstung, die nicht mehr passt wird ausgetauscht und  nicht geltend gemachte Fortschritte der %1$s Tagesquest werden zurückgesetzt. Du bekommst auch 2x %1$s XP für 48 Stunden um schneller wieder aufzusteigen.</string>
+    <string name="prestige_button_xp_only">Erhöhe dein Ansehen für den nächsten EP-Rang.</string>
+    <string name="prestige_confirm_message_xp_only">Dein %1$s-Level wird auf 1 zurückgesetzt und der nächste EP-Rang automatisch freigeschaltet. Ausrüstung, deren Anforderungen du nicht mehr erfüllst, wird ersetzt, und nicht abgeholter Fortschritt bei der täglichen %1$s-Quest wird zurückgesetzt. Außerdem erhältst du 48 Stunden lang doppelte %1$s-EP, damit du schneller wieder aufsteigst.</string>
     <!-- Translator note: %1$s = list of race names -->
     <string name="prestige_node_race_only">Nur %1$s</string>
     <!-- Translator note: %1$s = list of race names -->
@@ -3609,7 +3609,7 @@
     <string name="seasonal_minigame_garden_chimes_name">Glockenblume</string>
     <string name="seasonal_reward_sunspire_solstice_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_sunspire_solstice_60_desc">Sonnenstein Ring</string>
-    <string name="seasonal_reward_sunspire_solstice_100_desc">Freie 48h EP Boost</string>
+    <string name="seasonal_reward_sunspire_solstice_100_desc">Kostenloser 48h-EP-Boost</string>
     <string name="seasonal_reward_sunspire_solstice_150_desc">Sonnengeschmiedeter Säbel</string>
     <string name="seasonal_reward_sunspire_solstice_200_desc">Geldbeutel (250 000 Münzen)</string>
     <string name="seasonal_reward_sunspire_solstice_250_desc">Sonnenvogelküken</string>
@@ -3617,7 +3617,7 @@
     <string name="seasonal_market_bonfire_restoke_name">Lagerfeuer anschüren (überspringt Minigame Abklingzeit)</string>
     <string name="seasonal_reward_frostfall_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_frostfall_60_desc">Frostgebundener Ring</string>
-    <string name="seasonal_reward_frostfall_100_desc">Freier 48h EP Boost</string>
+    <string name="seasonal_reward_frostfall_100_desc">Kostenloser 48h-EP-Boost</string>
     <string name="seasonal_reward_frostfall_150_desc">Eisiger Langbogen</string>
     <string name="seasonal_reward_frostfall_200_desc">Geldbeutel (250 000 Münzen)</string>
     <string name="seasonal_reward_frostfall_250_desc">Schneehase</string>
@@ -3626,7 +3626,7 @@
     <string name="seasonal_market_snowball_restock_name">Schneebälle auffüllen (überspringt Minigame Abklingzeit)</string>
     <string name="seasonal_reward_bloomtide_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_bloomtide_60_desc">Samenherzring</string>
-    <string name="seasonal_reward_bloomtide_100_desc">Kostenloser 48h XP Boost</string>
+    <string name="seasonal_reward_bloomtide_100_desc">Kostenloser 48h-EP-Boost</string>
     <string name="seasonal_reward_bloomtide_150_desc">Blütenholzstab</string>
     <string name="seasonal_reward_bloomtide_200_desc">Geldbeutel (250 000 Münzen)</string>
     <string name="seasonal_reward_bloomtide_250_desc">Haustier-Hummel</string>
