@@ -95,11 +95,7 @@ internal fun RunecraftingSheet(
     var selectedAshKey by remember { mutableStateOf<String?>(null) }
     val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 32.dp),
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         if (selectedRune == null) {
 
             Column(

@@ -89,7 +89,6 @@ fun MercantileSheetContent(
                 onStart         = { viewModel.startTradeRoute(route.id) },
             )
         }
-        item { Spacer(Modifier.height(32.dp)) }
     }
 }
 
