@@ -25,6 +25,18 @@ private val SMALL_RACES = setOf("halfling", "gnome", "dwarf")
 private val HGD_RACES   = setOf("halfling", "gnome", "dwarf")
 private val ELF_GNOME   = setOf("elf", "gnome")
 
+/**
+ * The Tower summit crown (13x7). It sits on the head itself, not the hair, so every style
+ * shares one spot: head top is row 12 for most races and 14 for the small ones.
+ */
+internal object CrownLayer {
+    const val PATH = "sprites/characters/generic/crown/crown.png"
+    const val W = 13
+    const val H = 7
+    const val X = 23
+    fun y(smallRace: Boolean): Int = if (smallRace) 9 else 7
+}
+
 internal fun loadLayer(context: Context, path: String): ImageBitmap? =
     try { context.assets.open(path).use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }
     catch (_: Exception) { null }
@@ -96,6 +108,8 @@ fun CharacterSprite(
     beardStyle:  Int,
     beardColor:  String,
     modifier:    Modifier = Modifier,
+    /** Draws the Tower summit crown on top (floor 1,000 reached). */
+    crowned:     Boolean = false,
 ) {
     val context    = LocalContext.current
     val raceKey    = race.lowercase()
@@ -132,6 +146,7 @@ fun CharacterSprite(
     val headBmp   = remember(headPath)   { headPath?.let  { loadLayer(context, it) } }
     val beardBmp  = remember(beardPath)  { beardPath?.let { loadLayer(context, it) } }
     val actionBmp = remember(actionPath) { loadLayer(context, actionPath) }
+    val crownBmp  = remember(crowned)    { if (crowned) loadLayer(context, CrownLayer.PATH) else null }
 
     var eyeFrame by remember { mutableIntStateOf(0) }
     StartedEffect(Unit) {
@@ -162,6 +177,16 @@ fun CharacterSprite(
         beardBmp?.let { draw(it, dstOff = shiftDst) }
 
         actionBmp?.let { draw(it) }
+
+        crownBmp?.let {
+            drawImage(
+                it,
+                srcSize       = IntSize(CrownLayer.W, CrownLayer.H),
+                dstOffset     = IntOffset(CrownLayer.X * w / FRAME_W, CrownLayer.y(isSmall) * h / FRAME_H),
+                dstSize       = IntSize(CrownLayer.W * w / FRAME_W, CrownLayer.H * h / FRAME_H),
+                filterQuality = FilterQuality.None,
+            )
+        }
     }
 }
 

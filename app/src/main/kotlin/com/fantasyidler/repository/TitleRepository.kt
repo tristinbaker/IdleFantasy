@@ -8,6 +8,7 @@ import com.fantasyidler.data.db.dao.QuestProgressDao
 import com.fantasyidler.data.model.MainStory
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.ui.viewmodel.TitleCatalog
+import com.fantasyidler.ui.viewmodel.TowerViewModel
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -66,6 +67,7 @@ class TitleRepository @Inject constructor(
         if (trainers.isNotEmpty() && trainers.all { it.id in flags.petBadges }) unlocked += PetArenaRepository.CHAMPION_TITLE
         if (flags.petUltimateWins > 0) unlocked += PetArenaRepository.ULTIMATE_TITLE
         for ((threat, titleId) in SiegeRepository.TITLES) if (flags.siegeBestThreat >= threat) unlocked += titleId
+        for ((floor, titleId) in TowerViewModel.TITLES) if (flags.towerBestFloor >= floor) unlocked += titleId
         unlocked += MainStory.titlesEarned(flags.storyStarted, flags.storyChapter)
         for (banner in flags.seasonalBannersEarned) unlocked += "seasonal_${banner.eventId}"
         for ((guild, titleId) in GUILD_TITLES) {

@@ -81,6 +81,10 @@ data class SessionFrame(
      *  active weapon under "weapon"), set on frame 0 only. Null = not recorded (sessions
      *  started before 2.1.0); empty = nothing equipped. Read by the hidden achievements. */
     @SerialName("gear_at_start") val gearAtStart: Map<String, String>? = null,
+    /** Craft sessions only, last frame: pet rolls the craft got (one per minute of session time). 0 = not recorded (older sessions). */
+    @SerialName("pet_rolls") val petRolls: Int = 0,
+    /** Craft sessions only, last frame: 1-based positions among [petRolls] that dropped the pet. */
+    @SerialName("pet_roll_hits") val petRollHits: List<Int> = emptyList(),
     /** Pet Arena only: pet XP earned this minute, keyed by owned pet id. */
     @SerialName("pet_xp") val petXp: Map<String, Long> = emptyMap(),
     /** Pet Arena only, frame 0: the simulation seed, so the battle screen can replay the exact fight. */

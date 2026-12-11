@@ -89,11 +89,7 @@ internal fun FiremakingSheet(
     val selectedLog = selectedKey?.let { availableLogs[it] }
     val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 32.dp),
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         if (selectedLog == null) {
             SkillSheetHeader(description = stringResource(R.string.skill_firemaking_desc))
             guildDailyButton?.invoke()
@@ -138,11 +134,15 @@ internal fun FiremakingSheet(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
-                            Spacer(Modifier.width(8.dp))
-                            SkillActionPill(
-                                text    = stringResource(if (isQueueFull) R.string.snackbar_queue_full else R.string.firemaking_burn),
-                                enabled = !isQueueFull && logsOwned > 0,
-                            )
+                            // The card is the tap target; only a full queue needs saying here.
+                            if (isQueueFull) {
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    text  = stringResource(R.string.snackbar_queue_full),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
                 }
@@ -233,7 +233,7 @@ internal fun FiremakingSheet(
                     onClick  = { onStart(key, qty); selectedKey = null },
                     enabled  = !isStarting && maxQty > 0 && !isQueueFull,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                ) { Text(stringResource(if (isQueueFull) R.string.snackbar_queue_full else R.string.firemaking_burn)) }
+                ) { Text(stringResource(if (isQueueFull) R.string.snackbar_queue_full else R.string.btn_select)) }
             }
         }
     }

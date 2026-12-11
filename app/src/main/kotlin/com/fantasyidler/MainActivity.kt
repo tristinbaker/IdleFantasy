@@ -35,6 +35,7 @@ import com.fantasyidler.ui.navigation.AppNavigation
 import com.fantasyidler.ui.theme.FantasyIdlerTheme
 import com.fantasyidler.ui.theme.LocalAppFontScale
 import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
+import com.fantasyidler.ui.theme.LocalSkillColorMode
 import com.fantasyidler.ui.viewmodel.SettingsViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -126,12 +127,14 @@ class MainActivity : AppCompatActivity() {
             val colourScheme by settingsViewModel.colourScheme.collectAsStateWithLifecycle()
             val fontScale    by settingsViewModel.fontScale.collectAsStateWithLifecycle()
             val swipeTabs    by settingsViewModel.swipeBetweenTabs.collectAsStateWithLifecycle()
+            val skillColors  by settingsViewModel.skillColorMode.collectAsStateWithLifecycle()
             val baseDensity = LocalDensity.current
             FantasyIdlerTheme(colorScheme = colourScheme) {
                 CompositionLocalProvider(
                     LocalDensity provides Density(baseDensity.density, fontScale),
                     LocalAppFontScale provides fontScale,
                     LocalTabSwipeEnabled provides swipeTabs,
+                    LocalSkillColorMode provides skillColors,
                 ) {
                     AppNavigation(
                         pendingNavigateTo  = pendingNavigateTo.value,

@@ -65,8 +65,8 @@
     <string name="label_bestiary">Бестиарий</string>
     <string name="label_enemies">Враги</string>
     <string name="label_bosses">Боссы</string>
-    <string name="label_mainland">Mainland</string> <!-- untranslated -->
-    <string name="label_elder">Elder</string> <!-- untranslated -->
+    <string name="label_mainland">Материк</string>
+    <string name="label_elder">Старший</string>
     <string name="label_by_location">По месту</string>
     <string name="bestiary_not_encountered">Ещё не встречен</string>
     <string name="bestiary_filter_all">Все</string>
@@ -330,6 +330,11 @@
     <string name="settings_profile_layout_desc">Боковая панель или верхние вкладки</string>
     <string name="settings_profile_layout_rail">Панель</string>
     <string name="settings_profile_layout_tabs">Вкладки</string>
+    <string name="settings_skill_colors">Цвета навыков</string>
+    <string name="settings_skill_colors_desc">Как придается оттенок экранам с изображением навыков</string>
+    <string name="settings_skill_colors_skill">По каждому навыку</string>
+    <string name="settings_skill_colors_category">По категориям</string>
+    <string name="settings_skill_colors_theme">Цвет темы</string>
     <string name="settings_quest_dots">Точки заданий на навыке</string>
     <string name="settings_quest_dots_desc">Показывает золотую точку на навыках, для которых открыто задание</string>
     <string name="settings_monument_touch_indicator">Индикатор прикосновения к Монументу</string>
@@ -934,6 +939,7 @@
     <string name="appearance_hair_color">Цвет волос</string>
     <string name="appearance_beard">Борода</string>
     <string name="appearance_beard_color">Цвет бороды</string>
+    <string name="appearance_show_crown">Show crown</string> <!-- untranslated -->
     <string name="appearance_save">Сохранить внешность</string>
 
     <!-- ===== OnboardingScreen ===== -->
@@ -1936,7 +1942,7 @@
     <string name="pet_warhound_stage3_name">Гончая, прорывающая осаду</string>
     <string name="pet_arena_rarity_mythic">Мифический</string>
     <string name="pet_arena_ultimate">Ultimate Challenge</string> <!-- untranslated -->
-    <string name="pet_arena_ultimate_subtitle">ервый зверь. 99-й уровень, 15 300 HP</string>
+    <string name="pet_arena_ultimate_subtitle">Первый зверь. 99-й уровень, 15 300 HP</string>
     <string name="pet_arena_ultimate_locked">Заработайте все 8 значков, чтобы сразиться с ним.</string>
     <string name="pet_arena_ultimate_desc">Один огромный противник против 8 ваших питомцев. Он меняет тип по ходу боя, наносит удар по всей вашей команде каждые несколько ходов и впадает в ярость через 16 минут. Победить может только 8 полностью обученных питомцев, а его аура отменяет эффект «Хорошо накормлен».</string>
     <string name="pet_arena_ultimate_reward">Каждая победа — огромный набор монет и редких ресурсов. Каждая сотая победа — Эфирный птенец, самый редкий питомец.</string>
@@ -1971,6 +1977,10 @@
     <string name="title_siege_bulwark_requirement">Защитите городские стены от угрозы со стороны отряда из 50 воинов</string>
     <string name="title_siege_lord_protector_name">Лорд защитник</string>
     <string name="title_siege_lord_protector_requirement">Защитите городские стены от угрозы со стороны отряда из 90 воинов</string>
+    <string name="title_tower_skybound_name">Skybound</string> <!-- untranslated -->
+    <string name="title_tower_skybound_requirement">Reach floor 500 of the Infinite Tower</string> <!-- untranslated -->
+    <string name="title_tower_sovereign_name">Sovereign of the Spire</string> <!-- untranslated -->
+    <string name="title_tower_sovereign_requirement">Reach floor 1,000 of the Infinite Tower</string> <!-- untranslated -->
     <string name="pet_arena_rest_note">Раны сохраняются от сеанса к сеансу. Домашние питомцы восстанавливают все очки здоровья в течение 2 часов, либо можно накормить их приготовленным лакомством, чтобы сразу вылечить их и обеспечить им статус «Сытый» (бонус к атаке и защите) к следующему бою.</string>
     <string name="pet_arena_resting">Полное восстановление в %1$s</string>
     <string name="pet_arena_knocked_out">Выведен из строя: восстановится через %1$s или дайте ему лакомство</string>
@@ -2141,7 +2151,7 @@
     <string name="siege_home_warlord">Полководец</string>
     <string name="siege_underway">%1$s у стен!</string>
     <string name="siege_ends_in">Ends in %1$s</string> <!-- untranslated -->
-    <string name="siege_warband_line">Заканчивается через %1$s</string>
+    <string name="siege_warband_line">Угроза %1$d: %2$d волн примерно по %3$d</string>
     <string name="siege_warlord_leads">Под руководством %1$s</string>
     <string name="siege_weak_point">Weakest against %1$s</string> <!-- untranslated -->
     <string name="siege_weak_melee">melee</string> <!-- untranslated -->
@@ -2181,22 +2191,22 @@
     <string name="siege_defense_spike_pit">%1$d spike traps each wave</string> <!-- untranslated -->
     <string name="siege_defense_mage_tower">Spells per round: %1$d, accuracy +%2$d</string> <!-- untranslated -->
     <string name="siege_defense_not_built">Not built</string> <!-- untranslated -->
-    <string name="siege_wall_tier_1">Palisade</string> <!-- untranslated -->
-    <string name="siege_wall_tier_2">Stone Wall</string> <!-- untranslated -->
-    <string name="siege_wall_tier_3">Fortified Wall</string> <!-- untranslated -->
-    <string name="siege_wall_tier_4">Bastion</string> <!-- untranslated -->
-    <string name="siege_record">Held %1$d, breached %2$d</string> <!-- untranslated -->
+    <string name="siege_wall_tier_1">Палисад</string>
+    <string name="siege_wall_tier_2">Каменная стена</string>
+    <string name="siege_wall_tier_3">Укреплённая стена</string>
+    <string name="siege_wall_tier_4">Бастион</string>
+    <string name="siege_record">Удержано %1$d, прорвано %2$d</string>
     <string name="siege_best_threat">Highest threat held: %1$d</string> <!-- untranslated -->
-    <string name="siege_warlords_slain">Warlords slain: %1$d</string> <!-- untranslated -->
-    <string name="siege_next_title">Next title at threat %1$d</string> <!-- untranslated -->
-    <string name="siege_history_empty">No sieges yet.</string> <!-- untranslated -->
+    <string name="siege_warlords_slain">Убитых военачальников: %1$d</string>
+    <string name="siege_next_title">Следующий титул под угрозой %1$d</string>
+    <string name="siege_history_empty">Осады пока не было.</string>
     <string name="siege_history_held">Held: %1$s, threat %2$d, %3$d slain</string> <!-- untranslated -->
     <string name="siege_history_breached">Breached: %1$s, threat %2$d, %3$d slain</string> <!-- untranslated -->
-    <string name="siege_result_held">The walls held!</string> <!-- untranslated -->
-    <string name="siege_result_breached">The walls were breached</string> <!-- untranslated -->
+    <string name="siege_result_held">Стены устояли!</string>
+    <string name="siege_result_breached">Стены были прорваны</string>
     <string name="siege_result_summary">%1$s, threat %2$d: %3$d slain, %4$d of %5$d waves beaten</string> <!-- untranslated -->
     <string name="siege_result_wall">Wall: %1$d / %2$d HP</string> <!-- untranslated -->
-    <string name="siege_result_warlord">The warlord fell!</string> <!-- untranslated -->
+    <string name="siege_result_warlord">Военачальник пал!</string>
     <string name="siege_result_guardian">The Guardian armor set is yours!</string> <!-- untranslated -->
     <string name="siege_result_guardian_replaced">Lost Guardian armor replaced: %1$s</string> <!-- untranslated -->
     <string name="siege_result_halved">The attackers got into the town and carried off half the loot.</string> <!-- untranslated -->
@@ -2436,7 +2446,7 @@
     <string name="achievement_hidden_green_thumb_of_fate_name">Green Thumb of Fate</string> <!-- untranslated -->
     <string name="achievement_hidden_green_thumb_of_fate_desc">Harvest 3,000 times without the farming pet dropping</string> <!-- untranslated -->
     <string name="achievement_hidden_deja_vu_name">Deja Vu</string> <!-- untranslated -->
-    <string name="achievement_hidden_deja_vu_desc">Have the same pet drop twice within 10 minutes of gathering, 10 crafting sessions or 10 farming harvests</string> <!-- untranslated -->
+    <string name="achievement_hidden_deja_vu_desc">Have the same pet drop twice within 10 minutes of gathering or crafting, or 10 farming harvests</string> <!-- untranslated -->
     <string name="achievement_hidden_back_to_back_name">Back to Back</string> <!-- untranslated -->
     <string name="achievement_hidden_back_to_back_desc">Have a raid pet drop within 10 kills of its last drop</string> <!-- untranslated -->
     <string name="achievement_hidden_twice_blessed_name">Twice Blessed</string> <!-- untranslated -->
@@ -2712,6 +2722,9 @@
     <string name="bonus_xp">+%1$d%% опыта</string>
     <string name="bonus_coin_drops">+%1$d%% выпадения монет</string>
     <string name="bonus_hp">+%1$d ОЗ</string>
+    <string name="bonus_tower_attack">+%1$d attack</string> <!-- untranslated -->
+    <string name="bonus_tower_defense">+%1$d defense</string> <!-- untranslated -->
+    <string name="bonus_tower_only">Tower only</string> <!-- untranslated -->
     <string name="snackbar_added_to_queue">Добавлено в очередь: %1$s.</string>
     <string name="snackbar_queue_full">Очередь заполнена.</string>
     <string name="combat_start_failed">Не удалось запустить: %1$s</string>
@@ -2847,9 +2860,14 @@
     <string name="tower_milestone_sword">%1$s (атака +72, сила +75)</string>
     <string name="tower_milestone_cape">%1$s (атака/сила/защита +14, стрельба/магия +12) + 500 000 монет</string>
     <string name="tower_milestone_crossbow">%1$s (атака стрельбы +78, сила стрельбы +52)</string>
-    <string name="tower_milestone_staff">%1$s (магическая атака +68, магический урон +18, бесконечные руны) + 1 000 000 монет</string>
+    <string name="tower_milestone_staff">%1$s (магическая атака +95, магический урон +28, бесконечные руны) + 1 000 000 монет</string>
+    <string name="tower_milestone_attack_3">+3 attack, ranged and magic in the Tower</string> <!-- untranslated -->
+    <string name="tower_milestone_defense_5">+5 defense in the Tower</string> <!-- untranslated -->
+    <string name="tower_milestone_title_500" formatted="false">Title: Skybound + 1% tower coin drops</string> <!-- untranslated -->
+    <string name="tower_milestone_crown">Title: Sovereign of the Spire</string> <!-- untranslated -->
     <string name="tower_enemies_this_floor">Враги</string>
     <string name="tower_enemy_strength">Сила врагов: %1$s%%</string>
+    <string name="tower_enemy_accuracy">Enemy accuracy: %1$s%%</string> <!-- untranslated -->
     <string name="tower_entry_card_desc">Бесконечный подъём. Как высоко вы заберётесь?</string>
     <string name="tower_collect_prompt">Соберите свой заход по башне</string>
     <string name="tower_home_collect_hint">Откройте экран «Башня», чтобы собрать этот заход</string>
@@ -3172,6 +3190,7 @@
     <string name="skill_row_queue">Queue</string> <!-- untranslated -->
     <string name="skill_row_make">Make ×%1$s</string> <!-- untranslated -->
     <string name="skill_row_xp_each">%1$s XP each</string> <!-- untranslated -->
+    <string name="skill_row_can_make">Can make %1$s</string> <!-- untranslated -->
     <string name="skill_row_unlocks_at">Unlocks at level %1$d</string> <!-- untranslated -->
     <string name="skill_row_owned">Owned %1$s</string> <!-- untranslated -->
     <string name="skill_row_material">%1$s ×%2$d  ·  have %3$s</string> <!-- untranslated -->
@@ -3261,6 +3280,8 @@
     <string name="petpedia_evolutions">Evolutions</string> <!-- untranslated -->
     <string name="petpedia_unknown">\?\?\?</string> <!-- untranslated -->
     <string name="petpedia_all_found">Every pet found!</string> <!-- untranslated -->
+    <string name="petpedia_filter_not_ascended">Not ascended</string> <!-- untranslated -->
+    <string name="petpedia_all_ascended">Every pet you own is fully ascended!</string> <!-- untranslated -->
     <string name="pet_dragon_whelp_source">King Black Dragon raid (1/100 per kill)</string> <!-- untranslated -->
     <string name="pet_imp_pet_source">Demon Lord raid (1/100 per kill)</string> <!-- untranslated -->
     <string name="pet_baby_kraken_source">Kraken raid (1/100 per kill)</string> <!-- untranslated -->

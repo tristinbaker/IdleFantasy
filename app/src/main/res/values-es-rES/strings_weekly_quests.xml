@@ -62,7 +62,7 @@
     <string name="quest_weekly_guild_supporter_name">Colaborador del Gremio</string>
     <string name="quest_weekly_guild_supporter_desc">Completa 20 solicitudes diarias del gremio esta semana.</string>
     <string name="quest_weekly_scribe_minor_name">Tinta y Más Tinta</string>
-    <string name="quest_weekly_scribe_minor_desc">Scribe 300 Minor Enchantment Scrolls this week.</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_minor_desc">Inscribe 300 pergaminos de encantamiento mínimos esta semana.</string>
     <string name="quest_weekly_scribe_mythic_name">Páginas Ardientes</string>
-    <string name="quest_weekly_scribe_mythic_desc">Scribe 150 Mythic Enchantment Scrolls this week.</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_mythic_desc">Inscribe 150 pergaminos de encantamiento míticos esta semana.</string>
 </resources>

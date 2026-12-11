@@ -408,6 +408,24 @@ internal fun BonusesTab(
                     )
                 }
             }
+            if (state.towerAttackBonus > 0) {
+                item {
+                    BonusRow(
+                        name  = stringResource(R.string.tower_title),
+                        pct   = stringResource(R.string.bonus_tower_attack, state.towerAttackBonus),
+                        scope = stringResource(R.string.bonus_tower_only)
+                    )
+                }
+            }
+            if (state.towerDefenseBonus > 0) {
+                item {
+                    BonusRow(
+                        name  = stringResource(R.string.tower_title),
+                        pct   = stringResource(R.string.bonus_tower_defense, state.towerDefenseBonus),
+                        scope = stringResource(R.string.bonus_tower_only)
+                    )
+                }
+            }
         }
 
         item { Spacer(Modifier.height(16.dp)) }

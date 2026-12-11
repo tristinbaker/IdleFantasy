@@ -83,7 +83,8 @@ def add_static_pages():
                 ("firemaking", PageInfo(skill_name("firemaking"), "Firemaking.md", gen_firemaking, skill_icon_path("firemaking"))),
                 ("runecrafting", PageInfo(skill_name("runecrafting"), "Runecrafting.md", gen_runecrafting, skill_icon_path("runecrafting"))),
                 ("herblore", PageInfo(skill_name("herblore"), "Herblore.md", gen_herblore, skill_icon_path("herblore"))),
-                ("construction", PageInfo(skill_name("construction"), "Construction.md", gen_construction, skill_icon_path("construction")))
+                ("construction", PageInfo(skill_name("construction"), "Construction.md", gen_construction, skill_icon_path("construction"))),
+                ("enchanting", PageInfo(skill_name("enchanting"), "Enchanting.md", gen_enchanting)),
             ]],
             ["Support", False, [
                 ("prayer", PageInfo(skill_name("prayer"), "Prayer.md", gen_prayer, skill_icon_path("prayer"))),
@@ -127,9 +128,11 @@ def add_static_pages():
         ["Miscellaneous", False, [
             ("expeditions", PageInfo("Expeditions", "Expeditions.md", gen_expeditions, skill_icon_path("expedition"))),
             ("pets", PageInfo("Pets", "Pets.md", gen_pets)),
+            ("pet_arena", PageInfo("Pet Arena", "PetArena.md", gen_pet_arena)),
             ("quests", PageInfo("Quests", "Quests.md", gen_quests)),
             ("main_story", PageInfo("Main Story", "MainStory.md", gen_main_story)),
             ("titles", PageInfo("Titles", "Titles.md", gen_titles)),
+            ("achievements", PageInfo("Achievements", "Achievements.md", gen_achievements)),
             ("seasonal_events", PageInfo("Seasonal Events", "SeasonalEvents.md", gen_seasonal_events)),
         ]],
         ["Guides", False, [
@@ -765,6 +768,7 @@ def gen_skills() -> str:
         ("runecrafting", "crafting"),
         ("herblore", "crafting"),
         ("construction", "crafting"),
+        ("enchanting", "crafting"),
         ("attack", "combat"),
         ("strength", "combat"),
         ("defense", "combat"),
@@ -774,8 +778,14 @@ def gen_skills() -> str:
         ("prayer", "support"),
         ("slayer", "combat"),
     ]
+    # Enchanting has no drawable icon in the game; it shows this emoji instead.
+    fallback_icons = {"enchanting": "✨"}
+
+    def icon(skill: str) -> str:
+        return html_image(skill_icon_path(skill), "", "text") if skill_icon_path(skill).is_file() else fallback_icons.get(skill, "")
+
     rows = [
-        [f"{html_image(skill_icon_path(skill), "", "text")} {link(skill) if skill in PAGE_DIRECTORY else skill_name(skill)}", cat.title(), skill_desc(skill)]
+        [f"{icon(skill)} {link(skill) if skill in PAGE_DIRECTORY else skill_name(skill)}", cat.title(), skill_desc(skill)]
         for skill, cat in skill_list
     ]
 
@@ -1232,6 +1242,78 @@ def gen_herblore() -> str:
     )
 
 
+# Mirrored from data/model/Enchanting.kt (EnchantTier, EnchantEffect, Enchanting.range, GEM_FLOORS, FUSE_COST)
+_ENCHANT_TIERS = ["minor", "lesser", "greater", "grand", "mythic", "legendary"]
+_ENCHANT_PCT_RANGES = [(2, 4), (4, 7), (7, 10), (10, 14), (14, 18), (18, 22)]
+_ENCHANT_EFFECTS = [
+    # (effect key, gear it rolls on, per-tier ranges)
+    ("accuracy", "Weapons, armor", _ENCHANT_PCT_RANGES),
+    ("power", "Weapons, armor", _ENCHANT_PCT_RANGES),
+    ("defense", "Armor", _ENCHANT_PCT_RANGES),
+    ("vitality", "Armor", [(10, 10), (10, 20), (20, 30), (30, 50), (50, 70), (70, 100)]),
+    ("conservation", "Ranged and magic weapons", [(3, 5), (5, 8), (8, 12), (12, 16), (16, 20), (20, 25)]),
+    ("efficiency", "Tools", _ENCHANT_PCT_RANGES),
+    ("wisdom", "Tools (not ironman)", [(1, 2), (2, 3), (3, 5), (5, 7), (7, 9), (9, 12)]),
+]
+_ENCHANT_EMPOWERED_RANGE = (25, 40)
+_ENCHANT_GEM_FLOORS = {"sapphire": 0.25, "emerald": 0.45, "ruby": 0.65, "diamond": 0.85}
+_ENCHANT_FUSE_COST = 4
+# Mirrored from EnchantQuality.of()
+_ENCHANT_QUALITY = [("faint", "Bottom 35% of the range"), ("steady", "35% to 70%"), ("strong", "70% to the top"), ("perfect", "The top value")]
+
+
+def gen_enchanting() -> str:
+    recipes = load("recipes/enchanting.json")
+    assert isinstance(recipes, dict)
+    scroll_rows = sorted(
+        [[item_name(k), r["level_required"], fmt_materials(r["materials"]), fmt_amount(int(r["xp_per_item"]))] for k, r in recipes.items()],
+        key=lambda r: r[1],
+    )
+    tier_names = [STRINGS.get_string(f"enchant_tier_{t}") for t in _ENCHANT_TIERS]
+
+    def fmt_range(effect: str, lo: int, hi: int) -> str:
+        unit = " HP" if effect == "vitality" else "%"
+        return f"{lo}{unit}" if lo == hi else f"{lo} to {hi}{unit}"
+
+    effect_rows = [
+        [STRINGS.get_string(f"enchant_effect_{e}", 0).replace("+0% ", "").replace("+0 ", ""), gear, *[fmt_range(e, lo, hi) for lo, hi in ranges]]
+        for e, gear, ranges in _ENCHANT_EFFECTS
+    ]
+    lo, hi = _ENCHANT_EMPOWERED_RANGE
+    effect_rows.append(["Empowered (all stats)", "Any (Legendary only)", *([""] * (len(_ENCHANT_TIERS) - 1)), f"{lo} to {hi}%"])
+
+    quality_rows = [[STRINGS.get_string(f"enchant_quality_{q}"), desc] for q, desc in _ENCHANT_QUALITY]
+    gem_rows = [[item_name(g), f"Top {round((1 - floor) * 100)}% of the range"] for g, floor in _ENCHANT_GEM_FLOORS.items()]
+
+    tree = next(t for t in load("prestige_paths.json") if t["skill"] == "enchanting")
+    prestige_rows = []
+    for path in tree["paths"]:
+        if path.get("auto"):
+            continue
+        path_name = STRINGS.get_string(f"prestige_path_enchanting_{path['key']}")
+        for node in path["nodes"]:
+            prestige_rows.append([path_name, prestige_effect_desc(node["effect"], node.get("value", 0)), node["cost"]])
+
+    return get_template("skills/crafting/enchanting").format(
+        scroll_table=table(["Scroll", "Level", "Materials", "XP / Scroll"], scroll_rows),
+        cape_bonus="10%",
+        guild_cape_bonus="5%",
+        owlet=f"{link('pets', pet_name('spellbound_owlet'))}",
+        effect_table=table(["Effect", "Rolls on", *tier_names], effect_rows),
+        empowered_range=f"{lo}% to {hi}%",
+        quality_table=table(["Quality", "Where the roll landed"], quality_rows),
+        gem_table=table(["Gem", "Roll lands in"], gem_rows),
+        fuse_cost=_ENCHANT_FUSE_COST,
+        prestige_table=table(["Path", "Upgrade", "Cost (points)"], prestige_rows),
+        skills_link=link("skills"),
+        quests_link=link("quests"),
+        titles_link=link("titles"),
+        title=title_name("master_enchanter"),
+        guilds_link=link("guilds"),
+        achievements_link=link("achievements"),
+    )
+
+
 def gen_construction() -> str:
     recipes = load("recipes/construction.json")
     assert isinstance(recipes, dict)
@@ -1492,6 +1574,9 @@ def gen_equipment() -> str:
     return get_template("inventory/equipment").format(
         equipment="\n\n".join(sections),
         heirlooms_link=link("heirlooms"),
+        enchanting_link=link("enchanting"),
+        # Mirrored from GearPreset.MAX_PRESETS
+        max_loadouts=10,
     )
 
 
@@ -1832,13 +1917,137 @@ def gen_pets() -> str:
             f"{pet.get('emoji', '')} {pet_name(pet['id'])}".strip(),
             pet.get("source", "—"),
             _pet_boost(pet),
+            STRINGS.get_string(f"pet_arena_rarity_{pet['rarity']}") if pet.get("rarity") else "",
+            STRINGS.get_string(f"pet_arena_type_{pet['battle_type']}") if pet.get("battle_type") else "",
             pet_desc(pet["id"]),
         ]
         for pet in sorted(pets.values(), key=lambda x: pet_name(x["id"]))
     ]
     return get_template("miscellaneous/pets").format(
-        pet_table=table(["Pet", "Source", "Bonus", "Description"], rows),
+        pet_table=table(["Pet", "Source", "Bonus", "Rarity", "Type", "Description"], rows),
+        arena_link=link("pet_arena"),
     )
+
+
+# Mirrored from AchievementsViewModel (group order, ids and emoji)
+_ACHIEVEMENT_GROUPS = {
+    "Levelling": [("total_50", "⚔️"), ("total_100", "🗺️"), ("total_250", "📈"), ("total_500", "🏅"), ("total_750", "🥇"),
+                  ("total_1000", "🌟"), ("total_1500", "👑"), ("skill_99", "💯"), ("all_99", "🏆")],
+    "Combat": [("combat_10", "🗡️"), ("combat_30", "⚔️"), ("combat_50", "🛡️"), ("combat_75", "💀"), ("combat_99", "👹"), ("combat_113", "🏆")],
+    "Quests": [("quest_1", "📜"), ("quest_5", "📜"), ("quest_25", "📚"), ("quest_50", "🏅"), ("quest_all", "🏆")],
+    "Collection": [("pet_first", "🐾"), ("pet_all", "🦁")],
+    "Prestige": [("prestige_first", "⭐"), ("prestige_node_first", "🌱"), ("prestige_path_complete", "🏁"), ("prestige_all_1", "⭐⭐"),
+                 ("prestige_tree_one", "🌟"), ("prestige_all_3", "👑")],
+    "Town": [("town_first_upgrade", "🏗️"), ("town_all_tier1", "🏘️"), ("town_one_maxed", "🏰"), ("town_all_maxed", "👑")],
+    "Arena": [("arena_first_win", "🏟️"), ("arena_evolution", "✨"), ("arena_pet_99", "💞"), ("arena_all_badges", "🏅"),
+              ("arena_ultimate", "🐲"), ("arena_ascend", "⭐"), ("arena_ascend_max", "🌟")],
+    "Sieges": [("siege_first", "🏰"), ("siege_steady", "🧱"), ("siege_warlord", "⚔️"), ("siege_threat_25", "🛡️"),
+               ("siege_threat_50", "👑"), ("siege_guardian", "⚜️")],
+    "Tower": [("tower_first_floor", "🗼"), ("tower_floor_10", "🗼"), ("tower_floor_50", "🗼"), ("tower_floor_100", "🏆"),
+              ("tower_floor_250", "👑"), ("tower_all_milestones", "🌟")],
+    "Enchanting": [("enchant_first", "✨"), ("enchant_perfect", "💫"), ("enchant_full_armor", "🛡️"), ("enchant_legendary", "🌟"),
+                   ("enchant_second_line", "🔱"), ("enchant_99", "📜")],
+}
+# Mirrored from HiddenAchievements.ALL
+_HIDDEN_ACHIEVEMENT_COUNT = 30
+
+
+def gen_achievements() -> str:
+    sections = []
+    for group, entries in _ACHIEVEMENT_GROUPS.items():
+        rows = [[f"{emoji} {STRINGS.get_string(f'achievement_{a}_name')}", STRINGS.get_string(f"achievement_{a}_desc")] for a, emoji in entries]
+        sections.append(f"## {group}\n\n" + table(["Achievement", "How to unlock"], rows))
+    return get_template("miscellaneous/achievements").format(
+        total=sum(len(v) for v in _ACHIEVEMENT_GROUPS.values()),
+        achievement_sections="\n\n".join(sections),
+        hidden_count=_HIDDEN_ACHIEVEMENT_COUNT,
+    )
+
+
+# Mirrored from simulator/PetBattle.kt
+_PET_MAX_TEAM = 3
+_PET_MAX_LEVEL = 99
+_PET_STAGE_2 = 30
+_PET_STAGE_3 = 60
+_PET_ALPHA_LEVELS_ABOVE = 5
+
+
+def _arena_loot(loot: list) -> str:
+    parts = []
+    for drop in loot:
+        if drop["item"] == "coins":
+            continue
+        qty = drop["quantity_min"] if drop["quantity_min"] == drop["quantity_max"] else f"{drop['quantity_min']} to {drop['quantity_max']}"
+        parts.append(f"{item_name(drop['item'])} ×{qty} ({drop['chance'] * 100:g}%)")
+    return ", ".join(parts)
+
+
+def gen_pet_arena() -> str:
+    arena = load("pet_arena.json")
+    assert isinstance(arena, dict)
+    creatures = arena["creatures"]
+
+    def creature(cid: str) -> str:
+        c = creatures[cid]
+        return f"{c.get('emoji', '')} {STRINGS.get_string(f'arena_creature_{cid}_name')} ({STRINGS.get_string('pet_arena_type_' + c['battle_type'])})".strip()
+
+    treat_rows = [
+        [item_name(t), item_name(load("recipes/cooking.json")[t]["raw_item"]), f"{round(v['heal'] * 100)}% of max HP", f"+{v['well_fed']}%"]
+        for t, v in arena["treats"].items()
+    ]
+
+    zone_sections = []
+    for z in arena["zones"]:
+        coins = next((d for d in z["loot"] if d["item"] == "coins"), None)
+        lines = [
+            f"### {z.get('emoji', '')} {STRINGS.get_string(f'arena_zone_{z['id']}_name')}".rstrip(),
+            "",
+            f"- **Levels:** {z['level_min']} to {z['level_max']}",
+            f"- **Badges needed:** {z['badges_required']}",
+            f"- **Creatures:** {', '.join(creature(c) for c in z['creatures'])}",
+        ]
+        if coins:
+            lines.append(f"- **Coins per win:** {coins['quantity_min']} to {coins['quantity_max']}")
+        lines.append(f"- **Drops per win:** {_arena_loot(z['loot'])}")
+        zone_sections.append("\n".join(lines))
+
+    trainer_rows = []
+    for i, t in enumerate(arena["trainers"], start=1):
+        reward = ", ".join([f"{fmt_amount(t['reward_coins'])} coins"] + [f"{item_name(k)} ×{v}" for k, v in t.get("reward_items", {}).items()])
+        trainer_rows.append([
+            i,
+            f"{t.get('emoji', '')} {STRINGS.get_string(f'arena_trainer_{t['id']}_name')}".strip(),
+            t["level"],
+            ", ".join(creature(c) for c in t["team"]),
+            f"{t.get('badge_emoji', '')} {STRINGS.get_string(f'arena_badge_{t['id']}_name')}".strip(),
+            reward,
+        ])
+
+    u = arena["ultimate"]
+    page = get_template("miscellaneous/pet_arena").format(
+        table_of_contents="{table_of_contents}",
+        max_team=_PET_MAX_TEAM,
+        max_level=_PET_MAX_LEVEL,
+        stage_2=_PET_STAGE_2,
+        stage_3=_PET_STAGE_3,
+        pets_link=link("pets"),
+        cooking_link=link("cooking"),
+        treat_table=table(["Treat", "Cooked from", "Heals", "Well Fed (attack and defense)"], treat_rows),
+        alpha_levels=_PET_ALPHA_LEVELS_ABOVE,
+        zone_sections="\n\n".join(zone_sections),
+        trainer_table=table(["#", "Trainer", "Level", "Team", "Badge", "First-win reward"], trainer_rows),
+        ultimate_name=STRINGS.get_string(f"arena_creature_{u['id']}_name"),
+        ultimate_level=u["level"],
+        ultimate_hp=fmt_amount(u["max_hp"]),
+        ultimate_team=u["team_size"],
+        ultimate_odds=round(1 / u["pet_chance"]),
+        ultimate_pet=pet_name(u["pet_drop"]),
+        achievements_link=link("achievements"),
+        titles_link=link("titles"),
+        champion_title=title_name("arena_champion"),
+        ultimate_title=title_name("first_beast_slayer"),
+    )
+    return page.format(table_of_contents=f"## Table of contents\n\n{gen_table_of_contents(page)}")
 
 
 def gen_workers() -> str:
@@ -2286,6 +2495,7 @@ def gen_titles() -> str:
         "runecrafting": "runemaster",
         "herblore": "master_herbalist",
         "construction": "master_builder",
+        "enchanting": "master_enchanter",
         "prayer": "devout",
         "thieving": "master_thief",
         "firemaking": "flamekeeper",
@@ -2312,6 +2522,12 @@ def gen_titles() -> str:
         ["Patron of the Realm", "Complete the Grand Monument"],
         [title_name("duster"), f"Finish Landfall in the {link('main_story')}"],
         [title_name("bane_of_kurzul"), f"Defeat {link('kurzul')} to finish the {link('main_story')}"],
+        # Mirrored from PetArenaRepository, SiegeRepository.TITLES and TowerViewModel.TITLES
+        *[[title_name(t), STRINGS.get_string(f"title_{t}_requirement")] for t in [
+            "arena_champion", "first_beast_slayer",
+            "siege_watchman", "siege_warden", "siege_bulwark", "siege_lord_protector",
+            "tower_skybound", "tower_sovereign",
+        ]],
     ]
     other_table = table(["Title", "Requirement"], other_rows)
 
@@ -2332,6 +2548,8 @@ def gen_combat_basics() -> str:
         fletching_link=link("fletching"),
         crafting_link=link("crafting"),
         runecrafting_link=link("runecrafting"),
+        enchanting_link=link("enchanting"),
+        tower_guide_link=link("guide_the_infinite_tower"),
         herblore_link=link("herblore"),
         cooking_link=link("cooking"),
         fishing_link=link("fishing"),
@@ -2490,8 +2708,68 @@ def gen_housing() -> str:
 # ---------------------------------------------------------------------------
 
 # Add generators here if you want to reference game data
+def _equip_line(key: str, stats: list[tuple[str, str]]) -> str:
+    item = load("equipment.json")[key]
+    parts = [f"{label} +{item[field]}" for field, label in stats if item.get(field)]
+    return f"{item_name(key)} ({', '.join(parts)})"
+
+
+def gen_guide_the_infinite_tower(guide: str) -> str:
+    equip = load("equipment.json")
+    assert isinstance(equip, dict)
+    d = [("defense_bonus", "Defence")]
+    melee = [("attack_bonus", "attack"), ("strength_bonus", "strength"), ("defense_bonus", "Defence")]
+    # Mirrored from TowerViewModel.MILESTONES and claimMilestone()
+    milestones = [
+        (10, _equip_line("tower_ring", melee)), (20, "+1% Tower XP"), (30, "5,000 coins"),
+        (40, _equip_line("tower_shield", d)), (50, _equip_line("tower_amulet", melee)), (60, "+50 max HP"),
+        (70, "+2% Tower XP"), (80, "25,000 coins"), (90, _equip_line("tower_helm", d + [("strength_bonus", "strength")])),
+        (100, f"{pet_name('tower_pet')} pet (+5% combat XP)"), (110, "+1% Tower coin drops"), (120, _equip_line("tower_body", d)),
+        (130, "+2% Tower XP"), (140, "100,000 coins"),
+        (150, f"{_equip_line('tower_legs', d)}, {_equip_line('tower_plateskirt', d)}, {_equip_line('tower_boots', d)}"),
+        (160, "+50 max HP"), (170, "+1% Tower coin drops"), (180, _equip_line("tower_sword", melee)), (190, "+2% Tower XP"),
+        (200, f"{_equip_line('tower_cape', melee)} and 500,000 coins"), (210, "+50 max HP"),
+        (220, _equip_line("tower_crossbow", [("ranged_attack_bonus", "ranged attack"), ("ranged_strength_bonus", "ranged strength")])),
+        (230, "+1% Tower coin drops"), (240, "+2% Tower XP"),
+        (250, f"{_equip_line('void_staff', [('magic_attack_bonus', 'magic attack'), ('magic_damage_bonus', 'magic damage')])}, infinite runes, and 1,000,000 coins"),
+        (300, "+2% Tower XP"), (400, "+3 attack, ranged and magic in the Tower"), (500, f"Title: {title_name('tower_skybound')}, and +1% Tower coin drops"),
+        (600, "+5 Defence in the Tower"), (700, "+2% Tower XP"), (800, "+3 attack, ranged and magic in the Tower"),
+        (900, "+5 Defence in the Tower"), (1000, f"Title: {title_name('tower_sovereign')}, and a crown for your character"),
+    ]
+    milestone_table = table(["Floor", "Reward"], [[f"**{fmt_amount(f)}**" if f in (40, 90, 120, 150, 250, 1000) else fmt_amount(f), r] for f, r in milestones])
+
+    def total(keys: list[str]) -> int:
+        return sum(equip[k].get("defense_bonus", 0) for k in keys)
+
+    gear_sets = [
+        ("Defence 40", ["adamantite_full_helmet", "adamantite_platebody", "adamantite_plateskirt", "adamantite_boots", "adamantite_kiteshield"]),
+        ("Defence 50", ["runite_full_helmet", "runite_platebody", "runite_plateskirt", "runite_boots", "tower_shield"]),
+        ("Defence 60", ["tower_helm", "dwarven_platebody", "dwarven_platelegs", "dragon_boots", "tower_shield"]),
+        ("Defence 70", ["tower_helm", "tower_body", "tower_plateskirt", "tower_boots", "tower_shield"]),
+        ("Defence 85", ["tower_helm", "divine_platebody", "divine_platelegs", "divine_boots", "divine_shield"]),
+        ("Defence 90", ["guardian_helm", "guardian_platebody", "guardian_platelegs", "guardian_boots", "guardian_shield"]),
+        ("Elder Isle", ["elder_helm", "elder_platebody", "elder_platelegs", "elder_boots", "elder_shield"]),
+    ]
+    gear_rows = [[stage, f"**{fmt_amount(total(keys))}**", *[f"{item_name(k)} ({equip[k].get('defense_bonus', 0)})" for k in keys]] for stage, keys in gear_sets]
+    gear_table = table(["Stage", "Armour Defence", "Head", "Body", "Legs", "Boots", "Shield"], gear_rows)
+
+    content = guide.format(
+        table_of_contents="{table_of_contents}",
+        tower_bestiary=html_image(IMAGES_DIR / "guides" / "tower_bestiary.png", classes="guide-img"),
+        tower_defence=html_image(IMAGES_DIR / "guides" / "tower_defence.png", classes="guide-img"),
+        tower_milestones=milestone_table,
+        tower_gear=gear_table,
+        enchanting=link("enchanting"),
+        sieges=link("sieges"),
+        elder_armor=link("elder_armor"),
+        titles=link("titles"),
+        combat_basics=link("combat_basics"),
+    )
+    return content.format(table_of_contents=f"## Table of contents\n\n{gen_table_of_contents(content)}")
+
+
 PLAYER_GUIDE_GENERATORS: dict[str, Callable[[str], str]] = {
-    # guide_the_infinite_tower: gen_guide_the_infinite_tower(),
+    "the_infinite_tower": gen_guide_the_infinite_tower,
 }
 
 # Example player guides

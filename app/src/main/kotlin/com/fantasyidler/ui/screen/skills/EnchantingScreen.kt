@@ -67,6 +67,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
+import com.fantasyidler.ui.screen.GuildDailySheetBanner
 import com.fantasyidler.data.model.EnchantTier
 import com.fantasyidler.data.model.Enchanting
 import com.fantasyidler.data.model.Skills
@@ -107,7 +108,7 @@ internal fun EnchantTier.label(): String = stringResource(
 @Composable
 fun EnchantingScreen(
     onBack: () -> Unit = {},
-    @Suppress("UNUSED_PARAMETER") onNavigateToPrestige: (String) -> Unit = {},
+    onNavigateToPrestige: (String) -> Unit = {},
     skillsViewModel: SkillsViewModel = hiltViewModel(),
     craftingViewModel: CraftingViewModel = hiltViewModel(),
     enchantViewModel: EnchantingViewModel = hiltViewModel(),
@@ -141,6 +142,14 @@ fun EnchantingScreen(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             EnchantingHeader(level = level, xp = xp, recipes = recipes)
+            GuildDailySheetBanner(
+                skillKey       = Skills.ENCHANTING,
+                guildDailies   = skillsState.sheetQuests,
+                onOpenPrestige = onNavigateToPrestige,
+                onQueueDaily   = { daily ->
+                    craftingViewModel.queueCraftForDaily(daily.target, (daily.amount - daily.progress).coerceAtLeast(1))
+                },
+            )
             TabRow(selectedTabIndex = tab) {
                 Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.enchanting_tab_scribe)) })
                 Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.enchanting_tab_enchant)) })

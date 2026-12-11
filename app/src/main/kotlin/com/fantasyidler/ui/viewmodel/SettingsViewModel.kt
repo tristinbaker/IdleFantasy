@@ -296,6 +296,18 @@ class SettingsViewModel @Inject constructor(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "rail")
 
+    val skillColorMode: StateFlow<String> = playerRepo.playerFlow
+        .map { player ->
+            if (player == null) return@map "skill"
+            try { json.decodeFromString<PlayerFlags>(player.flags).skillColorMode }
+            catch (_: Exception) { "skill" }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "skill")
+
+    fun setSkillColorMode(mode: String) {
+        viewModelScope.launch { playerRepo.updateFlagsAtomically { it.copy(skillColorMode = mode) } }
+    }
+
     fun setProfileLayout(mode: String) {
         viewModelScope.launch {
             val flags = playerRepo.getFlags()

@@ -64,6 +64,17 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.BuildConfig
 import com.fantasyidler.R
+import com.fantasyidler.data.model.Skills
+import androidx.compose.runtime.CompositionLocalProvider
+import com.fantasyidler.ui.screen.skills.LocalSkillSheetInfo
+import com.fantasyidler.ui.screen.skills.SkillSheetInfo
+import com.fantasyidler.ui.screen.skills.SkillSheetHeader
+import com.fantasyidler.ui.screen.skills.SkillCard
+import com.fantasyidler.ui.screen.skills.SkillLevelTile
+import com.fantasyidler.ui.screen.skills.SkillInfoChip
+import com.fantasyidler.ui.screen.skills.SkillActionPill
+import com.fantasyidler.ui.screen.skills.currentSkillAccent
+import com.fantasyidler.ui.screen.skills.onSkillAccent
 import com.fantasyidler.data.json.CropData
 import com.fantasyidler.data.model.FarmingPatch
 import com.fantasyidler.repository.FarmingRepository
@@ -86,6 +97,16 @@ import com.fantasyidler.util.toClockTime
 fun FarmingScreen(
     onBack: () -> Unit,
     viewModel: FarmingViewModel = hiltViewModel(),
+) {
+    val state by viewModel.uiState.collectAsState()
+    ProvideFarmingSheetInfo(state) { FarmingScreenBody(onBack, viewModel) }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun FarmingScreenBody(
+    onBack: () -> Unit,
+    viewModel: FarmingViewModel,
 ) {
     val state by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -118,16 +139,10 @@ fun FarmingScreen(
             contentPadding = padding,
             modifier        = Modifier.fillMaxSize(),
         ) {
-            // XP bar
-            item { FarmingXpBar(state) }
+            item { FarmingHeader(state) }
 
             item {
-                Button(
-                    onClick = viewModel::harvestAndPlantAll,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
-                ) {
-                    Text(stringResource(R.string.farming_harvest_and_plant))
-                }
+                HarvestAllButton(viewModel::harvestAndPlantAll)
             }
 
             // Patch cards
@@ -255,7 +270,27 @@ private fun BeanClimbDialog(onDismiss: () -> Unit) {
 @Composable
 fun FarmingSheetContent(
     onDismiss: () -> Unit = {},
+    guildDailyButton: (@Composable () -> Unit)? = null,
     viewModel: FarmingViewModel = hiltViewModel(),
+) {
+    val state by viewModel.uiState.collectAsState()
+    ProvideFarmingSheetInfo(state) { FarmingSheetBody(onDismiss, guildDailyButton, viewModel) }
+}
+
+/** Gives the farming header and cards their level and accent, inside the Skills sheet or on the standalone screen. */
+@Composable
+private fun ProvideFarmingSheetInfo(state: FarmingUiState, content: @Composable () -> Unit) {
+    val info = LocalSkillSheetInfo.current?.takeIf { it.skill == Skills.FARMING }
+        ?: SkillSheetInfo(skill = Skills.FARMING, level = state.farmingLevel, xp = state.farmingXp)
+    CompositionLocalProvider(LocalSkillSheetInfo provides info, content = content)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun FarmingSheetBody(
+    @Suppress("UNUSED_PARAMETER") onDismiss: () -> Unit,
+    guildDailyButton: (@Composable () -> Unit)?,
+    viewModel: FarmingViewModel,
 ) {
     val state by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -266,16 +301,15 @@ fun FarmingSheetContent(
     Box(Modifier.fillMaxSize()) {
         if (state.isLoading) {
             CircularProgressIndicator(Modifier.align(Alignment.Center))
-        } else LazyColumn(
-            contentPadding = PaddingValues(bottom = 32.dp),
-            modifier        = Modifier.fillMaxSize(),
-        ) {
-            item { FarmingXpBar(state) }
+        } else LazyColumn(modifier = Modifier.fillMaxSize()) {
             item {
-                Button(
-                    onClick  = viewModel::harvestAndPlantAll,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-                ) { Text(stringResource(R.string.farming_harvest_and_plant)) }
+                Column {
+                    FarmingHeader(state)
+                    guildDailyButton?.invoke()
+                }
+            }
+            item {
+                HarvestAllButton(viewModel::harvestAndPlantAll)
             }
             val patches = state.patches.associateBy { it.patchNumber }
             items(state.patchCount) { index ->
@@ -300,8 +334,6 @@ fun FarmingSheetContent(
                     HoePlotCard(hoe, state.now, state.showSessionEndTime, viewModel::startHoeing, viewModel::stopHoeing)
                 }
             }
-
-            item { Spacer(Modifier.height(24.dp)) }
         }
     }
 
@@ -370,48 +402,22 @@ fun FarmingSheetContent(
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun FarmingXpBar(state: FarmingUiState) {
-    val level    = state.farmingLevel
-    val xp       = state.farmingXp
-    val progress = XpTable.progressFraction(xp)
+private fun FarmingHeader(state: FarmingUiState) {
+    val context = LocalContext.current
+    SkillSheetHeader(
+        description = GameStrings.skillDesc(context, Skills.FARMING),
+        chips       = listOf(stringResource(R.string.farming_patches, state.patchCount)),
+        skill       = Skills.FARMING,
+    )
+}
 
-    Surface(
-        color    = MaterialTheme.colorScheme.primaryContainer,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-        shape    = RoundedCornerShape(12.dp),
-    ) {
-        Column(Modifier.padding(16.dp)) {
-            Row(
-                modifier             = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text       = "🌱 " + stringResource(R.string.farming_title, level),
-                    style      = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text  = "${xp.formatXp()} XP",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-            }
-            Spacer(Modifier.height(8.dp))
-            LinearProgressIndicator(
-                gapSize = 0.dp,
-                drawStopIndicator = {},
-                progress = { progress },
-                modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
-                color    = MaterialTheme.colorScheme.primary,
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text  = stringResource(R.string.farming_patches, state.patchCount),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-        }
-    }
+@Composable
+private fun HarvestAllButton(onClick: () -> Unit) {
+    Button(
+        onClick  = onClick,
+        colors   = ButtonDefaults.buttonColors(containerColor = currentSkillAccent(), contentColor = onSkillAccent()),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+    ) { Text(stringResource(R.string.farming_harvest_and_plant), fontWeight = FontWeight.SemiBold) }
 }
 
 // ---------------------------------------------------------------------------
@@ -446,17 +452,19 @@ private fun PatchCard(
         ((growthMs - remaining).toFloat() / growthMs).coerceIn(0f, 1f)
     } else 0f
 
-    // Plain clickable text: TextButton enforces a min size that can't be removed via contentPadding.
-    val action: @Composable (String, Color, () -> Unit) -> Unit = { label, color, onClick ->
-        Text(
-            text     = label,
-            style    = MaterialTheme.typography.labelLarge,
-            color    = color,
-            modifier = Modifier.clickable(onClick = onClick),
-        )
+    val accent = currentSkillAccent()
+    // The main action is an accent pill like the other skill sheets' Start buttons.
+    val action: @Composable (String, () -> Unit) -> Unit = { label, onClick ->
+        Box(Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onClick)) { SkillActionPill(label) }
     }
+    // Plain clickable text: TextButton enforces a min size that can't be removed via contentPadding.
     val clearButton: @Composable () -> Unit = {
-        action(stringResource(R.string.btn_clear), MaterialTheme.colorScheme.error) { showClearConfirm = true }
+        Text(
+            text     = stringResource(R.string.btn_clear),
+            style    = MaterialTheme.typography.labelLarge,
+            color    = MaterialTheme.colorScheme.error,
+            modifier = Modifier.padding(end = 12.dp).clickable { showClearConfirm = true },
+        )
     }
     val statusText: @Composable RowScope.(String) -> Unit = { text ->
         Text(
@@ -467,13 +475,8 @@ private fun PatchCard(
         )
     }
 
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 4.dp),
-        elevation = CardDefaults.cardElevation(2.dp),
-    ) {
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+    SkillCard {
+        Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                     if (isEmpty) {
@@ -513,7 +516,8 @@ private fun PatchCard(
                     drawStopIndicator = {},
                     progress = { progress },
                     modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
-                    color    = MaterialTheme.colorScheme.primary,
+                    color    = accent,
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
                 )
             }
 
@@ -528,7 +532,7 @@ private fun PatchCard(
                     isEmpty && plantingLocked -> statusText(stringResource(R.string.farming_planting_paused))
                     isEmpty -> {
                         Spacer(Modifier.weight(1f))
-                        action(stringResource(R.string.btn_plant), MaterialTheme.colorScheme.primary, onPlant)
+                        action(stringResource(R.string.btn_plant), onPlant)
                     }
                     isGrowing && isBean -> {
                         // Magic bean — cryptic progress note instead of a time
@@ -555,11 +559,11 @@ private fun PatchCard(
                     isBean -> {
                         // Magic bean ready — Climb instead of Harvest, no Clear
                         statusText(stringResource(R.string.farming_bean_ready))
-                        action(stringResource(R.string.farming_bean_climb), MaterialTheme.colorScheme.primary, onClimb)
+                        action(stringResource(R.string.farming_bean_climb), onClimb)
                     }
                     else -> {
                         clearButton()
-                        action(stringResource(R.string.btn_harvest), MaterialTheme.colorScheme.primary, onHarvest)
+                        action(stringResource(R.string.btn_harvest), onHarvest)
                     }
                 }
             }
@@ -614,25 +618,21 @@ private fun HoePlotCard(
     var confirmStop  by remember { mutableStateOf(false) }
     val hoeing = hoe.endsAt > 0L
 
-    Card(
-        modifier  = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-        elevation = CardDefaults.cardElevation(2.dp),
-        colors    = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-    ) {
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+    SkillCard {
+        Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text       = "🌾 " + if (hoeing) stringResource(R.string.farming_hoe_in_progress, hoe.nextPlotNumber)
                                          else stringResource(R.string.farming_hoe_title),
                     style      = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
-                    color      = MaterialTheme.colorScheme.onSecondaryContainer,
+                    color      = MaterialTheme.colorScheme.onSurface,
                     modifier   = Modifier.weight(1f),
                 )
                 Text(
                     text  = stringResource(R.string.farming_hoe_progress, hoe.hoedPlots, PlotHoeing.MAX_HOED_PLOTS),
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Spacer(Modifier.height(6.dp))
@@ -643,7 +643,8 @@ private fun HoePlotCard(
                     drawStopIndicator = {},
                     progress = { (1f - remaining.toFloat() / PlotHoeing.DURATION_MS).coerceIn(0f, 1f) },
                     modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
-                    color    = MaterialTheme.colorScheme.primary,
+                    color    = currentSkillAccent(),
+                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
                 )
                 Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -654,7 +655,7 @@ private fun HoePlotCard(
                             if (showEndTime) "$duration (${hoe.endsAt.toClockTime(context)})" else duration,
                         ),
                         style    = MaterialTheme.typography.bodySmall,
-                        color    = MaterialTheme.colorScheme.onSecondaryContainer,
+                        color    = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                     )
                     TextButton(onClick = { confirmStop = true }) {
@@ -665,11 +666,15 @@ private fun HoePlotCard(
                 Text(
                     text  = stringResource(R.string.farming_hoe_desc),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(8.dp))
-                Button(onClick = { confirmStart = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.farming_hoe_start))
+                Button(
+                    onClick  = { confirmStart = true },
+                    colors   = ButtonDefaults.buttonColors(containerColor = currentSkillAccent(), contentColor = onSkillAccent()),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.farming_hoe_start), fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -795,21 +800,16 @@ private fun PlantSheet(
                 val seedCount  = inventory[crop.seedName] ?: 0
                 val ownedCount = inventory[crop.id] ?: 0
                 val enabled    = seedCount > 0
-                Row(
-                    modifier             = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment     = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
+                SkillCard(enabled = enabled, onClick = { onPlant(crop, selectedAshKey); onDismiss() }) {
+                    SkillLevelTile(crop.levelRequired, unlocked = true)
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text     = "${crop.emoji} ${GameStrings.cropName(context, crop.id)}",
-                                style    = MaterialTheme.typography.bodyLarge,
-                                color    = if (enabled) MaterialTheme.colorScheme.onSurface
-                                           else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                                modifier = Modifier.weight(1f, fill = false),
+                                text       = "${crop.emoji} ${GameStrings.cropName(context, crop.id)}",
+                                style      = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier   = Modifier.weight(1f, fill = false),
                             )
                             QuestIndicatorIcons(questIndicators[crop.id] ?: emptyList())
                         }
@@ -819,21 +819,11 @@ private fun PlantSheet(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        Text(
-                            text  = stringResource(R.string.farming_seeds_owned, seedCount, ownedCount),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        )
+                        SkillInfoChip(stringResource(R.string.farming_seeds_owned, seedCount, ownedCount), warn = !enabled)
                     }
                     Spacer(Modifier.width(8.dp))
-                    Button(
-                        onClick  = { onPlant(crop, selectedAshKey); onDismiss() },
-                        enabled  = enabled,
-                    ) {
-                        Text(stringResource(R.string.btn_plant))
-                    }
+                    SkillActionPill(stringResource(R.string.btn_plant), enabled = enabled)
                 }
-                HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
             }
         }
     }

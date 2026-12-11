@@ -31,7 +31,7 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.fantasyidler.ui.components.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -47,7 +47,7 @@ import com.fantasyidler.ui.screen.skills.SkillSheetHeader
 import com.fantasyidler.ui.screen.skills.SkillCard
 import com.fantasyidler.ui.screen.skills.MaterialsLine
 import com.fantasyidler.ui.screen.skills.SkillOwnedPill
-import com.fantasyidler.ui.screen.skills.SkillActionPill
+import com.fantasyidler.ui.screen.skills.currentSkillAccent
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -764,7 +764,12 @@ private fun WorkerCraftRecipeRow(
                     color = dim,
                 )
                 canMake > 0 -> {
-                    SkillActionPill("×$canMake")
+                    Text(
+                        text       = stringResource(R.string.skill_row_can_make, "%,d".format(canMake)),
+                        style      = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color      = currentSkillAccent(),
+                    )
                     Text(
                         text  = "${recipe.xpPerItem.toInt()} XP",
                         style = MaterialTheme.typography.labelSmall,

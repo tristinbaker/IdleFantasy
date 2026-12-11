@@ -112,7 +112,7 @@ import com.fantasyidler.util.dailyResetClockTime
 import java.text.DateFormat
 import java.util.Date
 
-private enum class SettingsPicker { FONT_SIZE, LANGUAGE, PROFILE_LAYOUT, DAILY_RESET, NOTIFY_MODE, BACKUP_FREQUENCY, BACKUP_COUNT }
+private enum class SettingsPicker { FONT_SIZE, LANGUAGE, PROFILE_LAYOUT, SKILL_COLORS, DAILY_RESET, NOTIFY_MODE, BACKUP_FREQUENCY, BACKUP_COUNT }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -129,6 +129,7 @@ fun SettingsScreen(
 
     val fontScale                  by viewModel.fontScale.collectAsState()
     val profileLayout              by viewModel.profileLayout.collectAsState()
+    val skillColorMode             by viewModel.skillColorMode.collectAsState()
     val compactNumbers             by viewModel.compactNumbers.collectAsState()
     val swipeBetweenTabs           by viewModel.swipeBetweenTabs.collectAsState()
     val showQuestDots              by viewModel.showQuestDots.collectAsState()
@@ -212,6 +213,11 @@ fun SettingsScreen(
         "rail" to stringResource(R.string.settings_profile_layout_rail),
         "tabs" to stringResource(R.string.settings_profile_layout_tabs),
     )
+    val skillColorOptions = listOf(
+        "skill"    to stringResource(R.string.settings_skill_colors_skill),
+        "category" to stringResource(R.string.settings_skill_colors_category),
+        "theme"    to stringResource(R.string.settings_skill_colors_theme),
+    )
     val resetHourOptions = (0..23).map { it to dailyResetClockTime(context, it) }
     val backupFrequencyOptions = listOf(
         ""       to stringResource(R.string.settings_backup_off),
@@ -249,6 +255,13 @@ fun SettingsScreen(
             options  = profileLayoutOptions,
             selected = profileLayout,
             onSelect = viewModel::setProfileLayout,
+            onDismiss = { picker = null },
+        )
+        SettingsPicker.SKILL_COLORS -> SettingsChoiceDialog(
+            title    = stringResource(R.string.settings_skill_colors),
+            options  = skillColorOptions,
+            selected = skillColorMode,
+            onSelect = viewModel::setSkillColorMode,
             onDismiss = { picker = null },
         )
         SettingsPicker.DAILY_RESET -> SettingsChoiceDialog(
@@ -440,6 +453,13 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.settings_profile_layout_desc),
                     onClick  = { picker = SettingsPicker.PROFILE_LAYOUT },
                     trailing = { SettingsValue(profileLayoutOptions.firstOrNull { it.first == profileLayout }?.second.orEmpty()) },
+                )
+                SettingsItem(
+                    icon     = Icons.Outlined.Palette,
+                    title    = stringResource(R.string.settings_skill_colors),
+                    subtitle = stringResource(R.string.settings_skill_colors_desc),
+                    onClick  = { picker = SettingsPicker.SKILL_COLORS },
+                    trailing = { SettingsValue(skillColorOptions.firstOrNull { it.first == skillColorMode }?.second.orEmpty()) },
                 )
             }
 

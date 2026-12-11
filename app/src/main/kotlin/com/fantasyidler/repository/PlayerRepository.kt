@@ -349,6 +349,7 @@ class PlayerRepository @Inject constructor(
         efficiencyMultiplier: Float = 1.0f,
         sessionId: String? = null,
         applyXpBoosts: Boolean = true,
+        grantedItems: MutableMap<String, Int>? = null,
     ): List<String> = playerMutex.withLock {
         val player    = getOrCreatePlayer()
         val flags: PlayerFlags = json.decodeFromString(player.flags)
@@ -364,6 +365,7 @@ class PlayerRepository @Inject constructor(
         val efficiencyItems = if (efficiencyMultiplier == 1.0f) itemsGained
             else itemsGained.mapValues { (_, v) -> (v * efficiencyMultiplier).roundToInt().coerceAtLeast(1) }
         val scaledItems = scaleLootWithSigils(efficiencyItems, sigils)
+        grantedItems?.let { out -> for ((k, v) in scaledItems) out[k] = (out[k] ?: 0) + v }
 
         val levels: MutableMap<String, Int>  = json.decodeFromString(player.skillLevels)
         val xpMap: MutableMap<String, Long>  = json.decodeFromString(player.skillXp)
@@ -1337,8 +1339,9 @@ class PlayerRepository @Inject constructor(
         efficiencyMultiplier: Float = 1.0f,
         perSkillPetBoostPct: Map<String, Int> = emptyMap(),
         sessionId: String? = null,
+        grantedItems: MutableMap<String, Int>? = null,
     ): List<String> = playerMutex.withLock {
-        applyMultiSkillResultsUnlocked(xpPerSkill, itemsGained, coinsGained, efficiencyMultiplier, perSkillPetBoostPct, sessionId)
+        applyMultiSkillResultsUnlocked(xpPerSkill, itemsGained, coinsGained, efficiencyMultiplier, perSkillPetBoostPct, sessionId, grantedItems)
     }
 
     internal suspend fun applyMultiSkillResultsUnlocked(
@@ -1348,6 +1351,7 @@ class PlayerRepository @Inject constructor(
         efficiencyMultiplier: Float = 1.0f,
         perSkillPetBoostPct: Map<String, Int> = emptyMap(),
         sessionId: String? = null,
+        grantedItems: MutableMap<String, Int>? = null,
     ): List<String> {
         val player    = getOrCreatePlayer()
         val flags: PlayerFlags = json.decodeFromString(player.flags)
@@ -1360,6 +1364,7 @@ class PlayerRepository @Inject constructor(
         val efficiencyItems = if (efficiencyMultiplier == 1.0f) itemsGained
             else itemsGained.mapValues { (_, v) -> (v * efficiencyMultiplier).roundToInt().coerceAtLeast(1) }
         val scaledItems = scaleLootWithSigils(efficiencyItems, sigils)
+        grantedItems?.let { out -> for ((k, v) in scaledItems) out[k] = (out[k] ?: 0) + v }
 
         val levels:    MutableMap<String, Int>  = json.decodeFromString(player.skillLevels)
         val xpMap:     MutableMap<String, Long> = json.decodeFromString(player.skillXp)

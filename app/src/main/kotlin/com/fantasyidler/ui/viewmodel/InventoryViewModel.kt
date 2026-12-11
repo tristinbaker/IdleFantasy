@@ -95,6 +95,8 @@ class InventoryViewModel @Inject constructor(
         val ownedPetIds: Set<String> = emptySet(),
         /** Pet Arena XP per owned pet; boosts and evolution names follow its level. */
         val petXp: Map<String, Long> = emptyMap(),
+        /** Duplicate-drop ascension tiers per owned pet. */
+        val petAscension: Map<String, Int> = emptyMap(),
         /** Non-null while the equip-picker sheet is open. */
         val pickingSlot: String? = null,
         val isLoading: Boolean = true,
@@ -109,6 +111,8 @@ class InventoryViewModel @Inject constructor(
         val characterEyeStyle: Int = 1,
         val characterBeardStyle: Int = 0,
         val characterBeardColor: String = "a",
+        val characterCrownUnlocked: Boolean = false,
+        val characterShowCrown: Boolean = true,
         val snackbarMessage: String? = null,
         val skillingDungeonNotes: Map<String, Int> = emptyMap(),
         val unlockedDungeons: List<String> = emptyList(),
@@ -123,6 +127,8 @@ class InventoryViewModel @Inject constructor(
         val towerXpBonusPct: Int = 0,
         val towerCoinBonusPct: Int = 0,
         val towerHpBonus: Int = 0,
+        val towerAttackBonus: Int = 0,
+        val towerDefenseBonus: Int = 0,
         val skillPrestige: Map<String, Int> = emptyMap(),
         val capeScalingBySkill: Map<String, Int> = emptyMap(),
         val elderIsleUnlocked: Boolean = false,
@@ -226,6 +232,7 @@ class InventoryViewModel @Inject constructor(
                 equipped    = json.decodeFromString(player.equipped),
                 ownedPetIds = pets.map { it.id }.toSet(),
                 petXp       = pets.associate { it.id to it.xp },
+                petAscension = pets.associate { it.id to it.ascension },
                 equippedFood          = flags.equippedFood,
                 characterName         = flags.characterName,
                 characterGender       = flags.characterGender,
@@ -236,6 +243,8 @@ class InventoryViewModel @Inject constructor(
                 characterEyeStyle     = flags.characterEyeStyle,
                 characterBeardStyle   = flags.characterBeardStyle,
                 characterBeardColor   = flags.characterBeardColor,
+                characterCrownUnlocked = TowerViewModel.crownUnlocked(flags.towerBestFloor),
+                characterShowCrown    = flags.showCrown,
                 skillingDungeonNotes  = flags.skillingDungeonNotes,
                 unlockedDungeons      = flags.unlockedDungeons,
                 xpBoostExpiresAt        = flags.xpBoostExpiresAt,
@@ -254,6 +263,8 @@ class InventoryViewModel @Inject constructor(
                 towerXpBonusPct         = flags.towerXpBonusPct,
                 towerCoinBonusPct       = flags.towerCoinBonusPct,
                 towerHpBonus            = flags.towerHpBonus,
+                towerAttackBonus        = flags.towerAttackBonus,
+                towerDefenseBonus       = flags.towerDefenseBonus,
                 skillPrestige           = flags.skillPrestige,
                 capeScalingBySkill      = boostRepo.capeScalingBySkill(flags),
                 prestigeUnspentBySkill  = boostRepo.unspentPointsBySkill(flags),
@@ -601,10 +612,12 @@ class InventoryViewModel @Inject constructor(
         beardColor: String,
         race: String,
         useToken: Boolean = false,
+        showCrown: Boolean = true,
     ) {
         viewModelScope.launch {
             val flags = playerRepo.getFlags()
             playerRepo.updateFlags(flags.copy(
+                showCrown           = showCrown,
                 characterSkinTone   = skinTone,
                 characterHairStyle  = hairStyle,
                 characterHairColor  = hairColor,
