@@ -3138,7 +3138,7 @@
     <string name="gear_preset_full">Puedes guardar hasta %1$d equipamientos.</string>
     <string name="gear_preset_saved">Equipamiento %1$s guardado</string>
     <string name="gear_preset_loaded">Has equipado %1$s</string>
-    <string name="gear_preset_loaded_skipped">Sin equipar: %2$s</string>
+    <string name="gear_preset_loaded_skipped">Equipado %1$s. Sin equipar: %2$s</string>
     <string name="skill_header_level_xp">Nivel %1$d  ·  %2$s XP para el nivel %3$d</string>
     <string name="skill_header_level_max">Nivel %1$d  ·  Nivel máximo</string>
     <string name="skill_header_next_unlock">Siguiente desbloqueo: %1$s en el nivel %2$d</string>
