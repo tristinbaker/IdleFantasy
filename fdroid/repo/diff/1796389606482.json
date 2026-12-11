@@ -1,23 +1,23 @@
 {
   "repo": {
-    "timestamp": 1796818458752
+    "timestamp": 1796991103785
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1796818413169,
+        "lastUpdated": 1796991055734,
         "description": {
           "en-US": "Idle Fantasy is a free and open source offline idle RPG inspired by classic MMORPGs. Train skills, fight in dungeons, craft gear, and complete quests. No internet connection, account, or ads required.\n\n<b>Features</b>\n\n• <b>23 trainable skills</b>: Mining, Fishing, Woodcutting, Farming, Thieving, Smithing, Cooking, Fletching, Crafting, Firemaking, Runecrafting, Herblore, Construction, Prayer, Mercantile, Agility, Slayer, Attack, Strength, Defense, Ranged, Magic, and Hitpoints\n\n• <b>Session-based training</b>: Start a session and close the app. Come back up to an hour later to collect your loot and XP. Agility reduces session time.\n\n• <b>37 dungeons</b>: Fight solo bosses and enemies to earn combat XP, coins, and rare drops. Equip weapons and armour to deal more damage.\n\n• <b>Crafting system</b>: Smelt bars, cook fish, fletch bows and arrows, craft jewellery. Consume gathered materials and earn XP and items.\n\n• <b>Prayer</b>: Bury bones collected from combat to earn Prayer XP.\n\n• <b>Equipment system</b>: Equip weapons, armour, tools, and jewellery to boost stats and skill efficiency.\n\n• <b>Quest system</b>: 195 quests spanning all skills. Earn XP rewards on completion.\n\n• <b>Pet system</b>: Rare pets can drop while training skills. Each pet provides a permanent XP boost to their linked skill.\n\n• <b>Achievements</b>: Track milestones across levelling, combat, quests, and collections.\n\n• <b>NPC Shop</b>: Buy supplies and sell your gathered resources for coins.\n\n• <b>No ads. No accounts. No internet required.</b> Your save data stays on your device.\n\n• <b>Translations</b>: Partial and full translations available for 23 languages.\n\nIdle Fantasy is free software released under the GPL-3.0 licence. Source code is available on the project repository.\n\n<b>Get updates faster</b>\n\nAdd the official Idle Fantasy repository to F-Droid to receive updates as soon as they are released, instead of waiting for the main F-Droid index to catch up.\n\n1. Open F-Droid and go to Settings → Repositories\n2. Tap + and paste: https://idlefantasy.tristinbaker.xyz/fdroid/repo\n3. Search for Idle Fantasy, open the app page, and under Repositories set Idle Fantasy as the preferred source.\n"
         }
       },
       "versions": {
         "2c10c27009a7c0d87511d58b9a077215337c8cfe6e1e70ff3937df6dc64a050c": null,
-        "0d13d3bb2b9e113c9955e448d9e0bcc6611a0283b8d653685846fc451c2e7fae": {
-          "added": 1796818413169,
+        "21d0666db7b800f096ac88e48263a5c777cd176a3976c069ed93d27c7c765243": {
+          "added": 1796991055734,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_233000.apk",
-            "sha256": "0d13d3bb2b9e113c9955e448d9e0bcc6611a0283b8d653685846fc451c2e7fae",
-            "size": 13552131
+            "name": "/com.tristinbaker.idlefantasy_234000.apk",
+            "sha256": "21d0666db7b800f096ac88e48263a5c777cd176a3976c069ed93d27c7c765243",
+            "size": 13675315
           },
           "manifest": {
             "nativecode": [
@@ -26,8 +26,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.3.3",
-            "versionCode": 233000,
+            "versionName": "2.3.4",
+            "versionCode": 234000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -62,7 +62,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Fixed Go to skill on enchanting quests and the Enchanters' Guild taking over the Quests or Home tab\n• Collect messages now include the Emerald sigil loot bonus, and quests count those extra items\n• Petpedia shows each pet's ascension stars, and a new Not ascended filter lists pets with tiers left to gain\n• Skill bonus lines on small screens now wrap between bonuses instead of in the middle of one\n• Skill and trade route cards no longer resize and jump when your queue fills up\n• Tower collect s"
+            "en-US": "• Enchanting scrolls take much longer to scribe, so reaching 99 now takes about as long as Runecrafting\n• The Rime Wyrm now has boss art\n• Skill menus no longer leave empty space below the list (thanks Am3lia-dev!)\n• German translation is now complete (thanks fulmeek!), plus Russian, Italian and Spanish updates (thanks jmmartinell!)\n"
           }
         }
       }

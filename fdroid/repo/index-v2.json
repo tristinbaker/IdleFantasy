@@ -14,7 +14,7 @@
       }
     },
     "address": "https://idlefantasy.tristinbaker.xyz/fdroid/repo",
-    "timestamp": 1796818458752,
+    "timestamp": 1796991103785,
     "categories": {
       "Games": {
         "name": {
@@ -31,7 +31,7 @@
           "Games"
         ],
         "issueTracker": "https://github.com/tristinbaker/IdleFantasy/issues",
-        "lastUpdated": 1796818413169,
+        "lastUpdated": 1796991055734,
         "license": "GPL-3.0-only",
         "sourceCode": "https://github.com/tristinbaker/IdleFantasy",
         "screenshots": {
@@ -140,12 +140,12 @@
         "preferredSigner": "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
       },
       "versions": {
-        "0d13d3bb2b9e113c9955e448d9e0bcc6611a0283b8d653685846fc451c2e7fae": {
-          "added": 1796818413169,
+        "21d0666db7b800f096ac88e48263a5c777cd176a3976c069ed93d27c7c765243": {
+          "added": 1796991055734,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_233000.apk",
-            "sha256": "0d13d3bb2b9e113c9955e448d9e0bcc6611a0283b8d653685846fc451c2e7fae",
-            "size": 13552131
+            "name": "/com.tristinbaker.idlefantasy_234000.apk",
+            "sha256": "21d0666db7b800f096ac88e48263a5c777cd176a3976c069ed93d27c7c765243",
+            "size": 13675315
           },
           "manifest": {
             "nativecode": [
@@ -154,8 +154,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.3.3",
-            "versionCode": 233000,
+            "versionName": "2.3.4",
+            "versionCode": 234000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -190,7 +190,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Fixed Go to skill on enchanting quests and the Enchanters' Guild taking over the Quests or Home tab\n• Collect messages now include the Emerald sigil loot bonus, and quests count those extra items\n• Petpedia shows each pet's ascension stars, and a new Not ascended filter lists pets with tiers left to gain\n• Skill bonus lines on small screens now wrap between bonuses instead of in the middle of one\n• Skill and trade route cards no longer resize and jump when your queue fills up\n• Tower collect s"
+            "en-US": "• Enchanting scrolls take much longer to scribe, so reaching 99 now takes about as long as Runecrafting\n• The Rime Wyrm now has boss art\n• Skill menus no longer leave empty space below the list (thanks Am3lia-dev!)\n• German translation is now complete (thanks fulmeek!), plus Russian, Italian and Spanish updates (thanks jmmartinell!)\n"
           }
         },
         "df60f1f69dd5a3a1d2fff1cedbcd74ee8f43705dc76cf676f7ee9a8cceaa7a33": {

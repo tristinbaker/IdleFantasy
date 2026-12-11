@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1796991103785
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1796991055734
+      },
+      "versions": {
+        "0d13d3bb2b9e113c9955e448d9e0bcc6611a0283b8d653685846fc451c2e7fae": null,
+        "21d0666db7b800f096ac88e48263a5c777cd176a3976c069ed93d27c7c765243": {
+          "added": 1796991055734,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_234000.apk",
+            "sha256": "21d0666db7b800f096ac88e48263a5c777cd176a3976c069ed93d27c7c765243",
+            "size": 13675315
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.3.4",
+            "versionCode": 234000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Enchanting scrolls take much longer to scribe, so reaching 99 now takes about as long as Runecrafting\n• The Rime Wyrm now has boss art\n• Skill menus no longer leave empty space below the list (thanks Am3lia-dev!)\n• German translation is now complete (thanks fulmeek!), plus Russian, Italian and Spanish updates (thanks jmmartinell!)\n"
+          }
+        }
+      }
+    }
+  }
+}
