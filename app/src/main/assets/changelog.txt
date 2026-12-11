@@ -1,3 +1,9 @@
+v2.3.4
+• Enchanting scrolls take much longer to scribe, so reaching 99 now takes about as long as Runecrafting
+• The Rime Wyrm now has boss art
+• Skill menus no longer leave empty space below the list (thanks Am3lia-dev!)
+• German translation is now complete (thanks fulmeek!), plus Russian, Italian and Spanish updates (thanks jmmartinell!)
+
 v2.3.3
 • Fixed Go to skill on enchanting quests and the Enchanters' Guild taking over the Quests or Home tab
 • Collect messages now include the Emerald sigil loot bonus, and quests count those extra items

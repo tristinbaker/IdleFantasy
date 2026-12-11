@@ -12,6 +12,7 @@ import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.QuestProgress
 import com.fantasyidler.data.model.QueuedAction
 import com.fantasyidler.data.model.SessionFrame
+import com.fantasyidler.data.model.Enchanting
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.repository.isleXpMult
 import com.fantasyidler.repository.BoostRepository
@@ -218,12 +219,12 @@ class CraftingViewModel @Inject constructor(
                 else craftToolEfficiency(selectedRecipe, equipped, levels, flags)
             } else 1.0f
             val perItemMs = if (selectedRecipe != null) {
-                if (flags.onElderIsle) {
+                (if (flags.onElderIsle) {
                     SkillSimulator.elderSessionDurationMs(flags.elderSkillLevels[Skills.AGILITY] ?: 1) / 60
                 } else {
                     val agility = levels[Skills.AGILITY] ?: 1
                     (SkillSimulator.sessionDurationMs(agility, boostRepo.sessionFloorReductionMin(flags), townRepo.playerSessionDurationMultiplier(flags)) / 60 / selectedEff).toLong()
-                }
+                }) * Enchanting.minutesPerCraft(selectedRecipe.skillName)
             } else 0L
             val xpMult = if (selectedRecipe != null) {
                 // Isle payout: elder level scaling times Sapphires, no mainland boosts.
@@ -364,12 +365,12 @@ class CraftingViewModel @Inject constructor(
             if (sessionRepo.getActiveSession() != null) {
                 val isElder = flags.onElderIsle
                 val toolEff = if (isElder) 1.0f else craftToolEfficiency(recipe, json.decodeFromString(player.equipped), state.skillLevels, flags)
-                val perItemMs = if (isElder) {
+                val perItemMs = (if (isElder) {
                     SkillSimulator.elderSessionDurationMs(flags.elderSkillLevels[Skills.AGILITY] ?: 1) / 60
                 } else {
                     val agility = state.skillLevels[Skills.AGILITY] ?: 1
                     (SkillSimulator.sessionDurationMs(agility, boostRepo.sessionFloorReductionMin(flags), townRepo.playerSessionDurationMultiplier(flags)) / 60 / toolEff).toLong()
-                }
+                }) * Enchanting.minutesPerCraft(recipe.skillName)
                 val totalOutput = qty * recipe.outputQty
                 val xpQueueMult = if (isElder) 1.0 else (if (flags.ironman) 1.0 else (if (flags.xpBoostExpiresAt > System.currentTimeMillis()) 2.0 else 1.0) * ChurchRepository.xpMultiplier(flags, blessingPrayerCapeMult(player, flags, gameData), gameData.blessings))
                 val queuePetPct = if (isElder) 0 else petBoostFor(player.pets, recipe.skillName, flags.ironman)
@@ -428,7 +429,7 @@ class CraftingViewModel @Inject constructor(
             // once per minute the craft runs at 1/1000, matching queued crafts.
             val petDropKey = if (recipe.skillName == Skills.COOKING) null
                 else gameData.pets.values.firstOrNull { it.boostedSkill == recipe.skillName }?.id
-            val petRolls = if (petDropKey != null) CraftPetRolls.rolls(qty, efficiency) else 0
+            val petRolls = if (petDropKey != null) CraftPetRolls.rolls(qty * Enchanting.minutesPerCraft(recipe.skillName), efficiency) else 0
             val petHits = if (petDropKey != null) CraftPetRolls.hits(petRolls) else emptyList()
             val craftedItems = mutableMapOf(outputKey to recipe.outputQty * qty)
             if (petHits.isNotEmpty()) craftedItems[petDropKey!!] = 1
@@ -452,12 +453,12 @@ class CraftingViewModel @Inject constructor(
             // 1 item per minute, reduced by agility (same formula as gathering skills) and
             // by tool efficiency. On isle the ceiling drops to elder Agility only and tool
             // efficiency neutralises to 1.0 (mainland tools don't reach the isle).
-            val perItemMs = if (isElder) {
+            val perItemMs = (if (isElder) {
                 SkillSimulator.elderSessionDurationMs(flags.elderSkillLevels[Skills.AGILITY] ?: 1) / 60
             } else {
                 val agilityLevel = levels[Skills.AGILITY] ?: 1
                 (SkillSimulator.sessionDurationMs(agilityLevel, boostRepo.sessionFloorReductionMin(flags), townRepo.playerSessionDurationMultiplier(flags)) / 60 / efficiency).toLong()
-            }
+            }) * Enchanting.minutesPerCraft(recipe.skillName)
 
             val framesJson = json.encodeToString(
                 json.serializersModule.serializer<List<SessionFrame>>(),

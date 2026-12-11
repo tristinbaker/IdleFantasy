@@ -112,6 +112,17 @@ object Enchanting {
     const val FUSE_COST = 4
 
     /**
+     * Session minutes one scroll takes to scribe. Slowing scribing (rather than cutting scroll
+     * XP) puts 1 to 99 on par with Runecrafting without multiplying the logs and runes it eats
+     * or the scrolls a maxed scribe ends up holding (issue #2226).
+     */
+    const val SCRIBE_MINUTES_PER_SCROLL = 15
+
+    /** Session minutes per crafted item for [skillName]: only Enchanting scrolls take longer. */
+    fun minutesPerCraft(skillName: String): Int =
+        if (skillName == Skills.ENCHANTING) SCRIBE_MINUTES_PER_SCROLL else 1
+
+    /**
      * Optional gem catalysts: the lowest point in a tier's range a roll can land on. Gems only
      * lift quality, never pick the effect, so rerolling for the effect you want stays the chase.
      */

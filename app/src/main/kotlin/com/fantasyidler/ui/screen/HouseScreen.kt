@@ -238,10 +238,11 @@ private fun DrawScope.drawResident(context: Context, state: HouseUiState, cell: 
     drawPath(layers.head, shifted = true)
     drawPath(layers.beard, shifted = true)
     drawPath(layers.action, shifted = false)
-    if (state.characterCrowned) loadLayer(context, CrownLayer.PATH)?.let { crown ->
-        drawImage(crown, srcOffset = IntOffset(0, 0), srcSize = IntSize(CrownLayer.W, CrownLayer.H),
-            dstOffset = dstOff + IntOffset((CrownLayer.X * w / CharacterLayerPaths.FRAME_W).toInt(), (CrownLayer.y(layers.smallRace) * h / CharacterLayerPaths.FRAME_H).toInt()),
-            dstSize = IntSize((CrownLayer.W * w / CharacterLayerPaths.FRAME_W).toInt(), (CrownLayer.H * h / CharacterLayerPaths.FRAME_H).toInt()),
+    val headwear = headwearFor(state.characterCrowned) ?: return
+    loadLayer(context, headwear.path)?.let { hat ->
+        drawImage(hat, srcOffset = IntOffset(0, 0), srcSize = IntSize(headwear.w, headwear.h),
+            dstOffset = dstOff + IntOffset((headwear.x * w / CharacterLayerPaths.FRAME_W).toInt(), (headwear.y(layers.smallRace) * h / CharacterLayerPaths.FRAME_H).toInt()),
+            dstSize = IntSize((headwear.w * w / CharacterLayerPaths.FRAME_W).toInt(), (headwear.h * h / CharacterLayerPaths.FRAME_H).toInt()),
             filterQuality = FilterQuality.None)
     }
 }

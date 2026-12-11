@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.delay
+import java.time.LocalDate
 
 private const val FRAME_W = 64
 private const val FRAME_H = 36
@@ -35,6 +36,24 @@ internal object CrownLayer {
     const val H = 7
     const val X = 23
     fun y(smallRace: Boolean): Int = if (smallRace) 9 else 7
+}
+
+/** One hat drawn over the head: [y] is for most races, small races sit 2 rows lower. */
+internal data class Headwear(val path: String, val w: Int, val h: Int, val x: Int, private val y: Int) {
+    fun y(smallRace: Boolean): Int = if (smallRace) y + 2 else y
+}
+
+private val CROWN      = Headwear(CrownLayer.PATH, CrownLayer.W, CrownLayer.H, CrownLayer.X, CrownLayer.y(false))
+private val SANTA_HAT  = Headwear("sprites/characters/generic/crown/santa_hat.png", 25, 14, 20, 1)
+
+/** The Santa hat replaces the crown (or bare head) on December 25, by the device's local date. */
+internal fun headwearFor(crowned: Boolean): Headwear? {
+    val today = LocalDate.now()
+    return when {
+        today.monthValue == 12 && today.dayOfMonth == 25 -> SANTA_HAT
+        crowned -> CROWN
+        else    -> null
+    }
 }
 
 internal fun loadLayer(context: Context, path: String): ImageBitmap? =
@@ -146,7 +165,8 @@ fun CharacterSprite(
     val headBmp   = remember(headPath)   { headPath?.let  { loadLayer(context, it) } }
     val beardBmp  = remember(beardPath)  { beardPath?.let { loadLayer(context, it) } }
     val actionBmp = remember(actionPath) { loadLayer(context, actionPath) }
-    val crownBmp  = remember(crowned)    { if (crowned) loadLayer(context, CrownLayer.PATH) else null }
+    val headwear  = headwearFor(crowned)
+    val hatBmp    = remember(headwear)   { headwear?.let { loadLayer(context, it.path) } }
 
     var eyeFrame by remember { mutableIntStateOf(0) }
     StartedEffect(Unit) {
@@ -178,12 +198,12 @@ fun CharacterSprite(
 
         actionBmp?.let { draw(it) }
 
-        crownBmp?.let {
+        if (headwear != null) hatBmp?.let {
             drawImage(
                 it,
-                srcSize       = IntSize(CrownLayer.W, CrownLayer.H),
-                dstOffset     = IntOffset(CrownLayer.X * w / FRAME_W, CrownLayer.y(isSmall) * h / FRAME_H),
-                dstSize       = IntSize(CrownLayer.W * w / FRAME_W, CrownLayer.H * h / FRAME_H),
+                srcSize       = IntSize(headwear.w, headwear.h),
+                dstOffset     = IntOffset(headwear.x * w / FRAME_W, headwear.y(isSmall) * h / FRAME_H),
+                dstSize       = IntSize(headwear.w * w / FRAME_W, headwear.h * h / FRAME_H),
                 filterQuality = FilterQuality.None,
             )
         }

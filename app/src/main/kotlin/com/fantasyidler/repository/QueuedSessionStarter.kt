@@ -16,6 +16,7 @@ import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.QueuedAction
 import com.fantasyidler.data.model.SessionFrame
+import com.fantasyidler.data.model.Enchanting
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.simulator.HeirloomStats
 import com.fantasyidler.simulator.CarnivalSimulator
@@ -178,7 +179,7 @@ internal fun queuedQueueEntryDurationMs(
     action.qty > 0 -> {
         val base = if (action.isElderSession) isleSessionMs else mainlandSessionMs
         val eff = if (action.isElderSession) 1.0f else mainlandCraftEff
-        action.qty.toLong() * (base / 60 / eff).toLong()
+        action.qty.toLong() * (base / 60 / eff).toLong() * Enchanting.minutesPerCraft(action.skillName)
     }
     else -> (if (action.isElderSession) isleSessionMs else mainlandSessionMs) * action.repeatCount
 }
@@ -322,7 +323,8 @@ class QueuedSessionStarter @Inject constructor(
             Skills.AGILITY, "expedition", "combat" -> base
             Skills.SMITHING, Skills.COOKING, Skills.FLETCHING,
             Skills.CRAFTING, Skills.HERBLORE, Skills.FIREMAKING,
-            Skills.RUNECRAFTING, Skills.PRAYER, Skills.CONSTRUCTION, Skills.ENCHANTING -> action.qty.toLong() * perItem
+            Skills.RUNECRAFTING, Skills.PRAYER, Skills.CONSTRUCTION -> action.qty.toLong() * perItem
+            Skills.ENCHANTING -> action.qty.toLong() * perItem * Enchanting.SCRIBE_MINUTES_PER_SCROLL
             "boss" -> gameData.bosses[action.activityKey]
                           ?.durationMinutes?.let { it * (base / 60L) } ?: base
             Skills.MERCANTILE -> action.estimatedDurationMs.takeIf { it > 0 } ?: base
@@ -860,8 +862,9 @@ class QueuedSessionStarter @Inject constructor(
                 val qty = action.qty.takeIf { it > 0 } ?: return
                 val frames = buildCraftFrames(xpMap[Skills.ENCHANTING] ?: 0L, qty, r.xpPerItem, r.outputQuantity, action.activityKey,
                     petBoostPct = boostRepo.boostedPetPct(Skills.ENCHANTING, flags, gatheringPetBoost(player.pets, Skills.ENCHANTING, flags.ironman)),
-                    petDropKey = petDropKey(Skills.ENCHANTING), petDropChance = petDropChance(Skills.ENCHANTING))
-                val perItemMs = effectiveSessionMs / 60
+                    petDropKey = petDropKey(Skills.ENCHANTING), petDropChance = petDropChance(Skills.ENCHANTING),
+                    minutesPerItem = Enchanting.SCRIBE_MINUTES_PER_SCROLL)
+                val perItemMs = effectiveSessionMs / 60 * Enchanting.SCRIBE_MINUTES_PER_SCROLL
                 sessionRepo.startSession(Skills.ENCHANTING, action.activityKey, encodeFrames(frames), qty * perItemMs, action.skillDisplayName, insertAsCompleted = offline, backdateMs = backdateMs, levelAtStart = levelAtStart, playerMutexHeld = true, consumedMaterials = encodeConsumedMaterials(action))
             }
             Skills.HERBLORE -> {
@@ -1283,6 +1286,7 @@ class QueuedSessionStarter @Inject constructor(
         petBoostPct: Int = 0,
         petDropKey: String? = null,
         petDropChance: Double = 0.0,
+        minutesPerItem: Int = 1,
         random: Random = Random.Default,
     ): List<SessionFrame> {
         var xp = startXp
@@ -1304,7 +1308,7 @@ class QueuedSessionStarter @Inject constructor(
         }
         if (petDropKey != null && petDropChance > 0.0 && frames.isNotEmpty()) {
             // One roll per minute the craft actually runs, like gathering.
-            val rolls = CraftPetRolls.rolls(qty, efficiency)
+            val rolls = CraftPetRolls.rolls(qty * minutesPerItem, efficiency)
             val hits = CraftPetRolls.hits(rolls, petDropChance, random)
             val last = frames.last()
             frames[frames.size - 1] = last.copy(

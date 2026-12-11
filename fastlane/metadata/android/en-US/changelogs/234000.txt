@@ -1,0 +1,4 @@
+• Enchanting scrolls take much longer to scribe, so reaching 99 now takes about as long as Runecrafting
+• The Rime Wyrm now has boss art
+• Skill menus no longer leave empty space below the list (thanks Am3lia-dev!)
+• German translation is now complete (thanks fulmeek!), plus Russian, Italian and Spanish updates (thanks jmmartinell!)
