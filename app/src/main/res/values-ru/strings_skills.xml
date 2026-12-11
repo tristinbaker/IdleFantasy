@@ -69,7 +69,7 @@
     <string name="tree_coastal_pine_name">Прибрежная сосна</string>
     <string name="tree_grove_oak_name">Дуб рощи</string>
     <string name="tree_abyssal_tree_name">Бездонное древо</string>
-    <string name="tree_starwood_tree_name">Starwood Tree</string> <!-- untranslated -->
+    <string name="tree_starwood_tree_name">Звездодрев</string>
 
     <!-- ===== Agility course names and descriptions ===== -->
     <string name="agility_beginner_course_name">Начальный маршрут</string>
