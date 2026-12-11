@@ -2,28 +2,28 @@
 <resources>
     <!-- ===== Notification channel metadata ===== -->
     <string name="notif_channel_sessions_name">Aktivitätsmeldungen</string>
-    <string name="notif_channel_sessions_desc">Benachrichtigungen, wenn Eure Aktivitäten abgeschlossen sind</string>
+    <string name="notif_channel_sessions_desc">Benachrichtigungen, wenn deine Skill-Sessions abgeschlossen sind</string>
     <string name="notif_channel_farming_name">Landwirtschaftsmeldungen</string>
-    <string name="notif_channel_farming_desc">Benachrichtigungen, wenn Eure Pflanzen erntereif sind</string>
+    <string name="notif_channel_farming_desc">Benachrichtigungen, wenn deine Pflanzen erntereif sind</string>
 
     <!-- ===== Session complete ===== -->
     <string name="notif_session_complete_title">Aktivität abgeschlossen!</string>
     <!-- Translator note: %1$s = localised skill name (e.g. "Mining") -->
-    <string name="notif_session_complete_body">Eure %1$s-Aktivität ist beendet. Erhaltet hier Eure Belohnungen.</string>
+    <string name="notif_session_complete_body">Deine Session für %1$s ist beendet. Tippe hier, um deine Belohnungen abzuholen.</string>
 
     <!-- ===== Buff alerts ===== -->
-    <string name="notif_channel_buffs_name">Verbesserungsmeldungen</string>
-    <string name="notif_channel_buffs_desc">Benachrichtigung, wenn aktive Segen enden.</string>
-    <string name="notif_xp_boost_expired_title">EP-Verstärkung endet</string>
-    <string name="notif_xp_boost_expired_body">Eure EP-Verstärkung endete. Besucht den Krämer, um sie zu erneuern.</string>
-    <string name="notif_blessing_expired_title">Segen endete</string>
-    <string name="notif_blessing_expired_body">Euer kirchlicher Segen ist verblasst. Besucht das Gotteshaus, um euch erneut segnen zu lassen.</string>
+    <string name="notif_channel_buffs_name">Buff-Benachrichtigungen</string>
+    <string name="notif_channel_buffs_desc">Benachrichtigungen, wenn deine aktiven Buffs auslaufen</string>
+    <string name="notif_xp_boost_expired_title">EP-Boost abgelaufen</string>
+    <string name="notif_xp_boost_expired_body">Dein doppelter EP-Boost ist aufgebraucht. Besuche den Marktplatz, um ihn erneut zu aktivieren.</string>
+    <string name="notif_blessing_expired_title">Segen abgelaufen</string>
+    <string name="notif_blessing_expired_body">Dein kirchlicher Segen ist verblasst. Besuche die Kirche, um ihn zu erneuern.</string>
 
     <!-- ===== Farming ready ===== -->
-    <string name="notif_farming_ready_title">Die Ernte steht an!</string>
+    <string name="notif_farming_ready_title">Ernte bereit!</string>
     <!-- Translator note: %1$s = localised crop name (e.g. "Wheat"). Adjust grammar as needed for your language. -->
     <string name="notif_farming_ready_body">%1$s ist erntereif.</string>
     <!-- Plural variant used when multiple patches are ready -->
     <!-- Translator note: %1$d = number of patches ready -->
-    <string name="notif_farming_ready_body_multi">%1$d Äcker sind erntereif.</string>
+    <string name="notif_farming_ready_body_multi">%1$d Felder sind erntereif.</string>
 </resources>

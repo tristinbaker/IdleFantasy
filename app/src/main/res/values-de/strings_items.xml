@@ -6,19 +6,19 @@
     <string name="item_tin_ore_name">Zinnerz</string>
     <string name="item_tin_ore_desc">Gewöhnliches Erz. Kombiniert es mit Kupfererz, um Bronzebarren zu schmelzen.</string>
     <string name="item_iron_ore_name">Eisenerz</string>
-    <string name="item_iron_ore_desc">Vielseitiges Erz, das zur Herstellung von Eisen- und Stahlstangen verwendet wird.</string>
+    <string name="item_iron_ore_desc">Vielseitiges Erz, aus dem Eisen- und Stahlbarren geschmolzen werden.</string>
     <string name="item_coal_name">Kohle</string>
     <string name="item_coal_desc">Wird als Brennstoff beim Schmelzen von Stahl und Barren höherer Güte verwendet.</string>
     <string name="item_silver_ore_name">Silbererz</string>
-    <string name="item_silver_ore_desc">Edelmetall, aus dem Silberbarren und Schmuck hergestellt werden.</string>
+    <string name="item_silver_ore_desc">Wertvolles Erz, aus dem Silberbarren und Schmuck hergestellt werden.</string>
     <string name="item_gold_ore_name">Golderz</string>
-    <string name="item_gold_ore_desc">Edelmetall, aus dem Goldbarren und Schmuck hergestellt werden.</string>
+    <string name="item_gold_ore_desc">Wertvolles Erz, aus dem Goldbarren und Schmuck hergestellt werden.</string>
     <string name="item_mithril_ore_name">Mithrilerz</string>
     <string name="item_mithril_ore_desc">Ein seltenes Erz mit magischen Eigenschaften.</string>
     <string name="item_adamantite_ore_name">Adamantiterz</string>
     <string name="item_adamantite_ore_desc">Ein extrem hartes und sehr seltenes Erz.</string>
     <string name="item_platinum_ore_name">Platinerz</string>
-    <string name="item_platinum_ore_desc">Ein seltenes Erz aus dem Platinbarren hergestellt werden.</string>
+    <string name="item_platinum_ore_desc">Ein seltenes Platinerz, aus dem Platinbarren hergestellt werden.</string>
     <string name="item_runite_ore_name">Runiterz</string>
     <string name="item_runite_ore_desc">Das seltenste abbaubare Erz, das für die stärkste Ausrüstung verwendet wird.</string>
     <string name="item_rune_essence_name">Runenessenz</string>
@@ -58,7 +58,7 @@
     <string name="item_log_name">Holzscheite</string>
     <string name="item_log_desc">Einfache Holzscheite von gewöhnlichen Bäumen. Wird zum Feuermachen und zur Pfeilherstellung verwendet.</string>
     <string name="item_oak_log_name">Eichenholzscheite</string>
-    <string name="item_oak_log_desc">Holzscheite aus Eichenholz</string>
+    <string name="item_oak_log_desc">Holzscheite von Eichen.</string>
     <string name="item_willow_log_name">Weidenholzscheite</string>
     <string name="item_willow_log_desc">Leichte Holzscheite aus Weidenholz.</string>
     <string name="item_maple_log_name">Ahornholzscheite</string>
@@ -156,7 +156,7 @@
     <string name="item_bronze_2h_sword_name">Zweihändiges Schwert aus Bronze</string>
     <string name="item_bronze_2h_sword_desc">Ein zweihändiges Bronzeschwert. Hoher Schaden, langsame Geschwindigkeit.</string>
     <string name="item_bronze_warhammer_name">Bronzener Kriegshammer</string>
-    <string name="item_bronze_warhammer_desc">Ein schwerer einhändiger Bronzhammer.</string>
+    <string name="item_bronze_warhammer_desc">Ein schwerer, einhändiger Kriegshammer aus Bronze.</string>
     <string name="item_bronze_battleaxe_name">Bronzene Streitaxt</string>
     <string name="item_bronze_battleaxe_desc">Eine furchteinflößende einhändige Bronzesaxt.</string>
     <string name="item_bronze_dagger_name">Bronzedolch</string>
@@ -204,7 +204,7 @@
     <string name="item_adamantite_sword_name">Adamantitschwert</string>
     <string name="item_adamantite_sword_desc">Ein außergewöhnlich hartes Einhandschwert.</string>
     <string name="item_adamantite_scimitar_name">Adamantit-Krummsäbel</string>
-    <string name="item_adamantite_scimitar_desc">Eine unglaublich harte, gebogene Klinge mit hervorragendem Festigkeitsbonus.</string>
+    <string name="item_adamantite_scimitar_desc">Eine unglaublich harte, gebogene Klinge mit hervorragendem Stärkebonus.</string>
     <string name="item_adamantite_2h_sword_name">Zweihändiges Schwert aus Adamantit</string>
     <string name="item_adamantite_2h_sword_desc">Ein aus Adamantit geschmiedetes Zweihandschwert.</string>
     <string name="item_adamantite_warhammer_name">Adamantit-Kriegshammer</string>
@@ -338,7 +338,7 @@
     <string name="item_runite_pickaxe_name">Runitspitzhacke</string>
     <string name="item_runite_pickaxe_desc">Die beste Spitzhacke, die es für den Bergbau gibt.</string>
     <string name="item_divine_pickaxe_name">Göttliche Spitzhacke</string>
-    <string name="item_divine_pickaxe_desc">Eine Spitzhacke die in göttliches Licht getaucht wurde. Stein teilt sich vor ihr wie Wasser.</string>
+    <string name="item_divine_pickaxe_desc">Eine Spitzhacke, die in göttliches Licht getaucht wurde. Stein teilt sich vor ihr wie Wasser.</string>
 
     <!-- Tools — axes -->
     <string name="item_bronze_axe_name">Bronzeaxt</string>
@@ -489,21 +489,21 @@
 
     <!-- ===== Miscellaneous drops ===== -->
     <string name="item_ashes_name">Asche</string>
-    <string name="item_ashes_desc">Verbrannte Reste von normalen Holzscheiten. Verstreut sie in der Fertigkeit Gebete, um Gebets-EP zu erhalten.</string>
+    <string name="item_ashes_desc">Verbrannte Reste von normalen Holzscheiten. Verstreue sie in der Fertigkeit Gebete, um Gebets-EP zu erhalten.</string>
     <string name="item_oak_ashes_name">Eichenasche</string>
-    <string name="item_oak_ashes_desc">Verbrannte Reste von Eichenstämmen. Verstreut sie, um mehr Gebets-EP zu erhalten als mit gewöhnlicher Asche.</string>
+    <string name="item_oak_ashes_desc">Verbrannte Reste von Eichenstämmen. Verstreue sie, um mehr Gebets-EP zu erhalten als mit gewöhnlicher Asche.</string>
     <string name="item_willow_ashes_name">Weidenasche</string>
-    <string name="item_willow_ashes_desc">Verbrannte Reste von Weidenstämmen. Verstreut sie, um Gebets-EP zu erhalten.</string>
+    <string name="item_willow_ashes_desc">Verbrannte Reste von Weidenstämmen. Verstreue sie, um Gebets-EP zu erhalten.</string>
     <string name="item_maple_ashes_name">Ahornasche</string>
-    <string name="item_maple_ashes_desc">Verbrannte Reste von Ahornholzstämmen. Verstreut sie, um Gebets-EP zu erhalten.</string>
+    <string name="item_maple_ashes_desc">Verbrannte Reste von Ahornholzstämmen. Verstreue sie, um Gebets-EP zu erhalten.</string>
     <string name="item_yew_ashes_name">Eibenasche</string>
-    <string name="item_yew_ashes_desc">Verbrannte Reste von Eibenstämmen. Verstreut sie, um reichlich Gebets-EP zu erhalten.</string>
+    <string name="item_yew_ashes_desc">Verbrannte Reste von Eibenstämmen. Verstreue sie, um reichlich Gebets-EP zu erhalten.</string>
     <string name="item_magic_ashes_name">Magische Asche</string>
-    <string name="item_magic_ashes_desc">Verbrannte Reste von magischen Holzscheiten. Verstreut sie, um reichlich Gebets-EP zu erhalten.</string>
+    <string name="item_magic_ashes_desc">Verbrannte Reste von magischen Holzscheiten. Verstreue sie, um reichlich Gebets-EP zu erhalten.</string>
     <string name="item_redwood_ashes_name">Mammutbaumasche</string>
-    <string name="item_redwood_ashes_desc">Verbrannte Reste von Mammutbaumstämmen. Verstreut sie, um die meisten Gebets-EP aller Asche-Arten zu erhalten.</string>
+    <string name="item_redwood_ashes_desc">Verbrannte Reste von Mammutbaumstämmen. Verstreue sie, um die meisten Gebets-EP aller Asche-Arten zu erhalten.</string>
     <string name="item_bones_name">Knochen</string>
-    <string name="item_bones_desc">Knochen eines kleinen Lebewesens. Vergrabt sie, um Gebets-EP zu erhalten.</string>
+    <string name="item_bones_desc">Knochen eines kleinen Lebewesens. Vergrabe sie, um Gebets-EP zu erhalten.</string>
     <string name="item_big_bones_name">Große Knochen</string>
     <string name="item_big_bones_desc">Größere Knochen. Verleihen mehr Gebets-EP, wenn sie vergraben werden.</string>
     <string name="item_giant_bones_name">Riesige Knochen</string>
@@ -514,9 +514,9 @@
     <string name="item_dragon_scale_desc">Eine harte Schuppe eines grünen Drachen. Selten und wertvoll.</string>
     <string name="item_coins_name">Münzen</string>
     <string name="item_coins_desc">Die Währung des Königreichs. Beim Krämer einlösbar.</string>
-    <string name="item_goblin_mail_name">Kobold-Rüstung</string>
+    <string name="item_goblin_mail_name">Goblinrüstung</string>
     <string name="item_goblin_mail_desc">Von Kobolden fallengelassene, ramponierte Rüstung. Lässt sich gut verkaufen.</string>
-    <string name="item_imp_hide_name">Wichtelhaut</string>
+    <string name="item_imp_hide_name">Koboldhaut</string>
     <string name="item_imp_hide_desc">Lederartige Haut eines Wichtels.</string>
     <string name="item_spider_silk_name">Spinnenseide</string>
     <string name="item_spider_silk_desc">Feine Seide, gesponnen von Riesenspinnen. Für Handwerker sehr wertvoll.</string>
@@ -575,7 +575,7 @@
     <string name="crop_spirit_herb_name">Heilkraut</string>
     <string name="crop_spirit_herb_desc">Ein seltenes Kraut, das in der fortgeschrittenen Kräuterkunde verwendet wird.</string>
     <string name="crop_celestial_bloom_name">Himmlische Blüte</string>
-    <string name="crop_celestial_bloom_desc">Eine ätherische Blume die in meisterlichen Tränken verwendet wird.</string>
+    <string name="crop_celestial_bloom_desc">Eine ätherische Blume, die in meisterlichen Tränken verwendet wird.</string>
     <string name="crop_starfruit_name">Sternfrucht</string>
     <string name="crop_void_lotus_name">Lotus der Leere</string>
     <string name="crop_void_lotus_desc">Eine geheimnisvolle Lotusblume, die in den seltensten Mixturen verwendet wird.</string>
@@ -668,7 +668,7 @@
     <string name="item_strongmans_sigil_name">Siegel des Machthabers</string>
     <string name="item_strongmans_sigil_desc">Ein schwerer eiserner Ring, in den das Zeichen des Champions des Machthabers eingeätzt ist. Erhöht Stärke.</string>
     <string name="item_carnival_cape_name">Jahrmarkt-Umhang</string>
-    <string name="item_carnival_cape_desc" formatted="false">Ein farbenfroher Umhang, der von Karnevalsmeistern getragen wird. Gewährt 5% mehr Tickets aus Karnevalsaktivitäten.</string>
+    <string name="item_carnival_cape_desc" formatted="false">Ein farbenfroher Umhang, der von Karnevalsmeistern getragen wird. Gewährt 5 % mehr Tickets aus Karnevalsaktivitäten.</string>
 
     <!-- Herblore potions -->
     <string name="item_attack_brew_name">Angriffs-Gebräu</string>
@@ -741,37 +741,37 @@
 
     <!-- ===== Seed names ===== -->
     <string name="item_potato_seed_name">Kartoffelsamen</string>
-    <string name="item_potato_seed_desc">Pflanze, um Kartoffeln wachsen zu lassen. Wächst in 2h.\n\nBenötigt Landwirtschaft-Level 1.</string>
+    <string name="item_potato_seed_desc">Pflanze, um Kartoffeln wachsen zu lassen. Wächst in 2 Std.\n\nBenötigt Landwirtschaft-Level 1.</string>
     <string name="item_onion_seed_name">Zwiebelsamen</string>
-    <string name="item_onion_seed_desc">Pflanze, um Zwiebeln wachsen zu lassen. Wächst in 3h.\n\nBenötigt Landwirtschaft-Level 5.</string>
+    <string name="item_onion_seed_desc">Pflanze, um Zwiebeln wachsen zu lassen. Wächst in 3 Std.\n\nBenötigt Landwirtschaft-Level 5.</string>
     <string name="item_cabbage_seed_name">Kohlsamen</string>
-    <string name="item_cabbage_seed_desc">Pflanze, um Blattsalat wachsen zu lassen. Wächst in 4h.\n\nBenötigt Landwirtschaft-Level 10.</string>
+    <string name="item_cabbage_seed_desc">Pflanze diesen Samen, um Kohl anzubauen. Die Pflanze wächst in 4 Std.\n\nBenötigt Landwirtschafts-Level 10.</string>
     <string name="item_carrot_seed_name">Karottensamen</string>
-    <string name="item_carrot_seed_desc">Pflanze, um Karotten wachsen zu lassen. Wächst in 5h.\n\nBenötigt Landwirtschaft-Level 15.</string>
+    <string name="item_carrot_seed_desc">Pflanze, um Karotten wachsen zu lassen. Wächst in 5 Std.\n\nBenötigt Landwirtschaft-Level 15.</string>
     <string name="item_tomato_seed_name">Tomatensamen</string>
-    <string name="item_tomato_seed_desc">Pflanze, um Tomaten wachsen zu lassen. Wächst in 6h.\n\nBenötigt Landwirtschaft-Level 20.</string>
+    <string name="item_tomato_seed_desc">Pflanze, um Tomaten wachsen zu lassen. Wächst in 6 Std.\n\nBenötigt Landwirtschaft-Level 20.</string>
     <string name="item_corn_seed_name">Maissamen</string>
-    <string name="item_corn_seed_desc">Pflanze, um Mais wachsen zu lassen. Wächst in 7h.\n\nBenötigt Landwirtschaft-Level 25.</string>
+    <string name="item_corn_seed_desc">Pflanze, um Mais wachsen zu lassen. Wächst in 7 Std.\n\nBenötigt Landwirtschaft-Level 25.</string>
     <string name="item_pumpkin_seed_name">Kürbissamen</string>
-    <string name="item_pumpkin_seed_desc">Pflanze, um Kürbisse wachsen zu lassen. Wächst in 9h.\n\nBenötigt Landwirtschaft-Level 30.</string>
+    <string name="item_pumpkin_seed_desc">Pflanze, um Kürbisse wachsen zu lassen. Wächst in 9 Std.\n\nBenötigt Landwirtschaft-Level 30.</string>
     <string name="item_watermelon_seed_name">Wassermelonensamen</string>
-    <string name="item_watermelon_seed_desc">Pflanze, um Wassermelonen wachsen zu lassen. Wächst in 10h.\n\nBenötigt Landwirtschaft-Level 35.</string>
+    <string name="item_watermelon_seed_desc">Pflanze, um Wassermelonen wachsen zu lassen. Wächst in 10 Std.\n\nBenötigt Landwirtschaft-Level 35.</string>
     <string name="item_strawberry_seed_name">Erdbeersamen</string>
-    <string name="item_strawberry_seed_desc">Pflanze, um Erdbeeren wachsen zu lassen. Wächst in 11h.\n\nBenötigt Landwirtschaft-Level 40.</string>
+    <string name="item_strawberry_seed_desc">Pflanze, um Erdbeeren wachsen zu lassen. Wächst in 11 Std.\n\nBenötigt Landwirtschaft-Level 40.</string>
     <string name="item_magic_herb_seed_name">Zauberkrautsamen</string>
-    <string name="item_magic_herb_seed_desc">Pflanze, um magische Kräuter wachsen zu lassen. Wächst in 13h.\n\nBenötigt Landwirtschaft-Level 50.</string>
+    <string name="item_magic_herb_seed_desc">Pflanze, um magische Kräuter wachsen zu lassen. Wächst in 13 Std.\n\nBenötigt Landwirtschaft-Level 50.</string>
     <string name="item_dragon_fruit_seed_name">Drachenfruchtsamen</string>
-    <string name="item_dragon_fruit_seed_desc">Pflanze, um Drachenfrüchte wachsen zu lassen. Wächst in 14h.\n\nBenötigt Landwirtschaft-Level 55.</string>
+    <string name="item_dragon_fruit_seed_desc">Pflanze, um Drachenfrüchte wachsen zu lassen. Wächst in 14 Std.\n\nBenötigt Landwirtschaft-Level 55.</string>
     <string name="item_golden_wheat_seed_name">Goldweizensamen</string>
-    <string name="item_golden_wheat_seed_desc">Pflanze, um goldenen Weizen wachsen zu lassen. Wächst in 16h.\n\nBenötigt Landwirtschaft-Level 65.</string>
+    <string name="item_golden_wheat_seed_desc">Pflanze, um goldenen Weizen wachsen zu lassen. Wächst in 16 Std.\n\nBenötigt Landwirtschaft-Level 65.</string>
     <string name="item_spirit_seed_name">Heilkrautsamen</string>
-    <string name="item_spirit_seed_desc">Pflanze, um Geisterkräuter wachsen zu lassen. Wächst in 19h.\n\nBenötigt Landwirtschaft-Level 75.</string>
+    <string name="item_spirit_seed_desc">Pflanze, um Geisterkräuter wachsen zu lassen. Wächst in 19 Std.\n\nBenötigt Landwirtschaft-Level 75.</string>
     <string name="item_celestial_bloom_seed_name">Samen der Himmlischen Blüte</string>
-    <string name="item_celestial_bloom_seed_desc">Pflanze, um himmlische Blumen wachsen zu lassen. Wächst in 21h.\n\nBenötigt Landwirtschaft-Level 85.</string>
+    <string name="item_celestial_bloom_seed_desc">Pflanze, um himmlische Blumen wachsen zu lassen. Wächst in 21 Std.\n\nBenötigt Landwirtschaft-Level 85.</string>
     <string name="item_starfruit_seed_name">Sternfruchtsamen</string>
-    <string name="item_starfruit_seed_desc">Pflanze, um Sternenfrüchte wachsen zu lassen. Wächst in 23h.\n\nBenötigt Landwirtschaft-Level 95.</string>
+    <string name="item_starfruit_seed_desc">Pflanze, um Sternenfrüchte wachsen zu lassen. Wächst in 23 Std.\n\nBenötigt Landwirtschaft-Level 95.</string>
     <string name="item_void_lotus_seed_name">Samen des Leeren Lotus</string>
-    <string name="item_void_lotus_seed_desc">Pflanze, um Leerenlotus wachsen zu lassen. Wächst in 24h.\n\nBenötigt Landwirtschaft-Level 99.</string>
+    <string name="item_void_lotus_seed_desc">Pflanze, um Leerenlotus wachsen zu lassen. Wächst in 24 Std.\n\nBenötigt Landwirtschaft-Level 99.</string>
 
 
     <!-- Additional item/boss/food names (English placeholders) -->
@@ -789,15 +789,15 @@
     <string name="item_agility_cape_name">Beweglichkeitsumhang</string>
     <string name="item_agility_guild_cape_name">Beweglichkeitsgildenumhang</string>
     <string name="item_amulet_of_fury_name">Amulett der Wut</string>
-    <string name="item_amulet_of_fury_desc">Ein mächtiges Amulett, das Boni für alle Kampfstile gewährt. Zum Kauf ist Handel-Level 80 erforderlich.</string>
+    <string name="item_amulet_of_fury_desc">Ein mächtiges Amulett, das Boni auf alle Kampfstile gewährt. Zum Kauf ist Level 80 in Handel erforderlich.</string>
     <string name="item_amulet_of_strength_name">Amulett der Stärke</string>
-    <string name="item_amulet_of_strength_desc">Erhöht den Nahkampf-Stärkebonus. Zum Kauf ist Handel-Level 20 erforderlich.</string>
+    <string name="item_amulet_of_strength_desc">Erhöht den Stärkebonus im Nahkampf. Zum Kauf ist Level 20 in Handel erforderlich.</string>
     <string name="item_amulet_of_the_kraken_name">Amulett des Kraken</string>
     <string name="item_arcane_grappling_hook_name">Arkaner Greifhaken</string>
     <string name="item_arcane_staff_name">Arkaner Stab</string>
     <string name="item_archers_guild_cape_name">Bogenschützengildenumhang</string>
     <string name="item_archers_ring_name">Ring des Bogenschützen</string>
-    <string name="item_archers_ring_desc">Erhöht Zielgenauigkeit im Fernkampf. Zum Kauf ist Handel-Level 60 erforderlich.</string>
+    <string name="item_archers_ring_desc">Erhöht die Treffgenauigkeit im Fernkampf. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="item_attack_cape_name">Angriffsumhang</string>
     <string name="item_baby_kraken_name">Babykrake</string>
     <string name="item_balrog_name">Gothische Glut, Uralte Flamme aus der Tiefe</string>
@@ -805,7 +805,7 @@
     <string name="item_balrog_wings_name">Flügel der Gothischen Glut</string>
     <string name="item_beef_name">Schnitzel</string>
     <string name="item_berserker_ring_name">Berserkerring</string>
-    <string name="item_berserker_ring_desc">Erhöht Stärke im Nahkampf. Zum Kauf ist Handel-Level 60 erforderlich.</string>
+    <string name="item_berserker_ring_desc">Erhöht die Stärke im Nahkampf. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="item_blessed_fishing_rod_name">Gesegnete Angelrute</string>
     <string name="item_bronze_arrow_tip_name">Pfeilspitzen aus Bronze</string>
     <string name="item_bronze_boots_name">Bronzene Stiefel</string>
@@ -903,7 +903,7 @@
     <string name="item_mithril_square_shield_name">Quadratischer Mithril-Schild</string>
     <string name="item_mutton_name">Gekochter Hammel</string>
     <string name="item_necklace_of_anguish_name">Halskette der Qual</string>
-    <string name="item_necklace_of_anguish_desc">Bietet ausgezeichnete Boni für Fernkampfangriffe. Zum Kauf ist Handel-Level 99 erforderlich.</string>
+    <string name="item_necklace_of_anguish_desc">Bietet hervorragende Boni für Fernkampfangriffe. Zum Kauf ist Level 99 in Handel erforderlich.</string>
     <string name="item_oak_shortbow_name">Eichen-Kurzbogen</string>
     <string name="item_prayer_cape_name">Betendenumhang</string>
     <string name="item_prayer_guild_cape_name">Betendengildenumhang</string>
@@ -912,12 +912,12 @@
     <string name="item_ring_of_dragons_might_name">Ring der Macht des Drachen</string>
     <string name="item_ring_of_flame_name">Ring der Flamme</string>
     <string name="item_ring_of_recoil_name">Ring des Rückstoßes</string>
-    <string name="item_ring_of_recoil_desc">Ein Ring mit einem gezackten, verstärkten Band. Zum Kauf ist Handel-Level 20 erforderlich.</string>
+    <string name="item_ring_of_recoil_desc">Ein Ring mit einem gezackten, verstärkten Band. Zum Kauf ist Level 20 in Handel erforderlich.</string>
     <string name="item_ring_of_suffering_name">Ring des Leidens</string>
-    <string name="item_ring_of_suffering_desc">Ein starker Ring, der Verteidigung signifikant erhöht. Zum Kauf ist Handel-Level 80 erforderlich.</string>
+    <string name="item_ring_of_suffering_desc">Ein mächtiger Ring, der die Verteidigung deutlich erhöht. Zum Kauf ist Level 80 in Handel erforderlich.</string>
     <string name="item_ring_of_the_seas_name">Ring der Meere</string>
     <string name="item_ring_of_wealth_name">Ring des Reichtums</string>
-    <string name="item_ring_of_wealth_desc">Ein Ring mit einem glänzenden violetten Edelstein. Zum Kauf ist Handel-Level 40 erforderlich.</string>
+    <string name="item_ring_of_wealth_desc">Ein Ring mit einem glänzenden violetten Edelstein. Zum Kauf ist Level 40 in Handel erforderlich.</string>
     <string name="item_rock_golem_name">Steingolem</string>
     <string name="item_rogues_lockpick_name">Gaunerdietrich</string>
     <string name="item_runecrafting_cape_name">Umhang der Runenherstellung</string>
@@ -934,7 +934,7 @@
     <string name="item_runite_square_shield_name">Quadratischer Runit-Schild</string>
     <string name="item_sanctum_axe_name">Heilige Axt</string>
     <string name="item_seers_ring_name">Ring des Sehers</string>
-    <string name="item_seers_ring_desc">Erhöht die Magie-Zielgenauigkeit. Zum Kauf ist Handel-Level 60 erforderlich.</string>
+    <string name="item_seers_ring_desc">Erhöht die magische Treffgenauigkeit. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="item_shadow_dagger_name">Schattendolch</string>
     <string name="item_shadow_grappling_hook_name">Greifhaken der Schatten</string>
     <string name="item_shadow_lockpick_name">Dietrich der Schatten</string>
@@ -959,11 +959,11 @@
     <string name="item_steel_plateskirt_name">Stahl-Plattenrock</string>
     <string name="item_steel_square_shield_name">Quadratischer Stahl-Schild</string>
     <string name="item_strength_cape_name">Umhang der Stärke</string>
-    <string name="item_tangleroot_name">Tangleroot</string> <!-- untranslated -->
+    <string name="item_tangleroot_name">Wurzelwürger</string>
     <string name="item_thieving_guild_cape_name">Umhang der Diebesgilde</string>
     <string name="item_tiny_templar_name">Kleiner Templer</string>
     <string name="item_tormented_necklace_name">Halskette der Pein</string>
-    <string name="item_tormented_necklace_desc">Bietet außergewöhnliche Magie-Boni. Zum Kauf ist Handel-Level 99 erforderlich.</string>
+    <string name="item_tormented_necklace_desc">Bietet außergewöhnliche Magieboni. Zum Kauf ist Level 99 in Handel erforderlich.</string>
     <string name="item_trident_of_the_seas_name">Dreizack der Meere</string>
     <string name="item_warriors_guild_cape_name">Umhang der Kriegergilde</string>
     <string name="item_willow_shortbow_name">Weiden-Kurzbogen</string>
@@ -1067,8 +1067,8 @@
     <string name="item_dragon_boots_desc">Ein Paar Drachenstiefel</string>
     <string name="item_tower_helm_name">Helm des Turms</string>
     <string name="item_tower_helm_desc">Ein Helm, der aus den oberen Stockwerken des Turms geschnitzt wurde.</string>
-    <string name="item_tower_body_name">Tower Plate</string> <!-- untranslated -->
-    <string name="item_tower_body_desc">Impenetrable armour from the tower\'s inner sanctum.</string> <!-- untranslated -->
+    <string name="item_tower_body_name">Turmplattenrüstung</string>
+    <string name="item_tower_body_desc">Undurchdringliche Rüstung aus dem innersten Heiligtum des Turms.</string>
     <string name="item_tower_legs_name">Beinschienen des Turms</string>
     <string name="item_tower_legs_desc">Beinschienen, geschmiedet in der tiefsten Schmiede des Turms.</string>
     <string name="item_tower_plateskirt_name">Plattenrock des Turms</string>
@@ -1108,53 +1108,53 @@
     <string name="item_tower_cape_name">Umhang des Turms</string>
     <string name="item_tower_cape_desc">Ein fließender Umhang, der die Energie des Turms ausstrahlt.</string>
     <string name="item_mining_cape_desc" formatted="false">Umhang des Bergbau</string>
-    <string name="item_construction_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Baumeistergilde verliehen. Gewährt 5% mehr Möbel pro Aktivität.</string>
-    <string name="item_mining_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Bergbaugilde verliehen. Gewährt 5% mehr Erz pro Aktivität.</string>
+    <string name="item_construction_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Baumeistergilde verliehen. Gewährt 5 % mehr Möbel pro Aktivität.</string>
+    <string name="item_mining_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Bergbaugilde verliehen. Gewährt 5 % mehr Erz pro Aktivität.</string>
     <string name="item_fishing_cape_desc" formatted="false">Umhang der Anglerei</string>
-    <string name="item_fishing_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Anglergilde vergeben. Gewährt 5% mehr Fisch pro Aktivität.</string>
-    <string name="item_woodcutting_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 im Holzfällen vergeben. Gewährt 10% mehr Holzscheite pro Aktivität.</string>
-    <string name="item_woodcutting_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Holzfällergilde vergeben. Gewährt 5% mehr Holz pro Aktivität.</string>
-    <string name="item_farming_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Landwirtschaft verliehen. Gewährt 10% mehr Ernte pro Aktivität.</string>
-    <string name="item_farming_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Bauerngilde verliehen. Gewährt 5% mehr Ertrag pro Ernte.</string>
+    <string name="item_fishing_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Anglergilde vergeben. Gewährt 5 % mehr Fisch pro Aktivität.</string>
+    <string name="item_woodcutting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Holzfällen vergeben. Gewährt 10 % mehr Holzscheite pro Aktivität.</string>
+    <string name="item_woodcutting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Holzfällergilde vergeben. Gewährt 5 % mehr Holz pro Aktivität.</string>
+    <string name="item_farming_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Landwirtschaft verliehen. Gewährt 10 % mehr Ernte pro Aktivität.</string>
+    <string name="item_farming_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Bauerngilde verliehen. Gewährt 5 % mehr Ertrag pro Ernte.</string>
     <string name="item_thieving_cape_name">Umhang des Diebstahls</string>
-    <string name="item_thieving_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Stehlen vergeben. Gewährt 10% mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
-    <string name="item_thieving_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Diebesgilde vergeben. Gewährt 5% mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
-    <string name="item_smithing_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Schmieden vergeben. Gewährt 10% mehr Gegenstände pro Aktivität.</string>
-    <string name="item_smithing_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Schmiedegilde vergeben. Gewährt 5% mehr Gegenstände pro Aktivität.</string>
-    <string name="item_cooking_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Kochen vergeben. Gewährt 10% mehr Nahrung pro Aktivität.</string>
-    <string name="item_cooking_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Küchengilde vergeben. Gewährt 5% mehr Nahrung pro Aktivität.</string>
-    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Pfeilbau vergeben. Gewährt 10% mehr Pfeile pro Aktivität.</string>
-    <string name="item_fletching_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Pfeilmacher vergeben. Gewährt 5% mehr Pfeile pro Aktivität.</string>
-    <string name="item_crafting_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Schmuckfertigung vergeben. Gewährt 10% mehr Gegenstände pro Aktivität.</string>
-    <string name="item_crafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Kunsthandwerksgilde vergeben. Gewährt 5% mehr Pfeile pro Aktivität.</string>
-    <string name="item_firemaking_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Feuermachen vergeben. Gewährt 10% mehr Asche pro Aktivität.</string>
-    <string name="item_firemaking_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Feuermacher vergeben. Gewährt 5% mehr Asche pro Aktivität.</string>
-    <string name="item_runecrafting_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in der Runenherstellung vergeben. Gewährt 10% mehr Runen pro Aktivität.</string>
-    <string name="item_runecrafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 in der Gilde der Runenhersteller vergeben. Gewährt 5% mehr Runen pro Aktivität.</string>
+    <string name="item_thieving_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stehlen vergeben. Gewährt 10 % mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
+    <string name="item_thieving_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Diebesgilde vergeben. Gewährt 5 % mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
+    <string name="item_smithing_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Schmieden vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_smithing_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Schmiedegilde vergeben. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_cooking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Kochen vergeben. Gewährt 10 % mehr Nahrung pro Aktivität.</string>
+    <string name="item_cooking_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Küchengilde vergeben. Gewährt 5 % mehr Nahrung pro Aktivität.</string>
+    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Pfeilbau vergeben. Gewährt 10 % mehr Pfeile pro Aktivität.</string>
+    <string name="item_fletching_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Pfeilmacher vergeben. Gewährt 5 % mehr Pfeile pro Aktivität.</string>
+    <string name="item_crafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Schmuckfertigung vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_crafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kunsthandwerksgilde vergeben. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_firemaking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Feuermachen vergeben. Gewährt 10 % mehr Asche pro Aktivität.</string>
+    <string name="item_firemaking_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Feuermacher vergeben. Gewährt 5 % mehr Asche pro Aktivität.</string>
+    <string name="item_runecrafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Runenherstellung vergeben. Gewährt 10 % mehr Runen pro Aktivität.</string>
+    <string name="item_runecrafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 in der Gilde der Runenhersteller vergeben. Gewährt 5 % mehr Runen pro Aktivität.</string>
     <string name="item_herblore_cape_name">Umhang der Kräuterkunde</string>
-    <string name="item_herblore_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Kräuterkunde vergeben. Gewährt 10% mehr Tränke pro Sitzung.</string>
-    <string name="item_herblore_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 in der Alchemistengilde vergeben. Gewährt 5% mehr Tränke pro Aktivität.</string>
+    <string name="item_herblore_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Kräuterkunde vergeben. Gewährt 10 % mehr Tränke pro Session.</string>
+    <string name="item_herblore_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 in der Alchemistengilde vergeben. Gewährt 5 % mehr Tränke pro Aktivität.</string>
     <string name="item_construction_cape_name">Umhang des Bauen</string>
-    <string name="item_construction_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Bauen vergeben. Gewährt 10% mehr Gegenstände pro Aktivität.</string>
-    <string name="item_prayer_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Gebete vergeben. Verstärkt deinen aktiven Segen um 10%.</string>
-    <string name="item_prayer_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Betenden vergeben. Verstärkt deinen aktiven Segen um 5%.</string>
+    <string name="item_construction_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Bauen vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_prayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Gebete vergeben. Verstärkt deinen aktiven Segen um 10 %.</string>
+    <string name="item_prayer_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Betenden vergeben. Verstärkt deinen aktiven Segen um 5 %.</string>
     <string name="item_mercantile_cape_name">Umhang der Händler</string>
-    <string name="item_mercantile_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 im Handel vergeben. Gewährt 10% bessere Ladenpreise und Handelserträge.</string>
-    <string name="item_mercantile_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Handelsgilde verliehen. Gewährt 5% bessere Ladenpreise und Handelserträge.</string>
-    <string name="item_agility_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Beweglichkeit vergeben. Gewährt 10% mehr EP pro Aktivität.</string>
-    <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Geschickten vergeben. Gewährt 5% mehr EP pro Aktivität.</string>
+    <string name="item_mercantile_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Handel vergeben. Gewährt 10 % bessere Ladenpreise und Handelserträge.</string>
+    <string name="item_mercantile_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Handelsgilde verliehen. Gewährt 5 % bessere Ladenpreise und Handelserträge.</string>
+    <string name="item_agility_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Beweglichkeit vergeben. Gewährt 10 % mehr EP pro Aktivität.</string>
+    <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Geschickten vergeben. Gewährt 5 % mehr EP pro Aktivität.</string>
     <string name="item_slayer_cape_name">Umhang der Trophäenjäger</string>
-    <string name="item_slayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Trophäenjagd vergeben. Gewährt 10% mehr Trophäenjagd-Punkte.</string>
-    <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Angriff vergeben. Gewährt 10% mehr Angriff-EP pro Aktivität.</string>
-    <string name="item_strength_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Stärke vergeben. Gewährt 10% mehr Stärke-EP pro Aktivität.</string>
-    <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Verteidung vergeben. Gewährt 10% mehr Verteidigung-EP pro Aktivität.</string>
-    <string name="item_warriors_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Kriegergilde vergeben. Gewährt einen Bonus von 5% auf Angriff-, Stärke- und Verteidigung-EP.</string>
-    <string name="item_ranged_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 im Fernkampf vergeben. Gewährt einen Bonus von 10% auf die Fernkampf-EP.</string>
-    <string name="item_archers_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Gilde der Bogenschützen verliehen. Gewährt einen Bonus von 5% auf Fernkampf-EP.</string>
-    <string name="item_magic_cape_desc" formatted="false">Wird für das Erreichen von Stufe 99 in Magie vergeben. Gewährt einen Bonus von 10% auf Magie-EP.</string>
-    <string name="item_mages_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Magiergilde vergeben. Gewährt einen Bonus von 5% auf Magie-EP.</string>
-    <string name="item_slayer_guild_cape_desc" formatted="false">Wird für das Erreichen von Stufe 10 der Trophäenjägergilde vergeben. Gewährt einen Bonus von 5% auf Trophäenjagd-EP.</string>
-    <string name="item_hp_cape_desc" formatted="false">Wird für das Erreichen von 99 in Lebenspunkte vergeben. Gewährt einen Bonus von 10% auf die Lebenspunkte-EP.</string>
+    <string name="item_slayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Trophäenjagd vergeben. Gewährt 10 % mehr Trophäenjagd-Punkte.</string>
+    <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Angriff vergeben. Gewährt 10 % mehr Angriff-EP pro Aktivität.</string>
+    <string name="item_strength_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stärke vergeben. Gewährt 10 % mehr Stärke-EP pro Aktivität.</string>
+    <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Verteidigung verliehen. Gewährt 10 % mehr Verteidigungs-EP pro Session.</string>
+    <string name="item_warriors_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kriegergilde vergeben. Gewährt einen Bonus von 5 % auf Angriff-, Stärke- und Verteidigung-EP.</string>
+    <string name="item_ranged_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Fernkampf vergeben. Gewährt einen Bonus von 10 % auf die Fernkampf-EP.</string>
+    <string name="item_archers_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Bogenschützen verliehen. Gewährt einen Bonus von 5 % auf Fernkampf-EP.</string>
+    <string name="item_magic_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Magie vergeben. Gewährt einen Bonus von 10 % auf Magie-EP.</string>
+    <string name="item_mages_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Magiergilde vergeben. Gewährt einen Bonus von 5 % auf Magie-EP.</string>
+    <string name="item_slayer_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Trophäenjägergilde vergeben. Gewährt einen Bonus von 5 % auf Trophäenjagd-EP.</string>
+    <string name="item_hp_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Lebenspunkten vergeben. Gewährt einen Bonus von 10 % auf die Lebenspunkte-EP.</string>
     <string name="item_deep_iron_pickaxe_desc">Geschmiedet aus Erz, das in den tiefsten Schächten des eingestürzten Bergwerks gefunden wurde. Trifft mit unheimlicher Präzision.</string>
     <string name="item_dwarven_pickaxe_desc">Eine meisterhaft gefertigte Zwergen-Spitzhacke. Das beste Bergbauwerkzeug, das je hergestellt wurde.</string>
     <string name="item_forge_pickaxe_desc">Gehärtet in den Flammen der Uralten Schmiede selbst. Die seltenste und mächtigste Spitzhacke, die es gibt.</string>
@@ -1255,7 +1255,7 @@
     <string name="item_fire_wave_name">Feuerwelle</string>
     <string name="item_fire_wave_desc">Ein verheerender Feuerzauber, der über deinen Gegner hinwegfegt.</string>
     <string name="item_mind_strike_name">Schlag des Verstandes</string>
-    <string name="item_mind_strike_desc">Ein einfacher Gendakenzauber, der deinen Gegner trifft.</string>
+    <string name="item_mind_strike_desc">Ein einfacher Gedankenzauber, der deinen Gegner trifft.</string>
     <string name="item_mind_bolt_name">Blitz des Verstandes</string>
     <string name="item_mind_bolt_desc">Ein moderater Gedankenzauber, der deinen Gegner durchbohrt.</string>
     <string name="item_mind_blast_name">Sturm des Verstandes</string>
@@ -1287,33 +1287,33 @@
     <string name="item_blood_wave_name">Blutwelle</string>
     <string name="item_blood_wave_desc">Ein verheerender Blutzauber, der über deinen Gegner hinwegfegt.</string>
     <string name="item_spirit_herb_name">Heilkraut</string>
-    <string name="item_spirit_herb_desc">Ein seltenes Kraut, das in der fortgeschrittenen Kräuterkunde verwendet wird. Zum Kauf ist Handel-Level 20 erforderlich.</string>
+    <string name="item_spirit_herb_desc">Ein seltenes Kraut, das in der fortgeschrittenen Kräuterkunde verwendet wird. Zum Kauf ist Level 20 in Handel erforderlich.</string>
     <string name="item_celestial_bloom_name">Himmlische Blüte</string>
-    <string name="item_celestial_bloom_desc">Eine ätherische Blume die in meisterlichen Tränken verwendet wird. Zum Kauf ist Handel-Level 40 erforderlich.</string>
+    <string name="item_celestial_bloom_desc">Eine ätherische Blume, die für meisterhafte Tränke verwendet wird. Zum Kauf ist Level 40 in Handel erforderlich.</string>
     <string name="item_void_lotus_name">Lotus der Leere</string>
-    <string name="item_void_lotus_desc">Eine geheimnisvolle Lotusblume, die in den seltensten Mixturen verwendet wird. Zum Kauf ist Handel-Level 60 erforderlich.</string>
+    <string name="item_void_lotus_desc">Eine geheimnisvolle Lotusblume, die für besonders seltene Mixturen verwendet wird. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="crop_magic_bean_name">Zauberbohne</string>
 
     <!-- Seasonal rotation gear -->
-    <string name="item_sunstone_ring_desc">A ring set with a shard of solstice sunlight. Warm to the touch, even in winter.</string> <!-- untranslated -->
-    <string name="item_sunforged_sabre_desc">Forged in the heart of the Sunspire bonfire. Its edge never quite cools.</string> <!-- untranslated -->
-    <string name="item_sunweave_cape_desc">Woven from midsummer light at the Night Market. Only sold during the Sunspire Solstice.</string> <!-- untranslated -->
-    <string name="item_frostbound_ring_desc">A band of ice that never melts. Steadies the bow arm on the coldest nights.</string> <!-- untranslated -->
-    <string name="item_glacial_longbow_desc">Carved from glacier ice that never thaws. Awarded to the Frostfall\'s most tireless defenders.</string> <!-- untranslated -->
-    <string name="item_frostweave_cape_desc">Spun from snowdrift and starlight at the Night Market. Only sold during the Frostfall.</string> <!-- untranslated -->
-    <string name="item_seedheart_ring_desc">A living seed sealed in silver. It hums with the patience of growing things.</string> <!-- untranslated -->
-    <string name="item_bloomwood_staff_desc">A flowering branch from the Wildgrove that never wilts. Spells bloom from its tip.</string> <!-- untranslated -->
-    <string name="item_petalweave_cape_desc">Stitched from a thousand spring petals at the Night Market. Only sold during the Bloomtide.</string> <!-- untranslated -->
+    <string name="item_sunstone_ring_desc">Ein Ring mit einem Splitter des Sonnenwendlichts. Selbst im Winter fühlt er sich warm an.</string>
+    <string name="item_sunforged_sabre_desc">Im Herzen des Sonnenturm-Scheiterhaufens geschmiedet. Seine Klinge kühlt niemals ganz ab.</string>
+    <string name="item_sunweave_cape_desc">Auf dem Nachtmarkt aus Mittsommerlicht gewebt. Nur während der Sonnenwende am Sonnenturm erhältlich.</string>
+    <string name="item_frostbound_ring_desc">Ein Ring aus ewigem Eis. Er gibt dem Bogenarm selbst in den kältesten Nächten sicheren Halt.</string>
+    <string name="item_glacial_longbow_desc">Aus Gletschereis geschnitzt, das niemals taut. Eine Auszeichnung für die unermüdlichsten Verteidiger des Frostfalls.</string>
+    <string name="item_frostweave_cape_desc">Auf dem Nachtmarkt aus Schneeverwehungen und Sternenlicht gesponnen. Nur während des Frostfalls erhältlich.</string>
+    <string name="item_seedheart_ring_desc">Ein lebendiger Samen, in Silber eingefasst. Er summt mit der Geduld wachsender Dinge.</string>
+    <string name="item_bloomwood_staff_desc">Ein blühender Zweig aus dem Wildhain, der niemals welkt. An seiner Spitze erblühen Zauber.</string>
+    <string name="item_petalweave_cape_desc">Auf dem Nachtmarkt aus tausend Frühlingsblütenblättern genäht. Nur während der Blütenflut erhältlich.</string>
 
     <!-- Main story keepsakes (v2.0.0) -->
     <string name="item_keepsake_obsidian_key_name">Obsidianschlüssel</string>
-    <string name="item_keepsake_obsidian_key_desc">An ornate key of black stone from the bandit leader’s lockbox, with an empty slot shaped for a gem.</string> <!-- untranslated -->
+    <string name="item_keepsake_obsidian_key_desc">Ein kunstvoller Schlüssel aus schwarzem Stein aus dem Schließfach des Banditenanführers. Er besitzt eine leere, edelsteinförmige Fassung.</string>
     <string name="item_keepsake_mountain_heart_name">Essenz des Bergs</string>
-    <string name="item_keepsake_mountain_heart_desc">An impossibly heavy, ruby-like gem of elemental fire from the heart of the volcano.</string> <!-- untranslated -->
-    <string name="item_keepsake_dragon_molt_name">Dragon’s Molt</string> <!-- untranslated -->
-    <string name="item_keepsake_dragon_molt_desc">Discarded scales of the black king dragon, still heavy with primal magic.</string> <!-- untranslated -->
+    <string name="item_keepsake_mountain_heart_desc">Ein unvorstellbar schwerer, rubinähnlicher Edelstein aus elementarem Feuer, direkt aus dem Herzen des Vulkans.</string>
+    <string name="item_keepsake_dragon_molt_name">Drachenhäutung</string>
+    <string name="item_keepsake_dragon_molt_desc">Abgeworfene Schuppen des schwarzen Königsdrachen, noch immer erfüllt von urtümlicher Magie.</string>
     <string name="item_keepsake_eye_of_chaos_name">Chaosauge</string>
-    <string name="item_keepsake_eye_of_chaos_desc">A rough, pearl-like gem from the Realm of Chaos. It fits the Obsidian Key’s empty slot.</string> <!-- untranslated -->
+    <string name="item_keepsake_eye_of_chaos_desc">Ein rauer, perlenähnlicher Edelstein aus dem Reich des Chaos. Er passt in die leere Fassung des Obsidianschlüssels.</string>
     <!-- Ranged and magic armour (2.1.0) -->
     <string name="item_troll_hide_name">Trollfell</string>
     <string name="item_troll_hide_desc">Dickes, warziges Fell eines Trolls. Zu einer Fernkampf-Rüstung verarbeitet.</string>
@@ -1327,13 +1327,13 @@
     <string name="item_wyvern_hide_desc">Frostharte Haut eines Frostwyverns. Zu einer Fernkampf-Rüstung verarbeitet.</string>
     <string name="item_shadow_silk_name">Schattenseide</string>
     <string name="item_shadow_silk_desc">Seide, gesponnen aus lebendigem Schatten. Zu magischen Gewändern verwoben.</string>
-    <string name="item_cloth_name">Kleidung</string>
+    <string name="item_cloth_name">Stoff</string>
     <string name="item_cloth_desc">Einfacher Stoff aus Wolle. Zu magischen Gewändern vernäht.</string>
-    <string name="item_silk_cloth_name">Seidenkleidung</string>
+    <string name="item_silk_cloth_name">Seidenstoff</string>
     <string name="item_silk_cloth_desc">Feiner Stoff, gesponnen aus Spinnenseide. Zu magischen Gewändern vernäht.</string>
     <string name="item_leather_coif_name">Lederhaube</string>
     <string name="item_leather_coif_desc">Leichte Fernkampfrüstung aus Leder.</string>
-    <string name="item_leather_body_name">Ledergehäuse</string>
+    <string name="item_leather_body_name">Lederwams</string>
     <string name="item_leather_body_desc">Leichte Fernkampfrüstung aus Leder.</string>
     <string name="item_leather_chaps_name">Lederchaps</string>
     <string name="item_leather_chaps_desc">Leichte Fernkampfrüstung aus Leder.</string>
@@ -1341,133 +1341,133 @@
     <string name="item_leather_boots_desc">Leichte Fernkampfrüstung aus Leder.</string>
     <string name="item_hardleather_coif_name">Harte Lederhaube</string>
     <string name="item_hardleather_coif_desc">Leichte Fernkampfrüstung aus hartem Leder.</string>
-    <string name="item_hardleather_body_name">Harter Lederkörper</string>
+    <string name="item_hardleather_body_name">Wams aus hartem Leder</string>
     <string name="item_hardleather_body_desc">Leichte Fernkampfrüstung aus hartem Leder.</string>
-    <string name="item_hardleather_chaps_name">Chaps aus hartem Leder</string>
+    <string name="item_hardleather_chaps_name">Beinschutz aus hartem Leder</string>
     <string name="item_hardleather_chaps_desc">Leichte Fernkampfrüstung aus hartem Leder.</string>
     <string name="item_hardleather_boots_name">Stiefel aus hartem Leder</string>
     <string name="item_hardleather_boots_desc">Leichte Fernkampfrüstung aus hartem Leder.</string>
     <string name="item_trollhide_coif_name">Trollfell-Haube</string>
     <string name="item_trollhide_coif_desc">Leichte Fernkampfrüstung aus Trollfell.</string>
-    <string name="item_trollhide_body_name">Troll Hide Body</string> <!-- untranslated -->
+    <string name="item_trollhide_body_name">Trollfell-Wams</string>
     <string name="item_trollhide_body_desc">Leichte Fernkampfrüstung aus Trollfell.</string>
-    <string name="item_trollhide_chaps_name">Troll Hide Chaps</string> <!-- untranslated -->
+    <string name="item_trollhide_chaps_name">Trollfell-Beinschutz</string>
     <string name="item_trollhide_chaps_desc">Leichte Fernkampfrüstung aus Trollfell.</string>
     <string name="item_trollhide_boots_name">Trollfell-Stiefel</string>
     <string name="item_trollhide_boots_desc">Leichte Fernkampfrüstung aus Trollfell.</string>
     <string name="item_hellhound_coif_name">Höllenhundfell-Haube</string>
     <string name="item_hellhound_coif_desc">Leichte Fernkampfrüstung aus Höllenhundfell.</string>
-    <string name="item_hellhound_body_name">Hellhound Hide Body</string> <!-- untranslated -->
+    <string name="item_hellhound_body_name">Höllenhundfell-Wams</string>
     <string name="item_hellhound_body_desc">Leichte Fernkampfrüstung aus Höllenhundfell.</string>
-    <string name="item_hellhound_chaps_name">Hellhound Hide Chaps</string> <!-- untranslated -->
+    <string name="item_hellhound_chaps_name">Höllenhundfell-Beinschutz</string>
     <string name="item_hellhound_chaps_desc">Leichte Fernkampfrüstung aus Höllenhundfell.</string>
     <string name="item_hellhound_boots_name">Höllenhundfell-Stiefel</string>
     <string name="item_hellhound_boots_desc">Leichte Fernkampfrüstung aus Höllenhundfell.</string>
     <string name="item_dragonhide_coif_name">Drachenhaut-Haube</string>
     <string name="item_dragonhide_coif_desc">Leichte Fernkampfrüstung aus Drachenhaut.</string>
-    <string name="item_dragonhide_body_name">Dragonhide Body</string> <!-- untranslated -->
+    <string name="item_dragonhide_body_name">Drachenhaut-Wams</string>
     <string name="item_dragonhide_body_desc">Leichte Fernkampfrüstung aus Drachenhaut.</string>
-    <string name="item_dragonhide_chaps_name">Dragonhide Chaps</string> <!-- untranslated -->
+    <string name="item_dragonhide_chaps_name">Drachenhaut-Beinschutz</string>
     <string name="item_dragonhide_chaps_desc">Leichte Fernkampfrüstung aus Drachenhaut.</string>
     <string name="item_dragonhide_boots_name">Drachenhaut-Stiefel</string>
     <string name="item_dragonhide_boots_desc">Leichte Fernkampfrüstung aus Drachenhaut.</string>
     <string name="item_serpentskin_coif_name">Schlangenhaut-Haube</string>
     <string name="item_serpentskin_coif_desc">Leichte Fernkampfrüstung aus Schlangenhaut.</string>
-    <string name="item_serpentskin_body_name">Serpentskin Body</string> <!-- untranslated -->
+    <string name="item_serpentskin_body_name">Schlangenhaut-Wams</string>
     <string name="item_serpentskin_body_desc">Leichte Fernkampfrüstung aus Schlangenhaut.</string>
-    <string name="item_serpentskin_chaps_name">Serpentskin Chaps</string> <!-- untranslated -->
+    <string name="item_serpentskin_chaps_name">Schlangenhaut-Beinschutz</string>
     <string name="item_serpentskin_chaps_desc">Leichte Fernkampfrüstung aus Schlangenhaut.</string>
     <string name="item_serpentskin_boots_name">Schlangenhaut-Stiefel</string>
     <string name="item_serpentskin_boots_desc">Leichte Fernkampfrüstung aus Schlangenhaut.</string>
     <string name="item_wyvernhide_coif_name">Wyvernhaut-Haube</string>
     <string name="item_wyvernhide_coif_desc">Leichte Fernkampfrüstung aus Wyvernhaut.</string>
-    <string name="item_wyvernhide_body_name">Wyvernhide Body</string> <!-- untranslated -->
+    <string name="item_wyvernhide_body_name">Wyvernhaut-Wams</string>
     <string name="item_wyvernhide_body_desc">Leichte Fernkampfrüstung aus Wyvernhaut.</string>
-    <string name="item_wyvernhide_chaps_name">Wyvernhide Chaps</string> <!-- untranslated -->
+    <string name="item_wyvernhide_chaps_name">Wyvernhaut-Beinschutz</string>
     <string name="item_wyvernhide_chaps_desc">Leichte Fernkampfrüstung aus Wyvernhaut.</string>
     <string name="item_wyvernhide_boots_name">Wyvernhaut-Stiefel</string>
     <string name="item_wyvernhide_boots_desc">Leichte Fernkampfrüstung aus Wyvernhaut.</string>
     <string name="item_wool_hat_name">Wollhut</string>
-    <string name="item_wool_hat_desc">A wool robe piece woven from cloth.</string> <!-- untranslated -->
-    <string name="item_wool_robe_top_name">Wool Robe Top</string> <!-- untranslated -->
-    <string name="item_wool_robe_top_desc">A wool robe piece woven from cloth.</string> <!-- untranslated -->
-    <string name="item_wool_robe_bottom_name">Wool Robe Bottom</string> <!-- untranslated -->
-    <string name="item_wool_robe_bottom_desc">A wool robe piece woven from cloth.</string> <!-- untranslated -->
+    <string name="item_wool_hat_desc">Ein Teil einer Wollrobe, aus Stoff gewebt.</string>
+    <string name="item_wool_robe_top_name">Wollrobe (Oberteil)</string>
+    <string name="item_wool_robe_top_desc">Ein Teil einer Wollrobe, aus Stoff gewebt.</string>
+    <string name="item_wool_robe_bottom_name">Wollrobe (Unterteil)</string>
+    <string name="item_wool_robe_bottom_desc">Ein Teil einer Wollrobe, aus Stoff gewebt.</string>
     <string name="item_wool_boots_name">Wollstiefel</string>
-    <string name="item_wool_boots_desc">A wool robe piece woven from cloth.</string> <!-- untranslated -->
-    <string name="item_apprentice_hat_name">Apprentice Hat</string> <!-- untranslated -->
-    <string name="item_apprentice_hat_desc">A apprentice robe piece woven from cloth and earth runes.</string> <!-- untranslated -->
-    <string name="item_apprentice_robe_top_name">Apprentice Robe Top</string> <!-- untranslated -->
-    <string name="item_apprentice_robe_top_desc">A apprentice robe piece woven from cloth and earth runes.</string> <!-- untranslated -->
-    <string name="item_apprentice_robe_bottom_name">Apprentice Robe Bottom</string> <!-- untranslated -->
-    <string name="item_apprentice_robe_bottom_desc">A apprentice robe piece woven from cloth and earth runes.</string> <!-- untranslated -->
-    <string name="item_apprentice_boots_name">Apprentice Boots</string> <!-- untranslated -->
-    <string name="item_apprentice_boots_desc">A apprentice robe piece woven from cloth and earth runes.</string> <!-- untranslated -->
+    <string name="item_wool_boots_desc">Ein Teil einer Wollrobe, aus Stoff gewebt.</string>
+    <string name="item_apprentice_hat_name">Lehrlingshut</string>
+    <string name="item_apprentice_hat_desc">Ein Teil einer Lehrlingsrobe, aus Stoff und Erdrunen gewebt.</string>
+    <string name="item_apprentice_robe_top_name">Lehrlingsrobe (Oberteil)</string>
+    <string name="item_apprentice_robe_top_desc">Ein Teil einer Lehrlingsrobe, aus Stoff und Erdrunen gewebt.</string>
+    <string name="item_apprentice_robe_bottom_name">Lehrlingsrobe (Unterteil)</string>
+    <string name="item_apprentice_robe_bottom_desc">Ein Teil einer Lehrlingsrobe, aus Stoff und Erdrunen gewebt.</string>
+    <string name="item_apprentice_boots_name">Lehrlingsstiefel</string>
+    <string name="item_apprentice_boots_desc">Ein Teil einer Lehrlingsrobe, aus Stoff und Erdrunen gewebt.</string>
     <string name="item_silk_hat_name">Seidenhut</string>
-    <string name="item_silk_hat_desc">A silk robe piece woven from silk cloth and fire runes.</string> <!-- untranslated -->
-    <string name="item_silk_robe_top_name">Silk Robe Top</string> <!-- untranslated -->
-    <string name="item_silk_robe_top_desc">A silk robe piece woven from silk cloth and fire runes.</string> <!-- untranslated -->
-    <string name="item_silk_robe_bottom_name">Silk Robe Bottom</string> <!-- untranslated -->
-    <string name="item_silk_robe_bottom_desc">A silk robe piece woven from silk cloth and fire runes.</string> <!-- untranslated -->
+    <string name="item_silk_hat_desc">Ein Teil einer Seidenrobe, aus Seidenstoff und Feuerrunen gewebt.</string>
+    <string name="item_silk_robe_top_name">Seidenrobe (Oberteil)</string>
+    <string name="item_silk_robe_top_desc">Ein Teil einer Seidenrobe, aus Seidenstoff und Feuerrunen gewebt.</string>
+    <string name="item_silk_robe_bottom_name">Seidenrobe (Unterteil)</string>
+    <string name="item_silk_robe_bottom_desc">Ein Teil einer Seidenrobe, aus Seidenstoff und Feuerrunen gewebt.</string>
     <string name="item_silk_boots_name">Seidenstiefel</string>
-    <string name="item_silk_boots_desc">A silk robe piece woven from silk cloth and fire runes.</string> <!-- untranslated -->
+    <string name="item_silk_boots_desc">Ein Teil einer Seidenrobe, aus Seidenstoff und Feuerrunen gewebt.</string>
     <string name="item_mystic_hat_name">Mystischer Hut</string>
-    <string name="item_mystic_hat_desc">A mystic robe piece woven from silk cloth and mind runes.</string> <!-- untranslated -->
-    <string name="item_mystic_robe_top_name">Mystic Robe Top</string> <!-- untranslated -->
-    <string name="item_mystic_robe_top_desc">A mystic robe piece woven from silk cloth and mind runes.</string> <!-- untranslated -->
-    <string name="item_mystic_robe_bottom_name">Mystic Robe Bottom</string> <!-- untranslated -->
-    <string name="item_mystic_robe_bottom_desc">A mystic robe piece woven from silk cloth and mind runes.</string> <!-- untranslated -->
+    <string name="item_mystic_hat_desc">Ein Teil einer Mystikerrobe, aus Seidenstoff und Gedankenrunen gewebt.</string>
+    <string name="item_mystic_robe_top_name">Mystikerrobe (Oberteil)</string>
+    <string name="item_mystic_robe_top_desc">Ein Teil einer Mystikerrobe, aus Seidenstoff und Gedankenrunen gewebt.</string>
+    <string name="item_mystic_robe_bottom_name">Mystikerrobe (Unterteil)</string>
+    <string name="item_mystic_robe_bottom_desc">Ein Teil einer Mystikerrobe, aus Seidenstoff und Gedankenrunen gewebt.</string>
     <string name="item_mystic_boots_name">Mystische Stiefel</string>
-    <string name="item_mystic_boots_desc">A mystic robe piece woven from silk cloth and mind runes.</string> <!-- untranslated -->
+    <string name="item_mystic_boots_desc">Ein Teil einer Mystikerrobe, aus Seidenstoff und Gedankenrunen gewebt.</string>
     <string name="item_warlock_hat_name">Hexenmeister-Hut</string>
-    <string name="item_warlock_hat_desc">A warlock robe piece woven from silk cloth and chaos runes.</string> <!-- untranslated -->
-    <string name="item_warlock_robe_top_name">Warlock Robe Top</string> <!-- untranslated -->
-    <string name="item_warlock_robe_top_desc">A warlock robe piece woven from silk cloth and chaos runes.</string> <!-- untranslated -->
-    <string name="item_warlock_robe_bottom_name">Warlock Robe Bottom</string> <!-- untranslated -->
-    <string name="item_warlock_robe_bottom_desc">A warlock robe piece woven from silk cloth and chaos runes.</string> <!-- untranslated -->
+    <string name="item_warlock_hat_desc">Ein Teil einer Hexenmeisterrobe, aus Seidenstoff und Chaosrunen gewebt.</string>
+    <string name="item_warlock_robe_top_name">Hexenmeisterrobe (Oberteil)</string>
+    <string name="item_warlock_robe_top_desc">Ein Teil einer Hexenmeisterrobe, aus Seidenstoff und Chaosrunen gewebt.</string>
+    <string name="item_warlock_robe_bottom_name">Hexenmeisterrobe (Unterteil)</string>
+    <string name="item_warlock_robe_bottom_desc">Ein Teil einer Hexenmeisterrobe, aus Seidenstoff und Chaosrunen gewebt.</string>
     <string name="item_warlock_boots_name">Hexenmeister-Stiefel</string>
-    <string name="item_warlock_boots_desc">A warlock robe piece woven from silk cloth and chaos runes.</string> <!-- untranslated -->
+    <string name="item_warlock_boots_desc">Ein Teil einer Hexenmeisterrobe, aus Seidenstoff und Chaosrunen gewebt.</string>
     <string name="item_arcane_hat_name">Arkaner Hut</string>
-    <string name="item_arcane_hat_desc">A arcane robe piece woven from shadow silk and death runes.</string> <!-- untranslated -->
-    <string name="item_arcane_robe_top_name">Arcane Robe Top</string> <!-- untranslated -->
-    <string name="item_arcane_robe_top_desc">A arcane robe piece woven from shadow silk and death runes.</string> <!-- untranslated -->
-    <string name="item_arcane_robe_bottom_name">Arcane Robe Bottom</string> <!-- untranslated -->
-    <string name="item_arcane_robe_bottom_desc">A arcane robe piece woven from shadow silk and death runes.</string> <!-- untranslated -->
+    <string name="item_arcane_hat_desc">Ein Teil einer Arkanrobe, aus Schattenseide und Todesrunen gewebt.</string>
+    <string name="item_arcane_robe_top_name">Arkanrobe (Oberteil)</string>
+    <string name="item_arcane_robe_top_desc">Ein Teil einer Arkanrobe, aus Schattenseide und Todesrunen gewebt.</string>
+    <string name="item_arcane_robe_bottom_name">Arkanrobe (Unterteil)</string>
+    <string name="item_arcane_robe_bottom_desc">Ein Teil einer Arkanrobe, aus Schattenseide und Todesrunen gewebt.</string>
     <string name="item_arcane_boots_name">Arkane Stiefel</string>
-    <string name="item_arcane_boots_desc">A arcane robe piece woven from shadow silk and death runes.</string> <!-- untranslated -->
+    <string name="item_arcane_boots_desc">Ein Teil einer Arkanrobe, aus Schattenseide und Todesrunen gewebt.</string>
     <string name="item_celestial_hat_name">Himmlischer Hut</string>
-    <string name="item_celestial_hat_desc">A celestial robe piece woven from shadow silk and blood runes.</string> <!-- untranslated -->
-    <string name="item_celestial_robe_top_name">Celestial Robe Top</string> <!-- untranslated -->
-    <string name="item_celestial_robe_top_desc">A celestial robe piece woven from shadow silk and blood runes.</string> <!-- untranslated -->
-    <string name="item_celestial_robe_bottom_name">Celestial Robe Bottom</string> <!-- untranslated -->
-    <string name="item_celestial_robe_bottom_desc">A celestial robe piece woven from shadow silk and blood runes.</string> <!-- untranslated -->
+    <string name="item_celestial_hat_desc">Ein Teil einer Himmelsrobe, aus Schattenseide und Blutrunen gewebt.</string>
+    <string name="item_celestial_robe_top_name">Himmelsrobe (Oberteil)</string>
+    <string name="item_celestial_robe_top_desc">Ein Teil einer Himmelsrobe, aus Schattenseide und Blutrunen gewebt.</string>
+    <string name="item_celestial_robe_bottom_name">Himmelsrobe (Unterteil)</string>
+    <string name="item_celestial_robe_bottom_desc">Ein Teil einer Himmelsrobe, aus Schattenseide und Blutrunen gewebt.</string>
     <string name="item_celestial_boots_name">Himmlische Stiefel</string>
-    <string name="item_celestial_boots_desc">A celestial robe piece woven from shadow silk and blood runes.</string> <!-- untranslated -->
+    <string name="item_celestial_boots_desc">Ein Teil einer Himmelsrobe, aus Schattenseide und Blutrunen gewebt.</string>
     <!-- Pet treats (2.1.0) -->
-    <string name="item_carrot_treat_name">Karrotten-Leckerli</string>
-    <string name="item_carrot_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 15% seiner LP zu heilen und mache es satt (+3% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
+    <string name="item_carrot_treat_name">Karotten-Leckerli</string>
+    <string name="item_carrot_treat_desc" formatted="false">Ein gekochtes Leckerli für Haustiere. Füttere es einem Haustier in der Haustierarena, um 15 % seiner LP wiederherzustellen und es für den nächsten Kampf zu stärken (+3 % Angriff und Verteidigung).</string>
     <string name="item_pumpkin_treat_name">Kürbis-Leckerli</string>
-    <string name="item_pumpkin_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 25% seiner LP zu heilen und mache es satt (+5% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
+    <string name="item_pumpkin_treat_desc" formatted="false">Ein gekochtes Leckerli für Haustiere. Füttere es einem Haustier in der Haustierarena, um 25 % seiner LP wiederherzustellen und es für den nächsten Kampf zu stärken (+5 % Angriff und Verteidigung).</string>
     <string name="item_strawberry_treat_name">Erdbeer-Leckerli</string>
-    <string name="item_strawberry_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 35% seiner LP zu heilen und mache es satt (+7% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
+    <string name="item_strawberry_treat_desc" formatted="false">Ein gekochtes Leckerli für Haustiere. Füttere es einem Haustier in der Haustierarena, um 35 % seiner LP wiederherzustellen und es für den nächsten Kampf zu stärken (+7 % Angriff und Verteidigung).</string>
     <string name="item_dragon_fruit_treat_name">Drachenfrucht-Leckerli</string>
-    <string name="item_dragon_fruit_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 45% seiner LP zu heilen und mache es satt (+10% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
+    <string name="item_dragon_fruit_treat_desc" formatted="false">Ein gekochtes Leckerli für Haustiere. Füttere es einem Haustier in der Haustierarena, um 45 % seiner LP wiederherzustellen und es für den nächsten Kampf zu stärken (+10 % Angriff und Verteidigung).</string>
     <string name="item_starfruit_treat_name">Sternfrucht-Leckerli</string>
-    <string name="item_starfruit_treat_desc" formatted="false">Ein gekochtes Haustier Leckerli. Füttere es einem Haustier in der Arena um 60% seiner LP zu heilen und mache es satt (+15% Angriff und Verteidigung) für seinen nächsten Wettkampf.</string>
-    <string name="item_minor_enchant_scroll_name">Minor Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_minor_enchant_scroll_desc">A faintly glowing scroll. Spend it on the Enchanting screen to roll a weak enchant on a piece of gear.</string> <!-- untranslated -->
-    <string name="item_lesser_enchant_scroll_name">Lesser Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_lesser_enchant_scroll_desc">A green-inked scroll. Spend it on the Enchanting screen to roll a modest enchant on a piece of gear.</string> <!-- untranslated -->
-    <string name="item_greater_enchant_scroll_name">Greater Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_greater_enchant_scroll_desc">A scroll that hums when held. Spend it on the Enchanting screen to roll a solid enchant on a piece of gear.</string> <!-- untranslated -->
-    <string name="item_grand_enchant_scroll_name">Grand Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_grand_enchant_scroll_desc">A violet scroll heavy with power. Spend it on the Enchanting screen to roll a strong enchant on a piece of gear.</string> <!-- untranslated -->
-    <string name="item_mythic_enchant_scroll_name">Mythic Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_mythic_enchant_scroll_desc">A scroll that burns without burning. Spend it on the Enchanting screen to roll a powerful enchant on a piece of gear.</string> <!-- untranslated -->
-    <string name="item_legendary_enchant_scroll_name">Legendary Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_legendary_enchant_scroll_desc">A golden scroll only a master can scribe. Spend it on the Enchanting screen to roll the strongest enchants in the game.</string> <!-- untranslated -->
-    <string name="item_enchanting_cape_name">Enchanting Cape</string> <!-- untranslated -->
-    <string name="item_enchanting_cape_desc" formatted="false">Awarded for reaching level 99 Enchanting. Grants 10% more scrolls per session.</string> <!-- untranslated -->
-    <string name="item_enchanting_guild_cape_name">Enchanters Guild Cape</string> <!-- untranslated -->
-    <string name="item_enchanting_guild_cape_desc" formatted="false">Awarded for reaching Enchanters Guild level 10. Grants 5% more scrolls per session.</string> <!-- untranslated -->
+    <string name="item_starfruit_treat_desc" formatted="false">Ein gekochtes Leckerli für Haustiere. Füttere es einem Haustier in der Haustierarena, um 60 % seiner LP wiederherzustellen und es für den nächsten Kampf zu stärken (+15 % Angriff und Verteidigung).</string>
+    <string name="item_minor_enchant_scroll_name">Schriftrolle für schwache Verzauberungen</string>
+    <string name="item_minor_enchant_scroll_desc">Eine schwach leuchtende Schriftrolle. Verwende sie im Verzauberungsmenü, um einen Ausrüstungsgegenstand mit einer schwachen Verzauberung zu versehen.</string>
+    <string name="item_lesser_enchant_scroll_name">Schriftrolle für geringe Verzauberungen</string>
+    <string name="item_lesser_enchant_scroll_desc">Eine mit grüner Tinte beschriebene Schriftrolle. Verwende sie im Verzauberungsmenü, um einen Ausrüstungsgegenstand mit einer mäßigen Verzauberung zu versehen.</string>
+    <string name="item_greater_enchant_scroll_name">Schriftrolle für mächtige Verzauberungen</string>
+    <string name="item_greater_enchant_scroll_desc">Eine Schriftrolle, die beim Halten summt. Verwende sie im Verzauberungsmenü, um einen Ausrüstungsgegenstand mit einer soliden Verzauberung zu versehen.</string>
+    <string name="item_grand_enchant_scroll_name">Große Verzauberungsschriftrolle</string>
+    <string name="item_grand_enchant_scroll_desc">Eine violette, machtvolle Schriftrolle. Verwende sie im Verzauberungsmenü, um einen Ausrüstungsgegenstand mit einer starken Verzauberung zu versehen.</string>
+    <string name="item_mythic_enchant_scroll_name">Schriftrolle für mythische Verzauberungen</string>
+    <string name="item_mythic_enchant_scroll_desc">Eine Schriftrolle, die brennt, ohne zu verbrennen. Verwende sie im Verzauberungsmenü, um einen Ausrüstungsgegenstand mit einer mächtigen Verzauberung zu versehen.</string>
+    <string name="item_legendary_enchant_scroll_name">Schriftrolle für legendäre Verzauberungen</string>
+    <string name="item_legendary_enchant_scroll_desc">Eine goldene Schriftrolle, die nur ein Meister verfassen kann. Verwende sie im Verzauberungsmenü, um die stärksten Verzauberungen im Spiel zu erhalten.</string>
+    <string name="item_enchanting_cape_name">Verzauberungsumhang</string>
+    <string name="item_enchanting_cape_desc" formatted="false">Verliehen für das Erreichen von Level 99 in Verzauberung. Gewährt 10 % mehr Schriftrollen pro Session.</string>
+    <string name="item_enchanting_guild_cape_name">Umhang der Verzauberergilde</string>
+    <string name="item_enchanting_guild_cape_desc" formatted="false">Verliehen beim Erreichen von Level 10 in der Verzauberergilde. Gewährt 5 % mehr Schriftrollen pro Session.</string>
 </resources>
