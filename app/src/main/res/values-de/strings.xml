@@ -3256,7 +3256,7 @@
     <string name="petpedia_bonus">Bonus</string>
     <string name="petpedia_base_stats">Grundwerte</string>
     <string name="petpedia_evolutions">Entwicklungen</string>
-    <string name="petpedia_unknown">???</string>
+    <string name="petpedia_unknown">\?\?\?</string>
     <string name="petpedia_all_found">Alle Haustiere gefunden!</string>
     <string name="petpedia_filter_not_ascended">Nicht aufgestiegen</string>
     <string name="petpedia_all_ascended">Alle deine Haustiere sind vollständig aufgestiegen!</string>
@@ -3769,7 +3769,7 @@
     <string name="story_chapter_prologue">Prolog: Das Expeditionskorps</string>
     <string name="story_chapter_landfall">Landgang</string>
     <string name="story_chapter_number">Kapitel %1$d</string>
-    <string name="story_chapter_locked">???</string>
+    <string name="story_chapter_locked">\?\?\?</string>
     <string name="story_progress">%1$d von %2$d Kapiteln abgeschlossen</string>
     <string name="story_complete">Die Geschichte ist abgeschlossen. Danke fürs Durchspielen.</string>
     <string name="story_obj_gather">Schließe eine Bergbau-, Angel- oder Holzfällersitzung ab</string>
