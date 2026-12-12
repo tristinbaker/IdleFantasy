@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1797078142765
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1797078096070
+      },
+      "versions": {
+        "21d0666db7b800f096ac88e48263a5c777cd176a3976c069ed93d27c7c765243": null,
+        "c2f650c4143fb34c6e3e697188f700ec0bc1cc6af92d126c8d54fda342383ea7": {
+          "added": 1797078096070,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_235000.apk",
+            "sha256": "c2f650c4143fb34c6e3e697188f700ec0bc1cc6af92d126c8d54fda342383ea7",
+            "size": 13676975
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.3.5",
+            "versionCode": 235000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Enchanting scrolls scribe much faster, and every scroll quest asks for a third as many scrolls\n• Skipping a Slayer task and claiming a seasonal XP boost now need a short hold, so a stray tap can't spend them\n• Siege warbands crowd right up to the wall instead of the back rows hanging back, and fallen attackers no longer vanish and reappear before dying\n"
+          }
+        }
+      }
+    }
+  }
+}

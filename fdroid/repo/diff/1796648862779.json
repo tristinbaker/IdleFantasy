@@ -1,20 +1,20 @@
 {
   "repo": {
-    "timestamp": 1796991103785
+    "timestamp": 1797078142765
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1796991055734
+        "lastUpdated": 1797078096070
       },
       "versions": {
         "413d9dc0e7260bc28b0662402fa250ce236c55f118be4eb2d82b020e3314e278": null,
-        "21d0666db7b800f096ac88e48263a5c777cd176a3976c069ed93d27c7c765243": {
-          "added": 1796991055734,
+        "c2f650c4143fb34c6e3e697188f700ec0bc1cc6af92d126c8d54fda342383ea7": {
+          "added": 1797078096070,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_234000.apk",
-            "sha256": "21d0666db7b800f096ac88e48263a5c777cd176a3976c069ed93d27c7c765243",
-            "size": 13675315
+            "name": "/com.tristinbaker.idlefantasy_235000.apk",
+            "sha256": "c2f650c4143fb34c6e3e697188f700ec0bc1cc6af92d126c8d54fda342383ea7",
+            "size": 13676975
           },
           "manifest": {
             "nativecode": [
@@ -23,8 +23,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.3.4",
-            "versionCode": 234000,
+            "versionName": "2.3.5",
+            "versionCode": 235000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -59,7 +59,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Enchanting scrolls take much longer to scribe, so reaching 99 now takes about as long as Runecrafting\n• The Rime Wyrm now has boss art\n• Skill menus no longer leave empty space below the list (thanks Am3lia-dev!)\n• German translation is now complete (thanks fulmeek!), plus Russian, Italian and Spanish updates (thanks jmmartinell!)\n"
+            "en-US": "• Enchanting scrolls scribe much faster, and every scroll quest asks for a third as many scrolls\n• Skipping a Slayer task and claiming a seasonal XP boost now need a short hold, so a stray tap can't spend them\n• Siege warbands crowd right up to the wall instead of the back rows hanging back, and fallen attackers no longer vanish and reappear before dying\n"
           }
         }
       }
