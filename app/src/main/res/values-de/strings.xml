@@ -12,7 +12,7 @@
     <string name="nav_profile">Profil</string>
 
     <!-- ===== Common buttons ===== -->
-    <string name="btn_start">Start</string>
+    <string name="btn_start">Starten</string>
     <string name="btn_start_session">Aktivität starten</string>
     <string name="btn_abandon_session">Aktivität abbrechen</string>
     <string name="btn_collect_results">Resultate sammeln</string>
@@ -818,7 +818,7 @@
     <string name="shop_keep_one_toggle">Eins von jedem Gegenstand behalten</string>
     <string name="shop_search_hint">Gegenstand suchen</string>
     <string name="shop_filter_all">Alles</string>
-    <string name="shop_order_default">Default</string>
+    <string name="shop_order_default">Standard</string>
     <string name="shop_order_highest_amount">Anzahl</string>
     <string name="shop_order_highest_price">Preis</string>
     <string name="shop_sell_blocked_equipped">%1$s ist ausgerüstet. Vor dem Verkauf muss es abgelegt werden.</string>
@@ -1714,7 +1714,7 @@
     <string name="town_artisans_workshop_no_bonus">Verbessere für eine Chance, sekundäre Herstellungsmaterialien einzusparen</string>
     <string name="town_artisans_workshop_active_bonus">%1$d%% Chance, sekundäre Herstellungsmaterialien einzusparen</string>
     <string name="town_building_chronos_spire_name">Chronos-Turm</string>
-    <string name="town_building_dock_name">Dock</string>
+    <string name="town_building_dock_name">Anlegestelle</string>
     <string name="town_building_siege_walls_name">Stadtmauern</string>
     <string name="town_building_siege_barracks_name">Kaserne</string>
     <string name="town_building_siege_archer_tower_name">Bogenschützenturm</string>
@@ -2276,7 +2276,7 @@
     <string name="achievement_arena_evolution_desc">Entwickle ein Haustier, indem du es auf Level 30 bringst</string>
     <string name="achievement_arena_pet_99_name">Beste Freunde</string>
     <string name="achievement_arena_pet_99_desc">Trainiere ein Haustier bis zum Level 99</string>
-    <string name="achievement_arena_all_badges_name">Arena Champion</string>
+    <string name="achievement_arena_all_badges_name">Arena-Champion</string>
     <string name="achievement_arena_all_badges_desc">Gewinne alle 8 Haustier Arena Abzeichen</string>
     <string name="achievement_arena_ascend_name">Wie ein Ei dem anderen</string>
     <string name="achievement_arena_ascend_desc">Lass ein Haustier mithilfe eines doppelten Drops aufsteigen</string>
@@ -2294,7 +2294,7 @@
     <string name="achievement_siege_threat_50_desc">Verteidige die Mauern gegen eine Kriegerbande der Bedrohungsstufe 50</string>
     <string name="achievement_siege_guardian_name">Wächter des Reiches</string>
     <string name="achievement_siege_guardian_desc">Töte den Leerenherold und erhalte das Wächter-Rüstungsset</string>
-    <string name="title_arena_champion_name">Arena Champion</string>
+    <string name="title_arena_champion_name">Arena-Champion</string>
     <string name="title_arena_champion_requirement">Gewinne alle 8 Haustier Arena Abzeichen</string>
     <string name="pet_dragon_whelp_stage2_name">Linddrache</string>
     <string name="pet_dragon_whelp_stage3_name">Uralter Drache</string>
@@ -3583,7 +3583,7 @@
     <string name="item_heirloom_frying_pan_desc">Eine bewährte Pfanne, die in einer Familie von Köchen von Generation zu Generation weitergegeben wurde. Mit jeder Mahlzeit gewinnt sie an Würze.</string>
     <string name="item_heirloom_lockpick_name">Erbstück-Dietrich</string>
     <string name="item_heirloom_lockpick_desc">Ein Dietrich, der schon unzählige Schlösser leise geöffnet hat. Mit jedem Auftrag wird er noch raffinierter.</string>
-    <string name="item_midas_band_name">Midas Band</string>
+    <string name="item_midas_band_name">Midas-Armband</string>
     <string name="item_midas_band_desc">Ein Splitter aus dem lebendigen Gold des Tresorwächters. Er nimmt ein wenig von jedem Kampf auf, den sein Träger überlebt.</string>
     <string name="item_heirloom_blade_name">Erbstück-Klinge</string>
     <string name="item_heirloom_blade_desc">Eine uralte Klinge, die mit jedem Kampf, den ihre Linie übersteht, ein wenig mehr zum Leben erwacht.</string>
