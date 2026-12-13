@@ -42,7 +42,7 @@
     <string name="quest_cooking_guild_8_name">Lammfleisch-Marathon</string>
     <string name="quest_cooking_guild_9_name">Meeresschildkröten-Festmahl</string>
     <string name="quest_crafting_guild_1_name">Silberschmuck</string>
-    <string name="quest_crafting_guild_10_name">Meister des Schmucks</string>
+    <string name="quest_crafting_guild_10_name">Meisterhandwerker</string>
     <string name="quest_crafting_guild_2_name">Goldene Anhänger</string>
     <string name="quest_crafting_guild_3_name">Saphire setzen</string>
     <string name="quest_crafting_guild_4_name">Smaragd-Sammlung</string>
@@ -52,7 +52,7 @@
     <string name="quest_crafting_guild_8_name">Platinhalsketten</string>
     <string name="quest_crafting_guild_9_name">Edelsteinschatz</string>
     <string name="quest_farming_guild_1_name">Kartoffelernte</string>
-    <string name="quest_farming_guild_10_name">Meister-Bauer</string>
+    <string name="quest_farming_guild_10_name">Meisterbauer</string>
     <string name="quest_farming_guild_2_name">Karottenlieferung</string>
     <string name="quest_farming_guild_3_name">Maisvorräte</string>
     <string name="quest_farming_guild_4_name">Kürbisfeld</string>
@@ -78,11 +78,11 @@
     <string name="quest_fishing_guild_4_name">Thunfischlieferung</string>
     <string name="quest_fishing_guild_5_name">Hummer-Fang</string>
     <string name="quest_fishing_guild_6_name">Schwertfisch-Quote</string>
-    <string name="quest_fishing_guild_7_name">Seeteufel Bestellung</string>
+    <string name="quest_fishing_guild_7_name">Seeteufel-Bestellung</string>
     <string name="quest_fishing_guild_8_name">Haifischjagd</string>
     <string name="quest_fishing_guild_9_name">Mantarochen Reserve</string>
     <string name="quest_fletching_guild_1_name">Pfeilschäfte</string>
-    <string name="quest_fletching_guild_10_name">Meister-Bogenbauer</string>
+    <string name="quest_fletching_guild_10_name">Meisterbogenbauer</string>
     <string name="quest_fletching_guild_2_name">Bronzepfeile</string>
     <string name="quest_fletching_guild_3_name">Eisenflug</string>
     <string name="quest_fletching_guild_4_name">Stahl-Salve</string>
@@ -95,7 +95,7 @@
     <string name="quest_herblore_guild_10_name">Kräutermeister</string>
     <string name="quest_herblore_guild_2_name">Angriffstränke</string>
     <string name="quest_herblore_guild_3_name">Stärketränke</string>
-    <string name="quest_herblore_guild_4_name">Reichweitentränke</string>
+    <string name="quest_herblore_guild_4_name">Fernkampftränke</string>
     <string name="quest_herblore_guild_5_name">Magietränke</string>
     <string name="quest_herblore_guild_6_name">Supertränke</string>
     <string name="quest_herblore_guild_7_name">Super-Fernkampftränke</string>
@@ -122,7 +122,7 @@
     <string name="quest_mercantile_guild_8_name">Großhändler</string>
     <string name="quest_mercantile_guild_9_name">Legendärer Händler</string>
     <string name="quest_mining_guild_1_name">Kupferabbau</string>
-    <string name="quest_mining_guild_10_name">Meisterbergbauer</string>
+    <string name="quest_mining_guild_10_name">Meisterbergmann</string>
     <string name="quest_mining_guild_2_name">Eisenquote</string>
     <string name="quest_mining_guild_3_name">Kohleträger</string>
     <string name="quest_mining_guild_4_name">Silberlieferung</string>
@@ -137,7 +137,7 @@
     <string name="quest_prayer_guild_3_name">Fromm</string>
     <string name="quest_prayer_guild_4_name">Rechtschaffen</string>
     <string name="quest_prayer_guild_5_name">Heilig</string>
-    <string name="quest_prayer_guild_6_name">Heilig</string>
+    <string name="quest_prayer_guild_6_name">Geweiht</string>
     <string name="quest_prayer_guild_7_name">Gesegnet</string>
     <string name="quest_prayer_guild_8_name">Göttlich</string>
     <string name="quest_prayer_guild_9_name">Transzendent</string>
@@ -162,7 +162,7 @@
     <string name="quest_slayer_guild_8_name">Tausend Reißzähne</string>
     <string name="quest_slayer_guild_9_name">Meister der Jagd</string>
     <string name="quest_smithing_guild_1_name">Bronzegrundlagen</string>
-    <string name="quest_smithing_guild_10_name">Meister Schmied</string>
+    <string name="quest_smithing_guild_10_name">Meisterschmied</string>
     <string name="quest_smithing_guild_2_name">Eisenwerk</string>
     <string name="quest_smithing_guild_3_name">Stahlproduktion</string>
     <string name="quest_smithing_guild_4_name">Mithril-Schmelze</string>
@@ -191,7 +191,7 @@
     <string name="quest_warriors_guild_7_name">Champion</string>
     <string name="quest_warriors_guild_8_name">Kriegsherr</string>
     <string name="quest_warriors_guild_9_name">Eroberer</string>
-    <string name="quest_woodcutting_guild_1_name">Normale Holzscheite</string>
+    <string name="quest_woodcutting_guild_1_name">Gewöhnliche Holzscheite</string>
     <string name="quest_woodcutting_guild_10_name">Meister-Holzfäller</string>
     <string name="quest_woodcutting_guild_2_name">Eichenholzlieferung</string>
     <string name="quest_woodcutting_guild_3_name">Weidenholzernte</string>
@@ -342,13 +342,13 @@
     <string name="quest_firemaking_daily_4a_name">Eibenholz-Inferno</string>
     <string name="quest_firemaking_daily_4b_name">Magischer Scheiterhaufen</string>
     <string name="quest_firemaking_daily_4c_name">Ahornüberschuss</string>
-    <string name="quest_firemaking_daily_4d_name">Eiben Reserve</string>
+    <string name="quest_firemaking_daily_4d_name">Eibenvorrat</string>
     <string name="quest_firemaking_daily_4e_name">Magischer Flammenstoß</string>
     <string name="quest_firemaking_daily_4f_name">Eibenholz-Inferno-Reserve</string>
     <string name="quest_firemaking_daily_4g_name">Magischer Scheiterhaufen-Reserve</string>
     <string name="quest_firemaking_daily_7a_name">Mammutbaum-Lagerfeuer</string>
     <string name="quest_firemaking_daily_7b_name">Mammutbaumvorrat</string>
-    <string name="quest_firemaking_daily_7c_name">Uralte Flame</string>
+    <string name="quest_firemaking_daily_7c_name">Uralte Flamme</string>
     <string name="quest_firemaking_daily_7d_name">Ewige Flamme</string>
     <string name="quest_firemaking_daily_7e_name">Großer Scheiterhaufen</string>
     <string name="quest_firemaking_daily_7f_name">Mammutbaum-Lagerfeuer-Reserve</string>
@@ -362,12 +362,12 @@
     <string name="quest_fishing_daily_1g_name">Forellenfang-Reserve</string>
     <string name="quest_fishing_daily_4a_name">Hummerfang</string>
     <string name="quest_fishing_daily_4b_name">Schwertfischfang</string>
-    <string name="quest_fishing_daily_4c_name">Seeteufel Fischzug</string>
+    <string name="quest_fishing_daily_4c_name">Seeteufelfang</string>
     <string name="quest_fishing_daily_4d_name">Thunfischüberschuss</string>
     <string name="quest_fishing_daily_4e_name">Lachsreserve</string>
     <string name="quest_fishing_daily_4f_name">Hummerfang-Reserve</string>
     <string name="quest_fishing_daily_4g_name">Schwertfischfang-Reserve</string>
-    <string name="quest_fishing_daily_7a_name">Hai Jagd</string>
+    <string name="quest_fishing_daily_7a_name">Hai-Jagd</string>
     <string name="quest_fishing_daily_7b_name">Mantarochen-Beute</string>
     <string name="quest_fishing_daily_7c_name">Hai-Ansturm</string>
     <string name="quest_fishing_daily_7d_name">Meeressschildkröten-Fang</string>
@@ -384,8 +384,8 @@
     <string name="quest_fletching_daily_4a_name">Mithrilsalven</string>
     <string name="quest_fletching_daily_4b_name">Adamantitköcher</string>
     <string name="quest_fletching_daily_4c_name">Runitpfeile</string>
-    <string name="quest_fletching_daily_4d_name">Eiben Kurzbogen</string>
-    <string name="quest_fletching_daily_4e_name">Magische Kurzbogen</string>
+    <string name="quest_fletching_daily_4d_name">Eiben-Kurzbogen</string>
+    <string name="quest_fletching_daily_4e_name">Magischer Kurzbogen</string>
     <string name="quest_fletching_daily_4f_name">Mithrilsalven-Reserve</string>
     <string name="quest_fletching_daily_4g_name">Adamantitköcher-Reserve</string>
     <string name="quest_fletching_daily_7a_name">Eiben-Langbögen</string>
@@ -539,7 +539,7 @@
     <string name="quest_slayer_daily_3a_name">Eliteauftrag</string>
     <string name="quest_slayer_daily_3b_name">Spitzenprädator</string>
     <string name="quest_slayer_daily_3c_name">Die lange Jagd</string>
-    <string name="quest_slayer_daily_3d_name">Gilden Champion</string>
+    <string name="quest_slayer_daily_3d_name">Gilden-Champion</string>
     <string name="quest_slayer_daily_4a_name">Befehle des Meisters</string>
     <string name="quest_slayer_daily_4b_name">Das große Aussterben</string>
     <string name="quest_slayer_daily_4c_name">Keine Ruhe für Jäger</string>
