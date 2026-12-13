@@ -1447,8 +1447,8 @@
     <string name="slayer_kills_remaining">%1$d / %2$d erlegt</string>
     <string name="slayer_get_task">Neuen Auftrag abholen</string>
     <string name="slayer_skip_task">Überspringen (30 Pkt.)</string>
-    <string name="hold_to_skip">Hold to skip</string> <!-- untranslated -->
-    <string name="hold_to_claim">Hold to claim</string> <!-- untranslated -->
+    <string name="hold_to_skip">Zum Überspringen gedrückt halten</string>
+    <string name="hold_to_claim">Zum Abholen gedrückt halten</string>
     <string name="slayer_no_task">Keine aktiven Aufträge. Erhaltet hier neue Aufträge.</string>
     <string name="slayer_task_stuck">Dieser Gegner kann nur auf einer Entdeckungsreise in einem Verlies gefunden werden, das du noch nicht erkundet hast. Würfle kostenlos erneut.</string>
     <string name="slayer_reroll_free">Würfelt erneut (kostenlos)</string>
