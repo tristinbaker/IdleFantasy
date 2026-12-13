@@ -56,7 +56,7 @@
 
     <!-- ===== Logs ===== -->
     <string name="item_log_name">Holzscheite</string>
-    <string name="item_log_desc">Einfache Holzscheite von gewöhnlichen Bäumen. Wird zum Feuermachen und zur Pfeilherstellung verwendet.</string>
+    <string name="item_log_desc">Einfache Holzscheite von gewöhnlichen Bäumen. Sie werden zum Feuermachen und zur Pfeilherstellung verwendet.</string>
     <string name="item_oak_log_name">Eichenholzscheite</string>
     <string name="item_oak_log_desc">Holzscheite von Eichen.</string>
     <string name="item_willow_log_name">Weidenholzscheite</string>
@@ -286,7 +286,7 @@
     <string name="item_mithril_helmet_name">Mithrilhelm</string>
     <string name="item_mithril_helmet_desc">Leichter, magischer Kopfschutz.</string>
     <string name="item_mithril_platebody_name">Mithrilbrustpanzer</string>
-    <string name="item_mithril_platebody_desc">Leichte magischer Körperpanzer aus Mithril.</string>
+    <string name="item_mithril_platebody_desc">Leichter magischer Körperpanzer aus Mithril.</string>
     <string name="item_mithril_platelegs_name">Mithrilbeinschienen</string>
     <string name="item_mithril_platelegs_desc">Leichter, magischer Beinschutz aus Mithril.</string>
     <string name="item_mithril_shield_name">Mithrilschild</string>
@@ -314,7 +314,7 @@
 
     <!-- Slayer gear item names/descs (used by Shop + Slayer screen) -->
     <string name="item_slayer_helm_name">Helm des Trophäenjägers</string>
-    <string name="item_slayer_helm_desc">Ein robuster Helm, wie Ihn erfahrene Trophäenjäger tragen.</string>
+    <string name="item_slayer_helm_desc">Ein robuster Helm, wie ihn erfahrene Trophäenjäger tragen.</string>
     <string name="item_abyssal_whip_name">Peitsche des Abgrunds</string>
     <string name="item_abyssal_whip_desc">Eine Peitsche, die aus der Kraft des Abgrunds geschmiedet wurde. Hervorragend für Krafttraining geeignet.</string>
     <string name="item_slayer_platebody_name">Plattenpanzer des Trophäenjägers</string>
@@ -354,7 +354,7 @@
     <string name="item_runite_axe_name">Runitaxt</string>
     <string name="item_runite_axe_desc">Die beste Axt, die es zum Holzhacken gibt.</string>
     <string name="item_divine_axe_name">Göttliche Axt</string>
-    <string name="item_divine_axe_desc">Eine Axt die sogar die ältesten Bäume mit einem Schlag fällt.</string>
+    <string name="item_divine_axe_desc">Eine Axt, die sogar die ältesten Bäume mit einem Schlag fällt.</string>
 
     <!-- Tools — fishing rods -->
     <string name="item_bronze_fishing_rod_name">Angelrute aus Bronze</string>
@@ -370,7 +370,7 @@
     <string name="item_runite_fishing_rod_name">Angelrute aus Runit</string>
     <string name="item_runite_fishing_rod_desc">Die beste Angelrute, die es gibt.</string>
     <string name="item_divine_fishing_rod_name">Göttliche Angelrute</string>
-    <string name="item_divine_fishing_rod_desc">Eine Angelrute gesegnet vom Gott der Meere. Die Fische springen einem damit regelrecht entgegen.</string>
+    <string name="item_divine_fishing_rod_desc">Eine vom Gott der Meere gesegnete Angelrute. Die Fische springen einem damit regelrecht entgegen.</string>
 
     <!-- ===== Arrows ===== -->
     <string name="item_bronze_arrow_name">Bronzepfeile</string>
@@ -480,12 +480,12 @@
     <string name="item_black_pearl_name">Schwarze Perle</string>
     <string name="item_nature_rune_name">Naturrune</string>
     <string name="item_herb_name">Kraut</string>
-    <string name="item_mahogany_log_name">MahagonischeitLog</string>
+    <string name="item_mahogany_log_name">Mahagoniholzscheite</string>
     <string name="item_oyster_name">Auster</string>
     <string name="item_crab_name">Krabbe</string>
     <string name="item_bird_nest_name">Vogelnest</string>
     <string name="item_tree_seed_name">Baumsamen</string>
-    <string name="item_teak_log_name">Teakscheit</string>
+    <string name="item_teak_log_name">Teakholzscheite</string>
 
     <!-- ===== Miscellaneous drops ===== -->
     <string name="item_ashes_name">Asche</string>
@@ -507,9 +507,9 @@
     <string name="item_big_bones_name">Große Knochen</string>
     <string name="item_big_bones_desc">Größere Knochen. Verleihen mehr Gebets-EP, wenn sie vergraben werden.</string>
     <string name="item_giant_bones_name">Riesige Knochen</string>
-    <string name="item_giant_bones_desc">Massive Knochen mächtiger Gegner. Verleiht beträchtliche Gebets-EP.</string>
+    <string name="item_giant_bones_desc">Massive Knochen mächtiger Gegner. Sie verleihen beträchtliche Gebets-EP.</string>
     <string name="item_dragon_bone_name">Drachenknochen</string>
-    <string name="item_dragon_bone_desc">Uralte Drachenknochen. Gewährt die meisten Gebets-EP, wenn sie vergraben werden.</string>
+    <string name="item_dragon_bone_desc">Uralte Drachenknochen. Sie gewähren beim Vergraben die meisten Gebets-EP.</string>
     <string name="item_dragon_scale_name">Drachenschuppe</string>
     <string name="item_dragon_scale_desc">Eine harte Schuppe eines grünen Drachen. Selten und wertvoll.</string>
     <string name="item_coins_name">Münzen</string>
@@ -665,32 +665,32 @@
     <!-- ===== Carnival prizes ===== -->
     <string name="item_tricksters_amulet_name">Amulett des Trickbetrügers</string>
     <string name="item_tricksters_amulet_desc">Ein Glücksbringer, der von Schaustellern getragen wird. Verleiht einen kleinen Kampfvorteil.</string>
-    <string name="item_strongmans_sigil_name">Siegel des Machthabers</string>
-    <string name="item_strongmans_sigil_desc">Ein schwerer eiserner Ring, in den das Zeichen des Champions des Machthabers eingeätzt ist. Erhöht Stärke.</string>
+    <string name="item_strongmans_sigil_name">Siegel des Kraftprotzes</string>
+    <string name="item_strongmans_sigil_desc">Ein schwerer Eisenring mit dem Zeichen des Kraftprotz-Champions. Erhöht die Stärke.</string>
     <string name="item_carnival_cape_name">Jahrmarkt-Umhang</string>
     <string name="item_carnival_cape_desc" formatted="false">Ein farbenfroher Umhang, der von Karnevalsmeistern getragen wird. Gewährt 5 % mehr Tickets aus Karnevalsaktivitäten.</string>
 
     <!-- Herblore potions -->
     <string name="item_attack_brew_name">Angriffs-Gebräu</string>
     <string name="item_defense_brew_name">Verteidigungs-Gebräu</string>
-    <string name="item_attack_potion_name">Angriffs-Zaubertrank</string>
-    <string name="item_defense_potion_name">Verteidigungs-Zaubertrank</string>
+    <string name="item_attack_potion_name">Angriffstrank</string>
+    <string name="item_defense_potion_name">Verteidigungstrank</string>
     <string name="item_onion_brew_name">Zwiebel-Gebräu</string>
     <string name="item_carrot_brew_name">Möhren-Gebräu</string>
     <string name="item_strength_brew_name">Stärke-Gebräu</string>
-    <string name="item_strength_potion_name">Stärke-Zaubertrank</string>
-    <string name="item_ranging_potion_name">Reichweiten-Zaubertrank</string>
-    <string name="item_magic_potion_name">Zaubertrank</string>
-    <string name="item_super_strength_potion_name">Zaubertrank der Überstärke</string>
-    <string name="item_super_attack_potion_name">Zaubertrank des Spezialangriffs</string>
-    <string name="item_super_defense_potion_name">Zaubertrank der Spezialverteidigung</string>
-    <string name="item_super_ranging_potion_name">Zaubertrank der Entfernung</string>
-    <string name="item_super_magic_potion_name">Super-Zaubertrank</string>
+    <string name="item_strength_potion_name">Stärketrank</string>
+    <string name="item_ranging_potion_name">Fernkampftrank</string>
+    <string name="item_magic_potion_name">Magietrank</string>
+    <string name="item_super_strength_potion_name">Superstärketrank</string>
+    <string name="item_super_attack_potion_name">Superangriffstrank</string>
+    <string name="item_super_defense_potion_name">Superverteidigungstrank</string>
+    <string name="item_super_ranging_potion_name">Super-Fernkampftrank</string>
+    <string name="item_super_magic_potion_name">Supermagietrank</string>
     <string name="item_overload_potion_name">Zaubertrank der Überlastung</string>
 
     <!-- Enhanced potions -->
-    <string name="item_enhanced_attack_brew_name">Verbessertes Angriffsbier</string>
-    <string name="item_enhanced_defense_brew_name">Verbessertes Verteidigungsbier</string>
+    <string name="item_enhanced_attack_brew_name">Verbessertes Angriffsgebräu</string>
+    <string name="item_enhanced_defense_brew_name">Verbessertes Verteidigungsgebräu</string>
     <string name="item_enhanced_attack_potion_name">Verbesserter Angriffstrank</string>
     <string name="item_enhanced_defense_potion_name">Verbesserter Verteidigungstrank</string>
     <string name="item_enhanced_onion_brew_name">Verbessertes Zwiebelgebräu</string>
@@ -719,7 +719,7 @@
     <string name="item_iron_nail_name">Eisennagel</string>
     <string name="item_steel_nail_name">Stahlnagel</string>
     <string name="item_mithril_nail_name">Mithrilnagel</string>
-    <string name="item_runite_nail_name">Runit Nagel</string>
+    <string name="item_runite_nail_name">Runitnagel</string>
     <string name="item_stone_name">Stein</string>
     <string name="item_stone_desc">Ein Steinblock. Wird zum Bauen benötigt.</string>
     <string name="item_carved_stone_name">Gemeißelter Stein</string>
@@ -783,7 +783,7 @@
     <string name="item_adamantite_full_helmet_name">Adamantit-Vollvisierhelm</string>
     <string name="item_adamantite_kiteshield_name">Adamantit-Langspitzschild</string>
     <string name="item_adamantite_longsword_name">Adamantit-Langschwert</string>
-    <string name="item_adamantite_med_helmet_name">Adamantit Helm</string>
+    <string name="item_adamantite_med_helmet_name">Adamantithelm</string>
     <string name="item_adamantite_plateskirt_name">Adamantit-Plattenrock</string>
     <string name="item_adamantite_square_shield_name">Quadratischer Adamantit-Schild</string>
     <string name="item_agility_cape_name">Beweglichkeitsumhang</string>
