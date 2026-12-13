@@ -213,9 +213,9 @@
     <string name="quest_demon_slayer_3_name">Dämonen-Jäger III</string>
     <string name="quest_demon_slayer_3_objective">Besiegt den Dämonenkönig 25 Mal</string>
     <string name="quest_dragon_slayer_1_name">Drachen-Jäger I</string>
-    <string name="quest_dragon_slayer_1_objective">Besiegt 10 Drachen</string>
+    <string name="quest_dragon_slayer_1_objective">Besiegt 10 grüne Drachen</string>
     <string name="quest_dragon_slayer_2_name">Drachen-Jäger II</string>
-    <string name="quest_dragon_slayer_2_objective">Besiegt 25 Drachen</string>
+    <string name="quest_dragon_slayer_2_objective">Besiegt 25 grüne Drachen</string>
 
     <!-- Combat style challenges -->
     <string name="quest_melee_warrior_1_name">Nahkämpfer I</string>
@@ -269,7 +269,7 @@
     <string name="quest_firemaking_5_name">Anfeuern V</string>
     <string name="quest_firemaking_5_objective">Verfeuert 2450 Eibenholzscheite</string>
     <string name="quest_firemaking_6_name">Anfeuern VI</string>
-    <string name="quest_firemaking_6_objective">Verfeuert 3650 Magische Holzscheite</string>
+    <string name="quest_firemaking_6_objective">Verfeuert 3650 magische Holzscheite</string>
 
     <!-- Runecrafting -->
     <string name="quest_runecrafting_1_name">Runenherstellung I</string>
@@ -293,7 +293,7 @@
     <string name="quest_herblore_3_name">Kräuterkunde III</string>
     <string name="quest_herblore_3_objective">Mischt 500 Stärketränke</string>
     <string name="quest_herblore_4_name">Kräuterkunde IV</string>
-    <string name="quest_herblore_4_objective">Mischt 750 Reichweitentränke</string>
+    <string name="quest_herblore_4_objective">Mischt 750 Fernkampftränke</string>
     <string name="quest_herblore_5_name">Kräuterkunde V</string>
     <string name="quest_herblore_5_objective">Mischt 1000 Zaubertränke</string>
     <string name="quest_herblore_6_name">Kräuterkunde VI</string>
