@@ -1649,7 +1649,7 @@
 
     <!-- Thieving skill -->
     <string name="skill_thieving_name">Stehlen</string>
-    <string name="skill_thieving_desc">Bestehle NSCs. Deine Erfolgschance hängt von deinem Level ab. Bei einem Fehlschlag bist du eine Weile betäubt. Gegner mit höherem Level besitzen seltene Gegenstände und pralle Geldbeutel.</string>
+    <string name="skill_thieving_desc">Bestehle NSCs. Deine Erfolgschance hängt von deinem Level im Vergleich zum Ziel ab. Bei einem Fehlschlag erhältst du in dieser Minute keine Belohnung. Bessere Dietriche erhöhen sowohl deine Erfolgschance als auch deine EP. Ziele höherer Stufen lassen seltene Gegenstände und große Geldbeutel fallen.</string>
     <string name="thieving_npc_detail">Lv. %1$d • %2$d EP • %3$d%% Erfolg</string>
     <string name="thieving_npc_coins">%1$d–%2$d Münzen pro Erfolg</string>
 
@@ -1690,9 +1690,9 @@
     <string name="town_church_no_bonus">Verbessern für längere Segnungsdauer</string>
     <string name="town_building_fairgrounds_name">Jahrmarkt</string>
     <string name="town_fairgrounds_no_bonus">4 Spielstände verfügbar. Du kannst alle 10 Minuten spielen.</string>
-    <string name="town_fairgrounds_t1_bonus" formatted="false">Eröffnet den Hütchenspieler-Stand, ein Besuch ist alle 7,5 Minuten möglich, +5% Los-Chance</string>
-    <string name="town_fairgrounds_t2_bonus" formatted="false">Eröffnet den Drüber-und-Drunter-Stand, +10% Los-Chance</string>
-    <string name="town_fairgrounds_t3_bonus" formatted="false">Ein Besuch ist alle 5 Minuten möglich, +15% Los-Chance</string>
+    <string name="town_fairgrounds_t1_bonus" formatted="false">Schaltet den Hütchenspieler-Stand frei, verkürzt die Abklingzeit auf 7,5 Minuten und erhöht die Chance auf passive Lose um 5 %.</string>
+    <string name="town_fairgrounds_t2_bonus" formatted="false">Schaltet den Drüber-und-Drunter-Stand frei und erhöht die Chance auf passive Lose um 10 %.</string>
+    <string name="town_fairgrounds_t3_bonus" formatted="false">Verkürzt die Abklingzeit auf 5 Minuten und erhöht die Chance auf passive Lose um 15 %.</string>
     <string name="town_building_garden_name">Garten</string>
     <plurals name="town_garden_bonus">
         <item quantity="zero">Kein Extra-Acker bisher</item>
