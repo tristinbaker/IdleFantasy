@@ -21,10 +21,10 @@
     <string name="skill_smithing_desc">Schmelze Erze und Edelmetalle zu Barren und schmiede daraus mächtige Ausrüstung, hilfreiche Werkzeuge und Bauteile aus Metall.</string>
     <string name="skill_cooking_name">Kochen</string>
     <string name="skill_cooking_desc">Verarbeite rohe Zutaten zu Speisen, die im Kampf deine Lebenspunkte wiederherstellen.</string>
-    <string name="skill_fletching_name">Herstellen</string>
+    <string name="skill_fletching_name">Bogen- und Pfeilherstellung</string>
     <string name="skill_fletching_desc">Stelle aus Holzscheiten und Metallteilen Bögen und Pfeile her.</string>
-    <string name="skill_crafting_name">Schmuckfertigung</string>
-    <string name="skill_crafting_desc">Fertige aus edlen Materialien Schmuck und andere handgefertigte Gegenstände an.</string>
+    <string name="skill_crafting_name">Handwerk</string>
+    <string name="skill_crafting_desc">Fertige aus edlen Materialien Schmuck und andere handwerkliche Gegenstände an.</string>
     <string name="skill_runecrafting_name">Runenherstellung</string>
     <string name="skill_runecrafting_desc">Stelle aus Runenessenz magische Runen her, die du zum Zaubern verwenden kannst.</string>
     <string name="skill_herblore_name">Kräuterkunde</string>
@@ -44,7 +44,7 @@
     <string name="skill_hitpoints_name">Lebenspunkte</string>
     <string name="skill_hitpoints_desc">Deine gesamten Lebenspunkte. Je höher dein Level, desto länger hältst du im Kampf durch.</string>
     <string name="skill_prayer_name">Gebete</string>
-    <string name="skill_prayer_desc">Vergrabe Knochen oder verstreue Asche, um mächtige Gebete freizuschalten.</string>
+    <string name="skill_prayer_desc">Vergrabe im Kampf erbeutete Knochen, um Gebets-EP zu erhalten. Höhere Level schalten stärkere Segnungen der Kirche frei.</string>
 
     <!-- ===== Skill unlock sheet labels ===== -->
     <string name="label_lv">Lv %1$d</string>
@@ -80,7 +80,7 @@
     <string name="agility_apprentice_course_desc">Ein Parcours für Fortgeschrittene, der etwas Geschick bei der Navigation erfordert.</string>
     <string name="agility_intermediate_course_name">Fortgeschrittenenkurs</string>
     <string name="agility_intermediate_course_desc">Ein mittelschwerer Parcours mit kniffligen Hindernissen.</string>
-    <string name="agility_advanced_course_name">Erweiterungskurs</string>
+    <string name="agility_advanced_course_name">Anspruchsvoller Kurs</string>
     <string name="agility_advanced_course_desc">Ein anspruchsvoller Parcours, der deine Geschicklichkeit auf die Probe stellt.</string>
     <string name="agility_expert_course_name">Expertenkurs</string>
     <string name="agility_expert_course_desc">Ein Parcours für Experten mit gefährlichen Hindernissen.</string>
@@ -97,7 +97,7 @@
     <string name="agility_legendary_course_name">Legendärer Kurs</string>
     <string name="agility_legendary_course_desc">Ein legendärer Kurs, von dem selbst die Geschicktesten nur hinter vorgehaltener Hand sprechen.</string>
     <string name="agility_mythic_course_name">Mythischer Kurs</string>
-    <string name="agility_mythic_course_desc">Ein legendärer Kurs, der den Gesetzen der Physik trotzt.</string>
+    <string name="agility_mythic_course_desc">Ein mythischer Parcours, der den Gesetzen der Physik trotzt.</string>
     <string name="agility_divine_course_name">Göttlicher Kurs</string>
     <string name="agility_divine_course_desc">Ein göttlicher Parcours, gesegnet von den Göttern.</string>
     <string name="agility_transcendent_course_name">Überirdischer Kurs</string>
