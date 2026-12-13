@@ -15,12 +15,12 @@
     <string name="btn_start">Starten</string>
     <string name="btn_start_session">Aktivität starten</string>
     <string name="btn_abandon_session">Aktivität abbrechen</string>
-    <string name="btn_collect_results">Resultate sammeln</string>
+    <string name="btn_collect_results">Ergebnisse abholen</string>
     <string name="btn_cancel">Abbrechen</string>
     <string name="btn_craft">Herstellen</string>
     <string name="btn_confirm">Bestätigen</string>
     <string name="btn_abandon">Abbrechen</string>
-    <string name="btn_repeat_action">Wiederhole Aktivität</string>
+    <string name="btn_repeat_action">Aktivität wiederholen</string>
     <string name="btn_collect">Belohnungen einsammeln</string>
     <string name="btn_equip">Ausrüsten</string>
     <string name="btn_unequip">Ablegen</string>
@@ -31,7 +31,7 @@
     <string name="btn_harvest_all">Alles ernten</string>
     <string name="btn_clear">Löschen</string>
     <string name="btn_clear_all">Alles löschen</string>
-    <string name="btn_inspect">Überprüfen</string>
+    <string name="btn_inspect">Untersuchen</string>
     <string name="btn_view_drops">Funde anzeigen</string>
     <string name="btn_start_quest">Quest starten</string>
     <string name="btn_abandon_quest">Quest abbrechen</string>
@@ -92,7 +92,7 @@
     <string name="home_boss_defeated_title">%1$s besiegt!</string>
     <string name="home_boss_defeated_by_title">Von %1$s besiegt.</string>
     <string name="home_dungeon_died_title">%1$s — Du bist gestorben</string>
-    <string name="home_dungeon_complete_title">%1$s Abgeschlossen!</string>
+    <string name="home_dungeon_complete_title">%1$s abgeschlossen!</string>
     <string name="home_expedition_complete_title">%1$s Entdeckungsreise abgeschlossen</string>
     <string name="home_skill_session_complete_title">%1$s Aktivität abgeschlossen</string>
     <string name="home_bones_buried_row">%1$s vergraben</string>
@@ -101,9 +101,9 @@
     <string name="worker_dungeon_died_title">Arbeiter: %1$s — gestorben</string>
     <string name="worker_dungeon_complete_title">Arbeiter: %1$s abgeschlossen!</string>
     <string name="worker_skill_complete_title">Arbeiter: %1$s abgeschlossen</string>
-    <string name="label_training">In Ausbildung</string>
-    <string name="label_gathering_skills">Sammeln</string>
-    <string name="label_crafting_skills">Herstellungsberufe</string>
+    <string name="label_training">Training</string>
+    <string name="label_gathering_skills">Sammelfertigkeiten</string>
+    <string name="label_crafting_skills">Handwerksfertigkeiten</string>
     <string name="label_choose_activity">Aktivität auswählen</string>
     <string name="label_coming_soon">Bald verfügbar</string>
     <string name="label_time_remaining">Verbleibende Zeit</string>
@@ -160,16 +160,16 @@
     <string name="label_stats">Statistiken</string>
     <string name="label_skills">Fähigkeiten</string>
     <string name="tab_label_with_count">%1$s (%2$d)</string>
-    <string name="label_shop">Krämer</string>
+    <string name="label_shop">Laden</string>
     <string name="label_sell_items">Gegenstände verkaufen</string>
     <string name="label_total_level">Gesamtlevel</string>
     <string name="label_wins">Siege</string>
     <string name="label_losses">Niederlagen</string>
     <string name="label_active">Aktiv</string>
     <string name="label_inactive">Inaktiv</string>
-    <string name="label_boost">Verstärkung</string>
-    <string name="label_xp_boost">EP-Verstärkung</string>
-    <string name="label_prestige_xp_boost">Prestige-EP-Boost</string>
+    <string name="label_boost">Bonus</string>
+    <string name="label_xp_boost">EP-Bonus</string>
+    <string name="label_prestige_xp_boost">Prestige-EP-Bonus</string>
     <string name="label_weapon">Waffe</string>
     <string name="label_armour">Rüstung</string>
     <string name="label_food">Essen</string>
@@ -186,7 +186,7 @@
     <string name="label_magic_style">Magie</string>
     <string name="label_gathering">Sammeln</string>
     <string name="label_crafting">Herstellung</string>
-    <string name="label_jewellery">Juwelen</string>
+    <string name="label_jewellery">Schmuck</string>
     <string name="label_combat">Kampf</string>
     <string name="label_recipe">Rezept</string>
     <string name="label_recipes">Rezepte</string>
@@ -194,7 +194,7 @@
     <string name="label_output">Ergebnis</string>
     <string name="label_xp_per_action">EP pro Aktion</string>
     <string name="label_unlocked_at">Freigeschaltet ab Level</string>
-    <string name="label_kills">Getötet</string>
+    <string name="label_kills">Besiegte Gegner</string>
     <string name="label_personal_best">Persönliche Bestleistung</string>
     <string name="label_daily_dig">Tägliche Grabung</string>
     <string name="label_dig_depth">Loch-Tiefe</string>
@@ -223,7 +223,7 @@
     <!-- Translator note: %1$d = patch number -->
     <string name="format_patch_number">Acker %1$d</string>
     <!-- Translator note: %1$d = wins, %2$d = losses -->
-    <string name="format_arena_record">%1$d Gewonnen / %2$d Verloren</string>
+    <string name="format_arena_record">%1$d Siege / %2$d Niederlagen</string>
     <!-- Translator note: %1$s = skill display name, %2$d = level number -->
     <string name="format_skill_level">%1$s: Level %2$d</string>
     <!-- Translator note: %1$d = boost percentage -->
@@ -238,8 +238,8 @@
 
     <!-- ===== Plurals ===== -->
     <plurals name="plural_level_ups">
-        <item quantity="one">%1$d Level aufgestiegen</item>
-        <item quantity="other">%1$d Level aufgestiegen</item>
+        <item quantity="one">%1$d Levelaufstieg</item>
+        <item quantity="other">%1$d Levelaufstiege</item>
     </plurals>
     <plurals name="plural_items">
         <item quantity="one">%1$d Gegenstand</item>
@@ -258,8 +258,8 @@
         <item quantity="other">%1$d Äcker</item>
     </plurals>
     <plurals name="plural_kills">
-        <item quantity="one">%1$d Getötet</item>
-        <item quantity="other">%1$d Getötet</item>
+        <item quantity="one">%1$d besiegter Gegner</item>
+        <item quantity="other">%1$d besiegte Gegner</item>
     </plurals>
     <plurals name="plural_quests_completed">
         <item quantity="one">%1$d Quest erledigt</item>
@@ -267,7 +267,7 @@
     </plurals>
 
     <!-- ===== Error messages ===== -->
-    <string name="error_no_player">Die Spielerdaten konnten nicht geladen werden. Bitte startet die App erneut.</string>
+    <string name="error_no_player">Die Spielerdaten konnten nicht geladen werden. Bitte starte die App neu.</string>
     <string name="error_session_already_active">Du führst bereits eine Aktivität aus. Beende sie zuerst oder brich sie ab.</string>
     <string name="error_not_enough_coins">Nicht genug Münzen.</string>
     <!-- Translator note: %1$s = item display name -->
@@ -282,7 +282,7 @@
     <string name="error_quest_active">Du hast bereits eine aktive Quest.</string>
     <string name="error_quest_requirements_not_met">Du erfüllst die Voraussetzungen für diese Quest nicht.</string>
     <string name="error_dungeon_level_too_low">Deine Kampffertigkeit ist für dieses Verlies zu niedrig.</string>
-    <string name="error_unknown">Es ist ein Fehler aufgetreten. Bitte versucht es erneut.</string>
+    <string name="error_unknown">Es ist ein Fehler aufgetreten. Bitte versuche es erneut.</string>
 
     <!-- ===== Session dialogs ===== -->
     <string name="session_abandon_title">Aktivität abbrechen?</string>
@@ -291,23 +291,23 @@
     <!-- ===== Onboarding ===== -->
     <string name="onboarding_welcome_title">Willkommen zu Idle Fantasy</string>
     <string name="onboarding_welcome_body">Schließe Aktivitäten ab und erlebe, wie sich dein Charakter weiterentwickelt. Die Aktivitäten dauern eine Stunde, auch wenn die App geschlossen ist.</string>
-    <string name="onboarding_first_session_hint">Tippt auf eine beliebige Fertigkeit, um loszulegen.</string>
+    <string name="onboarding_first_session_hint">Tippe auf eine beliebige Fertigkeit, um loszulegen.</string>
 
     <!-- ===== Settings ===== -->
     <string name="settings_title">Einstellungen</string>
     <string name="settings_notifications">Benachrichtigungen zu Aktivitäten</string>
-    <string name="settings_notifications_desc">Zeigt dir eine Benachrichtigung an, wenn deine Aktivität beendet ist.</string>
+    <string name="settings_notifications_desc">Benachrichtigt dich, wenn deine Aktivität abgeschlossen ist.</string>
     <string name="settings_battery_optimization">Akkuoptimierung</string>
-    <string name="settings_battery_optimization_desc">Deaktiviert die Akkuoptimierung für Idle Fantasy, um rechtzeitig Benachrichtigungen zu erhalten</string>
+    <string name="settings_battery_optimization_desc">Deaktiviere die Akkuoptimierung für Idle Fantasy, damit du rechtzeitig Benachrichtigungen erhältst.</string>
     <string name="settings_battery_optimization_btn">Einstellungen anpassen</string>
     <string name="settings_language">Sprache</string>
     <string name="settings_about">Über</string>
-    <string name="settings_open_source_licenses">Open Source Lizenzen</string>
+    <string name="settings_open_source_licenses">Open-Source-Lizenzen</string>
 
     <!-- ===== HomeScreen ===== -->
     <string name="label_player_stats">Spielerstatistiken</string>
     <string name="label_combat_level">Kampflevel</string>
-    <string name="label_shop_desc">Gegenstände kaufen und verkaufen</string>
+    <string name="label_shop_desc">Ausrüstung kaufen und Beute verkaufen</string>
     <string name="label_no_session_hint">Geh zu Fähigkeiten oder Kampf, um mit dem Training zu beginnen.</string>
     <string name="label_recent_activity">Letzte Aktivität</string>
     <string name="settings_profile_layout">Profil-Layout</string>
@@ -320,21 +320,21 @@
     <string name="settings_skill_colors_category">Nach Kategorie</string>
     <string name="settings_skill_colors_theme">Designfarbe</string>
     <string name="settings_quest_dots">Quest-Punkte für Fähigkeiten</string>
-    <string name="settings_quest_dots_desc">Goldenen Punkt auf Fähigkeiten mit offenen Quests anzeigen.</string>
+    <string name="settings_quest_dots_desc">Zeigt einen goldenen Punkt auf Fähigkeiten an, für die offene Quests verfügbar sind.</string>
     <string name="settings_monument_touch_indicator">Berührungsanzeige für Monumente</string>
-    <string name="settings_monument_touch_indicator_desc">Zeige einen Punkt auf dem Großen Monument wenn die tägliche Berührung verfügbar ist.</string>
+    <string name="settings_monument_touch_indicator_desc">Zeige einen Punkt auf dem Großen Monument an, wenn die tägliche Interaktion verfügbar ist.</string>
     <string name="settings_sieges">Stadtbelagerungen</string>
     <string name="settings_sieges_desc">Kriegertrupps greifen deine Stadt an, sobald du den Palisadenwall errichtest. Deaktiviere diese Option, um die Angriffe zu stoppen; deine Bedrohungsstufe bleibt erhalten.</string>
     <string name="settings_prestige_notifications">Prestige-Benachrichtigungsabzeichen</string>
     <string name="settings_prestige_notifications_desc">Zeige eine Benachrichtigung, wenn eine Fähigkeit bereit zum Prestige ist.</string>
     <string name="label_switch_character">Charakter wechseln</string>
     <string name="settings_daily_reset_time">Zeit zum Zurücksetzen</string>
-    <string name="settings_daily_reset_time_desc">Ortszeit, zu der die täglichen, Gilden- und wöchentlichen Aufgaben zurückgesetzt werden. Eine Änderung dieser Zeit führt niemals zu einem zusätzlichen zurücksetzen.</string>
+    <string name="settings_daily_reset_time_desc">Ortszeit, zu der Tagesquests, Gildenquests und Wochenquests zurückgesetzt werden. Wenn du diese Zeit änderst, erhältst du dadurch keinen zusätzlichen Reset.</string>
     <string name="recent_activity_altar">%1$s ×%2$d am Altar</string>
     <string name="settings_swipe_tabs">Zwischen den Registerkarten wischen</string>
-    <string name="settings_swipe_tabs_desc">Wischen Sie nach links oder rechts, um zwischen den Registerkarten zu wechseln. Deaktivieren Sie diese Funktion, wenn die Registerkarten versehentlich wechseln, beispielsweise durch die Fernbedienung des Fernsehers.</string>
-    <string name="settings_compact_numbers">Nummern abkürzen</string>
-    <string name="settings_compact_numbers_desc">Große Mengenangaben abkürzen (z. B. 2,46M statt 2.461.940).</string>
+    <string name="settings_swipe_tabs_desc">Wische nach links oder rechts, um zwischen den Registerkarten zu wechseln. Deaktiviere diese Funktion, wenn du versehentlich zwischen den Registerkarten wechselst, zum Beispiel mit einer TV-Fernbedienung.</string>
+    <string name="settings_compact_numbers">Zahlen abkürzen</string>
+    <string name="settings_compact_numbers_desc">Große Gegenstandsmengen und deinen Münzbestand abkürzen (z. B. 2,46 Mio. statt 2.461.940).</string>
     <string name="settings_home_screen">Startbildschirm</string>
     <string name="settings_home_screen_desc">Wähle aus, was auf dem Startbildschirm angezeigt wird.</string>
     <string name="settings_recent_activity">Protokoll der letzten Aktivitäten</string>
@@ -342,9 +342,9 @@
     <string name="settings_journal_button">Journal-Schaltfläche</string>
     <string name="settings_journal_button_desc">Zeigt eine Journal-Schaltfläche in der oberen Leiste der Startseite zum Notieren an</string>
     <string name="settings_seasonal_events">Saisonale Ereignisse</string>
-    <string name="settings_seasonal_events_desc">Zeigt das Banner des aktiven saisonalen Ereignis auf der Startseite</string>
+    <string name="settings_seasonal_events_desc">Zeigt das Banner des gerade aktiven saisonalen Ereignisses auf der Startseite an.</string>
     <string name="settings_collapsible_town_grid">Einklappbares Stadtraster</string>
-    <string name="settings_collapsible_town_grid_desc">Zeigt den Stadtbereich (Krämer, Schänke, Gildenhaus usw.) als einklappbare Karte auf der Startseite</string>
+    <string name="settings_collapsible_town_grid_desc">Zeigt den Stadtbereich (Laden, Schänke, Gildenhaus usw.) als einklappbare Karte auf der Startseite an.</string>
     <string name="settings_character_viewer">Charakteranzeige</string>
     <string name="settings_character_viewer_desc">Zeigt deinen Charakter auf dem Startbildschirm.</string>
     <string name="settings_stats_bar">Statistikleiste</string>
@@ -355,7 +355,7 @@
 
     <!-- ===== CombatScreen ===== -->
     <string name="label_dungeons_tab">Verliese</string>
-    <string name="btn_fight">Kämpft!</string>
+    <string name="btn_fight">Kämpfe!</string>
 
     <!-- ===== SkillsScreen ===== -->
     <string name="btn_back_arrow">← Zurück</string>
@@ -365,7 +365,7 @@
     <string name="label_special">Spezial</string>
 
     <!-- ===== QuestsScreen ===== -->
-    <string name="label_claim_reward">Prämie einlösen</string>
+    <string name="label_claim_reward">Belohnung abholen</string>
     <string name="label_daily">Täglich</string>
     <string name="label_weekly">Wöchentlich</string>
     <string name="label_daily_quests">Tagesaufgaben</string>
@@ -378,12 +378,12 @@
     <string name="label_daily_info_complete">Jede tägliche Quest bringt dir Münzen ein. Du besitzt bereits alle Teile der Zwergen- und der göttlichen Ausrüstung!</string>
     <string name="label_weekly_info">Jede wöchentliche Herausforderung bringt dir je nach erforderlichem Level Münzen ein. Wenn du alle 5 Herausforderungen abschließt, erhältst du einen Bonus: 100.000 Münzen oder eine Chance von %1$s auf ein göttliches Ausrüstungsteil.</string>
     <string name="label_weekly_info_complete">Jede wöchentliche Herausforderung bringt dir je nach erforderlichem Level Münzen ein. Wenn du alle 5 Herausforderungen abschließt, erhältst du einen Bonus von 100.000 Münzen. Du besitzt bereits alle Teile der göttlichen Ausrüstung!</string>
-    <string name="label_daily_reward_pity">2 000 Münzen (1/%1$d: Zwergen-Ausrüstung)</string>
-    <string name="label_daily_reward_pity_divine">2.000 Münzen (1/%1$d: Heilige Ausrüstung)</string>
-    <string name="label_daily_reward_complete">2 000 Münzen</string>
-    <string name="msg_daily_claimed_coins">Tagesaufgabe abgeschlossen! +2 000 Münzen.</string>
+    <string name="label_daily_reward_pity">2.000 Münzen (1/%1$d: Zwergenausrüstung)</string>
+    <string name="label_daily_reward_pity_divine">2.000 Münzen (1/%1$d: göttliche Ausrüstung)</string>
+    <string name="label_daily_reward_complete">2.000 Münzen</string>
+    <string name="msg_daily_claimed_coins">Tagesquest abgeschlossen! +2.000 Münzen.</string>
     <string name="msg_daily_claimed_dwarven">Tagesaufgabe abgeschlossen! Du hast %1$s gefunden!</string>
-    <string name="label_hide_completed">Verstecke abgeschlossenes</string>
+    <string name="label_hide_completed">Erledigte ausblenden</string>
 
     <!-- ===== OnboardingScreen ===== -->
     <string name="onboarding_lets_go">Los geht\'s!</string>
@@ -410,7 +410,7 @@
     <string name="settings_tutorial_desc">Einführung erneut anzeigen</string>
     <string name="settings_reopen">Erneut öffnen</string>
     <string name="settings_changelog_title">Neuigkeiten</string>
-    <string name="settings_changelog_desc">Erkundet die neusten Änderungen</string>
+    <string name="settings_changelog_desc">Sieh dir die neuesten Änderungen an.</string>
     <string name="settings_changelog_btn">Anzeigen</string>
     <string name="settings_foss_desc">Idle Fantasy ist freie und quelloffene Software.</string>
     <string name="settings_reset_title">Fortschritt zurücksetzen</string>
@@ -509,7 +509,7 @@
     <string name="settings_lang_system">System</string>
     <string name="settings_save_data">Daten speichern</string>
     <string name="settings_export">Daten exportieren</string>
-    <string name="settings_export_desc">Speichert Eueren Fortschritt in einer Datei</string>
+    <string name="settings_export_desc">Speichert deinen Spielfortschritt in einer Datei.</string>
     <string name="settings_export_btn">Exportieren</string>
     <string name="settings_import">Daten importieren</string>
     <string name="settings_import_desc">Fortschritt aus einer Datei wiederherstellen</string>
@@ -3755,7 +3755,7 @@
     <string name="pet_snowhare_name">Schneehase</string>
     <string name="pet_snowhare_desc">Ein schneeweißer Hase, der die besten Löcher fürs Eisangeln erschnuppert.</string>
     <string name="pet_petal_sprite_name">Blütenfee</string>
-    <string name="pet_petal_sprite_desc">Ein Blütengeist, der sich aus der Krone der Dornenkönigin gelöst hat. Es tanzt dir im Kampf voraus.</string>
+    <string name="pet_petal_sprite_desc">Ein Blütengeist, der sich aus der Krone der Dornenkönigin gelöst hat. Er tanzt dir im Kampf voraus.</string>
     <string name="pet_bumblebee_name">Hummel</string>
     <string name="pet_bumblebee_desc">Eine fleißige kleine Biene, die genau weiß, welche Blüten für die besten Tränke benutzt werden.</string>
 
@@ -3800,14 +3800,14 @@
     <string name="story_obj_defeat_kurzul">Besiege Kur’zul</string>
     <string name="story_reward_title">Belohnung: Der Titel %1$s</string>
     <string name="story_island_dialog_title">Benenne deine Insel</string>
-    <string name="story_island_dialog_body">Thaddius schlägt vor, daß du der Insel einen Namen gibst. Vielleicht wird der Triptych eines Tages diesen Namen benutzen.</string>
+    <string name="story_island_dialog_body">Thaddius schlägt vor, dass du der Insel einen Namen gibst. Vielleicht wird der Triptych diesen Namen eines Tages verwenden.</string>
     <string name="story_island_hint">Inselname</string>
     <string name="story_island_save">Vergib den Namen</string>
     <string name="story_island_skip">Überspringen</string>
     <string name="story_island_rename">Umbenennen</string>
     <string name="story_island_name_button">Insel benennen</string>
     <string name="story_island_label">Die Insel %1$s</string>
-    <string name="shop_sell_blocked_keepsake">%1$s ist ein Erinnerungsstück aus der Geschichte und kann nicht verkauft.</string>
+    <string name="shop_sell_blocked_keepsake">%1$s ist ein Erinnerungsstück aus der Geschichte und kann nicht verkauft werden.</string>
     <string name="guild_name_enchanting">Gilde der Verzauberer</string>
     <string name="daily_verb_enchanting">Schriftrollen verfassen</string>
     <string name="pet_spellbound_owlet_name">Verzaubertes Käuzchen</string>
