@@ -1112,22 +1112,22 @@
     <string name="item_mining_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Bergbaugilde verliehen. Gewährt 5 % mehr Erz pro Aktivität.</string>
     <string name="item_fishing_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Angeln verliehen. Gewährt 10 % mehr Fische pro Aktivität.</string>
     <string name="item_fishing_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Anglergilde vergeben. Gewährt 5 % mehr Fisch pro Aktivität.</string>
-    <string name="item_woodcutting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Holzfällen vergeben. Gewährt 10 % mehr Holzscheite pro Aktivität.</string>
+    <string name="item_woodcutting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Holzfällerei verliehen. Gewährt 10 % mehr Holzscheite pro Aktivität.</string>
     <string name="item_woodcutting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Holzfällergilde vergeben. Gewährt 5 % mehr Holz pro Aktivität.</string>
-    <string name="item_farming_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Landwirtschaft verliehen. Gewährt 10 % mehr Ernte pro Aktivität.</string>
-    <string name="item_farming_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Bauerngilde verliehen. Gewährt 5 % mehr Ertrag pro Ernte.</string>
+    <string name="item_farming_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Landwirtschaft verliehen. Gewährt 10 % mehr Ernte pro Aktivität.</string>
+    <string name="item_farming_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Landwirtschaftsgilde verliehen. Gewährt 5 % mehr Ertrag pro Ernte.</string>
     <string name="item_thieving_cape_name">Umhang des Diebstahls</string>
     <string name="item_thieving_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stehlen vergeben. Gewährt 10 % mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
     <string name="item_thieving_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Diebesgilde vergeben. Gewährt 5 % mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
     <string name="item_smithing_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Schmieden vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
     <string name="item_smithing_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Schmiedegilde vergeben. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
-    <string name="item_cooking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Kochen vergeben. Gewährt 10 % mehr Nahrung pro Aktivität.</string>
+    <string name="item_cooking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Kochen verliehen. Gewährt 10 % mehr Nahrung pro Aktivität.</string>
     <string name="item_cooking_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Küchengilde vergeben. Gewährt 5 % mehr Nahrung pro Aktivität.</string>
-    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Pfeilbau vergeben. Gewährt 10 % mehr Pfeile pro Aktivität.</string>
+    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Pfeilherstellung verliehen. Gewährt 10 % mehr Pfeile pro Aktivität.</string>
     <string name="item_fletching_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Pfeilmacher vergeben. Gewährt 5 % mehr Pfeile pro Aktivität.</string>
-    <string name="item_crafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Schmuckfertigung vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_crafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Herstellung verliehen. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
     <string name="item_crafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Herstellungsgilde verliehen. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
-    <string name="item_firemaking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Feuermachen vergeben. Gewährt 10 % mehr Asche pro Aktivität.</string>
+    <string name="item_firemaking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Feuermachen verliehen. Gewährt 10 % mehr Asche pro Aktivität.</string>
     <string name="item_firemaking_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Feuermacher vergeben. Gewährt 5 % mehr Asche pro Aktivität.</string>
     <string name="item_runecrafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Runenherstellung vergeben. Gewährt 10 % mehr Runen pro Aktivität.</string>
     <string name="item_runecrafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Runenherstellergilde verliehen. Gewährt 5 % mehr Runen pro Aktivität.</string>
@@ -1145,10 +1145,10 @@
     <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Geschickten vergeben. Gewährt 5 % mehr EP pro Aktivität.</string>
     <string name="item_slayer_cape_name">Umhang der Trophäenjäger</string>
     <string name="item_slayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Trophäenjagd vergeben. Gewährt 10 % mehr Trophäenjagd-Punkte.</string>
-    <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Angriff vergeben. Gewährt 10 % mehr Angriff-EP pro Aktivität.</string>
+    <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Angriff verliehen. Gewährt 10 % mehr Angriffs-EP pro Aktivität.</string>
     <string name="item_strength_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stärke vergeben. Gewährt 10 % mehr Stärke-EP pro Aktivität.</string>
     <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Verteidigung verliehen. Gewährt 10 % mehr Verteidigungs-EP pro Session.</string>
-    <string name="item_warriors_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kriegergilde vergeben. Gewährt einen Bonus von 5 % auf Angriff-, Stärke- und Verteidigung-EP.</string>
+    <string name="item_warriors_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kriegergilde verliehen. Gewährt einen Bonus von 5 % auf Angriffs-, Stärke- und Verteidigungs-EP.</string>
     <string name="item_ranged_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Fernkampf vergeben. Gewährt einen Bonus von 10 % auf die Fernkampf-EP.</string>
     <string name="item_archers_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Bogenschützen verliehen. Gewährt einen Bonus von 5 % auf Fernkampf-EP.</string>
     <string name="item_magic_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Magie vergeben. Gewährt einen Bonus von 10 % auf Magie-EP.</string>
@@ -1308,7 +1308,7 @@
     <!-- Main story keepsakes (v2.0.0) -->
     <string name="item_keepsake_obsidian_key_name">Obsidianschlüssel</string>
     <string name="item_keepsake_obsidian_key_desc">Ein kunstvoller Schlüssel aus schwarzem Stein aus dem Schließfach des Banditenanführers. Er besitzt eine leere, edelsteinförmige Fassung.</string>
-    <string name="item_keepsake_mountain_heart_name">Essenz des Bergs</string>
+    <string name="item_keepsake_mountain_heart_name">Essenz des Berges</string>
     <string name="item_keepsake_mountain_heart_desc">Ein unvorstellbar schwerer, rubinähnlicher Edelstein aus elementarem Feuer, direkt aus dem Herzen des Vulkans.</string>
     <string name="item_keepsake_dragon_molt_name">Drachenhäutung</string>
     <string name="item_keepsake_dragon_molt_desc">Abgeworfene Schuppen des schwarzen Königsdrachen, noch immer erfüllt von urtümlicher Magie.</string>
