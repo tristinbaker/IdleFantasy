@@ -1136,7 +1136,7 @@
     <string name="mercantile_cost_label">Kosten: %1$s</string>
     <string name="mercantile_return_range">Ergibt: %1$s – %2$s</string>
     <string name="mercantile_dispatch_label">Aufbrechen</string>
-    <string name="mercantile_queue_label">Zur Warteschlange hinzufügen</string>
+    <string name="mercantile_queue_label">Einreihen</string>
 
     <!-- Church -->
     <string name="church_title">Kirche</string>
