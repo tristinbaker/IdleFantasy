@@ -515,9 +515,9 @@
     <string name="item_coins_name">Münzen</string>
     <string name="item_coins_desc">Die Währung des Königreichs. Beim Krämer einlösbar.</string>
     <string name="item_goblin_mail_name">Goblinrüstung</string>
-    <string name="item_goblin_mail_desc">Von Kobolden fallengelassene, ramponierte Rüstung. Lässt sich gut verkaufen.</string>
-    <string name="item_imp_hide_name">Koboldhaut</string>
-    <string name="item_imp_hide_desc">Lederartige Haut eines Wichtels.</string>
+    <string name="item_goblin_mail_desc">Von Goblins zurückgelassene, ramponierte Rüstung. Lässt sich gut verkaufen.</string>
+    <string name="item_imp_hide_name">Imp-Haut</string>
+    <string name="item_imp_hide_desc">Lederartige Haut eines Imps.</string>
     <string name="item_spider_silk_name">Spinnenseide</string>
     <string name="item_spider_silk_desc">Feine Seide, gesponnen von Riesenspinnen. Für Handwerker sehr wertvoll.</string>
     <string name="item_spider_fang_name">Spinnenzahn</string>
@@ -1132,7 +1132,7 @@
     <string name="item_runecrafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Runenherstellung vergeben. Gewährt 10 % mehr Runen pro Aktivität.</string>
     <string name="item_runecrafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Runenherstellergilde verliehen. Gewährt 5 % mehr Runen pro Aktivität.</string>
     <string name="item_herblore_cape_name">Umhang der Kräuterkunde</string>
-    <string name="item_herblore_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Kräuterkunde vergeben. Gewährt 10 % mehr Tränke pro Session.</string>
+    <string name="item_herblore_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Kräuterkunde vergeben. Gewährt 10 % mehr Tränke pro Aktivität.</string>
     <string name="item_herblore_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kräuterkundegilde verliehen. Gewährt 5 % mehr Tränke pro Aktivität.</string>
     <string name="item_construction_cape_name">Umhang des Bauens</string>
     <string name="item_construction_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Bauen vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
@@ -1145,9 +1145,9 @@
     <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Geschickten vergeben. Gewährt 5 % mehr EP pro Aktivität.</string>
     <string name="item_slayer_cape_name">Umhang der Trophäenjäger</string>
     <string name="item_slayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Trophäenjagd vergeben. Gewährt 10 % mehr Trophäenjagd-Punkte.</string>
-    <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Angriff verliehen. Gewährt 10 % mehr Angriffs-EP pro Aktivität.</string>
-    <string name="item_strength_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stärke vergeben. Gewährt 10 % mehr Stärke-EP pro Aktivität.</string>
-    <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Verteidigung verliehen. Gewährt 10 % mehr Verteidigungs-EP pro Session.</string>
+    <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Angriff verliehen. Gewährt 10 % zusätzliche Angriffs-EP.</string>
+    <string name="item_strength_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stärke vergeben. Gewährt 10 % zusätzliche Stärke-EP.</string>
+    <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Verteidigung verliehen. Gewährt 10 % zusätzliche Verteidigungs-EP.</string>
     <string name="item_warriors_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kriegergilde verliehen. Gewährt einen Bonus von 5 % auf Angriffs-, Stärke- und Verteidigungs-EP.</string>
     <string name="item_ranged_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Fernkampf vergeben. Gewährt einen Bonus von 10 % auf die Fernkampf-EP.</string>
     <string name="item_archers_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Bogenschützen verliehen. Gewährt einen Bonus von 5 % auf Fernkampf-EP.</string>
@@ -1467,7 +1467,7 @@
     <string name="item_legendary_enchant_scroll_name">Schriftrolle für legendäre Verzauberungen</string>
     <string name="item_legendary_enchant_scroll_desc">Eine goldene Schriftrolle, die nur ein Meister verfassen kann. Verwende sie im Verzauberungsmenü, um die stärksten Verzauberungen im Spiel zu erhalten.</string>
     <string name="item_enchanting_cape_name">Verzauberungsumhang</string>
-    <string name="item_enchanting_cape_desc" formatted="false">Verliehen für das Erreichen von Level 99 in Verzauberung. Gewährt 10 % mehr Schriftrollen pro Session.</string>
+    <string name="item_enchanting_cape_desc" formatted="false">Verliehen für das Erreichen von Level 99 in Verzauberung. Gewährt 10 % mehr Schriftrollen pro Aktivität.</string>
     <string name="item_enchanting_guild_cape_name">Umhang der Verzauberergilde</string>
-    <string name="item_enchanting_guild_cape_desc" formatted="false">Verliehen beim Erreichen von Level 10 in der Verzauberergilde. Gewährt 5 % mehr Schriftrollen pro Session.</string>
+    <string name="item_enchanting_guild_cape_desc" formatted="false">Verliehen beim Erreichen von Level 10 in der Verzauberergilde. Gewährt 5 % mehr Schriftrollen pro Aktivität.</string>
 </resources>
