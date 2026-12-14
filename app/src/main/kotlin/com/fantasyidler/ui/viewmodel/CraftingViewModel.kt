@@ -516,7 +516,7 @@ class CraftingViewModel @Inject constructor(
                 val prereqDone = quest.requiresPrevious == null ||
                         progressById[quest.requiresPrevious]?.completed == true
                 if (remaining > 0 && prereqDone)
-                    fills += QuestFillSuggestion(GameStrings.questName(context, id, quest.name), ceilDiv(remaining, recipe.outputQty))
+                    fills += QuestFillSuggestion(GameStrings.questName(context, id, quest.name), remaining)
             }
         }
 
@@ -538,7 +538,7 @@ class CraftingViewModel @Inject constructor(
                 val effectiveAmount = guildRepo.effectiveQuestAmountFromFlags(quest, flags)
                 val remaining = effectiveAmount - progress
                 if (remaining > 0)
-                    fills += QuestFillSuggestion(GameStrings.questName(context, id, quest.name), ceilDiv(remaining, recipe.outputQty))
+                    fills += QuestFillSuggestion(GameStrings.questName(context, id, quest.name), remaining)
             }
         }
 
@@ -553,7 +553,7 @@ class CraftingViewModel @Inject constructor(
                 else        -> false
             }
             if (matches)
-                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_daily), ceilDiv(remaining, recipe.outputQty))
+                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_daily), remaining)
         }
 
         // Weekly quests
@@ -567,7 +567,7 @@ class CraftingViewModel @Inject constructor(
                 else        -> false
             }
             if (matches)
-                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_weekly), ceilDiv(remaining, recipe.outputQty))
+                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_weekly), remaining)
         }
 
         // Guild daily quests
@@ -584,7 +584,7 @@ class CraftingViewModel @Inject constructor(
                 else        -> false
             }
             if (matches)
-                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_guild), ceilDiv(remaining, recipe.outputQty))
+                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_guild), remaining)
         }
 
         // Seasonal Event Bounty Board
@@ -594,7 +594,7 @@ class CraftingViewModel @Inject constructor(
                 if (task.type != "craft" || task.target != recipe.outputKey) continue
                 val remaining = task.amount - bounty.progress
                 if (remaining > 0)
-                    fills += QuestFillSuggestion(GameStrings.seasonalEventName(context, event.id, event.displayName), ceilDiv(remaining, recipe.outputQty))
+                    fills += QuestFillSuggestion(GameStrings.seasonalEventName(context, event.id, event.displayName), remaining)
             }
         }
 

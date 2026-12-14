@@ -197,7 +197,7 @@ class SeasonalEventRepository @Inject constructor(
                 changed = true
             }
             dailyStamp = now
-            dailyNextResetAt = dailyQuestRepo.nextResetMs(now, flags.dailyResetHour)
+            dailyNextResetAt = dailyQuestRepo.scheduledNextResetMs(now, flags.seasonalBountyNextResetAt, flags.dailyResetHour)
             changed = true
         }
 

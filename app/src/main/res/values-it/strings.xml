@@ -330,6 +330,7 @@
     <string name="label_switch_character">Cambia personaggio</string>
     <string name="settings_daily_reset_time">Ora di ripristino giornaliero</string>
     <string name="settings_daily_reset_time_desc">Orario al quale le missioni giornaliere, settimanali e della Gilda verrano cambiate. Cambiarlo più volte non comporta ripristini aggiuntivi.</string>
+    <string name="settings_daily_reset_time_delay">A new time takes effect after your next reset.</string> <!-- untranslated -->
     <string name="recent_activity_altar">%1$s ×%2$d all\'altare</string>
     <string name="settings_swipe_tabs">Scorri tra le schede</string>
     <string name="settings_swipe_tabs_desc">Trascina lateralmente per cambiare scheda. Disattiva questa opzione se avvengono frequenti scorrimenti involontari.</string>
@@ -865,6 +866,7 @@
     <string name="crafting_increase">Incrementa</string>
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (ne hai %2$d)</string>
+    <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">Ne hai: ×%1$d</string>
     <string name="crafting_quest_targets">Obiettivi missione</string>

@@ -753,6 +753,31 @@ class PlayerRepository @Inject constructor(
         return (BOSS_FULL_COIN_KILLS_PER_DAY - count).coerceAtLeast(0)
     }
 
+    /**
+     * Changes the daily reset hour without granting a reset (issue: changing it reset every
+     * daily). Quest, guild and bounty schedules are left as they are, so the new hour applies
+     * from their next reset on (see [DailyQuestRepository.scheduledNextResetMs]). Day-stamped
+     * limits already used today stay used: their stamp moves to today under the new hour,
+     * which can otherwise be a different calendar day.
+     */
+    suspend fun setDailyResetHour(hour: Int) = playerMutex.withLock {
+        val flags = getFlagsUnlocked()
+        if (hour == flags.dailyResetHour || hour !in 0..23) return@withLock
+        val oldDay = gameDay(flags.dailyResetHour)
+        val newDay = gameDay(hour)
+        fun carry(stamp: Int) = if (stamp == oldDay) newDay else stamp
+        val now = System.currentTimeMillis()
+        val oldSiegeDay = SiegeRepository.dayStart(now, flags.dailyResetHour)
+        updateFlagsUnlocked(flags.copy(
+            dailyResetHour       = hour,
+            bossCoinDay          = carry(flags.bossCoinDay),
+            monumentTouchDay     = carry(flags.monumentTouchDay),
+            seasonalBossTokenDay = carry(flags.seasonalBossTokenDay),
+            siegeLastSightedDay  = if (flags.siegeLastSightedDay >= oldSiegeDay)
+                maxOf(flags.siegeLastSightedDay, SiegeRepository.dayStart(now, hour)) else flags.siegeLastSightedDay,
+        ))
+    }
+
     /** yyyymmdd stamp of the current game day, rolling over at [resetHour] rather than midnight. */
     fun gameDay(resetHour: Int): Int = Calendar.getInstance().let {
         if (it.get(Calendar.HOUR_OF_DAY) < resetHour) it.add(Calendar.DAY_OF_YEAR, -1)
@@ -1846,14 +1871,17 @@ class PlayerRepository @Inject constructor(
 
     /**
      * Ratchets [PlayerFlags.hiddenAchievements] forward with whatever [evaluate] says the current
-     * state has earned, and marks every unlock as announced. Returns the ids that still needed
-     * their banner (in display order), so each one is shown exactly once per character.
+     * state has earned (hidden and regular ids alike), and marks every unlock as announced.
+     * Completed quest ids are read under the same lock, so they always belong to this character.
+     * Returns the hidden ids that still needed their banner (in display order), so each one is
+     * shown exactly once per character.
      */
-    suspend fun syncHiddenAchievements(evaluate: (Player, PlayerFlags) -> Set<String>): List<String> = playerMutex.withLock {
+    suspend fun syncHiddenAchievements(evaluate: (Player, PlayerFlags, Set<String>) -> Set<String>): List<String> = playerMutex.withLock {
         val player = playerDao.getPlayer() ?: return@withLock emptyList()
         val flags: PlayerFlags = json.decodeFromString(player.flags)
         val now = System.currentTimeMillis()
-        val earned = evaluate(player, flags) - flags.hiddenAchievements.keys
+        val completedQuests = questProgressDao.getCompletedQuests().mapTo(mutableSetOf()) { it.questId }
+        val earned = evaluate(player, flags, completedQuests) - flags.hiddenAchievements.keys
         val unlocked = flags.hiddenAchievements + earned.associateWith { now }
         val toAnnounce = unlocked.keys - flags.hiddenAnnounced
         if (earned.isEmpty() && toAnnounce.isEmpty()) return@withLock emptyList()

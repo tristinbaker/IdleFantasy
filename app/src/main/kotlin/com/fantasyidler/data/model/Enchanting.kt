@@ -223,12 +223,15 @@ object Enchanting {
         val pool = pool(item, ironman).ifEmpty { return null }
         val effect = if (tier == EnchantTier.LEGENDARY && random.nextDouble() < EMPOWERED_CHANCE) EnchantEffect.EMPOWERED
                      else pool.random(random)
-        val (min, max) = range(effect, tier)
+        val (lo, hi) = scaledRange(effect, tier, strengthMult)
+        // A whole step is picked directly: rounding a random fraction gave the two end values
+        // half the odds of the rest (issue #2239).
+        val step = if (effect == EnchantEffect.VITALITY) 10 else 1
+        val steps = (hi - lo) / step
         val floor = gemKey?.let { GEM_FLOORS[it] } ?: 0f
-        val quality = floor + random.nextFloat() * (1f - floor)
-        var value = ((min + quality * (max - min)) * strengthMult).roundToInt()
-        if (effect == EnchantEffect.VITALITY) value = ((value + 5) / 10 * 10).coerceAtLeast(10)
-        return EnchantLine(effect = effect.key, tier = tier.key, value = value, quality = quality)
+        val k = random.nextInt((floor * steps).roundToInt(), steps + 1)
+        val quality = if (steps == 0) 1f else k.toFloat() / steps
+        return EnchantLine(effect = effect.key, tier = tier.key, value = lo + k * step, quality = quality)
     }
 
     /** [item] with its own bonuses raised by [lines]. Equipment-dependent effects (Vitality, Conservation, Wisdom) don't touch item stats. */

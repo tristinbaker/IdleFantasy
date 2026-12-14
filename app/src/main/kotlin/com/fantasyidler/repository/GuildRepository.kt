@@ -643,7 +643,9 @@ class GuildRepository @Inject constructor(
             guildDailyProgress      = emptyMap(),
             guildDailyClaimed       = emptyList(),
             guildDailyGeneratedAt   = now,
-            guildDailyNextResetAt   = nextResetMs(now, flags.dailyResetHour),
+            // The debug force-reset must not push the following reset a day out.
+            guildDailyNextResetAt   = if (randomSeed) nextResetMs(now, flags.dailyResetHour)
+                                      else nextResetMs(if (flags.guildDailyNextResetAt > 0L) maxOf(now, flags.guildDailyNextResetAt + DailyQuestRepository.MIN_RESET_GAP_MS - 1) else now, flags.dailyResetHour),
         )
     }
 

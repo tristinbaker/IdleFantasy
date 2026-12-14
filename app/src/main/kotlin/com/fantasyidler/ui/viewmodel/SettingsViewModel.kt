@@ -364,23 +364,7 @@ class SettingsViewModel @Inject constructor(
 
     fun setDailyResetHour(hour: Int) {
         viewModelScope.launch {
-            val flags = playerRepo.getFlags()
-            if (hour == flags.dailyResetHour || hour !in 0..23) return@launch
-            // Re-stamp active quest sets to "generated now" so moving the hour can
-            // never land a boundary in the past and grant an instant extra reset;
-            // the next reset is simply the new hour's next occurrence. The *NextResetAt
-            // anchors must be recomputed here too (not just GeneratedAt) since they're
-            // otherwise frozen and would keep pointing at the old hour's boundary.
-            val now = System.currentTimeMillis()
-            playerRepo.updateFlags(flags.copy(
-                dailyResetHour            = hour,
-                dailyQuestGeneratedAt     = if (flags.dailyQuestGeneratedAt != 0L) now else 0L,
-                dailyQuestNextResetAt     = if (flags.dailyQuestGeneratedAt != 0L) dailyQuestRepo.nextResetMs(now, hour) else 0L,
-                weeklyQuestGeneratedAt    = if (flags.weeklyQuestGeneratedAt != 0L) now else 0L,
-                weeklyQuestNextResetAt    = if (flags.weeklyQuestGeneratedAt != 0L) weeklyQuestRepo.nextResetMs(now, hour) else 0L,
-                guildDailyGeneratedAt     = if (flags.guildDailyGeneratedAt != 0L) now else 0L,
-                guildDailyNextResetAt     = if (flags.guildDailyGeneratedAt != 0L) guildRepo.nextResetMs(now, hour) else 0L,
-            ))
+            playerRepo.setDailyResetHour(hour)
         }
     }
 

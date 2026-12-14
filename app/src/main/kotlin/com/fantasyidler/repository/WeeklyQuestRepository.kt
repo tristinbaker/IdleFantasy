@@ -64,6 +64,10 @@ class WeeklyQuestRepository @Inject constructor(
         return cal.timeInMillis
     }
 
+    /** The weekly reset after [previousResetAt]: the next Monday [resetHour], at least 3 days on, so a moved hour can't add a week. */
+    fun scheduledNextResetMs(now: Long, previousResetAt: Long, resetHour: Int): Long =
+        nextResetMs(if (previousResetAt > 0L) maxOf(now, previousResetAt + 3L * 24 * 3_600_000L - 1) else now, resetHour)
+
     fun shouldRefresh(nextResetAt: Long, generatedAt: Long = 0L, resetHour: Int = 6): Boolean {
         if (nextResetAt == 0L) return true
         val now = System.currentTimeMillis()
@@ -145,7 +149,7 @@ class WeeklyQuestRepository @Inject constructor(
             weeklyQuestClaimed = emptyList(),
             weeklyBonusClaimed = false,
             weeklyQuestGeneratedAt = now,
-            weeklyQuestNextResetAt = nextResetMs(now, flags.dailyResetHour),
+            weeklyQuestNextResetAt = scheduledNextResetMs(now, flags.weeklyQuestNextResetAt, flags.dailyResetHour),
         )
     }
 

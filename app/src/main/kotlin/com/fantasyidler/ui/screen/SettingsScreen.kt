@@ -519,7 +519,7 @@ fun SettingsScreen(
                 SettingsItem(
                     icon     = Icons.Outlined.Schedule,
                     title    = stringResource(R.string.settings_daily_reset_time),
-                    subtitle = stringResource(R.string.settings_daily_reset_time_desc),
+                    subtitle = stringResource(R.string.settings_daily_reset_time_desc) + " " + stringResource(R.string.settings_daily_reset_time_delay),
                     onClick  = { picker = SettingsPicker.DAILY_RESET },
                     trailing = { SettingsValue(dailyResetClockTime(context, dailyResetHour)) },
                 )

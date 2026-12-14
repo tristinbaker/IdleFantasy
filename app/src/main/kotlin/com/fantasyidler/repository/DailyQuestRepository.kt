@@ -25,6 +25,8 @@ class DailyQuestRepository @Inject constructor(
 ) {
 
     companion object {
+        /** Shortest a daily set can last, so a reset hour moved later can't come round twice. */
+        const val MIN_RESET_GAP_MS = 20L * 3_600_000L
         const val DWARVEN_BASE_DENOMINATOR = 100
 
         /** Pity-adjusted Dwarven drop odds, expressed as 1 in the returned value: every claimed
@@ -62,6 +64,14 @@ class DailyQuestRepository @Inject constructor(
         if (cal.timeInMillis <= fromMs) cal.add(Calendar.DAY_OF_YEAR, 1)
         return cal.timeInMillis
     }
+
+    /**
+     * The reset after the one at [previousResetAt]: the next [resetHour], but never sooner than
+     * [MIN_RESET_GAP_MS] after it. A changed reset hour only applies from here, so moving it
+     * can't squeeze in an extra set of dailies (moving it every hour farmed one per hour).
+     */
+    fun scheduledNextResetMs(now: Long, previousResetAt: Long, resetHour: Int): Long =
+        nextResetMs(if (previousResetAt > 0L) maxOf(now, previousResetAt + MIN_RESET_GAP_MS - 1) else now, resetHour)
 
     fun shouldRefresh(nextResetAt: Long, generatedAt: Long = 0L, resetHour: Int = 6): Boolean {
         if (nextResetAt == 0L) return true
@@ -128,7 +138,7 @@ class DailyQuestRepository @Inject constructor(
             dailyQuestProgress = emptyMap(),
             dailyQuestClaimed = emptyList(),
             dailyQuestGeneratedAt = now,
-            dailyQuestNextResetAt = nextResetMs(now, flags.dailyResetHour),
+            dailyQuestNextResetAt = scheduledNextResetMs(now, flags.dailyQuestNextResetAt, flags.dailyResetHour),
         )
     }
 

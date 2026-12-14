@@ -7,6 +7,7 @@ import com.fantasyidler.R
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.Player
 import com.fantasyidler.data.model.PlayerFlags
+import com.fantasyidler.repository.BoostRepository
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.HiddenAchievements
 import com.fantasyidler.repository.PlayerRepository
@@ -25,9 +26,10 @@ import kotlinx.serialization.json.Json
 import javax.inject.Inject
 
 /**
- * App-root watcher for the hidden achievements: on every player change it saves whatever the
- * current state has newly earned (event achievements are saved by their own hooks) and emits a
- * banner line for each unlock not yet announced on this character.
+ * App-root watcher for achievements: on every player change it saves whatever the
+ * current state has newly earned, regular ones included so they stay earned (event achievements
+ * are saved by their own hooks), and emits a banner line for each hidden unlock not yet announced
+ * on this character.
  */
 @HiltViewModel
 class HiddenAchievementsViewModel @Inject constructor(
@@ -35,6 +37,7 @@ class HiddenAchievementsViewModel @Inject constructor(
     private val playerRepo: PlayerRepository,
     private val gameData: GameDataRepository,
     private val json: Json,
+    private val boostRepo: BoostRepository,
 ) : ViewModel() {
 
     private val banners = Channel<String>(Channel.BUFFERED)
@@ -61,11 +64,22 @@ class HiddenAchievementsViewModel @Inject constructor(
         }
     }
 
-    private fun evaluate(player: Player, flags: PlayerFlags): Set<String> {
+    private fun evaluate(player: Player, flags: PlayerFlags, completedQuests: Set<String>): Set<String> {
         val inventory: Map<String, Int> = json.decodeFromString(player.inventory)
         val equipped: Map<String, String?> = json.decodeFromString(player.equipped)
         val pets: List<OwnedPet> = try { json.decodeFromString(player.pets) } catch (_: Exception) { emptyList() }
-        return HiddenAchievements.earnedFromState(
+        val regular = AchievementRules.newlyEarned(
+            AchievementState(
+                levels          = json.decodeFromString(player.skillLevels),
+                pets            = pets,
+                flags           = flags,
+                equipped        = equipped,
+                completedQuests = completedQuests.count { it in gameData.quests },
+                enchantMult     = boostRepo.enchantStrengthMult(flags),
+                gameData        = gameData,
+            )
+        )
+        return regular + HiddenAchievements.earnedFromState(
             HiddenAchievements.StateInput(
                 flags            = flags,
                 inventory        = inventory,

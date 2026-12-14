@@ -346,6 +346,7 @@
     <string name="label_switch_character">Змінити персонажа</string>
     <string name="settings_daily_reset_time">Daily reset time</string> <!-- untranslated -->
     <string name="settings_daily_reset_time_desc">Local time when dailies, guild dailies, and weeklies roll over. Changing it never grants an extra reset.</string> <!-- untranslated -->
+    <string name="settings_daily_reset_time_delay">A new time takes effect after your next reset.</string> <!-- untranslated -->
     <string name="recent_activity_altar">%1$s ×%2$d at the altar</string> <!-- untranslated -->
     <string name="settings_swipe_tabs">Swipe between tabs</string> <!-- untranslated -->
     <string name="settings_swipe_tabs_desc">Swipe left or right to change tabs. Turn this off if tabs change by accident, for example with a TV remote.</string> <!-- untranslated -->
@@ -881,6 +882,7 @@
     <string name="crafting_increase">Збільшити</string>
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (have %2$d)</string> <!-- untranslated -->
+    <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">In inventory: ×%1$d</string> <!-- untranslated -->
     <string name="crafting_quest_targets">Quest targets</string> <!-- untranslated -->

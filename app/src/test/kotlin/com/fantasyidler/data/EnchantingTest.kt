@@ -91,8 +91,25 @@ class EnchantingTest {
         val random = Random(3)
         for ((gem, floor) in Enchanting.GEM_FLOORS) repeat(300) {
             val line = Enchanting.roll(body, EnchantTier.GRAND, ironman = false, random = random, gemKey = gem)!!
-            assertTrue("$gem rolled ${line.quality}", line.quality >= floor)
+            val (lo, hi) = Enchanting.range(EnchantEffect.forKey(line.effect)!!, EnchantTier.GRAND)
+            val step = if (line.effect == EnchantEffect.VITALITY.key) 10 else 1
+            val lowest = lo + Math.round(floor * (hi - lo) / step) * step
+            assertTrue("$gem rolled ${line.value}, lowest $lowest", line.value >= lowest)
         }
+    }
+
+    @Test fun everyValueInTheRangeIsEquallyLikely() {
+        val random = Random(5)
+        val counts = IntArray(41)
+        var empowered = 0
+        while (empowered < 32_000) {
+            val line = Enchanting.roll(whip, EnchantTier.LEGENDARY, ironman = false, random = random)!!
+            if (line.effect != EnchantEffect.EMPOWERED.key) continue
+            counts[line.value]++
+            empowered++
+        }
+        // 16 values at 2,000 each expected; the old rounding gave 25 and 40 about 1,000.
+        for (v in 25..40) assertTrue("$v rolled ${counts[v]} times", counts[v] in 1_750..2_250)
     }
 
     @Test fun percentEffectsScaleTheItemsOwnBonuses() {

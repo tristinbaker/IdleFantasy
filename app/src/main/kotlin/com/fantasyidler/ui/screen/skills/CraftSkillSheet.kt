@@ -470,13 +470,17 @@ internal fun CraftQuantityContent(
     // Quantity is sheet-local state: pushing it through the ViewModel re-ran the
     // full player-state combine (JSON decodes + quest scans) on every keystroke (issue #1310).
     val max     = state.maxCraftable(recipe)
-    var quantity by remember(recipe) { mutableIntStateOf(max.coerceAtLeast(1)) }
-    val qty     = quantity.coerceIn(1, max.coerceAtLeast(1))
+    // Batch recipes (arrows, nails) count items made, so a goal can be typed straight in.
+    val perCraft = recipe.outputQty.coerceAtLeast(1)
+    val maxItems = max.coerceAtLeast(1) * perCraft
+    var quantity by remember(recipe) { mutableIntStateOf(maxItems) }
+    val items   = quantity.coerceIn(1, maxItems)
+    val qty     = craftsForItems(items, perCraft)
     val totalXp = recipe.xpPerItem * qty * state.craftXpMult
-    var textValue by remember(recipe) { mutableStateOf(qty.toString()) }
+    var textValue by remember(recipe) { mutableStateOf(items.toString()) }
     val isHerblore = recipe.skillName == Skills.HERBLORE
     fun setQuantity(value: Int) {
-        quantity  = value.coerceIn(1, max.coerceAtLeast(1))
+        quantity  = value.coerceIn(1, maxItems)
         textValue = quantity.toString()
     }
 
@@ -533,7 +537,7 @@ internal fun CraftQuantityContent(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment     = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = { setQuantity(qty - 1) }, enabled = qty > 1) {
+            IconButton(onClick = { setQuantity(items - perCraft) }, enabled = items > 1) {
                 Icon(Icons.Filled.Remove, contentDescription = "Decrease")
             }
             OutlinedTextField(
@@ -541,7 +545,7 @@ internal fun CraftQuantityContent(
                 onValueChange = { new ->
                     val filtered = new.filter { it.isDigit() }
                     textValue = filtered
-                    filtered.toIntOrNull()?.let { quantity = it.coerceIn(1, max.coerceAtLeast(1)) }
+                    filtered.toIntOrNull()?.let { quantity = it.coerceIn(1, maxItems) }
                 },
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Number,
@@ -549,8 +553,7 @@ internal fun CraftQuantityContent(
                 ),
                 keyboardActions = KeyboardActions(
                     onDone = {
-                        val parsed = textValue.toIntOrNull()?.coerceIn(1, max.coerceAtLeast(1)) ?: 1
-                        setQuantity(parsed)
+                        setQuantity(textValue.toIntOrNull() ?: 1)
                     },
                 ),
                 textStyle = MaterialTheme.typography.headlineSmall.copy(
@@ -560,13 +563,21 @@ internal fun CraftQuantityContent(
                 singleLine = true,
                 modifier   = Modifier.width(130.dp),
             )
-            IconButton(onClick = { setQuantity(qty + 1) }, enabled = qty < max) {
+            IconButton(onClick = { setQuantity(items + perCraft) }, enabled = items < maxItems) {
                 Icon(Icons.Filled.Add, contentDescription = "Increase")
             }
         }
         Spacer(Modifier.height(8.dp))
-        QtyQuickButtons(qty, max) { setQuantity(it) }
-        QuestFillRow(state.questFills, qty, max, onSet = { setQuantity(it) })
+        QtyQuickButtons(items, maxItems) { setQuantity(it) }
+        QuestFillRow(state.questFills, items, maxItems, onSet = { setQuantity(it) })
+        if (perCraft > 1) {
+            Text(
+                text     = stringResource(R.string.crafting_craft_count, qty),
+                style    = MaterialTheme.typography.bodySmall,
+                color    = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp),
+            )
+        }
         Spacer(Modifier.height(8.dp))
         Text(
             text       = projectedXpLabel(state.skillXp[recipe.skillName] ?: 0L, totalXp.toLong()),
@@ -653,6 +664,10 @@ internal fun CraftQuantityContent(
         }
     }
 }
+
+/** Fewest crafts that make at least [items] when each craft makes [perCraft]. */
+internal fun craftsForItems(items: Int, perCraft: Int): Int =
+    if (perCraft <= 1) items else (items + perCraft - 1) / perCraft
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

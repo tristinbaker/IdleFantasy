@@ -330,6 +330,7 @@
     <string name="label_switch_character">Cambiar de Personaje</string>
     <string name="settings_daily_reset_time">Hora de reinicio diario</string>
     <string name="settings_daily_reset_time_desc">Hora local en la que se renuevan las misiones diarias, las diarias del gremio y las semanales. Cambiarla nunca otorga un reinicio adicional.</string>
+    <string name="settings_daily_reset_time_delay">A new time takes effect after your next reset.</string> <!-- untranslated -->
     <string name="recent_activity_altar">%1$s ×%2$d en el altar</string>
     <string name="settings_swipe_tabs">Deslizar entre pestañas</string>
     <string name="settings_swipe_tabs_desc">Desliza a izquierda o derecha para cambiar de pestaña. Desactiva esta opción si las pestañas cambian por accidente, por ejemplo con un control remoto.</string>
@@ -854,6 +855,7 @@
     <string name="crafting_increase">Aumentar</string>
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (tienes %2$d)</string>
+    <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">En inventario: ×%1$d</string>
     <string name="crafting_quest_targets">Objetivos de misión</string>

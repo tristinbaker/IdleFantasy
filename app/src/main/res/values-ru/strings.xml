@@ -346,6 +346,7 @@
     <string name="label_switch_character">Сменить персонажа</string>
     <string name="settings_daily_reset_time">Время обновления</string>
     <string name="settings_daily_reset_time_desc">Местное время, в которое будет происходить обновление ежедневных заданий, ежедневные задания гильдий и еженедельные задания. Его изменение не приводит к дополнительному сбросу.</string>
+    <string name="settings_daily_reset_time_delay">A new time takes effect after your next reset.</string> <!-- untranslated -->
     <string name="recent_activity_altar">%1$s ×%2$d у алтаря</string>
     <string name="settings_swipe_tabs">Переключайтесь между вкладками</string>
     <string name="settings_swipe_tabs_desc">Проведите пальцем влево или вправо, чтобы переключиться между вкладками. Отключите эту функцию, если вкладки переключаются случайно, например, при нажатии кнопок на пульте от телевизора.</string>
@@ -883,6 +884,7 @@
     <string name="crafting_increase">Увеличить</string>
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (есть %2$d)</string>
+    <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">В инвентаре: ×%1$d</string>
     <string name="crafting_quest_targets">Цели задания</string>
