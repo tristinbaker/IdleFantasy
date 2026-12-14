@@ -17,7 +17,7 @@
     <string name="enemy_troll_name">Bergtroll</string>
     <string name="enemy_demon_name">Kleiner Dämon</string>
     <string name="enemy_dragon_name">Grüner Drache</string>
-    <string name="enemy_imp_name">Kobold</string>
+    <string name="enemy_imp_name">Imp</string>
     <string name="enemy_chicken_name">Huhn</string>
     <string name="enemy_sheep_name">Schaf</string>
     <string name="enemy_cow_name">Kuh</string>
@@ -76,10 +76,10 @@
     <string name="enemy_guild_master_name">Gildenmeister</string>
 
     <!-- ===== Dungeon names and descriptions ===== -->
-    <string name="dungeon_imp_cavern_name">Wichtelhöhle</string>
-    <string name="dungeon_imp_cavern_desc">Eine flache Höhle voller schelmischer Wichtel. Ideal für absolute Anfänger!</string>
-    <string name="dungeon_goblin_cave_name">Koboldhöhle</string>
-    <string name="dungeon_goblin_cave_desc">Eine dunkle Höhle, in der es von Kobolden und Riesenratten wimmelt. Ein guter Ort für angehende Abenteurer, um zu trainieren.</string>
+    <string name="dungeon_imp_cavern_name">Imp-Höhle</string>
+    <string name="dungeon_imp_cavern_desc">Eine flache Höhle voller schelmischer Imps. Ideal für absolute Anfänger!</string>
+    <string name="dungeon_goblin_cave_name">Goblinhöhle</string>
+    <string name="dungeon_goblin_cave_desc">Eine dunkle Höhle, in der es von Goblins und Riesenratten wimmelt. Ein guter Ort für angehende Abenteurer, um zu trainieren.</string>
     <string name="dungeon_spider_den_name">Spinnenhöhle</string>
     <string name="dungeon_spider_den_desc">Eine mit Spinnweben gefüllte Höhle, in der es von giftigen Spinnen nur so wimmelt. Nimm unbedingt ein Gegengift mit!</string>
     <string name="dungeon_bandit_camp_name">Räuberlager</string>
@@ -113,7 +113,7 @@
     <string name="dungeon_hollowfen_name">Hohlmoor</string>
     <string name="dungeon_hollowfen_desc">Ein nebelverhangener Sumpf mit versunkenen Grabhügeln, in dem die Erntetoten umherwandeln. Teil des Düsterernte-Events.</string>
     <string name="dungeon_cloud_kingdom_name">Wolkenkönigreich</string>
-    <string name="dungeon_cloud_kingdom_desc">Ein Reich über den Wolken, erreichbar durch das Erklimmen einer legendären Bohnenranke. Riesen durchstreifen gewaltige, schwebende Inseln, Himmelsschlangen gleiten zwischen den Wolkenbänken dahin, und Sturmkobolde knistern vor unruhiger Energie. Nur wenige haben es gesehen. Noch weniger sind zurückgekehrt, um davon zu berichten.</string>
+    <string name="dungeon_cloud_kingdom_desc">Ein Reich über den Wolken, erreichbar durch das Erklimmen einer legendären Bohnenranke. Riesen durchstreifen gewaltige, schwebende Inseln, Himmelsschlangen gleiten zwischen den Wolkenbänken dahin, und Sturm-Imps knistern vor unruhiger Energie. Nur wenige haben es gesehen. Noch weniger sind zurückgekehrt, um davon zu berichten.</string>
     <string name="dungeon_blightwood_name">Der Verdorbene Wald</string>
     <string name="dungeon_blightwood_desc">Ein verrotteter Forst tief hinter dem Hohlmoor, in dem sich die schrecklichsten Kreaturen der Düsterernte versammeln. Teil des Düsterernte-Events.</string>
 

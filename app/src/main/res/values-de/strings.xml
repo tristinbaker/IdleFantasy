@@ -12,15 +12,15 @@
     <string name="nav_profile">Profil</string>
 
     <!-- ===== Common buttons ===== -->
-    <string name="btn_start">Start</string>
+    <string name="btn_start">Starten</string>
     <string name="btn_start_session">Aktivität starten</string>
     <string name="btn_abandon_session">Aktivität abbrechen</string>
-    <string name="btn_collect_results">Resultate sammeln</string>
+    <string name="btn_collect_results">Ergebnisse abholen</string>
     <string name="btn_cancel">Abbrechen</string>
     <string name="btn_craft">Herstellen</string>
     <string name="btn_confirm">Bestätigen</string>
     <string name="btn_abandon">Abbrechen</string>
-    <string name="btn_repeat_action">Wiederhole Aktivität</string>
+    <string name="btn_repeat_action">Aktivität wiederholen</string>
     <string name="btn_collect">Belohnungen einsammeln</string>
     <string name="btn_equip">Ausrüsten</string>
     <string name="btn_unequip">Ablegen</string>
@@ -31,7 +31,7 @@
     <string name="btn_harvest_all">Alles ernten</string>
     <string name="btn_clear">Löschen</string>
     <string name="btn_clear_all">Alles löschen</string>
-    <string name="btn_inspect">Überprüfen</string>
+    <string name="btn_inspect">Untersuchen</string>
     <string name="btn_view_drops">Funde anzeigen</string>
     <string name="btn_start_quest">Quest starten</string>
     <string name="btn_abandon_quest">Quest abbrechen</string>
@@ -92,7 +92,7 @@
     <string name="home_boss_defeated_title">%1$s besiegt!</string>
     <string name="home_boss_defeated_by_title">Von %1$s besiegt.</string>
     <string name="home_dungeon_died_title">%1$s — Du bist gestorben</string>
-    <string name="home_dungeon_complete_title">%1$s Abgeschlossen!</string>
+    <string name="home_dungeon_complete_title">%1$s abgeschlossen!</string>
     <string name="home_expedition_complete_title">%1$s Entdeckungsreise abgeschlossen</string>
     <string name="home_skill_session_complete_title">%1$s Aktivität abgeschlossen</string>
     <string name="home_bones_buried_row">%1$s vergraben</string>
@@ -101,9 +101,9 @@
     <string name="worker_dungeon_died_title">Arbeiter: %1$s — gestorben</string>
     <string name="worker_dungeon_complete_title">Arbeiter: %1$s abgeschlossen!</string>
     <string name="worker_skill_complete_title">Arbeiter: %1$s abgeschlossen</string>
-    <string name="label_training">In Ausbildung</string>
-    <string name="label_gathering_skills">Sammeln</string>
-    <string name="label_crafting_skills">Herstellungsberufe</string>
+    <string name="label_training">Training</string>
+    <string name="label_gathering_skills">Sammelfertigkeiten</string>
+    <string name="label_crafting_skills">Handwerksfertigkeiten</string>
     <string name="label_choose_activity">Aktivität auswählen</string>
     <string name="label_coming_soon">Bald verfügbar</string>
     <string name="label_time_remaining">Verbleibende Zeit</string>
@@ -160,16 +160,16 @@
     <string name="label_stats">Statistiken</string>
     <string name="label_skills">Fähigkeiten</string>
     <string name="tab_label_with_count">%1$s (%2$d)</string>
-    <string name="label_shop">Krämer</string>
+    <string name="label_shop">Laden</string>
     <string name="label_sell_items">Gegenstände verkaufen</string>
     <string name="label_total_level">Gesamtlevel</string>
     <string name="label_wins">Siege</string>
     <string name="label_losses">Niederlagen</string>
     <string name="label_active">Aktiv</string>
     <string name="label_inactive">Inaktiv</string>
-    <string name="label_boost">Verstärkung</string>
-    <string name="label_xp_boost">EP-Verstärkung</string>
-    <string name="label_prestige_xp_boost">Prestige-EP-Boost</string>
+    <string name="label_boost">Bonus</string>
+    <string name="label_xp_boost">EP-Bonus</string>
+    <string name="label_prestige_xp_boost">Prestige-EP-Bonus</string>
     <string name="label_weapon">Waffe</string>
     <string name="label_armour">Rüstung</string>
     <string name="label_food">Essen</string>
@@ -186,7 +186,7 @@
     <string name="label_magic_style">Magie</string>
     <string name="label_gathering">Sammeln</string>
     <string name="label_crafting">Herstellung</string>
-    <string name="label_jewellery">Juwelen</string>
+    <string name="label_jewellery">Schmuck</string>
     <string name="label_combat">Kampf</string>
     <string name="label_recipe">Rezept</string>
     <string name="label_recipes">Rezepte</string>
@@ -194,7 +194,7 @@
     <string name="label_output">Ergebnis</string>
     <string name="label_xp_per_action">EP pro Aktion</string>
     <string name="label_unlocked_at">Freigeschaltet ab Level</string>
-    <string name="label_kills">Getötet</string>
+    <string name="label_kills">Besiegte Gegner</string>
     <string name="label_personal_best">Persönliche Bestleistung</string>
     <string name="label_daily_dig">Tägliche Grabung</string>
     <string name="label_dig_depth">Loch-Tiefe</string>
@@ -223,7 +223,7 @@
     <!-- Translator note: %1$d = patch number -->
     <string name="format_patch_number">Acker %1$d</string>
     <!-- Translator note: %1$d = wins, %2$d = losses -->
-    <string name="format_arena_record">%1$d Gewonnen / %2$d Verloren</string>
+    <string name="format_arena_record">%1$d Siege / %2$d Niederlagen</string>
     <!-- Translator note: %1$s = skill display name, %2$d = level number -->
     <string name="format_skill_level">%1$s: Level %2$d</string>
     <!-- Translator note: %1$d = boost percentage -->
@@ -238,8 +238,8 @@
 
     <!-- ===== Plurals ===== -->
     <plurals name="plural_level_ups">
-        <item quantity="one">%1$d Level aufgestiegen</item>
-        <item quantity="other">%1$d Level aufgestiegen</item>
+        <item quantity="one">%1$d Levelaufstieg</item>
+        <item quantity="other">%1$d Levelaufstiege</item>
     </plurals>
     <plurals name="plural_items">
         <item quantity="one">%1$d Gegenstand</item>
@@ -258,8 +258,8 @@
         <item quantity="other">%1$d Äcker</item>
     </plurals>
     <plurals name="plural_kills">
-        <item quantity="one">%1$d Getötet</item>
-        <item quantity="other">%1$d Getötet</item>
+        <item quantity="one">%1$d besiegter Gegner</item>
+        <item quantity="other">%1$d besiegte Gegner</item>
     </plurals>
     <plurals name="plural_quests_completed">
         <item quantity="one">%1$d Quest erledigt</item>
@@ -267,7 +267,7 @@
     </plurals>
 
     <!-- ===== Error messages ===== -->
-    <string name="error_no_player">Die Spielerdaten konnten nicht geladen werden. Bitte startet die App erneut.</string>
+    <string name="error_no_player">Die Spielerdaten konnten nicht geladen werden. Bitte starte die App neu.</string>
     <string name="error_session_already_active">Du führst bereits eine Aktivität aus. Beende sie zuerst oder brich sie ab.</string>
     <string name="error_not_enough_coins">Nicht genug Münzen.</string>
     <!-- Translator note: %1$s = item display name -->
@@ -282,7 +282,7 @@
     <string name="error_quest_active">Du hast bereits eine aktive Quest.</string>
     <string name="error_quest_requirements_not_met">Du erfüllst die Voraussetzungen für diese Quest nicht.</string>
     <string name="error_dungeon_level_too_low">Deine Kampffertigkeit ist für dieses Verlies zu niedrig.</string>
-    <string name="error_unknown">Es ist ein Fehler aufgetreten. Bitte versucht es erneut.</string>
+    <string name="error_unknown">Es ist ein Fehler aufgetreten. Bitte versuche es erneut.</string>
 
     <!-- ===== Session dialogs ===== -->
     <string name="session_abandon_title">Aktivität abbrechen?</string>
@@ -291,23 +291,23 @@
     <!-- ===== Onboarding ===== -->
     <string name="onboarding_welcome_title">Willkommen zu Idle Fantasy</string>
     <string name="onboarding_welcome_body">Schließe Aktivitäten ab und erlebe, wie sich dein Charakter weiterentwickelt. Die Aktivitäten dauern eine Stunde, auch wenn die App geschlossen ist.</string>
-    <string name="onboarding_first_session_hint">Tippt auf eine beliebige Fertigkeit, um loszulegen.</string>
+    <string name="onboarding_first_session_hint">Tippe auf eine beliebige Fertigkeit, um loszulegen.</string>
 
     <!-- ===== Settings ===== -->
     <string name="settings_title">Einstellungen</string>
     <string name="settings_notifications">Benachrichtigungen zu Aktivitäten</string>
-    <string name="settings_notifications_desc">Zeigt dir eine Benachrichtigung an, wenn deine Aktivität beendet ist.</string>
+    <string name="settings_notifications_desc">Benachrichtigt dich, wenn deine Aktivität abgeschlossen ist.</string>
     <string name="settings_battery_optimization">Akkuoptimierung</string>
-    <string name="settings_battery_optimization_desc">Deaktiviert die Akkuoptimierung für Idle Fantasy, um rechtzeitig Benachrichtigungen zu erhalten</string>
+    <string name="settings_battery_optimization_desc">Deaktiviere die Akkuoptimierung für Idle Fantasy, damit du rechtzeitig Benachrichtigungen erhältst.</string>
     <string name="settings_battery_optimization_btn">Einstellungen anpassen</string>
     <string name="settings_language">Sprache</string>
     <string name="settings_about">Über</string>
-    <string name="settings_open_source_licenses">Open Source Lizenzen</string>
+    <string name="settings_open_source_licenses">Open-Source-Lizenzen</string>
 
     <!-- ===== HomeScreen ===== -->
     <string name="label_player_stats">Spielerstatistiken</string>
     <string name="label_combat_level">Kampflevel</string>
-    <string name="label_shop_desc">Gegenstände kaufen und verkaufen</string>
+    <string name="label_shop_desc">Ausrüstung kaufen und Beute verkaufen</string>
     <string name="label_no_session_hint">Geh zu Fähigkeiten oder Kampf, um mit dem Training zu beginnen.</string>
     <string name="label_recent_activity">Letzte Aktivität</string>
     <string name="settings_profile_layout">Profil-Layout</string>
@@ -320,21 +320,21 @@
     <string name="settings_skill_colors_category">Nach Kategorie</string>
     <string name="settings_skill_colors_theme">Designfarbe</string>
     <string name="settings_quest_dots">Quest-Punkte für Fähigkeiten</string>
-    <string name="settings_quest_dots_desc">Goldenen Punkt auf Fähigkeiten mit offenen Quests anzeigen.</string>
+    <string name="settings_quest_dots_desc">Zeigt einen goldenen Punkt auf Fähigkeiten an, für die offene Quests verfügbar sind.</string>
     <string name="settings_monument_touch_indicator">Berührungsanzeige für Monumente</string>
-    <string name="settings_monument_touch_indicator_desc">Zeige einen Punkt auf dem Großen Monument wenn die tägliche Berührung verfügbar ist.</string>
+    <string name="settings_monument_touch_indicator_desc">Zeige einen Punkt auf dem Großen Monument an, wenn die tägliche Interaktion verfügbar ist.</string>
     <string name="settings_sieges">Stadtbelagerungen</string>
     <string name="settings_sieges_desc">Kriegertrupps greifen deine Stadt an, sobald du den Palisadenwall errichtest. Deaktiviere diese Option, um die Angriffe zu stoppen; deine Bedrohungsstufe bleibt erhalten.</string>
     <string name="settings_prestige_notifications">Prestige-Benachrichtigungsabzeichen</string>
     <string name="settings_prestige_notifications_desc">Zeige eine Benachrichtigung, wenn eine Fähigkeit bereit zum Prestige ist.</string>
     <string name="label_switch_character">Charakter wechseln</string>
     <string name="settings_daily_reset_time">Zeit zum Zurücksetzen</string>
-    <string name="settings_daily_reset_time_desc">Ortszeit, zu der die täglichen, Gilden- und wöchentlichen Aufgaben zurückgesetzt werden. Eine Änderung dieser Zeit führt niemals zu einem zusätzlichen zurücksetzen.</string>
+    <string name="settings_daily_reset_time_desc">Ortszeit, zu der Tagesquests, Gildenquests und Wochenquests zurückgesetzt werden. Wenn du diese Zeit änderst, erhältst du dadurch keinen zusätzlichen Reset.</string>
     <string name="recent_activity_altar">%1$s ×%2$d am Altar</string>
     <string name="settings_swipe_tabs">Zwischen den Registerkarten wischen</string>
-    <string name="settings_swipe_tabs_desc">Wischen Sie nach links oder rechts, um zwischen den Registerkarten zu wechseln. Deaktivieren Sie diese Funktion, wenn die Registerkarten versehentlich wechseln, beispielsweise durch die Fernbedienung des Fernsehers.</string>
-    <string name="settings_compact_numbers">Nummern abkürzen</string>
-    <string name="settings_compact_numbers_desc">Große Mengenangaben abkürzen (z. B. 2,46M statt 2.461.940).</string>
+    <string name="settings_swipe_tabs_desc">Wische nach links oder rechts, um zwischen den Registerkarten zu wechseln. Deaktiviere diese Funktion, wenn du versehentlich zwischen den Registerkarten wechselst, zum Beispiel mit einer TV-Fernbedienung.</string>
+    <string name="settings_compact_numbers">Zahlen abkürzen</string>
+    <string name="settings_compact_numbers_desc">Große Gegenstandsmengen und deinen Münzbestand abkürzen (z. B. 2,46 Mio. statt 2.461.940).</string>
     <string name="settings_home_screen">Startbildschirm</string>
     <string name="settings_home_screen_desc">Wähle aus, was auf dem Startbildschirm angezeigt wird.</string>
     <string name="settings_recent_activity">Protokoll der letzten Aktivitäten</string>
@@ -342,9 +342,9 @@
     <string name="settings_journal_button">Journal-Schaltfläche</string>
     <string name="settings_journal_button_desc">Zeigt eine Journal-Schaltfläche in der oberen Leiste der Startseite zum Notieren an</string>
     <string name="settings_seasonal_events">Saisonale Ereignisse</string>
-    <string name="settings_seasonal_events_desc">Zeigt das Banner des aktiven saisonalen Ereignis auf der Startseite</string>
+    <string name="settings_seasonal_events_desc">Zeigt das Banner des gerade aktiven saisonalen Ereignisses auf der Startseite an.</string>
     <string name="settings_collapsible_town_grid">Einklappbares Stadtraster</string>
-    <string name="settings_collapsible_town_grid_desc">Zeigt den Stadtbereich (Krämer, Schänke, Gildenhaus usw.) als einklappbare Karte auf der Startseite</string>
+    <string name="settings_collapsible_town_grid_desc">Zeigt den Stadtbereich (Laden, Schänke, Gildenhaus usw.) als einklappbare Karte auf der Startseite an.</string>
     <string name="settings_character_viewer">Charakteranzeige</string>
     <string name="settings_character_viewer_desc">Zeigt deinen Charakter auf dem Startbildschirm.</string>
     <string name="settings_stats_bar">Statistikleiste</string>
@@ -355,7 +355,7 @@
 
     <!-- ===== CombatScreen ===== -->
     <string name="label_dungeons_tab">Verliese</string>
-    <string name="btn_fight">Kämpft!</string>
+    <string name="btn_fight">Kämpfe!</string>
 
     <!-- ===== SkillsScreen ===== -->
     <string name="btn_back_arrow">← Zurück</string>
@@ -365,7 +365,7 @@
     <string name="label_special">Spezial</string>
 
     <!-- ===== QuestsScreen ===== -->
-    <string name="label_claim_reward">Prämie einlösen</string>
+    <string name="label_claim_reward">Belohnung abholen</string>
     <string name="label_daily">Täglich</string>
     <string name="label_weekly">Wöchentlich</string>
     <string name="label_daily_quests">Tagesaufgaben</string>
@@ -378,12 +378,12 @@
     <string name="label_daily_info_complete">Jede tägliche Quest bringt dir Münzen ein. Du besitzt bereits alle Teile der Zwergen- und der göttlichen Ausrüstung!</string>
     <string name="label_weekly_info">Jede wöchentliche Herausforderung bringt dir je nach erforderlichem Level Münzen ein. Wenn du alle 5 Herausforderungen abschließt, erhältst du einen Bonus: 100.000 Münzen oder eine Chance von %1$s auf ein göttliches Ausrüstungsteil.</string>
     <string name="label_weekly_info_complete">Jede wöchentliche Herausforderung bringt dir je nach erforderlichem Level Münzen ein. Wenn du alle 5 Herausforderungen abschließt, erhältst du einen Bonus von 100.000 Münzen. Du besitzt bereits alle Teile der göttlichen Ausrüstung!</string>
-    <string name="label_daily_reward_pity">2 000 Münzen (1/%1$d: Zwergen-Ausrüstung)</string>
-    <string name="label_daily_reward_pity_divine">2.000 Münzen (1/%1$d: Heilige Ausrüstung)</string>
-    <string name="label_daily_reward_complete">2 000 Münzen</string>
-    <string name="msg_daily_claimed_coins">Tagesaufgabe abgeschlossen! +2 000 Münzen.</string>
+    <string name="label_daily_reward_pity">2.000 Münzen (1/%1$d: Zwergenausrüstung)</string>
+    <string name="label_daily_reward_pity_divine">2.000 Münzen (1/%1$d: göttliche Ausrüstung)</string>
+    <string name="label_daily_reward_complete">2.000 Münzen</string>
+    <string name="msg_daily_claimed_coins">Tagesquest abgeschlossen! +2.000 Münzen.</string>
     <string name="msg_daily_claimed_dwarven">Tagesaufgabe abgeschlossen! Du hast %1$s gefunden!</string>
-    <string name="label_hide_completed">Verstecke abgeschlossenes</string>
+    <string name="label_hide_completed">Erledigte ausblenden</string>
 
     <!-- ===== OnboardingScreen ===== -->
     <string name="onboarding_lets_go">Los geht\'s!</string>
@@ -410,7 +410,7 @@
     <string name="settings_tutorial_desc">Einführung erneut anzeigen</string>
     <string name="settings_reopen">Erneut öffnen</string>
     <string name="settings_changelog_title">Neuigkeiten</string>
-    <string name="settings_changelog_desc">Erkundet die neusten Änderungen</string>
+    <string name="settings_changelog_desc">Sieh dir die neuesten Änderungen an.</string>
     <string name="settings_changelog_btn">Anzeigen</string>
     <string name="settings_foss_desc">Idle Fantasy ist freie und quelloffene Software.</string>
     <string name="settings_reset_title">Fortschritt zurücksetzen</string>
@@ -509,7 +509,7 @@
     <string name="settings_lang_system">System</string>
     <string name="settings_save_data">Daten speichern</string>
     <string name="settings_export">Daten exportieren</string>
-    <string name="settings_export_desc">Speichert Eueren Fortschritt in einer Datei</string>
+    <string name="settings_export_desc">Speichert deinen Spielfortschritt in einer Datei.</string>
     <string name="settings_export_btn">Exportieren</string>
     <string name="settings_import">Daten importieren</string>
     <string name="settings_import_desc">Fortschritt aus einer Datei wiederherstellen</string>
@@ -818,7 +818,7 @@
     <string name="shop_keep_one_toggle">Eins von jedem Gegenstand behalten</string>
     <string name="shop_search_hint">Gegenstand suchen</string>
     <string name="shop_filter_all">Alles</string>
-    <string name="shop_order_default">Default</string>
+    <string name="shop_order_default">Standard</string>
     <string name="shop_order_highest_amount">Anzahl</string>
     <string name="shop_order_highest_price">Preis</string>
     <string name="shop_sell_blocked_equipped">%1$s ist ausgerüstet. Vor dem Verkauf muss es abgelegt werden.</string>
@@ -931,7 +931,7 @@
     <string name="onboarding_progress_desc">Schürfe Erz und schmelze es zu Barren. Stelle daraus bessere Waffen und Rüstungen her. Rüste dich besser aus, um schwierigere Verliese und Bosse zu bezwingen. Bessere Werkzeuge beschleunigen das Sammeln, und hochwertige Ausrüstung ermöglicht dir Abenteuer, die mit schwächerer Ausrüstung zu gefährlich wären.</string>
     <string name="onboarding_quests_title">Quests &amp; Haustiere</string>
     <string name="onboarding_quests_desc">Schließe Quests ab, um EP zu erhalten. Beim Trainieren von Fähigkeiten können seltene Haustiere gefunden werden, die dauerhaft deine EP-Boni erhöhen.</string>
-    <string name="onboarding_welcome_desc">Ein von klassischen MMORPGs inspiriertes Idle-RPG. Trainiert Fähigkeiten, kämpft in Verliesen und stellt Ausrüstung her. Komplett offline, ohne Accounts und ohne Werbung.</string>
+    <string name="onboarding_welcome_desc">Ein von klassischen MMORPGs inspiriertes Idle-RPG. Trainiere Fähigkeiten, kämpfe in Verliesen und stelle Ausrüstung her. Komplett offline, ohne Accounts und ohne Werbung.</string>
 
     <!-- Quantity picker quick buttons -->
     <string name="qty_max">Maximum</string>
@@ -1009,36 +1009,36 @@
     <string name="achievement_group_collection">Sammelleidenschaft</string>
 
     <string name="achievement_total_50_name">Abenteuer</string>
-    <string name="achievement_total_50_desc">Erreicht Gesamtlevel 50</string>
+    <string name="achievement_total_50_desc">Erreiche Gesamtlevel 50</string>
     <string name="achievement_total_100_name">Geselle</string>
-    <string name="achievement_total_100_desc">Erreicht Gesamtlevel 100</string>
+    <string name="achievement_total_100_desc">Erreiche Gesamtlevel 100</string>
     <string name="achievement_total_250_name">Abgebrüht</string>
-    <string name="achievement_total_250_desc">Erreicht Gesamtlevel 250</string>
+    <string name="achievement_total_250_desc">Erreiche Gesamtlevel 250</string>
     <string name="achievement_total_500_name">Veteran</string>
-    <string name="achievement_total_500_desc">Erreicht Gesamtlevel 500</string>
+    <string name="achievement_total_500_desc">Erreiche Gesamtlevel 500</string>
     <string name="achievement_total_750_name">Meister</string>
-    <string name="achievement_total_750_desc">Erreicht Gesamtlevel 750</string>
+    <string name="achievement_total_750_desc">Erreiche Gesamtlevel 750</string>
     <string name="achievement_total_1000_name">Legende</string>
-    <string name="achievement_total_1000_desc">Erreicht Gesamtlevel 1000</string>
+    <string name="achievement_total_1000_desc">Erreiche Gesamtlevel 1000</string>
     <string name="achievement_total_1500_name">Meister</string>
-    <string name="achievement_total_1500_desc">Erreicht Gesamtlevel 1500</string>
+    <string name="achievement_total_1500_desc">Erreiche Gesamtlevel 1500</string>
     <string name="achievement_skill_99_name">Erste Meisterung</string>
-    <string name="achievement_skill_99_desc">Erreicht Level 99 in einer beliebigen Fähigkeit</string>
+    <string name="achievement_skill_99_desc">Bringe eine beliebige Fähigkeit auf Level 99</string>
     <string name="achievement_all_99_name">Perfektionist</string>
-    <string name="achievement_all_99_desc">Erreicht Level 99 in allen Fähigkeiten</string>
+    <string name="achievement_all_99_desc">Bringe alle Fähigkeiten auf Level 99</string>
 
     <string name="achievement_combat_10_name">Kämpfer</string>
-    <string name="achievement_combat_10_desc">Erreicht Kampflevel 10</string>
+    <string name="achievement_combat_10_desc">Erreiche Kampflevel 10</string>
     <string name="achievement_combat_30_name">Krieger</string>
-    <string name="achievement_combat_30_desc">Erreicht Kampflevel 30</string>
+    <string name="achievement_combat_30_desc">Erreiche Kampflevel 30</string>
     <string name="achievement_combat_50_name">Meister</string>
-    <string name="achievement_combat_50_desc">Erreicht Kampflevel 50</string>
+    <string name="achievement_combat_50_desc">Erreiche Kampflevel 50</string>
     <string name="achievement_combat_75_name">Elite</string>
-    <string name="achievement_combat_75_desc">Erreicht Kampflevel 75</string>
+    <string name="achievement_combat_75_desc">Erreiche Kampflevel 75</string>
     <string name="achievement_combat_99_name">Held</string>
-    <string name="achievement_combat_99_desc">Erreicht Kampflevel 99</string>
+    <string name="achievement_combat_99_desc">Erreiche Kampflevel 99</string>
     <string name="achievement_combat_113_name">Höchstes Kampflevel</string>
-    <string name="achievement_combat_113_desc">Erreicht das maximale Kampflevel von 113</string>
+    <string name="achievement_combat_113_desc">Erreiche das maximale Kampflevel von 113</string>
 
     <string name="achievement_quest_1_name">Missionar</string>
     <string name="achievement_quest_1_desc">Schließe 1 Quest ab</string>
@@ -1086,11 +1086,11 @@
     <string name="guild_contribute_inventory">Aus Inventar beisteuern (%1$d verfügbar)</string>
     <string name="guild_go_to_skill">Zur Fähigkeit</string>
     <string name="guild_quest_desc_gather">%1$s %2$d %3$s für die %4$s.</string>
-    <string name="guild_quest_desc_kill">Besiegt %1$d Feinde im %2$s-Kampf.</string>
-    <string name="guild_quest_desc_prayer">Vergrabt %1$d Knochen für die %2$s.</string>
-    <string name="guild_quest_desc_sessions">Schließt %1$d %2$s-Aktivitäten für die %3$s ab.</string>
-    <string name="guild_quest_desc_trade">Schließt %1$d %2$s-Handelsrouten für die %3$s ab.</string>
-    <string name="guild_quest_desc_earn_coins">Verdient %1$s Münzen über Handelsrouten für die %2$s.</string>
+    <string name="guild_quest_desc_kill">Besiege %1$d Feinde im %2$s-Kampf.</string>
+    <string name="guild_quest_desc_prayer">Vergrabe %1$d Knochen für die %2$s.</string>
+    <string name="guild_quest_desc_sessions">Schließe %1$d %2$s-Aktivitäten für die %3$s ab.</string>
+    <string name="guild_quest_desc_trade">Schließe %1$d %2$s-Handelsrouten für die %3$s ab.</string>
+    <string name="guild_quest_desc_earn_coins">Verdiene %1$s Münzen über Handelsrouten für die %2$s.</string>
     <string name="guild_quest_desc_pickpocket">Bestehlt den %2$s %1$d Mal für die %3$s.</string>
     <string name="guild_combat_warriors">Nahkampf</string>
     <string name="guild_combat_archers">Fernkampf</string>
@@ -1119,7 +1119,7 @@
     <string name="guild_name_construction">Baumeistergilde</string>
     <string name="guild_name_slayer">Trophäenjägergilde</string>
     <string name="guild_quest_desc_slayer_task">Beendet %1$d Trophäenjagd-Aufträge für die %2$s.</string>
-    <string name="guild_quest_desc_slayer_kill">Besiegt %1$d Feinde während eines Trophäenjagd-Auftrags.</string>
+    <string name="guild_quest_desc_slayer_kill">Besiege %1$d Feinde während eines Trophäenjagd-Auftrags.</string>
 
     <!-- Mercantile skill -->
     <string name="skill_mercantile">Handeln</string>
@@ -1136,7 +1136,7 @@
     <string name="mercantile_cost_label">Kosten: %1$s</string>
     <string name="mercantile_return_range">Ergibt: %1$s – %2$s</string>
     <string name="mercantile_dispatch_label">Aufbrechen</string>
-    <string name="mercantile_queue_label">Zur Warteschlange hinzufügen</string>
+    <string name="mercantile_queue_label">Einreihen</string>
 
     <!-- Church -->
     <string name="church_title">Kirche</string>
@@ -1238,7 +1238,7 @@
 
     <!-- Slayer -->
     <string name="skill_slayer_name">Trophäenjagd</string>
-    <string name="skill_slayer_desc">Erhaltet in der Stadt Aufträge vom Trophäenjäger.</string>
+    <string name="skill_slayer_desc">Erhalte in der Stadt Aufträge vom Trophäenjäger.</string>
     <string name="builder_title">Werkstatt des Erbauers</string>
     <string name="builder_card_desc">Schänke, Gildenhaus und Kirche ausbauen</string>
 
@@ -1447,9 +1447,9 @@
     <string name="slayer_kills_remaining">%1$d / %2$d erlegt</string>
     <string name="slayer_get_task">Neuen Auftrag abholen</string>
     <string name="slayer_skip_task">Überspringen (30 Pkt.)</string>
-    <string name="hold_to_skip">Hold to skip</string> <!-- untranslated -->
-    <string name="hold_to_claim">Hold to claim</string> <!-- untranslated -->
-    <string name="slayer_no_task">Keine aktiven Aufträge. Erhaltet hier neue Aufträge.</string>
+    <string name="hold_to_skip">Zum Überspringen gedrückt halten</string>
+    <string name="hold_to_claim">Zum Abholen gedrückt halten</string>
+    <string name="slayer_no_task">Keine aktiven Aufträge. Hol dir hier einen neuen Auftrag.</string>
     <string name="slayer_task_stuck">Dieser Gegner kann nur auf einer Entdeckungsreise in einem Verlies gefunden werden, das du noch nicht erkundet hast. Würfle kostenlos erneut.</string>
     <string name="slayer_reroll_free">Würfelt erneut (kostenlos)</string>
     <string name="slayer_no_eligible_tasks">Dein aktuelles Trophäenjagd-Level berechtigt dich zu keinen weiteren Aufträgen.</string>
@@ -1463,7 +1463,7 @@
     <string name="slayer_purchased">Hinzugefügt zum Inventar.</string>
     <string name="slayer_owned">Im Besitz</string>
     <string name="slayer_lamp_purchased">+%1$s EP zu %2$s hinzugefügt!</string>
-    <string name="slayer_lamp_pick_skill">Wählt eine Fähigkeit</string>
+    <string name="slayer_lamp_pick_skill">Wähle eine Fähigkeit</string>
     <string name="slayer_lamp_max_level_warning">⚠ EP wird verschwendet werden</string>
     <!-- Translator note: %1$d = level after using the lamp, %2$d = level gain, last value = progress percent into the level -->
     <string name="slayer_lamp_level_preview">→ Level %1$d (%2$d%%)</string>
@@ -1502,7 +1502,7 @@
 
     <!-- Prestige achievements -->
     <string name="achievement_prestige_first_name">Erster Neustart</string>
-    <string name="achievement_prestige_first_desc">Erhöht das Prestige einer beliebigen Fähigkeit zum ersten Mal</string>
+    <string name="achievement_prestige_first_desc">Erhöhe das Prestige einer beliebigen Fähigkeit zum ersten Mal</string>
     <string name="achievement_prestige_node_first_name">Sich verzweigend</string>
     <string name="achievement_prestige_node_first_desc">Kaufe deine erste Verbesserung in einem Prestige Baum</string>
     <string name="achievement_prestige_path_complete_name">Am Ende des Pfades</string>
@@ -1510,9 +1510,9 @@
     <string name="achievement_prestige_tree_one_name">Gemeistert</string>
     <string name="achievement_prestige_tree_one_desc">Kaufe jede Verbesserung in dem Prestige Baum einer Fähigkeit</string>
     <string name="achievement_prestige_all_1_name">Tabula Rasa</string>
-    <string name="achievement_prestige_all_1_desc">Erhöht das Prestige aller Fähigkeiten mindestens einmal</string>
+    <string name="achievement_prestige_all_1_desc">Erhöhe das Prestige aller Fähigkeiten mindestens einmal</string>
     <string name="achievement_prestige_all_3_name">Wahres Ansehen</string>
-    <string name="achievement_prestige_all_3_desc">Erreicht Prestige 3 für alle Fähigkeiten</string>
+    <string name="achievement_prestige_all_3_desc">Erreiche Prestige 3 bei allen Fähigkeiten</string>
 
     <!-- Shop categories -->
     <string name="shop_cat_ores_and_materials">Erze &amp; Materialien</string>
@@ -1645,11 +1645,11 @@
     <string name="skill_construction_name">Bauen</string>
     <string name="skill_enchanting_name">Verzauberung</string>
     <string name="skill_enchanting_desc">Stelle aus Runen und Holzscheiten Verzauberungs-Schriftrollen her und verwende sie, um deine Waffen, Rüstungen und Werkzeuge zu verzaubern. Füge einer Verzauberung einen Edelstein hinzu, um ein besseres Ergebnis zu erzielen.</string>
-    <string name="skill_construction_desc">Baut Möbel aus Brettern und Nägeln für EP. Höhere Baustufen ermöglichen prächtigere Gebäude für bleibende Vorteile.</string>
+    <string name="skill_construction_desc">Stelle Möbel aus Brettern und Nägeln her, um EP zu erhalten. Mit höheren Konstruktionsstufen kannst du die Gebäude der Stadt verbessern und dauerhafte Boni freischalten.</string>
 
     <!-- Thieving skill -->
     <string name="skill_thieving_name">Stehlen</string>
-    <string name="skill_thieving_desc">Bestehle NSCs. Deine Erfolgschance hängt von deinem Level ab. Bei einem Fehlschlag bist du eine Weile betäubt. Gegner mit höherem Level besitzen seltene Gegenstände und pralle Geldbeutel.</string>
+    <string name="skill_thieving_desc">Bestehle NSCs. Deine Erfolgschance hängt von deinem Level im Vergleich zum Ziel ab. Bei einem Fehlschlag erhältst du in dieser Minute keine Belohnung. Bessere Dietriche erhöhen sowohl deine Erfolgschance als auch deine EP. Ziele höherer Stufen lassen seltene Gegenstände und große Geldbeutel fallen.</string>
     <string name="thieving_npc_detail">Lv. %1$d • %2$d EP • %3$d%% Erfolg</string>
     <string name="thieving_npc_coins">%1$d–%2$d Münzen pro Erfolg</string>
 
@@ -1690,9 +1690,9 @@
     <string name="town_church_no_bonus">Verbessern für längere Segnungsdauer</string>
     <string name="town_building_fairgrounds_name">Jahrmarkt</string>
     <string name="town_fairgrounds_no_bonus">4 Spielstände verfügbar. Du kannst alle 10 Minuten spielen.</string>
-    <string name="town_fairgrounds_t1_bonus" formatted="false">Eröffnet den Hütchenspieler-Stand, ein Besuch ist alle 7,5 Minuten möglich, +5% Los-Chance</string>
-    <string name="town_fairgrounds_t2_bonus" formatted="false">Eröffnet den Drüber-und-Drunter-Stand, +10% Los-Chance</string>
-    <string name="town_fairgrounds_t3_bonus" formatted="false">Ein Besuch ist alle 5 Minuten möglich, +15% Los-Chance</string>
+    <string name="town_fairgrounds_t1_bonus" formatted="false">Schaltet den Hütchenspieler-Stand frei, verkürzt die Abklingzeit auf 7,5 Minuten und erhöht die Chance auf passive Lose um 5 %.</string>
+    <string name="town_fairgrounds_t2_bonus" formatted="false">Schaltet den Drüber-und-Drunter-Stand frei und erhöht die Chance auf passive Lose um 10 %.</string>
+    <string name="town_fairgrounds_t3_bonus" formatted="false">Verkürzt die Abklingzeit auf 5 Minuten und erhöht die Chance auf passive Lose um 15 %.</string>
     <string name="town_building_garden_name">Garten</string>
     <plurals name="town_garden_bonus">
         <item quantity="zero">Kein Extra-Acker bisher</item>
@@ -1706,7 +1706,7 @@
         <item quantity="other">+%1$d Extra-Warteschlangenplätze</item>
     </plurals>
     <string name="town_building_cape_rack_name">Umhangsständer</string>
-    <string name="town_cape_rack_no_bonus">Verbessert den Ständer um die Boni der Fertigkeitsumhänge und Gildenumhänge zu erhalten, ohne diese zu tragen</string>
+    <string name="town_cape_rack_no_bonus">Verbessere den Ständer, damit die Ertrags- und EP-Boni deiner Fertigkeits- und Gildenumhänge passiv gelten.</string>
     <string name="town_cape_rack_t1_bonus">Passive Boni der Umhänge der Sammelfertigkeiten sind aktiv</string>
     <string name="town_cape_rack_t2_bonus">Passive Boni der Umhänge der Sammelfertigkeiten und Herstellungsberufe sind aktiv</string>
     <string name="town_cape_rack_t3_bonus">Die passiven Boni aller deiner Umhänge (Sammeln, Herstellen, Kampf und Gilden) sind aktiv.</string>
@@ -1714,7 +1714,7 @@
     <string name="town_artisans_workshop_no_bonus">Verbessere für eine Chance, sekundäre Herstellungsmaterialien einzusparen</string>
     <string name="town_artisans_workshop_active_bonus">%1$d%% Chance, sekundäre Herstellungsmaterialien einzusparen</string>
     <string name="town_building_chronos_spire_name">Chronos-Turm</string>
-    <string name="town_building_dock_name">Dock</string>
+    <string name="town_building_dock_name">Anlegestelle</string>
     <string name="town_building_siege_walls_name">Stadtmauern</string>
     <string name="town_building_siege_barracks_name">Kaserne</string>
     <string name="town_building_siege_archer_tower_name">Bogenschützenturm</string>
@@ -2276,13 +2276,13 @@
     <string name="achievement_arena_evolution_desc">Entwickle ein Haustier, indem du es auf Level 30 bringst</string>
     <string name="achievement_arena_pet_99_name">Beste Freunde</string>
     <string name="achievement_arena_pet_99_desc">Trainiere ein Haustier bis zum Level 99</string>
-    <string name="achievement_arena_all_badges_name">Arena Champion</string>
+    <string name="achievement_arena_all_badges_name">Arena-Champion</string>
     <string name="achievement_arena_all_badges_desc">Gewinne alle 8 Haustier Arena Abzeichen</string>
     <string name="achievement_arena_ascend_name">Wie ein Ei dem anderen</string>
     <string name="achievement_arena_ascend_desc">Lass ein Haustier mithilfe eines doppelten Drops aufsteigen</string>
     <string name="achievement_arena_ascend_max_name">Höchstform</string>
     <string name="achievement_arena_ascend_max_desc">Lass ein Haustier vollständig bis zur legendären Stärke aufsteigen</string>
-    <string name="achievement_siege_first_name">Haltet die Stellung</string>
+    <string name="achievement_siege_first_name">Halte die Stellung</string>
     <string name="achievement_siege_first_desc">Verteidige die Stadtmauern während einer Belagerung</string>
     <string name="achievement_siege_steady_name">Nicht einen Kratzer</string>
     <string name="achievement_siege_steady_desc">Wehre eine Belagerung ab, während die Mauer mindestens die Hälfte ihrer TP behält</string>
@@ -2294,7 +2294,7 @@
     <string name="achievement_siege_threat_50_desc">Verteidige die Mauern gegen eine Kriegerbande der Bedrohungsstufe 50</string>
     <string name="achievement_siege_guardian_name">Wächter des Reiches</string>
     <string name="achievement_siege_guardian_desc">Töte den Leerenherold und erhalte das Wächter-Rüstungsset</string>
-    <string name="title_arena_champion_name">Arena Champion</string>
+    <string name="title_arena_champion_name">Arena-Champion</string>
     <string name="title_arena_champion_requirement">Gewinne alle 8 Haustier Arena Abzeichen</string>
     <string name="pet_dragon_whelp_stage2_name">Linddrache</string>
     <string name="pet_dragon_whelp_stage3_name">Uralter Drache</string>
@@ -2502,16 +2502,16 @@
     <string name="carnival_ring_target_hint" formatted="false">Zielt auf die Mitte (45%–55%)</string>
     <string name="carnival_throw">Werfen!</string>
     <string name="carnival_hammer_strike">Hammerschlag</string>
-    <string name="carnival_active_hammer_desc">Schlagt zu, wenn der Kraftmesser seinen Höchstwert erreicht.</string>
+    <string name="carnival_active_hammer_desc">Schlage zu, wenn der Kraftmesser seinen Höchstwert erreicht, um die höchste Punktzahl zu erzielen.</string>
     <string name="carnival_power_label">Kraftmesser</string>
     <string name="carnival_hammer_miss_zone">Verfehlt</string>
     <string name="carnival_hammer_good_zone">Gut</string>
     <string name="carnival_hammer_perfect_zone">Perfekt!</string>
     <string name="carnival_strike">Schlagen!</string>
     <string name="carnival_potion_sequence">Trank-Reihenfolge</string>
-    <string name="carnival_active_sequence_desc">Beobachtet die Tränke und wählt sie in derselben Reihenfolge.</string>
-    <string name="carnival_sequence_watch">Beobachtet die Sequenz…</string>
-    <string name="carnival_sequence_input">Tippt Farbe %1$d von %2$d</string>
+    <string name="carnival_active_sequence_desc">Beobachte die Farben der Tränke und tippe sie in derselben Reihenfolge an.</string>
+    <string name="carnival_sequence_watch">Beobachte die Sequenz…</string>
+    <string name="carnival_sequence_input">Tippe Farbe %1$d von %2$d an</string>
     <string name="carnival_item_appraisal">Gegenstand-Bewertung</string>
     <string name="carnival_active_appraisal_desc">Welcher Gegenstand ist auf dem Markt mehr wert?</string>
     <string name="carnival_appraisal_which">Was ist mehr wert?</string>
@@ -2534,13 +2534,13 @@
     <string name="carnival_not_enough_tickets">Nicht genug Lose.</string>
     <string name="carnival_lamp_redeemed">+%1$s EP in %2$s!</string>
     <string name="carnival_shell_game">Hütchenspiel</string>
-    <string name="carnival_active_shell_desc">Beobachtet genau, unter welchem Becher sich der Edelstein befindet!</string>
+    <string name="carnival_active_shell_desc">Merke dir, unter welchem Becher sich der Edelstein befindet, und wähle ihn nach dem Mischen aus!</string>
     <string name="carnival_shell_showing">Edelstein befindet sich unter Becher %1$d</string>
     <string name="carnival_shell_watch">Schaut genau hin…</string>
     <string name="carnival_shell_pick">Unter welchem Becher befindet er sich?</string>
     <string name="carnival_shell_won">Richtig! +%1$d Lose</string>
     <string name="carnival_shell_missed">Falsch! Der Edelstein ist unter Becher %1$d.</string>
-    <string name="carnival_shell_locked">Verbessert den Jahrmarkt einmal zum Freischalten</string>
+    <string name="carnival_shell_locked">Verbessere den Jahrmarkt auf Stufe 1, um dies freizuschalten.</string>
     <string name="carnival_higher_lower">Drüber oder drunter</string>
     <string name="carnival_active_higher_desc">Ratet, ob die nächste Zahl über oder unter der aktuellen ist.</string>
 
@@ -2549,7 +2549,7 @@
     <string name="carnival_higher_lower_btn_higher">Drüber</string>
     <string name="carnival_higher_lower_btn_lower">Drunter</string>
     <string name="carnival_higher_lower_result">%1$d/%2$d correct — +%3$d Lose</string>
-    <string name="carnival_higher_lower_locked">Verbessert den Jahrmarkt zweimal zum Freischalten</string>
+    <string name="carnival_higher_lower_locked">Verbessere den Jahrmarkt auf Stufe 2, um dies freizuschalten.</string>
     <string name="carnival_higher_lower_last_card">Letzte Karte: %1$d</string>
     <string name="carnival_higher_lower_continue">Fortsetzen</string>
     <string name="carnival_difficulty_label">Schwierigkeit</string>
@@ -2676,7 +2676,7 @@
     <string name="equip_shield_removed_two_handed">Ein Schild kann nicht mit einer zweihändigen Waffe genutzt werden, daher ist %1$s nicht mehr ausgerüstet.</string>
     <string name="home_found_pet">Du hast ein Haustier gefunden: %1$s!</string>
     <string name="pet_found_title">Neues Haustier!</string>
-    <string name="quest_weekly_siege_defender_name">Haltet die Mauern</string>
+    <string name="quest_weekly_siege_defender_name">Halte die Mauern</string>
     <string name="quest_weekly_siege_defender_desc">Verteidige diese Woche bei 3 Belagerungen die Stadtmauern.</string>
     <string name="pet_drop_ascended">%1$s (Stufe aufgestiegen)</string>
     <string name="home_congratulations_received">Glückwunsch! Du hast Folgendes erhalten: %1$s</string>
@@ -2710,7 +2710,7 @@
     <string name="combat_start_failed">Konnte nicht gestartet werden: %1$s</string>
     <string name="skill_session_voided_prestige">Dein %1$s-Level erfüllt die Anforderungen dieser Session nicht mehr (wahrscheinlich aufgrund von Prestige). Die Belohnungen wurden verworfen und verwendete Materialien zurückerstattet.</string>
     <string name="combat_session_voided_prestige">Dein Level ist durch das Prestige gesunken, daher sind die EP dieser Sitzung verfallen. Alle anderen Belohnungen wurden gewährt.</string>
-    <string name="combat_select_spell">Wählt einen Zauber vor Betreten.</string>
+    <string name="combat_select_spell">Wähle vor dem Betreten einen Zauber aus.</string>
     <string name="combat_spell_level_required">Benötigt Magie %1$d für %2$s.</string>
     <string name="guild_daily_reward_claimed">Tägliche Belohnung eingefordert!</string>
     <string name="reward_part_coins">+%1$s Münzen</string>
@@ -2849,7 +2849,7 @@
     <string name="tower_enemy_strength">Gegner-Stärke: %1$s%%</string>
     <string name="tower_enemy_accuracy">Gegnerische Treffergenauigkeit: %1$s%%</string>
     <string name="tower_entry_card_desc">Endlose Etagen. Wie weit kannst du hinaufsteigen?</string>
-    <string name="tower_collect_prompt">Sammelt die Beute Eures Turmbesuchs ein</string>
+    <string name="tower_collect_prompt">Sammle die Belohnungen deines Turmlaufs ein.</string>
     <string name="tower_home_collect_hint">Betritt den Turm, um deine Beute einzusammeln.</string>
 
     <!-- ===== Seasonal Events ===== -->
@@ -2887,16 +2887,16 @@
     <string name="seasonal_minigame_bonfire_rhythm_name">Lagerfeuer-Rhythmus</string>
     <string name="seasonal_reward_sunspire_solstice_300_desc">Banner der Sonnenwende-Sommerturm</string>
     <string name="seasonal_bounty_sunspire_firewood_name">Bringt Feuerholz für das Lagerfeuer</string>
-    <string name="seasonal_bounty_sunspire_firewood_hint">Fällt Eichenstämme — Holzfällerei</string>
-    <string name="seasonal_bounty_sunspire_kindling_name">Sammelt Anzündmaterial für das Lagerfeuer</string>
-    <string name="seasonal_bounty_sunspire_kindling_hint">Fällt Weidenstämme — Holzfällerei</string>
+    <string name="seasonal_bounty_sunspire_firewood_hint">Fälle Eichenstämme — Holzfällerei</string>
+    <string name="seasonal_bounty_sunspire_kindling_name">Sammle Anzündmaterial für das Lagerfeuer</string>
+    <string name="seasonal_bounty_sunspire_kindling_hint">Fälle Weidenstämme — Holzfällerei</string>
     <string name="seasonal_bounty_sunspire_sunore_name">Grabt nach Gold um den Sonnenturm zu vergolden	</string>
     <string name="seasonal_bounty_sunspire_sunore_hint">Grabt nach Gold — Bergbau</string>
-    <string name="seasonal_bounty_sunspire_draughts_name">Braut Stärketrank</string>
+    <string name="seasonal_bounty_sunspire_draughts_name">Braue Stärketränke</string>
     <string name="seasonal_bounty_sunspire_draughts_hint">Kräuterkunde</string>
-    <string name="seasonal_bounty_sunspire_embers_brew_name">Braut Angriffstrank für die Sonnenwenden-Wache</string>
+    <string name="seasonal_bounty_sunspire_embers_brew_name">Braue Angriffstränke für die Sonnenwenden-Wache</string>
     <string name="seasonal_bounty_sunspire_embers_brew_hint">Kräuterkunde</string>
-    <string name="seasonal_bounty_sunspire_sunfire_arrows_name">Fertigt Mithrilpfeile um die Irrlichter abzuhalten</string>
+    <string name="seasonal_bounty_sunspire_sunfire_arrows_name">Fertige Mithrilpfeile, um die Irrlichter in Schach zu halten</string>
     <string name="seasonal_bounty_sunspire_sunfire_arrows_hint">Pfeilfertigung</string>
     <string name="seasonal_bounty_sunspire_wisps_name">Vertreibt die Sonnenirrlichter</string>
     <string name="seasonal_bounty_sunspire_wisps_hint">Nur im Verlies Sommerturm zu finden</string>
@@ -2934,25 +2934,25 @@
     <string name="seasonal_market_gloomweave_cape_name">Düsterweb-Umhang</string>
     <string name="seasonal_market_bounty_refresh_name">Frische Aufgaben (Wartezeit überspringen)</string>
     <string name="seasonal_market_lantern_relight_name">Laternen neu entzünden (Minispiel-Abklingzeit überspringen)</string>
-    <string name="seasonal_bounty_gloom_pumpkins_name">Erntet Kürbisse für das Fest</string>
-    <string name="seasonal_bounty_gloom_pumpkins_hint">Baut Kürbisse an (Landwirtschaft)</string>
+    <string name="seasonal_bounty_gloom_pumpkins_name">Ernte Kürbisse für das Fest</string>
+    <string name="seasonal_bounty_gloom_pumpkins_hint">Baue Kürbisse an (Landwirtschaft)</string>
     <string name="seasonal_bounty_gloom_corn_name">Holt die Maisernte ein</string>
-    <string name="seasonal_bounty_gloom_corn_hint">Baut Mais an (Landwirtschaft)</string>
+    <string name="seasonal_bounty_gloom_corn_hint">Baue Mais an (Landwirtschaft)</string>
     <string name="seasonal_bounty_gloom_maples_name">Hackt Ahornholz für Feuer</string>
-    <string name="seasonal_bounty_gloom_maples_hint">Fällt Ahornstämme (Holzfällerei)</string>
-    <string name="seasonal_bounty_gloom_swordfish_name">Fangt Schwertfische für das Festmahl</string>
-    <string name="seasonal_bounty_gloom_swordfish_hint">Fangt rohe Schwertfische (Fischen)</string>
+    <string name="seasonal_bounty_gloom_maples_hint">Fälle Ahornstämme (Holzfällerei)</string>
+    <string name="seasonal_bounty_gloom_swordfish_name">Fange Schwertfische für das Festmahl</string>
+    <string name="seasonal_bounty_gloom_swordfish_hint">Fange rohe Schwertfische (Fischen)</string>
     <string name="seasonal_bounty_gloom_mithril_name">Grabt Mithril, um die Tore zu schützen</string>
     <string name="seasonal_bounty_gloom_mithril_hint">Grabt nach Mithril-Erz (Bergbau)</string>
-    <string name="seasonal_bounty_gloom_brews_name">Braut Verteidigungstränke für die Nachtwache</string>
+    <string name="seasonal_bounty_gloom_brews_name">Braue Verteidigungstränke für die Nachtwache</string>
     <string name="seasonal_bounty_gloom_brews_hint">Kräuterkunde</string>
-    <string name="seasonal_bounty_gloom_shortbows_name">Fertigt Ahorn-Kurzbögen für die Wächter</string>
+    <string name="seasonal_bounty_gloom_shortbows_name">Fertige Ahorn-Kurzbögen für die Wächter</string>
     <string name="seasonal_bounty_gloom_shortbows_hint">Pfeilfertigung</string>
-    <string name="seasonal_bounty_gloom_feast_name">Kocht Schwertfisch für das Erntefest</string>
+    <string name="seasonal_bounty_gloom_feast_name">Koche Schwertfisch für das Erntefest</string>
     <string name="seasonal_bounty_gloom_feast_hint">Kochen</string>
     <string name="seasonal_bounty_gloom_bars_name">Schmelzt Adamantit für Grabeisen</string>
     <string name="seasonal_bounty_gloom_bars_hint">Schmieden</string>
-    <string name="seasonal_bounty_gloom_runes_name">Fertigt Todesrunen, um die Geister zu besänftigen</string>
+    <string name="seasonal_bounty_gloom_runes_name">Fertige Todesrunen, um die Geister zu besänftigen</string>
     <string name="seasonal_bounty_gloom_runes_hint">Runenfertigung</string>
     <string name="seasonal_bounty_gloom_wisps_name">Löscht die Irrwische aus</string>
     <string name="seasonal_bounty_gloom_wisps_hint">Nur in der Hollowfen-Expedition zu finden</string>
@@ -2976,7 +2976,7 @@
     <string name="label_banners">Banner</string>
     <string name="label_journal">Notizblock</string>
     <string name="journal_hint">Notiere dir Dinge für später – etwa, was du als Nächstes in die Warteschlange stellen oder worauf du hinarbeiten möchtest.</string>
-    <string name="journal_placeholder">Schreibt eine Notiz...</string>
+    <string name="journal_placeholder">Schreibe eine Notiz...</string>
     <string name="profile_banners_empty">Noch keine Banner verdient. Schließt ein saisonales Ereignis ab, um eines zu erhalten!</string>
     <string name="profile_banners_earned_on" formatted="false">Erhalten am %s</string>
     <string name="profile_banners_unobtained">(Nicht erhalten)</string>
@@ -3040,7 +3040,7 @@
     <string name="settings_credit_house_title">Inneneinrichtung</string>
 
     <string name="title_seasonal_champion_of">Champion von %1$s</string>
-    <string name="title_seasonal_requirement">Schließt das Saisonereignis %1$s ab</string>
+    <string name="title_seasonal_requirement">Schließe das Saisonereignis %1$s ab</string>
     <string name="home_welcome_greeting">Willkommen zurück,</string>
     <string name="home_welcome_name">%1$s!</string>
     <string name="home_welcome_title">Der %1$s!</string>
@@ -3583,7 +3583,7 @@
     <string name="item_heirloom_frying_pan_desc">Eine bewährte Pfanne, die in einer Familie von Köchen von Generation zu Generation weitergegeben wurde. Mit jeder Mahlzeit gewinnt sie an Würze.</string>
     <string name="item_heirloom_lockpick_name">Erbstück-Dietrich</string>
     <string name="item_heirloom_lockpick_desc">Ein Dietrich, der schon unzählige Schlösser leise geöffnet hat. Mit jedem Auftrag wird er noch raffinierter.</string>
-    <string name="item_midas_band_name">Midas Band</string>
+    <string name="item_midas_band_name">Midas-Armband</string>
     <string name="item_midas_band_desc">Ein Splitter aus dem lebendigen Gold des Tresorwächters. Er nimmt ein wenig von jedem Kampf auf, den sein Träger überlebt.</string>
     <string name="item_heirloom_blade_name">Erbstück-Klinge</string>
     <string name="item_heirloom_blade_desc">Eine uralte Klinge, die mit jedem Kampf, den ihre Linie übersteht, ein wenig mehr zum Leben erwacht.</string>
@@ -3755,7 +3755,7 @@
     <string name="pet_snowhare_name">Schneehase</string>
     <string name="pet_snowhare_desc">Ein schneeweißer Hase, der die besten Löcher fürs Eisangeln erschnuppert.</string>
     <string name="pet_petal_sprite_name">Blütenfee</string>
-    <string name="pet_petal_sprite_desc">Ein Blütengeist, der sich aus der Krone der Dornenkönigin gelöst hat. Es tanzt dir im Kampf voraus.</string>
+    <string name="pet_petal_sprite_desc">Ein Blütengeist, der sich aus der Krone der Dornenkönigin gelöst hat. Er tanzt dir im Kampf voraus.</string>
     <string name="pet_bumblebee_name">Hummel</string>
     <string name="pet_bumblebee_desc">Eine fleißige kleine Biene, die genau weiß, welche Blüten für die besten Tränke benutzt werden.</string>
 
@@ -3800,14 +3800,14 @@
     <string name="story_obj_defeat_kurzul">Besiege Kur’zul</string>
     <string name="story_reward_title">Belohnung: Der Titel %1$s</string>
     <string name="story_island_dialog_title">Benenne deine Insel</string>
-    <string name="story_island_dialog_body">Thaddius schlägt vor, daß du der Insel einen Namen gibst. Vielleicht wird der Triptych eines Tages diesen Namen benutzen.</string>
+    <string name="story_island_dialog_body">Thaddius schlägt vor, dass du der Insel einen Namen gibst. Vielleicht wird der Triptych diesen Namen eines Tages verwenden.</string>
     <string name="story_island_hint">Inselname</string>
     <string name="story_island_save">Vergib den Namen</string>
     <string name="story_island_skip">Überspringen</string>
     <string name="story_island_rename">Umbenennen</string>
     <string name="story_island_name_button">Insel benennen</string>
     <string name="story_island_label">Die Insel %1$s</string>
-    <string name="shop_sell_blocked_keepsake">%1$s ist ein Erinnerungsstück aus der Geschichte und kann nicht verkauft.</string>
+    <string name="shop_sell_blocked_keepsake">%1$s ist ein Erinnerungsstück aus der Geschichte und kann nicht verkauft werden.</string>
     <string name="guild_name_enchanting">Gilde der Verzauberer</string>
     <string name="daily_verb_enchanting">Schriftrollen verfassen</string>
     <string name="pet_spellbound_owlet_name">Verzaubertes Käuzchen</string>

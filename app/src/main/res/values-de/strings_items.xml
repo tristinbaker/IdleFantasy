@@ -56,7 +56,7 @@
 
     <!-- ===== Logs ===== -->
     <string name="item_log_name">Holzscheite</string>
-    <string name="item_log_desc">Einfache Holzscheite von gewöhnlichen Bäumen. Wird zum Feuermachen und zur Pfeilherstellung verwendet.</string>
+    <string name="item_log_desc">Einfache Holzscheite von gewöhnlichen Bäumen. Sie werden zum Feuermachen und zur Pfeilherstellung verwendet.</string>
     <string name="item_oak_log_name">Eichenholzscheite</string>
     <string name="item_oak_log_desc">Holzscheite von Eichen.</string>
     <string name="item_willow_log_name">Weidenholzscheite</string>
@@ -286,7 +286,7 @@
     <string name="item_mithril_helmet_name">Mithrilhelm</string>
     <string name="item_mithril_helmet_desc">Leichter, magischer Kopfschutz.</string>
     <string name="item_mithril_platebody_name">Mithrilbrustpanzer</string>
-    <string name="item_mithril_platebody_desc">Leichte magischer Körperpanzer aus Mithril.</string>
+    <string name="item_mithril_platebody_desc">Leichter magischer Körperpanzer aus Mithril.</string>
     <string name="item_mithril_platelegs_name">Mithrilbeinschienen</string>
     <string name="item_mithril_platelegs_desc">Leichter, magischer Beinschutz aus Mithril.</string>
     <string name="item_mithril_shield_name">Mithrilschild</string>
@@ -314,7 +314,7 @@
 
     <!-- Slayer gear item names/descs (used by Shop + Slayer screen) -->
     <string name="item_slayer_helm_name">Helm des Trophäenjägers</string>
-    <string name="item_slayer_helm_desc">Ein robuster Helm, wie Ihn erfahrene Trophäenjäger tragen.</string>
+    <string name="item_slayer_helm_desc">Ein robuster Helm, wie ihn erfahrene Trophäenjäger tragen.</string>
     <string name="item_abyssal_whip_name">Peitsche des Abgrunds</string>
     <string name="item_abyssal_whip_desc">Eine Peitsche, die aus der Kraft des Abgrunds geschmiedet wurde. Hervorragend für Krafttraining geeignet.</string>
     <string name="item_slayer_platebody_name">Plattenpanzer des Trophäenjägers</string>
@@ -354,7 +354,7 @@
     <string name="item_runite_axe_name">Runitaxt</string>
     <string name="item_runite_axe_desc">Die beste Axt, die es zum Holzhacken gibt.</string>
     <string name="item_divine_axe_name">Göttliche Axt</string>
-    <string name="item_divine_axe_desc">Eine Axt die sogar die ältesten Bäume mit einem Schlag fällt.</string>
+    <string name="item_divine_axe_desc">Eine Axt, die sogar die ältesten Bäume mit einem Schlag fällt.</string>
 
     <!-- Tools — fishing rods -->
     <string name="item_bronze_fishing_rod_name">Angelrute aus Bronze</string>
@@ -370,7 +370,7 @@
     <string name="item_runite_fishing_rod_name">Angelrute aus Runit</string>
     <string name="item_runite_fishing_rod_desc">Die beste Angelrute, die es gibt.</string>
     <string name="item_divine_fishing_rod_name">Göttliche Angelrute</string>
-    <string name="item_divine_fishing_rod_desc">Eine Angelrute gesegnet vom Gott der Meere. Die Fische springen einem damit regelrecht entgegen.</string>
+    <string name="item_divine_fishing_rod_desc">Eine vom Gott der Meere gesegnete Angelrute. Die Fische springen einem damit regelrecht entgegen.</string>
 
     <!-- ===== Arrows ===== -->
     <string name="item_bronze_arrow_name">Bronzepfeile</string>
@@ -480,12 +480,12 @@
     <string name="item_black_pearl_name">Schwarze Perle</string>
     <string name="item_nature_rune_name">Naturrune</string>
     <string name="item_herb_name">Kraut</string>
-    <string name="item_mahogany_log_name">MahagonischeitLog</string>
+    <string name="item_mahogany_log_name">Mahagoniholzscheite</string>
     <string name="item_oyster_name">Auster</string>
     <string name="item_crab_name">Krabbe</string>
     <string name="item_bird_nest_name">Vogelnest</string>
     <string name="item_tree_seed_name">Baumsamen</string>
-    <string name="item_teak_log_name">Teakscheit</string>
+    <string name="item_teak_log_name">Teakholzscheite</string>
 
     <!-- ===== Miscellaneous drops ===== -->
     <string name="item_ashes_name">Asche</string>
@@ -507,17 +507,17 @@
     <string name="item_big_bones_name">Große Knochen</string>
     <string name="item_big_bones_desc">Größere Knochen. Verleihen mehr Gebets-EP, wenn sie vergraben werden.</string>
     <string name="item_giant_bones_name">Riesige Knochen</string>
-    <string name="item_giant_bones_desc">Massive Knochen mächtiger Gegner. Verleiht beträchtliche Gebets-EP.</string>
+    <string name="item_giant_bones_desc">Massive Knochen mächtiger Gegner. Sie verleihen beträchtliche Gebets-EP.</string>
     <string name="item_dragon_bone_name">Drachenknochen</string>
-    <string name="item_dragon_bone_desc">Uralte Drachenknochen. Gewährt die meisten Gebets-EP, wenn sie vergraben werden.</string>
+    <string name="item_dragon_bone_desc">Uralte Drachenknochen. Sie gewähren beim Vergraben die meisten Gebets-EP.</string>
     <string name="item_dragon_scale_name">Drachenschuppe</string>
     <string name="item_dragon_scale_desc">Eine harte Schuppe eines grünen Drachen. Selten und wertvoll.</string>
     <string name="item_coins_name">Münzen</string>
     <string name="item_coins_desc">Die Währung des Königreichs. Beim Krämer einlösbar.</string>
     <string name="item_goblin_mail_name">Goblinrüstung</string>
-    <string name="item_goblin_mail_desc">Von Kobolden fallengelassene, ramponierte Rüstung. Lässt sich gut verkaufen.</string>
-    <string name="item_imp_hide_name">Koboldhaut</string>
-    <string name="item_imp_hide_desc">Lederartige Haut eines Wichtels.</string>
+    <string name="item_goblin_mail_desc">Von Goblins zurückgelassene, ramponierte Rüstung. Lässt sich gut verkaufen.</string>
+    <string name="item_imp_hide_name">Imp-Haut</string>
+    <string name="item_imp_hide_desc">Lederartige Haut eines Imps.</string>
     <string name="item_spider_silk_name">Spinnenseide</string>
     <string name="item_spider_silk_desc">Feine Seide, gesponnen von Riesenspinnen. Für Handwerker sehr wertvoll.</string>
     <string name="item_spider_fang_name">Spinnenzahn</string>
@@ -665,32 +665,32 @@
     <!-- ===== Carnival prizes ===== -->
     <string name="item_tricksters_amulet_name">Amulett des Trickbetrügers</string>
     <string name="item_tricksters_amulet_desc">Ein Glücksbringer, der von Schaustellern getragen wird. Verleiht einen kleinen Kampfvorteil.</string>
-    <string name="item_strongmans_sigil_name">Siegel des Machthabers</string>
-    <string name="item_strongmans_sigil_desc">Ein schwerer eiserner Ring, in den das Zeichen des Champions des Machthabers eingeätzt ist. Erhöht Stärke.</string>
+    <string name="item_strongmans_sigil_name">Siegel des Kraftprotzes</string>
+    <string name="item_strongmans_sigil_desc">Ein schwerer Eisenring mit dem Zeichen des Kraftprotz-Champions. Erhöht die Stärke.</string>
     <string name="item_carnival_cape_name">Jahrmarkt-Umhang</string>
     <string name="item_carnival_cape_desc" formatted="false">Ein farbenfroher Umhang, der von Karnevalsmeistern getragen wird. Gewährt 5 % mehr Tickets aus Karnevalsaktivitäten.</string>
 
     <!-- Herblore potions -->
     <string name="item_attack_brew_name">Angriffs-Gebräu</string>
     <string name="item_defense_brew_name">Verteidigungs-Gebräu</string>
-    <string name="item_attack_potion_name">Angriffs-Zaubertrank</string>
-    <string name="item_defense_potion_name">Verteidigungs-Zaubertrank</string>
+    <string name="item_attack_potion_name">Angriffstrank</string>
+    <string name="item_defense_potion_name">Verteidigungstrank</string>
     <string name="item_onion_brew_name">Zwiebel-Gebräu</string>
     <string name="item_carrot_brew_name">Möhren-Gebräu</string>
     <string name="item_strength_brew_name">Stärke-Gebräu</string>
-    <string name="item_strength_potion_name">Stärke-Zaubertrank</string>
-    <string name="item_ranging_potion_name">Reichweiten-Zaubertrank</string>
-    <string name="item_magic_potion_name">Zaubertrank</string>
-    <string name="item_super_strength_potion_name">Zaubertrank der Überstärke</string>
-    <string name="item_super_attack_potion_name">Zaubertrank des Spezialangriffs</string>
-    <string name="item_super_defense_potion_name">Zaubertrank der Spezialverteidigung</string>
-    <string name="item_super_ranging_potion_name">Zaubertrank der Entfernung</string>
-    <string name="item_super_magic_potion_name">Super-Zaubertrank</string>
+    <string name="item_strength_potion_name">Stärketrank</string>
+    <string name="item_ranging_potion_name">Fernkampftrank</string>
+    <string name="item_magic_potion_name">Magietrank</string>
+    <string name="item_super_strength_potion_name">Superstärketrank</string>
+    <string name="item_super_attack_potion_name">Superangriffstrank</string>
+    <string name="item_super_defense_potion_name">Superverteidigungstrank</string>
+    <string name="item_super_ranging_potion_name">Super-Fernkampftrank</string>
+    <string name="item_super_magic_potion_name">Supermagietrank</string>
     <string name="item_overload_potion_name">Zaubertrank der Überlastung</string>
 
     <!-- Enhanced potions -->
-    <string name="item_enhanced_attack_brew_name">Verbessertes Angriffsbier</string>
-    <string name="item_enhanced_defense_brew_name">Verbessertes Verteidigungsbier</string>
+    <string name="item_enhanced_attack_brew_name">Verbessertes Angriffsgebräu</string>
+    <string name="item_enhanced_defense_brew_name">Verbessertes Verteidigungsgebräu</string>
     <string name="item_enhanced_attack_potion_name">Verbesserter Angriffstrank</string>
     <string name="item_enhanced_defense_potion_name">Verbesserter Verteidigungstrank</string>
     <string name="item_enhanced_onion_brew_name">Verbessertes Zwiebelgebräu</string>
@@ -719,7 +719,7 @@
     <string name="item_iron_nail_name">Eisennagel</string>
     <string name="item_steel_nail_name">Stahlnagel</string>
     <string name="item_mithril_nail_name">Mithrilnagel</string>
-    <string name="item_runite_nail_name">Runit Nagel</string>
+    <string name="item_runite_nail_name">Runitnagel</string>
     <string name="item_stone_name">Stein</string>
     <string name="item_stone_desc">Ein Steinblock. Wird zum Bauen benötigt.</string>
     <string name="item_carved_stone_name">Gemeißelter Stein</string>
@@ -783,7 +783,7 @@
     <string name="item_adamantite_full_helmet_name">Adamantit-Vollvisierhelm</string>
     <string name="item_adamantite_kiteshield_name">Adamantit-Langspitzschild</string>
     <string name="item_adamantite_longsword_name">Adamantit-Langschwert</string>
-    <string name="item_adamantite_med_helmet_name">Adamantit Helm</string>
+    <string name="item_adamantite_med_helmet_name">Adamantithelm</string>
     <string name="item_adamantite_plateskirt_name">Adamantit-Plattenrock</string>
     <string name="item_adamantite_square_shield_name">Quadratischer Adamantit-Schild</string>
     <string name="item_agility_cape_name">Beweglichkeitsumhang</string>
@@ -803,7 +803,7 @@
     <string name="item_balrog_name">Gothische Glut, Uralte Flamme aus der Tiefe</string>
     <string name="item_balrog_whip_name">Flammende Peitsche der Gothischen Glut</string>
     <string name="item_balrog_wings_name">Flügel der Gothischen Glut</string>
-    <string name="item_beef_name">Schnitzel</string>
+    <string name="item_beef_name">Gebratenes Rindfleisch</string>
     <string name="item_berserker_ring_name">Berserkerring</string>
     <string name="item_berserker_ring_desc">Erhöht die Stärke im Nahkampf. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="item_blessed_fishing_rod_name">Gesegnete Angelrute</string>
@@ -813,14 +813,14 @@
     <string name="item_bronze_full_helmet_name">Bronzener Vollvisierhelm</string>
     <string name="item_bronze_kiteshield_name">Bronze-Langspitzschild</string>
     <string name="item_bronze_longsword_name">Bronzenes Langschwert</string>
-    <string name="item_bronze_med_helmet_name">Bronze Helm</string>
+    <string name="item_bronze_med_helmet_name">Bronzehelm</string>
     <string name="item_bronze_plateskirt_name">Bronzener Plattenrock</string>
     <string name="item_bronze_square_shield_name">Quadratischer Bronze-Schild</string>
-    <string name="item_chicken_name">Broiler</string>
+    <string name="item_chicken_name">Gebratenes Hähnchen</string>
     <string name="item_construction_guild_cape_name">Baumeistergildenumhang</string>
     <string name="item_cooking_cape_name">Küchenumhang</string>
     <string name="item_cooking_guild_cape_name">Küchengildenumhang</string>
-    <string name="item_crafting_cape_name">Herstellungumhang</string>
+    <string name="item_crafting_cape_name">Herstellungsumhang</string>
     <string name="item_crafting_guild_cape_name">Herstellungsgildenumhang</string>
     <string name="item_deep_iron_pickaxe_name">Tiefeisenspitzhacke</string>
     <string name="item_defense_cape_name">Verteidigungsumhang</string>
@@ -835,10 +835,10 @@
     <string name="item_dragon_boots_name">Drachenstiefel</string>
     <string name="item_dragon_longsword_name">Drachen-Langschwert</string>
     <string name="item_dragon_scimitar_name">Drachen-Krummsäbel</string>
-    <string name="item_dragon_whelp_name">Drachenwelpe</string>
+    <string name="item_dragon_whelp_name">Jungdrache</string>
     <string name="item_dwarven_axe_name">Zwergen-Axt</string>
     <string name="item_dwarven_boots_name">Zwergen-Stiefel</string>
-    <string name="item_dwarven_fishing_rod_name">Zwergen-Angel</string>
+    <string name="item_dwarven_fishing_rod_name">Zwergen-Angelrute</string>
     <string name="item_dwarven_frying_pan_name">Zwergen-Bratpfanne</string>
     <string name="item_dwarven_grappling_hook_name">Zwergen-Greifhaken</string>
     <string name="item_dwarven_hammer_name">Zwergen-Hammer</string>
@@ -867,14 +867,14 @@
     <string name="item_hellfire_staff_name">Höllenfeuerstab</string>
     <string name="item_herblore_guild_cape_name">Kräuterkundegildenumhang</string>
     <string name="item_hp_cape_name">LP-Umhang</string>
-    <string name="item_imp_pet_name">Kobold-Haustier</string>
+    <string name="item_imp_pet_name">Imp-Haustier</string>
     <string name="item_iron_arrow_tip_name">Eisenpfeilspitzen</string>
     <string name="item_iron_boots_name">Eisenstiefel</string>
     <string name="item_iron_chainbody_name">Eisen-Kettenhemd</string>
     <string name="item_iron_full_helmet_name">Eisen-Vollvisierhelm</string>
     <string name="item_iron_kiteshield_name">Eisen-Langspitzschild</string>
     <string name="item_iron_longsword_name">Eisernes Langschwert</string>
-    <string name="item_iron_med_helmet_name">Eisen Helm</string>
+    <string name="item_iron_med_helmet_name">Eisenhelm</string>
     <string name="item_iron_plateskirt_name">Eisen-Plattenrock</string>
     <string name="item_iron_square_shield_name">Quadratischer Eisen-Schild</string>
     <string name="item_ironwood_axe_name">Eisenholzaxt</string>
@@ -901,14 +901,14 @@
     <string name="item_mithril_med_helmet_name">Mithril Helm</string>
     <string name="item_mithril_plateskirt_name">Mithril-Plattenrock</string>
     <string name="item_mithril_square_shield_name">Quadratischer Mithril-Schild</string>
-    <string name="item_mutton_name">Gekochter Hammel</string>
+    <string name="item_mutton_name">Gebratenes Hammelfleisch</string>
     <string name="item_necklace_of_anguish_name">Halskette der Qual</string>
     <string name="item_necklace_of_anguish_desc">Bietet hervorragende Boni für Fernkampfangriffe. Zum Kauf ist Level 99 in Handel erforderlich.</string>
     <string name="item_oak_shortbow_name">Eichen-Kurzbogen</string>
-    <string name="item_prayer_cape_name">Betendenumhang</string>
-    <string name="item_prayer_guild_cape_name">Betendengildenumhang</string>
+    <string name="item_prayer_cape_name">Gebetsumhang</string>
+    <string name="item_prayer_guild_cape_name">Gebetsgildenumhang</string>
     <string name="item_ranged_cape_name">Fernkampfumhang</string>
-    <string name="item_rat_meat_name">Rattenfleisch</string>
+    <string name="item_rat_meat_name">Gebratenes Rattenfleisch</string>
     <string name="item_ring_of_dragons_might_name">Ring der Macht des Drachen</string>
     <string name="item_ring_of_flame_name">Ring der Flamme</string>
     <string name="item_ring_of_recoil_name">Ring des Rückstoßes</string>
@@ -921,7 +921,7 @@
     <string name="item_rock_golem_name">Steingolem</string>
     <string name="item_rogues_lockpick_name">Gaunerdietrich</string>
     <string name="item_runecrafting_cape_name">Umhang der Runenherstellung</string>
-    <string name="item_runecrafting_guild_cape_name">Umhang der Runenhersteller Gilde</string>
+    <string name="item_runecrafting_guild_cape_name">Umhang der Runenherstellergilde</string>
     <string name="item_runite_arrow_tip_name">Runitpfeilspitzen</string>
     <string name="item_runite_boots_name">Runit-Stiefel</string>
     <string name="item_runite_chainbody_name">Runit-Kettenhemd</string>
@@ -929,7 +929,7 @@
     <string name="item_runite_full_helmet_name">Runit-Vollvisierhelm</string>
     <string name="item_runite_kiteshield_name">Runit-Langspitzschild</string>
     <string name="item_runite_longsword_name">Runit-Langschwert</string>
-    <string name="item_runite_med_helmet_name">Runit Helm</string>
+    <string name="item_runite_med_helmet_name">Runithelm</string>
     <string name="item_runite_plateskirt_name">Runit-Plattenrock</string>
     <string name="item_runite_square_shield_name">Quadratischer Runit-Schild</string>
     <string name="item_sanctum_axe_name">Heilige Axt</string>
@@ -955,7 +955,7 @@
     <string name="item_steel_full_helmet_name">Stahl-Vollvisierhelm</string>
     <string name="item_steel_kiteshield_name">Stahl-Langspitzschild</string>
     <string name="item_steel_longsword_name">Stahl-Langschwert</string>
-    <string name="item_steel_med_helmet_name">Stahl Helm</string>
+    <string name="item_steel_med_helmet_name">Stahlhelm</string>
     <string name="item_steel_plateskirt_name">Stahl-Plattenrock</string>
     <string name="item_steel_square_shield_name">Quadratischer Stahl-Schild</string>
     <string name="item_strength_cape_name">Umhang der Stärke</string>
@@ -983,7 +983,7 @@
     <string name="item_steel_dagger_desc">Ein Dolch aus Stahl.</string>
     <string name="item_steel_longsword_desc">Ein Langschwert aus Stahl.</string>
     <string name="item_mithril_dagger_desc">Ein Dolch aus Mithril.</string>
-    <string name="item_mithril_longsword_desc">Ein Lanschwert aus Mithril.</string>
+    <string name="item_mithril_longsword_desc">Ein Langschwert aus Mithril.</string>
     <string name="item_adamantite_dagger_desc">Ein Dolch aus Adamantit.</string>
     <string name="item_adamantite_longsword_desc">Ein Langschwert aus Adamantit.</string>
     <string name="item_runite_dagger_desc">Ein Dolch aus Runit.</string>
@@ -1005,9 +1005,9 @@
     <string name="item_willow_shortbow_desc">Ein Kurzbogen, der aus Weidenholz gefertigt wurde.</string>
     <string name="item_maple_shortbow_desc">Ein Kurzbogen, der aus Ahornholz gefertigt wurde.</string>
     <string name="item_yew_shortbow_desc">Ein Kurzbogen, der aus Eibenholz gefertigt wurde.</string>
-    <string name="item_yew_longbow_desc">Ein Langboge, der aus Eibenholz gefertigt wurde.</string>
+    <string name="item_yew_longbow_desc">Ein Langbogen, der aus Eibenholz gefertigt wurde.</string>
     <string name="item_magic_shortbow_desc">Ein Kurzbogen, der aus magischem Holz gefertigt wurde.</string>
-    <string name="item_magic_longbow_desc">Ein Langboge, der aus magischem Holz gefertigt wurde.</string>
+    <string name="item_magic_longbow_desc">Ein Langbogen, der aus magischem Holz gefertigt wurde.</string>
     <string name="item_elven_shortbow_desc">Ein schneller Bogen, bespannt mit Elfenseide. Nur Elfenhände kennen die Kunst der Befiederung.</string>
     <string name="item_elven_longbow_desc">Ein hoher Elfen-Kriegsbogen aus geschichtetem Mammutbaumholz. Nur Elfenhände kennen die Befiederung.</string>
     <string name="item_tower_crossbow_name">Armbrust des Turms</string>
@@ -1023,42 +1023,42 @@
     <string name="item_bronze_plateskirt_desc">Ein Plattenrock aus Bronze.</string>
     <string name="item_bronze_boots_desc">Ein Paar Stiefel aus Bronze.</string>
     <string name="item_bronze_square_shield_desc">Ein quadratischer Schild aus Bronze.</string>
-    <string name="item_bronze_kiteshield_desc">Bronze-Langspitzschild</string>
-    <string name="item_iron_med_helmet_desc">Ein eisener Helm.</string>
+    <string name="item_bronze_kiteshield_desc">Ein Drachenschild aus Bronze.</string>
+    <string name="item_iron_med_helmet_desc">Ein Helm aus Eisen.</string>
     <string name="item_iron_full_helmet_desc">Ein Vollvisierhelm aus Eisen.</string>
     <string name="item_iron_chainbody_desc">Ein Kettenhemd aus Eisen.</string>
     <string name="item_iron_plateskirt_desc">Ein Plattenrock aus Eisen.</string>
     <string name="item_iron_boots_desc">Ein Paar Stiefel aus Eisen.</string>
     <string name="item_iron_square_shield_desc">Ein quadratischer Schild aus Eisen.</string>
-    <string name="item_iron_kiteshield_desc">Eisen-Langspitzschild</string>
-    <string name="item_steel_med_helmet_desc">Ein stählener Helm.</string>
+    <string name="item_iron_kiteshield_desc">Ein Drachenschild aus Eisen.</string>
+    <string name="item_steel_med_helmet_desc">Ein Helm aus Stahl.</string>
     <string name="item_steel_full_helmet_desc">Ein Vollvisierhelm aus Stahl.</string>
     <string name="item_steel_chainbody_desc">Ein Kettenhemd aus Stahl.</string>
     <string name="item_steel_plateskirt_desc">Ein Plattenrock aus Stahl.</string>
     <string name="item_steel_boots_desc">Ein Paar Stiefel aus Stahl.</string>
     <string name="item_steel_square_shield_desc">Ein quadratischer Schild aus Stahl.</string>
-    <string name="item_steel_kiteshield_desc">Stahl-Langspitzschild</string>
-    <string name="item_mithril_med_helmet_desc">Ein mithril Helm.</string>
+    <string name="item_steel_kiteshield_desc">Ein Drachenschild aus Stahl.</string>
+    <string name="item_mithril_med_helmet_desc">Ein Helm aus Mithril.</string>
     <string name="item_mithril_full_helmet_desc">Ein Vollvisierhelm aus Mithril.</string>
     <string name="item_mithril_chainbody_desc">Ein Kettenhemd aus Mithril.</string>
     <string name="item_mithril_plateskirt_desc">Ein Plattenrock aus Mithril.</string>
     <string name="item_mithril_boots_desc">Ein Paar Stiefel aus Mithril.</string>
     <string name="item_mithril_square_shield_desc">Ein quadratischer Schild aus Mithril.</string>
-    <string name="item_mithril_kiteshield_desc">Mithril-Langspitzschild</string>
-    <string name="item_adamantite_med_helmet_desc">Ein Adamantit Helm.</string>
+    <string name="item_mithril_kiteshield_desc">Ein Drachenschild aus Mithril.</string>
+    <string name="item_adamantite_med_helmet_desc">Ein Helm aus Adamantit.</string>
     <string name="item_adamantite_full_helmet_desc">Ein Vollvisierhelm aus Adamantit.</string>
     <string name="item_adamantite_chainbody_desc">Ein Kettenhemd aus Adamantit.</string>
     <string name="item_adamantite_plateskirt_desc">Ein Plattenrock aus Adamantit.</string>
-    <string name="item_adamantite_boots_desc">Ein Paar Stiefel aus Admantit.</string>
+    <string name="item_adamantite_boots_desc">Ein Paar Stiefel aus Adamantit.</string>
     <string name="item_adamantite_square_shield_desc">Ein quadratischer Schild aus Adamantit.</string>
-    <string name="item_adamantite_kiteshield_desc">Adamantit-Langspitzschild</string>
-    <string name="item_runite_med_helmet_desc">Ein Runit Helm.</string>
+    <string name="item_adamantite_kiteshield_desc">Ein Drachenschild aus Adamantit.</string>
+    <string name="item_runite_med_helmet_desc">Ein Helm aus Runit.</string>
     <string name="item_runite_full_helmet_desc">Ein Vollvisierhelm aus Runit.</string>
     <string name="item_runite_chainbody_desc">Ein Kettenhemd aus Runit.</string>
     <string name="item_runite_plateskirt_desc">Ein Plattenrock aus Runit.</string>
     <string name="item_runite_boots_desc">Ein Paar Stiefel aus Runit.</string>
     <string name="item_runite_square_shield_desc">Ein quadratischer Schild aus Runit.</string>
-    <string name="item_runite_kiteshield_desc">Runit-Langspitzschild</string>
+    <string name="item_runite_kiteshield_desc">Ein Drachenschild aus Runit.</string>
     <string name="item_dwarven_helm_desc">Ein robuster Zwergen-Helm, geschmiedet aus uralten Metallen.</string>
     <string name="item_dwarven_platebody_desc">Eine uralte Zwergen-Rüstung, die nahezu undurchdringlich ist.</string>
     <string name="item_dwarven_platelegs_desc">Ein Beinschutz der Zwerge, perfekt auf Kampf abgestimmt.</string>
@@ -1090,7 +1090,7 @@
     <string name="item_divine_shield_desc">Ein gesegneter Schild, der ein schwaches goldenes Licht ausstrahlt.</string>
     <string name="item_silver_emerald_necklace_desc">Eine silberne Halskette mit einem Smaragd. Verbessert Fernkampf.</string>
     <string name="item_silver_ruby_necklace_desc">Eine silberne Halskette mit einem Rubin. Verbessert den Nahkampf.</string>
-    <string name="item_silver_diamond_necklace_desc">Eine silberne Halskette mit einem Diamanten. Für einen ausgewogenen Kampf.</string>
+    <string name="item_silver_diamond_necklace_desc">Eine silberne Halskette mit einem Diamanten. Sorgt für ausgewogene Kampfwerte.</string>
     <string name="item_tower_amulet_name">Amulett des Turms</string>
     <string name="item_tower_amulet_desc">Ein Amulett, das vor der uralten Kraft des Turms nur so strotzt.</string>
     <string name="item_dragon_amulet_desc">Ein mächtiges Amulett, geschmiedet aus Drachenschuppen. Verbessert alle Kampfstile.</string>
@@ -1098,46 +1098,46 @@
     <string name="item_amulet_of_the_kraken_desc">Ein dunkles Amulett, das vor der magischen Energie des Kraken nur so pulsiert.</string>
     <string name="item_silver_emerald_ring_desc">Ein silberner Ring mit einem Smaragd. Verbessert Fernkampf.</string>
     <string name="item_silver_ruby_ring_desc">Ein silberner Ring mit einem Rubin. Verbessert den Nahkampf.</string>
-    <string name="item_silver_diamond_ring_desc">Ein silberner Ring mit einem Diamanten. Für einen ausgewogenen Kampf.</string>
+    <string name="item_silver_diamond_ring_desc">Ein silberner Ring mit einem Diamanten. Sorgt für ausgewogene Kampfwerte.</string>
     <string name="item_tower_ring_name">Ring des Turms</string>
     <string name="item_tower_ring_desc">Ein Ring, geschmiedet aus dem Stein des unendlichen Turms.</string>
-    <string name="item_ring_of_flame_desc">Geschmiedet im Feuer der Tiefen der Erde. Wer es trägt, spürt die Kraft der Gothischen Glut.</string>
+    <string name="item_ring_of_flame_desc">In den Feuern tief unter der Erde geschmiedet. Wer ihn trägt, spürt die Kraft der Gothischen Glut.</string>
     <string name="item_ring_of_dragons_might_desc">Ein Ring, der mit Drachenfeuer erfüllt ist. Erhöht die Nahkampfstärke erheblich.</string>
-    <string name="item_ring_of_the_seas_desc">Ein Ring, der von der Tiefsee gesegnet wurde. Verbessert die Präzision und Kraft bei Fernangriffen.</string>
+    <string name="item_ring_of_the_seas_desc">Ein Ring, der von der Tiefsee gesegnet wurde. Verbessert Präzision und Kraft im Fernkampf.</string>
     <string name="item_kraken_tentacle_desc">Ein sich windender Tentakelring, der die arkane Kraft des Kraken bündelt.</string>
     <string name="item_tower_cape_name">Umhang des Turms</string>
     <string name="item_tower_cape_desc">Ein fließender Umhang, der die Energie des Turms ausstrahlt.</string>
-    <string name="item_mining_cape_desc" formatted="false">Umhang des Bergbau</string>
+    <string name="item_mining_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Bergbau verliehen. Gewährt 10 % mehr Erz pro Aktivität.</string>
     <string name="item_construction_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Baumeistergilde verliehen. Gewährt 5 % mehr Möbel pro Aktivität.</string>
     <string name="item_mining_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Bergbaugilde verliehen. Gewährt 5 % mehr Erz pro Aktivität.</string>
-    <string name="item_fishing_cape_desc" formatted="false">Umhang der Anglerei</string>
+    <string name="item_fishing_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Angeln verliehen. Gewährt 10 % mehr Fische pro Aktivität.</string>
     <string name="item_fishing_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Anglergilde vergeben. Gewährt 5 % mehr Fisch pro Aktivität.</string>
-    <string name="item_woodcutting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Holzfällen vergeben. Gewährt 10 % mehr Holzscheite pro Aktivität.</string>
+    <string name="item_woodcutting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Holzfällerei verliehen. Gewährt 10 % mehr Holzscheite pro Aktivität.</string>
     <string name="item_woodcutting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Holzfällergilde vergeben. Gewährt 5 % mehr Holz pro Aktivität.</string>
-    <string name="item_farming_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Landwirtschaft verliehen. Gewährt 10 % mehr Ernte pro Aktivität.</string>
-    <string name="item_farming_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Bauerngilde verliehen. Gewährt 5 % mehr Ertrag pro Ernte.</string>
+    <string name="item_farming_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Landwirtschaft verliehen. Gewährt 10 % mehr Ernte pro Aktivität.</string>
+    <string name="item_farming_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Landwirtschaftsgilde verliehen. Gewährt 5 % mehr Ertrag pro Ernte.</string>
     <string name="item_thieving_cape_name">Umhang des Diebstahls</string>
     <string name="item_thieving_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stehlen vergeben. Gewährt 10 % mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
     <string name="item_thieving_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Diebesgilde vergeben. Gewährt 5 % mehr erfolgreiche Taschendiebstähle pro Aktivität.</string>
     <string name="item_smithing_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Schmieden vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
     <string name="item_smithing_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Schmiedegilde vergeben. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
-    <string name="item_cooking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Kochen vergeben. Gewährt 10 % mehr Nahrung pro Aktivität.</string>
+    <string name="item_cooking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Kochen verliehen. Gewährt 10 % mehr Nahrung pro Aktivität.</string>
     <string name="item_cooking_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Küchengilde vergeben. Gewährt 5 % mehr Nahrung pro Aktivität.</string>
-    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Pfeilbau vergeben. Gewährt 10 % mehr Pfeile pro Aktivität.</string>
+    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Pfeilherstellung verliehen. Gewährt 10 % mehr Pfeile pro Aktivität.</string>
     <string name="item_fletching_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Pfeilmacher vergeben. Gewährt 5 % mehr Pfeile pro Aktivität.</string>
-    <string name="item_crafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Schmuckfertigung vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
-    <string name="item_crafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kunsthandwerksgilde vergeben. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
-    <string name="item_firemaking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Feuermachen vergeben. Gewährt 10 % mehr Asche pro Aktivität.</string>
+    <string name="item_crafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Herstellung verliehen. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_crafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Herstellungsgilde verliehen. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
+    <string name="item_firemaking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Feuermachen verliehen. Gewährt 10 % mehr Asche pro Aktivität.</string>
     <string name="item_firemaking_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Feuermacher vergeben. Gewährt 5 % mehr Asche pro Aktivität.</string>
     <string name="item_runecrafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Runenherstellung vergeben. Gewährt 10 % mehr Runen pro Aktivität.</string>
-    <string name="item_runecrafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 in der Gilde der Runenhersteller vergeben. Gewährt 5 % mehr Runen pro Aktivität.</string>
+    <string name="item_runecrafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Runenherstellergilde verliehen. Gewährt 5 % mehr Runen pro Aktivität.</string>
     <string name="item_herblore_cape_name">Umhang der Kräuterkunde</string>
-    <string name="item_herblore_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Kräuterkunde vergeben. Gewährt 10 % mehr Tränke pro Session.</string>
-    <string name="item_herblore_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 in der Alchemistengilde vergeben. Gewährt 5 % mehr Tränke pro Aktivität.</string>
-    <string name="item_construction_cape_name">Umhang des Bauen</string>
+    <string name="item_herblore_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Kräuterkunde vergeben. Gewährt 10 % mehr Tränke pro Aktivität.</string>
+    <string name="item_herblore_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kräuterkundegilde verliehen. Gewährt 5 % mehr Tränke pro Aktivität.</string>
+    <string name="item_construction_cape_name">Umhang des Bauens</string>
     <string name="item_construction_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Bauen vergeben. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
-    <string name="item_prayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Gebete vergeben. Verstärkt deinen aktiven Segen um 10 %.</string>
-    <string name="item_prayer_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Betenden vergeben. Verstärkt deinen aktiven Segen um 5 %.</string>
+    <string name="item_prayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Gebet verliehen. Verstärkt deinen aktiven Segen um 10 %.</string>
+    <string name="item_prayer_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gebetsgilde verliehen. Verstärkt deinen aktiven Segen um 5 %.</string>
     <string name="item_mercantile_cape_name">Umhang der Händler</string>
     <string name="item_mercantile_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Handel vergeben. Gewährt 10 % bessere Ladenpreise und Handelserträge.</string>
     <string name="item_mercantile_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Handelsgilde verliehen. Gewährt 5 % bessere Ladenpreise und Handelserträge.</string>
@@ -1145,10 +1145,10 @@
     <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Geschickten vergeben. Gewährt 5 % mehr EP pro Aktivität.</string>
     <string name="item_slayer_cape_name">Umhang der Trophäenjäger</string>
     <string name="item_slayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Trophäenjagd vergeben. Gewährt 10 % mehr Trophäenjagd-Punkte.</string>
-    <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Angriff vergeben. Gewährt 10 % mehr Angriff-EP pro Aktivität.</string>
-    <string name="item_strength_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stärke vergeben. Gewährt 10 % mehr Stärke-EP pro Aktivität.</string>
-    <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Verteidigung verliehen. Gewährt 10 % mehr Verteidigungs-EP pro Session.</string>
-    <string name="item_warriors_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kriegergilde vergeben. Gewährt einen Bonus von 5 % auf Angriff-, Stärke- und Verteidigung-EP.</string>
+    <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Angriff verliehen. Gewährt 10 % zusätzliche Angriffs-EP.</string>
+    <string name="item_strength_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Stärke vergeben. Gewährt 10 % zusätzliche Stärke-EP.</string>
+    <string name="item_defense_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Verteidigung verliehen. Gewährt 10 % zusätzliche Verteidigungs-EP.</string>
+    <string name="item_warriors_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Kriegergilde verliehen. Gewährt einen Bonus von 5 % auf Angriffs-, Stärke- und Verteidigungs-EP.</string>
     <string name="item_ranged_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Fernkampf vergeben. Gewährt einen Bonus von 10 % auf die Fernkampf-EP.</string>
     <string name="item_archers_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Bogenschützen verliehen. Gewährt einen Bonus von 5 % auf Fernkampf-EP.</string>
     <string name="item_magic_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Magie vergeben. Gewährt einen Bonus von 10 % auf Magie-EP.</string>
@@ -1179,17 +1179,17 @@
     <string name="item_adamantite_hammer_desc">Ein Adamantit-Hammer zum Schmieden.</string>
     <string name="item_runite_hammer_desc">Ein Runit-Hammer zum Schmieden.</string>
     <string name="item_dwarven_hammer_desc">Ein von Zwergen geschmiedeter Hammer. Trifft jedes Mal ins Schwarze.</string>
-    <string name="item_divine_hammer_desc">Ein Hammer, von göttlichem Licht berührt. Das Metall beugt sich seinem Willen.</string>
-    <string name="item_bronze_tinderbox_desc">Ein bronzene Zunderbüchse zum Feuermachen.</string>
-    <string name="item_iron_tinderbox_desc">Ein eiserne Zunderbüchse zum Feuermachen.</string>
-    <string name="item_steel_tinderbox_desc">Ein stählerne Zunderbüchse zum Feuermachen.</string>
-    <string name="item_mithril_tinderbox_desc">Ein Zunderbüchse aus Mithril zum Feuermachen.</string>
-    <string name="item_adamantite_tinderbox_desc">Ein Zunderbüchse aus Adamantit zum Feuermachen.</string>
-    <string name="item_runite_tinderbox_desc">Ein Zunderbüchse aus Runit zum Feuermachen.</string>
-    <string name="item_dwarven_tinderbox_desc">Ein von Zwergen geschmiedeter Zunderbüchse. Entzündet augenblicklich eine lodernde Flamme.</string>
-    <string name="item_divine_tinderbox_desc">Eine Zunderbüchse, von göttlichem Licht berührt. Entzündet die Flamme schon beim schwächsten Funken.</string>
+    <string name="item_divine_hammer_desc">Ein vom göttlichen Licht berührter Hammer. Das Metall beugt sich seinem Willen.</string>
+    <string name="item_bronze_tinderbox_desc">Eine bronzene Zunderbüchse zum Feuermachen.</string>
+    <string name="item_iron_tinderbox_desc">Eine eiserne Zunderbüchse zum Feuermachen.</string>
+    <string name="item_steel_tinderbox_desc">Eine stählerne Zunderbüchse zum Feuermachen.</string>
+    <string name="item_mithril_tinderbox_desc">Eine Zunderbüchse aus Mithril zum Feuermachen.</string>
+    <string name="item_adamantite_tinderbox_desc">Eine Zunderbüchse aus Adamantit zum Feuermachen.</string>
+    <string name="item_runite_tinderbox_desc">Eine Zunderbüchse aus Runit zum Feuermachen.</string>
+    <string name="item_dwarven_tinderbox_desc">Eine von Zwergen geschmiedete Zunderbüchse. Entzündet augenblicklich eine lodernde Flamme.</string>
+    <string name="item_divine_tinderbox_desc">Eine vom göttlichen Licht berührte Zunderbüchse. Sie entzündet eine Flamme schon beim schwächsten Funken.</string>
     <string name="item_bronze_grappling_hook_desc">Ein bronzener Greifhaken für die Beweglichkeit.</string>
-    <string name="item_iron_grappling_hook_desc">Ein eisener Greifhaken für die Beweglichkeit.</string>
+    <string name="item_iron_grappling_hook_desc">Ein eiserner Greifhaken für die Beweglichkeit.</string>
     <string name="item_steel_grappling_hook_desc">Ein Greifhaken aus Stahl für die Beweglichkeit.</string>
     <string name="item_mithril_grappling_hook_desc">Ein Greifhaken aus Mithril für die Beweglichkeit.</string>
     <string name="item_adamantite_grappling_hook_desc">Ein Greifhaken aus Adamantit für die Beweglichkeit.</string>
@@ -1206,7 +1206,7 @@
     <string name="item_runite_frying_pan_desc">Eine Bratpfanne aus Runit zum Kochen.</string>
     <string name="item_dwarven_frying_pan_desc">Eine von Zwergen geschmiedete Bratpfanne. Damit gelingt das Essen jedes Mal perfekt.</string>
     <string name="item_divine_frying_pan_desc">Eine Bratpfanne, die von göttlichem Licht berührt wurde. Damit brennt nie auch nur eine einzige Mahlzeit an.</string>
-    <string name="item_bronze_lockpick_desc">Ein einfaches Dietrich aus Bronze zum Einbrechen.</string>
+    <string name="item_bronze_lockpick_desc">Ein einfacher Dietrich aus Bronze zum Schlösserknacken.</string>
     <string name="item_iron_lockpick_desc">Ein eiserner Dietrich zum Einbrechen.</string>
     <string name="item_steel_lockpick_desc">Ein Dietrich aus Stahl zum Einbrechen.</string>
     <string name="item_mithril_lockpick_desc">Ein Dietrich aus Mithril zum Einbrechen.</string>
@@ -1217,11 +1217,11 @@
     <string name="item_shadow_lockpick_desc">Ein aus Schatten geschmiedeter Dietrich. Kein Schloss kann ihm lange standhalten.</string>
     <string name="item_divine_lockpick_desc">Ein Dietrich, der von göttlichem Licht berührt wurde. Jedes Schloss gibt ihm nach.</string>
     <string name="item_wraithbone_ring_desc">Ein blasser Ring, der während der Düsterernte aus Wight-Knochen geschnitzt wurde. Er verleiht der Hand und dem Herzen Festigkeit.</string>
-    <string name="item_reaper_scythe_desc">Das eigene Erntewerkzeug des hohle Königs. Es erntet mehr als nur Weizen.</string>
+    <string name="item_reaper_scythe_desc">Das eigene Erntewerkzeug des Hohlen Königs. Es erntet mehr als nur Weizen.</string>
     <string name="item_gloomweave_cape_desc">Gewebt aus der Abenddämmerung und dem Rauch der Laternen auf dem Nachtmarkt. Wird nur während der Düsterernte verkauft.</string>
     <string name="item_gilded_full_helmet_desc">Ein Runite-Vollvisierhelm umhüllt von Monumentgold. Wird vom Tresorwächter fallen gelassen.</string>
     <string name="item_gilded_platebody_desc">Ein Runit-Plattenpanzer, umhüllt von Monumentgold. Wird vom Tresorwächter fallen gelassen.</string>
-    <string name="item_gilded_kiteshield_desc">Ein Runit-Langspitzschild, umhüllt von Monumentgold. Wird vom Tresorwächter fallen gelassen.</string>
+    <string name="item_gilded_kiteshield_desc">Ein Runit-Drachenschild, umhüllt von Monumentgold. Wird vom Tresorwächter fallengelassen.</string>
     <string name="item_wind_strike_name">Windstoß</string>
     <string name="item_wind_strike_desc">Ein einfacher Luftzauber, der deinen Gegner trifft.</string>
     <string name="item_wind_bolt_name">Windblitz</string>
@@ -1230,7 +1230,7 @@
     <string name="item_wind_blast_desc">Ein mächtiger Luftzauber, der deinen Gegner wegfegt.</string>
     <string name="item_wind_wave_name">Windwelle</string>
     <string name="item_wind_wave_desc">Ein verheerender Luftzauber, der über deinen Gegner hinwegfegt.</string>
-    <string name="item_water_strike_name">Sturmflut</string>
+    <string name="item_water_strike_name">Wasserstoß</string>
     <string name="item_water_strike_desc">Ein einfacher Wasserzauber, der deinen Gegner trifft.</string>
     <string name="item_water_bolt_name">Wasserblitz</string>
     <string name="item_water_bolt_desc">Ein moderater Wasserzauber, der deinen Gegner durchbohrt.</string>
@@ -1286,7 +1286,7 @@
     <string name="item_blood_blast_desc">Ein mächtiger Blutzauber, der deinen Gegner wegfegt.</string>
     <string name="item_blood_wave_name">Blutwelle</string>
     <string name="item_blood_wave_desc">Ein verheerender Blutzauber, der über deinen Gegner hinwegfegt.</string>
-    <string name="item_spirit_herb_name">Heilkraut</string>
+    <string name="item_spirit_herb_name">Geisterkraut</string>
     <string name="item_spirit_herb_desc">Ein seltenes Kraut, das in der fortgeschrittenen Kräuterkunde verwendet wird. Zum Kauf ist Level 20 in Handel erforderlich.</string>
     <string name="item_celestial_bloom_name">Himmlische Blüte</string>
     <string name="item_celestial_bloom_desc">Eine ätherische Blume, die für meisterhafte Tränke verwendet wird. Zum Kauf ist Level 40 in Handel erforderlich.</string>
@@ -1308,7 +1308,7 @@
     <!-- Main story keepsakes (v2.0.0) -->
     <string name="item_keepsake_obsidian_key_name">Obsidianschlüssel</string>
     <string name="item_keepsake_obsidian_key_desc">Ein kunstvoller Schlüssel aus schwarzem Stein aus dem Schließfach des Banditenanführers. Er besitzt eine leere, edelsteinförmige Fassung.</string>
-    <string name="item_keepsake_mountain_heart_name">Essenz des Bergs</string>
+    <string name="item_keepsake_mountain_heart_name">Essenz des Berges</string>
     <string name="item_keepsake_mountain_heart_desc">Ein unvorstellbar schwerer, rubinähnlicher Edelstein aus elementarem Feuer, direkt aus dem Herzen des Vulkans.</string>
     <string name="item_keepsake_dragon_molt_name">Drachenhäutung</string>
     <string name="item_keepsake_dragon_molt_desc">Abgeworfene Schuppen des schwarzen Königsdrachen, noch immer erfüllt von urtümlicher Magie.</string>
@@ -1467,7 +1467,7 @@
     <string name="item_legendary_enchant_scroll_name">Schriftrolle für legendäre Verzauberungen</string>
     <string name="item_legendary_enchant_scroll_desc">Eine goldene Schriftrolle, die nur ein Meister verfassen kann. Verwende sie im Verzauberungsmenü, um die stärksten Verzauberungen im Spiel zu erhalten.</string>
     <string name="item_enchanting_cape_name">Verzauberungsumhang</string>
-    <string name="item_enchanting_cape_desc" formatted="false">Verliehen für das Erreichen von Level 99 in Verzauberung. Gewährt 10 % mehr Schriftrollen pro Session.</string>
+    <string name="item_enchanting_cape_desc" formatted="false">Verliehen für das Erreichen von Level 99 in Verzauberung. Gewährt 10 % mehr Schriftrollen pro Aktivität.</string>
     <string name="item_enchanting_guild_cape_name">Umhang der Verzauberergilde</string>
-    <string name="item_enchanting_guild_cape_desc" formatted="false">Verliehen beim Erreichen von Level 10 in der Verzauberergilde. Gewährt 5 % mehr Schriftrollen pro Session.</string>
+    <string name="item_enchanting_guild_cape_desc" formatted="false">Verliehen beim Erreichen von Level 10 in der Verzauberergilde. Gewährt 5 % mehr Schriftrollen pro Aktivität.</string>
 </resources>
