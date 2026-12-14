@@ -14,7 +14,7 @@
       }
     },
     "address": "https://idlefantasy.tristinbaker.xyz/fdroid/repo",
-    "timestamp": 1797078142765,
+    "timestamp": 1797250564203,
     "categories": {
       "Games": {
         "name": {
@@ -31,7 +31,7 @@
           "Games"
         ],
         "issueTracker": "https://github.com/tristinbaker/IdleFantasy/issues",
-        "lastUpdated": 1797078096070,
+        "lastUpdated": 1797250519018,
         "license": "GPL-3.0-only",
         "sourceCode": "https://github.com/tristinbaker/IdleFantasy",
         "screenshots": {
@@ -140,12 +140,12 @@
         "preferredSigner": "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
       },
       "versions": {
-        "c2f650c4143fb34c6e3e697188f700ec0bc1cc6af92d126c8d54fda342383ea7": {
-          "added": 1797078096070,
+        "15657b910cf43230a523734cb75bf524e459361620b362710bd69bfa640eb42a": {
+          "added": 1797250519018,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_235000.apk",
-            "sha256": "c2f650c4143fb34c6e3e697188f700ec0bc1cc6af92d126c8d54fda342383ea7",
-            "size": 13676975
+            "name": "/com.tristinbaker.idlefantasy_236000.apk",
+            "sha256": "15657b910cf43230a523734cb75bf524e459361620b362710bd69bfa640eb42a",
+            "size": 13777219
           },
           "manifest": {
             "nativecode": [
@@ -154,8 +154,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.3.5",
-            "versionCode": 235000,
+            "versionName": "2.3.6",
+            "versionCode": 236000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -190,7 +190,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Enchanting scrolls scribe much faster, and every scroll quest asks for a third as many scrolls\n• Skipping a Slayer task and claiming a seasonal XP boost now need a short hold, so a stray tap can't spend them\n• Siege warbands crowd right up to the wall instead of the back rows hanging back, and fallen attackers no longer vanish and reappear before dying\n"
+            "en-US": "• Achievements now stay unlocked once earned, even when new content is added\n• Enchant rolls now give every value in the range equal odds\n• Rune, arrow and nail pickers now count items made, and run just enough crafts for your selected ash\n• Changing the daily reset time no longer resets dailies, weeklies or daily limits; the new time applies from the next reset\n"
           }
         },
         "df60f1f69dd5a3a1d2fff1cedbcd74ee8f43705dc76cf676f7ee9a8cceaa7a33": {

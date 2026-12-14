@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797078142765,
+    "timestamp": 1797250564203,
     "version": 30000,
     "name": "Idle Fantasy",
     "icon": "icon.png",
@@ -20,15 +20,15 @@
       "categories": [
         "Games"
       ],
-      "suggestedVersionName": "2.3.5",
-      "suggestedVersionCode": "235000",
+      "suggestedVersionName": "2.3.6",
+      "suggestedVersionCode": "236000",
       "issueTracker": "https://github.com/tristinbaker/IdleFantasy/issues",
       "liberapay": "tristinbaker_",
       "license": "GPL-3.0-only",
       "sourceCode": "https://github.com/tristinbaker/IdleFantasy",
       "added": 1781744235667,
       "packageName": "com.tristinbaker.idlefantasy",
-      "lastUpdated": 1797078096070,
+      "lastUpdated": 1797250519018,
       "localized": {
         "en-US": {
           "description": "Idle Fantasy is a free and open source offline idle RPG inspired by classic MMORPGs. Train skills, fight in dungeons, craft gear, and complete quests. No internet connection, account, or ads required.\n\n<b>Features</b>\n\n\u2022 <b>23 trainable skills</b>: Mining, Fishing, Woodcutting, Farming, Thieving, Smithing, Cooking, Fletching, Crafting, Firemaking, Runecrafting, Herblore, Construction, Prayer, Mercantile, Agility, Slayer, Attack, Strength, Defense, Ranged, Magic, and Hitpoints\n\n\u2022 <b>Session-based training</b>: Start a session and close the app. Come back up to an hour later to collect your loot and XP. Agility reduces session time.\n\n\u2022 <b>37 dungeons</b>: Fight solo bosses and enemies to earn combat XP, coins, and rare drops. Equip weapons and armour to deal more damage.\n\n\u2022 <b>Crafting system</b>: Smelt bars, cook fish, fletch bows and arrows, craft jewellery. Consume gathered materials and earn XP and items.\n\n\u2022 <b>Prayer</b>: Bury bones collected from combat to earn Prayer XP.\n\n\u2022 <b>Equipment system</b>: Equip weapons, armour, tools, and jewellery to boost stats and skill efficiency.\n\n\u2022 <b>Quest system</b>: 195 quests spanning all skills. Earn XP rewards on completion.\n\n\u2022 <b>Pet system</b>: Rare pets can drop while training skills. Each pet provides a permanent XP boost to their linked skill.\n\n\u2022 <b>Achievements</b>: Track milestones across levelling, combat, quests, and collections.\n\n\u2022 <b>NPC Shop</b>: Buy supplies and sell your gathered resources for coins.\n\n\u2022 <b>No ads. No accounts. No internet required.</b> Your save data stays on your device.\n\n\u2022 <b>Translations</b>: Partial and full translations available for 23 languages.\n\nIdle Fantasy is free software released under the GPL-3.0 licence. Source code is available on the project repository.\n\n<b>Get updates faster</b>\n\nAdd the official Idle Fantasy repository to F-Droid to receive updates as soon as they are released, instead of waiting for the main F-Droid index to catch up.\n\n1. Open F-Droid and go to Settings \u2192 Repositories\n2. Tap + and paste: https://idlefantasy.tristinbaker.xyz/fdroid/repo\n3. Search for Idle Fantasy, open the app page, and under Repositories set Idle Fantasy as the preferred source.\n",
@@ -53,7 +53,7 @@
             "9.png"
           ],
           "summary": "Idle RPG: train skills, fight dungeons, craft gear. No ads, no accounts.",
-          "whatsNew": "\u2022 Enchanting scrolls scribe much faster, and every scroll quest asks for a third as many scrolls\n\u2022 Skipping a Slayer task and claiming a seasonal XP boost now need a short hold, so a stray tap can't spend them\n\u2022 Siege warbands crowd right up to the wall instead of the back rows hanging back, and fallen attackers no longer vanish and reappear before dying\n"
+          "whatsNew": "\u2022 Achievements now stay unlocked once earned, even when new content is added\n\u2022 Enchant rolls now give every value in the range equal odds\n\u2022 Rune, arrow and nail pickers now count items made, and run just enough crafts for your selected ash\n\u2022 Changing the daily reset time no longer resets dailies, weeklies or daily limits; the new time applies from the next reset\n"
         }
       }
     }
@@ -61,9 +61,9 @@
   "packages": {
     "com.tristinbaker.idlefantasy": [
       {
-        "added": 1797078096070,
-        "apkName": "com.tristinbaker.idlefantasy_235000.apk",
-        "hash": "c2f650c4143fb34c6e3e697188f700ec0bc1cc6af92d126c8d54fda342383ea7",
+        "added": 1797250519018,
+        "apkName": "com.tristinbaker.idlefantasy_236000.apk",
+        "hash": "15657b910cf43230a523734cb75bf524e459361620b362710bd69bfa640eb42a",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -75,7 +75,7 @@
         "packageName": "com.tristinbaker.idlefantasy",
         "sig": "e83cc5b410f2aca2b487e5af7883d581",
         "signer": "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010",
-        "size": 13676975,
+        "size": 13777219,
         "targetSdkVersion": 35,
         "uses-permission": [
           [
@@ -107,8 +107,8 @@
             null
           ]
         ],
-        "versionCode": 235000,
-        "versionName": "2.3.5"
+        "versionCode": 236000,
+        "versionName": "2.3.6"
       },
       {
         "added": 1790270939945,
