@@ -3826,7 +3826,7 @@
     <string name="prestige_effect_enchant_extra_line">Items with a Legendary enchant can take a second enchant line.</string> <!-- untranslated -->
     <string name="title_master_enchanter_name">Master Enchanter</string> <!-- untranslated -->
     <string name="title_master_enchanter_requirement">Complete all Enchanting quests</string> <!-- untranslated -->
-    <string name="achievement_enchant_first_name">Spark of Magic</string> <!-- untranslated -->
+    <string name="achievement_enchant_first_name">Scintilla di Magia</string>
     <string name="achievement_enchant_first_desc">Enchant a piece of gear</string> <!-- untranslated -->
     <string name="achievement_enchant_perfect_name">Flawless</string> <!-- untranslated -->
     <string name="achievement_enchant_perfect_desc">Hold a Perfect enchant</string> <!-- untranslated -->
