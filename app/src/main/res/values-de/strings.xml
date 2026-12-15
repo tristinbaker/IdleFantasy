@@ -330,7 +330,7 @@
     <string name="label_switch_character">Charakter wechseln</string>
     <string name="settings_daily_reset_time">Zeit zum Zurücksetzen</string>
     <string name="settings_daily_reset_time_desc">Ortszeit, zu der Tagesquests, Gildenquests und Wochenquests zurückgesetzt werden. Wenn du diese Zeit änderst, erhältst du dadurch keinen zusätzlichen Reset.</string>
-    <string name="settings_daily_reset_time_delay">A new time takes effect after your next reset.</string> <!-- untranslated -->
+    <string name="settings_daily_reset_time_delay">Eine neue Zeit tritt nach dem nächsten Zurücksetzen in Kraft.</string>
     <string name="recent_activity_altar">%1$s ×%2$d am Altar</string>
     <string name="settings_swipe_tabs">Zwischen den Registerkarten wischen</string>
     <string name="settings_swipe_tabs_desc">Wische nach links oder rechts, um zwischen den Registerkarten zu wechseln. Deaktiviere diese Funktion, wenn du versehentlich zwischen den Registerkarten wechselst, zum Beispiel mit einer TV-Fernbedienung.</string>
@@ -339,7 +339,7 @@
     <string name="settings_home_screen">Startbildschirm</string>
     <string name="settings_home_screen_desc">Wähle aus, was auf dem Startbildschirm angezeigt wird.</string>
     <string name="settings_recent_activity">Protokoll der letzten Aktivitäten</string>
-    <string name="settings_recent_activity_desc">Schaltfläche „Letzte Aktivität" in der Kopfzeile der Startseite anzeigen</string>
+    <string name="settings_recent_activity_desc">Schaltfläche „Letzte Aktivität\" in der Kopfzeile der Startseite anzeigen</string>
     <string name="settings_journal_button">Journal-Schaltfläche</string>
     <string name="settings_journal_button_desc">Zeigt eine Journal-Schaltfläche in der oberen Leiste der Startseite zum Notieren an</string>
     <string name="settings_seasonal_events">Saisonale Ereignisse</string>
@@ -534,7 +534,7 @@
     <string name="cloud_sync_link_desc">Verwende einen Kopplungscode von einem Gerät, auf dem die Synchronisierung bereits aktiv ist</string>
     <string name="cloud_sync_btn_link">Verknüpfen</string>
     <string name="cloud_sync_link_title">Mit synchronisiertem Gerät verknüpfen</string>
-    <string name="cloud_sync_link_hint">Öffne auf einem Gerät, das bereits synchronisiert wird, die Einstellungen und wähle „Cloud-Spielstand-Synchronisierung“ > „Weiteres Gerät verknüpfen“. Gib dort den angezeigten Code ein. Du kannst hier auch deinen Wiederherstellungsschlüssel verwenden.</string>
+    <string name="cloud_sync_link_hint">Öffne auf einem Gerät, das bereits synchronisiert wird, die Einstellungen und wähle „Cloud-Spielstand-Synchronisierung“ &gt; „Weiteres Gerät verknüpfen“. Gib dort den angezeigten Code ein. Du kannst hier auch deinen Wiederherstellungsschlüssel verwenden.</string>
     <string name="cloud_sync_code_label">Kopplungscode oder Wiederherstellungsschlüssel</string>
     <string name="cloud_sync_link_invalid">Der Code ist ungültig. Kopplungscodes können nur einmal verwendet werden und laufen nach 10 Minuten ab.</string>
     <string name="cloud_sync_failed">Der Synchronisierungsserver ist nicht erreichbar. Überprüfe deine Verbindung und ob Idle Fantasy auf das Netzwerk zugreifen darf.</string>
@@ -550,7 +550,7 @@
     <string name="cloud_sync_add_device_desc">Zeigt einen Code an, den du auf deinem anderen Gerät eingibst</string>
     <string name="cloud_sync_btn_show">Anzeigen</string>
     <string name="cloud_sync_pair_title">Kopplungscode</string>
-    <string name="cloud_sync_pair_body">Öffne auf deinem anderen Gerät die Einstellungen und wähle „Cloud-Spielstand-Synchronisierung“ > „Mit synchronisiertem Gerät verknüpfen“. Gib dort diesen Code ein. Er kann nur einmal verwendet werden und läuft nach 10 Minuten ab.</string>
+    <string name="cloud_sync_pair_body">Öffne auf deinem anderen Gerät die Einstellungen und wähle „Cloud-Spielstand-Synchronisierung“ &gt; „Mit synchronisiertem Gerät verknüpfen“. Gib dort diesen Code ein. Er kann nur einmal verwendet werden und läuft nach 10 Minuten ab.</string>
     <string name="cloud_sync_pair_failed">Ein Kopplungscode konnte nicht abgerufen werden. Überprüfe deine Verbindung und versuche es erneut.</string>
     <string name="cloud_sync_key">Wiederherstellungsschlüssel</string>
     <string name="cloud_sync_key_desc">Verknüpft jedes Gerät mit diesen Spielständen, selbst wenn deine anderen Geräte verloren gehen</string>
@@ -569,7 +569,7 @@
     <string name="cloud_sync_downloaded">Spielstände von %1$s geladen, zuletzt gespielt vor %2$s</string>
     <string name="cloud_sync_unlinked">Die Synchronisierung wurde auf einem anderen Gerät deaktiviert. Dieses Gerät synchronisiert daher nicht mehr.</string>
     <string name="cloud_sync_conflict_title">Welche Spielstände möchtest du behalten?</string>
-    <string name="cloud_sync_conflict_body">Dieses Gerät und die Cloud enthalten jeweils Fortschritte, die auf der anderen Seite fehlen. Die nicht ausgewählten Spielstände bleiben als Sicherungskopie auf diesem Gerät erhalten. Du findest sie unter Einstellungen > Cloud-Spielstand-Synchronisierung > Letzten Download rückgängig machen.</string>
+    <string name="cloud_sync_conflict_body">Dieses Gerät und die Cloud enthalten jeweils Fortschritte, die auf der anderen Seite fehlen. Die nicht ausgewählten Spielstände bleiben als Sicherungskopie auf diesem Gerät erhalten. Du findest sie unter Einstellungen &gt; Cloud-Spielstand-Synchronisierung &gt; Letzten Download rückgängig machen.</string>
     <string name="cloud_sync_conflict_cloud">Cloud: %1$s, zuletzt gespielt vor %2$s</string>
     <string name="cloud_sync_conflict_local">Dieses Gerät</string>
     <string name="cloud_sync_conflict_slot">Speicherplatz %1$d: %2$s, Gesamtlevel %3$s, %4$s Münzen</string>
@@ -763,7 +763,7 @@
     <string name="profile_stat_cooking">Kochen</string>
     <string name="profile_stat_thieving">Diebstahl</string>
     <string name="profile_stat_def">VER</string>
-    <string name="profile_req_lv">Benötigt Level </string>
+    <string name="profile_req_lv">"Benötigt Level "</string>
 
     <!-- ===== SkillsScreen ===== -->
     <!-- Translator note: %1$d = session duration in minutes -->
@@ -866,7 +866,7 @@
     <string name="crafting_increase">Mehr</string>
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (%2$d vorhanden)</string>
-    <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
+    <string name="crafting_craft_count">Crafts: %1$d</string>
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">In Besitz: ×%1$d</string>
     <string name="crafting_quest_targets">Aufgabenziele</string>
@@ -1743,10 +1743,10 @@
     <string name="elder_isle_dock_unlocked_body">Das Pier ist fertig und die Boote warten, aber keine Crew wird die Überfahrt machen wollen, solange die Seeschlange, die jede vorherigen Reiseversuche ertränkt hat, tot ist. Finde sie im Festland Reiter der Kampfverliese unter den Endgegnern. Die Passage öffnet sich, sobald sie gefallen ist.</string>
     <string name="elder_isle_dock_unlocked_cta">Stelle dich der Seeschlange</string>
     <string name="elder_isle_dock_unlocked_later">Später</string>
-    <string name="boss_masked_name">\?\?\?</string>
+    <string name="boss_masked_name">\\?\\?\\?</string>
     <string name="boss_last_elder_masked_desc">Etwas Uraltes schlummert in den Tiefen der Insel. Sammle das volle Ältesten Set zusammen, um dich ihm zu stellen.</string>
     <string name="elder_isle_welcome_title">Landung an der Ältesteninsel</string>
-    <string name="elder_isle_welcome_body">Das salzige Sprühwasser schwindet und der Nebel hebt sich. Vor uns liegt eine knochenweiße Küste, ein Dschungel voller blasser Runen und weiter im Landesinneren steigt Rauch von einem Hügel auf, der eigentlich nicht rauchen sollte. Die alten Seeleute hatten recht: Etwas Uraltes lebt noch immer hier.\n\nDeine Fähigkeiten, Boosts und Ausrüstung vom Festland bleiben an Bord. Alles, was du auf der Insel levelst oder herstellst, wird separat erfasst. Ausrüstung der Ältesten nimmst du mit aufs Festland. Deine Festland-Fähigkeiten zählen hier nicht.\n\nÖffne zuerst den Fähigkeiten-Reiter. Beginne mit Bergbau oder Holzfällen, um Inselmaterialien zu sammeln. Sieh dir dann den Aufgaben-Reiter für dein erstes Ziel an. Sprich mit dem Weisheitsmeister in der Stadt, sobald du ein neues Fragment freigeschaltet hast.</string>
+    <string name="elder_isle_welcome_body">Das salzige Sprühwasser schwindet und der Nebel hebt sich. Vor uns liegt eine knochenweiße Küste, ein Dschungel voller blasser Runen und weiter im Landesinneren steigt Rauch von einem Hügel auf, der eigentlich nicht rauchen sollte. Die alten Seeleute hatten recht: Etwas Uraltes lebt noch immer hier.\n\nDeine Fähigkeiten, Boosts und Ausrüstung vom Festland bleiben an Bord. Alles, was du auf der Insel levelst oder herstellst, wird separat erfasst. Ausrüstung der Ältesten nimmst du mit aufs Festland. Deine Festland-Fähigkeiten zählen hier nicht.\n\nÖffne zuerst den Fähigkeiten-Reiter. Beginne mit Bergbau oder Holzfällen, um Inselmaterialien zu sammeln. Sieh dir dann den Aufgaben-Reiter für dein erstes Ziel an. Sprich mit dem Weisheitsmeister in der Stadt, sobald du ein neues Fragment freigeschaltet hast.</string>
     <string name="elder_isle_welcome_cta">Trete an Land</string>
     <string name="elder_isle_stub_skills">Die Fähigkeiten der Ältesten werden derzeit festgelegt. Die vollständigen Fähigkeitspfade werden in einer späteren Version verfügbar sein.</string>
     <string name="elder_isle_stub_combat">Die Verliese der Ältesteninsel und der letzte Kampf gegen den Ältesten sind in Planung. Verfügbar in einem späteren Update.</string>
@@ -2892,7 +2892,7 @@
     <string name="seasonal_bounty_sunspire_firewood_hint">Fälle Eichenstämme — Holzfällerei</string>
     <string name="seasonal_bounty_sunspire_kindling_name">Sammle Anzündmaterial für das Lagerfeuer</string>
     <string name="seasonal_bounty_sunspire_kindling_hint">Fälle Weidenstämme — Holzfällerei</string>
-    <string name="seasonal_bounty_sunspire_sunore_name">Grabt nach Gold um den Sonnenturm zu vergolden	</string>
+    <string name="seasonal_bounty_sunspire_sunore_name">"Grabt nach Gold um den Sonnenturm zu vergolden	"</string>
     <string name="seasonal_bounty_sunspire_sunore_hint">Grabt nach Gold — Bergbau</string>
     <string name="seasonal_bounty_sunspire_draughts_name">Braue Stärketränke</string>
     <string name="seasonal_bounty_sunspire_draughts_hint">Kräuterkunde</string>
@@ -3260,7 +3260,7 @@
     <string name="petpedia_bonus">Bonus</string>
     <string name="petpedia_base_stats">Grundwerte</string>
     <string name="petpedia_evolutions">Entwicklungen</string>
-    <string name="petpedia_unknown">\?\?\?</string>
+    <string name="petpedia_unknown">\\?\\?\\?</string>
     <string name="petpedia_all_found">Alle Haustiere gefunden!</string>
     <string name="petpedia_filter_not_ascended">Nicht aufgestiegen</string>
     <string name="petpedia_all_ascended">Alle deine Haustiere sind vollständig aufgestiegen!</string>
@@ -3773,7 +3773,7 @@
     <string name="story_chapter_prologue">Prolog: Das Expeditionskorps</string>
     <string name="story_chapter_landfall">Landgang</string>
     <string name="story_chapter_number">Kapitel %1$d</string>
-    <string name="story_chapter_locked">\?\?\?</string>
+    <string name="story_chapter_locked">\\?\\?\\?</string>
     <string name="story_progress">%1$d von %2$d Kapiteln abgeschlossen</string>
     <string name="story_complete">Die Geschichte ist abgeschlossen. Danke fürs Durchspielen.</string>
     <string name="story_obj_gather">Schließe eine Bergbau-, Angel- oder Holzfällersitzung ab</string>
