@@ -2,7 +2,7 @@
 <resources>
     <!-- ===== Enemy names ===== -->
     <string name="enemy_giant_rat_name">Riesenratte</string>
-    <string name="enemy_goblin_name">Goblin</string>
+    <string name="enemy_goblin_name">Kobold</string>
     <string name="enemy_skeleton_name">Skelett</string>
     <string name="enemy_zombie_name">Zombie</string>
     <string name="enemy_bandit_name">Räuber</string>
@@ -17,7 +17,7 @@
     <string name="enemy_troll_name">Bergtroll</string>
     <string name="enemy_demon_name">Kleiner Dämon</string>
     <string name="enemy_dragon_name">Grüner Drache</string>
-    <string name="enemy_imp_name">Imp</string>
+    <string name="enemy_imp_name">Wichtel</string>
     <string name="enemy_chicken_name">Huhn</string>
     <string name="enemy_sheep_name">Schaf</string>
     <string name="enemy_cow_name">Kuh</string>
