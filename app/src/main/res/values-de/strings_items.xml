@@ -741,37 +741,37 @@
 
     <!-- ===== Seed names ===== -->
     <string name="item_potato_seed_name">Kartoffelsamen</string>
-    <string name="item_potato_seed_desc">Pflanze, um Kartoffeln wachsen zu lassen. Wächst in 2 Std.\n\nBenötigt Landwirtschaft-Level 1.</string>
+    <string name="item_potato_seed_desc">Pflanze, um Kartoffeln wachsen zu lassen. Wächst in 2 Std.\n\nBenötigt Landwirtschaft-Level 1.</string>
     <string name="item_onion_seed_name">Zwiebelsamen</string>
-    <string name="item_onion_seed_desc">Pflanze, um Zwiebeln wachsen zu lassen. Wächst in 3 Std.\n\nBenötigt Landwirtschaft-Level 5.</string>
+    <string name="item_onion_seed_desc">Pflanze, um Zwiebeln wachsen zu lassen. Wächst in 3 Std.\n\nBenötigt Landwirtschaft-Level 5.</string>
     <string name="item_cabbage_seed_name">Kohlsamen</string>
-    <string name="item_cabbage_seed_desc">Pflanze diesen Samen, um Kohl anzubauen. Die Pflanze wächst in 4 Std.\n\nBenötigt Landwirtschafts-Level 10.</string>
+    <string name="item_cabbage_seed_desc">Pflanze diesen Samen, um Kohl anzubauen. Die Pflanze wächst in 4 Std.\n\nBenötigt Landwirtschafts-Level 10.</string>
     <string name="item_carrot_seed_name">Karottensamen</string>
-    <string name="item_carrot_seed_desc">Pflanze, um Karotten wachsen zu lassen. Wächst in 5 Std.\n\nBenötigt Landwirtschaft-Level 15.</string>
+    <string name="item_carrot_seed_desc">Pflanze, um Karotten wachsen zu lassen. Wächst in 5 Std.\n\nBenötigt Landwirtschaft-Level 15.</string>
     <string name="item_tomato_seed_name">Tomatensamen</string>
-    <string name="item_tomato_seed_desc">Pflanze, um Tomaten wachsen zu lassen. Wächst in 6 Std.\n\nBenötigt Landwirtschaft-Level 20.</string>
+    <string name="item_tomato_seed_desc">Pflanze, um Tomaten wachsen zu lassen. Wächst in 6 Std.\n\nBenötigt Landwirtschaft-Level 20.</string>
     <string name="item_corn_seed_name">Maissamen</string>
-    <string name="item_corn_seed_desc">Pflanze, um Mais wachsen zu lassen. Wächst in 7 Std.\n\nBenötigt Landwirtschaft-Level 25.</string>
+    <string name="item_corn_seed_desc">Pflanze, um Mais wachsen zu lassen. Wächst in 7 Std.\n\nBenötigt Landwirtschaft-Level 25.</string>
     <string name="item_pumpkin_seed_name">Kürbissamen</string>
-    <string name="item_pumpkin_seed_desc">Pflanze, um Kürbisse wachsen zu lassen. Wächst in 9 Std.\n\nBenötigt Landwirtschaft-Level 30.</string>
+    <string name="item_pumpkin_seed_desc">Pflanze, um Kürbisse wachsen zu lassen. Wächst in 9 Std.\n\nBenötigt Landwirtschaft-Level 30.</string>
     <string name="item_watermelon_seed_name">Wassermelonensamen</string>
-    <string name="item_watermelon_seed_desc">Pflanze, um Wassermelonen wachsen zu lassen. Wächst in 10 Std.\n\nBenötigt Landwirtschaft-Level 35.</string>
+    <string name="item_watermelon_seed_desc">Pflanze, um Wassermelonen wachsen zu lassen. Wächst in 10 Std.\n\nBenötigt Landwirtschaft-Level 35.</string>
     <string name="item_strawberry_seed_name">Erdbeersamen</string>
-    <string name="item_strawberry_seed_desc">Pflanze, um Erdbeeren wachsen zu lassen. Wächst in 11 Std.\n\nBenötigt Landwirtschaft-Level 40.</string>
+    <string name="item_strawberry_seed_desc">Pflanze, um Erdbeeren wachsen zu lassen. Wächst in 11 Std.\n\nBenötigt Landwirtschaft-Level 40.</string>
     <string name="item_magic_herb_seed_name">Zauberkrautsamen</string>
-    <string name="item_magic_herb_seed_desc">Pflanze, um magische Kräuter wachsen zu lassen. Wächst in 13 Std.\n\nBenötigt Landwirtschaft-Level 50.</string>
+    <string name="item_magic_herb_seed_desc">Pflanze, um magische Kräuter wachsen zu lassen. Wächst in 13 Std.\n\nBenötigt Landwirtschaft-Level 50.</string>
     <string name="item_dragon_fruit_seed_name">Drachenfruchtsamen</string>
-    <string name="item_dragon_fruit_seed_desc">Pflanze, um Drachenfrüchte wachsen zu lassen. Wächst in 14 Std.\n\nBenötigt Landwirtschaft-Level 55.</string>
+    <string name="item_dragon_fruit_seed_desc">Pflanze, um Drachenfrüchte wachsen zu lassen. Wächst in 14 Std.\n\nBenötigt Landwirtschaft-Level 55.</string>
     <string name="item_golden_wheat_seed_name">Goldweizensamen</string>
-    <string name="item_golden_wheat_seed_desc">Pflanze, um goldenen Weizen wachsen zu lassen. Wächst in 16 Std.\n\nBenötigt Landwirtschaft-Level 65.</string>
+    <string name="item_golden_wheat_seed_desc">Pflanze, um goldenen Weizen wachsen zu lassen. Wächst in 16 Std.\n\nBenötigt Landwirtschaft-Level 65.</string>
     <string name="item_spirit_seed_name">Heilkrautsamen</string>
-    <string name="item_spirit_seed_desc">Pflanze, um Geisterkräuter wachsen zu lassen. Wächst in 19 Std.\n\nBenötigt Landwirtschaft-Level 75.</string>
+    <string name="item_spirit_seed_desc">Pflanze, um Geisterkräuter wachsen zu lassen. Wächst in 19 Std.\n\nBenötigt Landwirtschaft-Level 75.</string>
     <string name="item_celestial_bloom_seed_name">Samen der Himmlischen Blüte</string>
-    <string name="item_celestial_bloom_seed_desc">Pflanze, um himmlische Blumen wachsen zu lassen. Wächst in 21 Std.\n\nBenötigt Landwirtschaft-Level 85.</string>
+    <string name="item_celestial_bloom_seed_desc">Pflanze, um himmlische Blumen wachsen zu lassen. Wächst in 21 Std.\n\nBenötigt Landwirtschaft-Level 85.</string>
     <string name="item_starfruit_seed_name">Sternfruchtsamen</string>
-    <string name="item_starfruit_seed_desc">Pflanze, um Sternenfrüchte wachsen zu lassen. Wächst in 23 Std.\n\nBenötigt Landwirtschaft-Level 95.</string>
+    <string name="item_starfruit_seed_desc">Pflanze, um Sternenfrüchte wachsen zu lassen. Wächst in 23 Std.\n\nBenötigt Landwirtschaft-Level 95.</string>
     <string name="item_void_lotus_seed_name">Samen des Leeren Lotus</string>
-    <string name="item_void_lotus_seed_desc">Pflanze, um Leerenlotus wachsen zu lassen. Wächst in 24 Std.\n\nBenötigt Landwirtschaft-Level 99.</string>
+    <string name="item_void_lotus_seed_desc">Pflanze, um Leerenlotus wachsen zu lassen. Wächst in 24 Std.\n\nBenötigt Landwirtschaft-Level 99.</string>
 
 
     <!-- Additional item/boss/food names (English placeholders) -->
