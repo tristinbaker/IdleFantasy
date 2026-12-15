@@ -177,10 +177,10 @@ class CarnivalViewModel @Inject constructor(
             val levels: Map<String, Int> = json.decodeFromString(player.skillLevels)
             val xpMap: Map<String, Long> = json.decodeFromString(player.skillXp)
             val pets: List<OwnedPet> = try { json.decodeFromString(player.pets) } catch (_: Exception) { emptyList() }
-            val ownedPetIds = pets.map { it.id }.toSet()
+            // A pet prize stays on sale while buying it again would raise its tier.
             val ownedPrizeKeys = prizes
                 .filter { it.type == "equipment" || it.type == "pet" }
-                .filter { (inventory[it.key] ?: 0) > 0 || it.key in ownedPetIds }
+                .filter { if (it.type == "pet") carnivalRepo.petMaxed(it.key, pets) else (inventory[it.key] ?: 0) > 0 }
                 .map { it.key }
                 .toSet()
             val now = System.currentTimeMillis()
@@ -632,10 +632,12 @@ class CarnivalViewModel @Inject constructor(
             val prize = prizesMap[prizeKey] ?: return@launch
             when (prize.type) {
                 "equipment", "pet" -> {
+                    val ascending = prize.type == "pet" && playerRepo.getOwnedPets().any { it.id == prizeKey }
                     val success = carnivalRepo.redeemForItem(prizeKey, prize.ticketCost)
+                    val name = if (ascending) context.withAppLocale().getString(R.string.pet_drop_ascended, prize.displayName) else prize.displayName
                     _extra.update {
                         it.copy(snackbarMessage = if (success)
-                            context.withAppLocale().getString(R.string.carnival_redeemed, prize.displayName)
+                            context.withAppLocale().getString(R.string.carnival_redeemed, name)
                         else
                             context.withAppLocale().getString(R.string.carnival_not_enough_tickets))
                     }

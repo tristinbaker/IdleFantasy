@@ -1,0 +1,4 @@
+• Achievements now stay unlocked once earned, even when new content is added
+• Enchant rolls now give every value in the range equal odds
+• Rune, arrow and nail pickers now count items made, and run just enough crafts for your selected ash
+• Changing the daily reset time no longer resets dailies, weeklies or daily limits; the new time applies from the next reset

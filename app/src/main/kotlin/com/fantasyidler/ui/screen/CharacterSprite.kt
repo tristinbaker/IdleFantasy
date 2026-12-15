@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -17,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.delay
+import java.time.LocalDate
 
 private const val FRAME_W = 64
 private const val FRAME_H = 36
@@ -25,6 +25,36 @@ private const val EYE_FRAMES = 18
 private val SMALL_RACES = setOf("halfling", "gnome", "dwarf")
 private val HGD_RACES   = setOf("halfling", "gnome", "dwarf")
 private val ELF_GNOME   = setOf("elf", "gnome")
+
+/**
+ * The Tower summit crown (13x7). It sits on the head itself, not the hair, so every style
+ * shares one spot: head top is row 12 for most races and 14 for the small ones.
+ */
+internal object CrownLayer {
+    const val PATH = "sprites/characters/generic/crown/crown.png"
+    const val W = 13
+    const val H = 7
+    const val X = 23
+    fun y(smallRace: Boolean): Int = if (smallRace) 9 else 7
+}
+
+/** One hat drawn over the head: [y] is for most races, small races sit 2 rows lower. */
+internal data class Headwear(val path: String, val w: Int, val h: Int, val x: Int, private val y: Int) {
+    fun y(smallRace: Boolean): Int = if (smallRace) y + 2 else y
+}
+
+private val CROWN      = Headwear(CrownLayer.PATH, CrownLayer.W, CrownLayer.H, CrownLayer.X, CrownLayer.y(false))
+private val SANTA_HAT  = Headwear("sprites/characters/generic/crown/santa_hat.png", 25, 14, 20, 1)
+
+/** The Santa hat replaces the crown (or bare head) on December 25, by the device's local date. */
+internal fun headwearFor(crowned: Boolean): Headwear? {
+    val today = LocalDate.now()
+    return when {
+        today.monthValue == 12 && today.dayOfMonth == 25 -> SANTA_HAT
+        crowned -> CROWN
+        else    -> null
+    }
+}
 
 internal fun loadLayer(context: Context, path: String): ImageBitmap? =
     try { context.assets.open(path).use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }
@@ -97,6 +127,8 @@ fun CharacterSprite(
     beardStyle:  Int,
     beardColor:  String,
     modifier:    Modifier = Modifier,
+    /** Draws the Tower summit crown on top (floor 1,000 reached). */
+    crowned:     Boolean = false,
 ) {
     val context    = LocalContext.current
     val raceKey    = race.lowercase()
@@ -133,9 +165,12 @@ fun CharacterSprite(
     val headBmp   = remember(headPath)   { headPath?.let  { loadLayer(context, it) } }
     val beardBmp  = remember(beardPath)  { beardPath?.let { loadLayer(context, it) } }
     val actionBmp = remember(actionPath) { loadLayer(context, actionPath) }
+    val headwear  = headwearFor(crowned)
+    val hatBmp    = remember(headwear)   { headwear?.let { loadLayer(context, it.path) } }
 
     var eyeFrame by remember { mutableIntStateOf(0) }
-    LaunchedEffect(Unit) {
+    StartedEffect(Unit) {
+        eyeFrame = 0
         while (true) {
             delay(2000L + (Math.random() * 2000).toLong())
             for (f in 1 until EYE_FRAMES) { eyeFrame = f; delay(80L) }
@@ -162,6 +197,16 @@ fun CharacterSprite(
         beardBmp?.let { draw(it, dstOff = shiftDst) }
 
         actionBmp?.let { draw(it) }
+
+        if (headwear != null) hatBmp?.let {
+            drawImage(
+                it,
+                srcSize       = IntSize(headwear.w, headwear.h),
+                dstOffset     = IntOffset(headwear.x * w / FRAME_W, headwear.y(isSmall) * h / FRAME_H),
+                dstSize       = IntSize(headwear.w * w / FRAME_W, headwear.h * h / FRAME_H),
+                filterQuality = FilterQuality.None,
+            )
+        }
     }
 }
 

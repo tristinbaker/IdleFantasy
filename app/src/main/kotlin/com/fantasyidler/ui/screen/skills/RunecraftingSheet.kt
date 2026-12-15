@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
+import com.fantasyidler.ui.components.rowPosition
 import com.fantasyidler.data.model.Skills
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -51,6 +52,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextAlign
 import com.fantasyidler.ui.viewmodel.SheetState
+import com.fantasyidler.simulator.RuneYield
 import com.fantasyidler.simulator.XpTable
 import com.fantasyidler.ui.screen.QtyQuickButtons
 import com.fantasyidler.util.GameStrings
@@ -77,6 +79,8 @@ internal fun RunecraftingSheet(
     petBoostPct: Int = 0,
     questFills: Map<String, List<QuestFillSuggestion>> = emptyMap(),
     activeQuests: Map<String, List<QuestIndicator>> = emptyMap(),
+    /** False for workers, whose sessions keep the starting level's runes per essence. */
+    levelUpsMidSession: Boolean = true,
 ) {
     val context = LocalContext.current
     var selectedKey by remember { mutableStateOf<String?>(null) }
@@ -94,11 +98,7 @@ internal fun RunecraftingSheet(
     var selectedAshKey by remember { mutableStateOf<String?>(null) }
     val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 32.dp),
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         if (selectedRune == null) {
 
             Column(
@@ -107,25 +107,12 @@ internal fun RunecraftingSheet(
                     .verticalScroll(runeScrollState, flingBehavior = rememberTapFriendlyFlingBehavior()),
             ) {
                 // ── Rune type selection ──────────────────────────────────────
-                Text(
-                    text     = stringResource(R.string.skill_runecrafting_name),
-                    style    = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                )
-                Text(
-                    text     = stringResource(R.string.skill_runecrafting_desc),
-                    style    = MaterialTheme.typography.bodySmall,
-                    color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp),
+                SkillSheetHeader(
+                    description = stringResource(R.string.skill_runecrafting_desc),
+                    chips       = listOf(stringResource(R.string.skills_essence_qty, sheet.essenceQty)),
                 )
                 guildDailyButton?.invoke()
-                Text(
-                    text     = stringResource(R.string.skills_essence_qty, sheet.essenceQty),
-                    style    = MaterialTheme.typography.bodySmall,
-                    color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                )
-                HorizontalDivider()
+                Spacer(Modifier.height(4.dp))
                 if (sheet.availableRunes.isEmpty()) {
                     Box(
                         modifier         = Modifier.fillMaxWidth().padding(32.dp),
@@ -149,52 +136,37 @@ internal fun RunecraftingSheet(
                         )
                     }
                 } else {
-                    sheet.availableRunes.forEach { (key, rune) ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { selectedKey = key }
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.Top,
-                        ) {
+                    val rows = sheet.availableRunes.entries.toList()
+                    rows.forEachIndexed { index, (key, rune) ->
+                        SkillCard(onClick = { selectedKey = key }, position = rowPosition(index, rows.size)) {
+                            SkillLevelTile(rune.levelRequired, (LocalSkillSheetInfo.current?.level ?: Int.MAX_VALUE) >= rune.levelRequired)
+                            Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(GameStrings.itemName(context, key), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false))
+                                    Text(GameStrings.itemName(context, key), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
                                     val questIndicators = activeQuests["${Skills.RUNECRAFTING}:$key"] ?: emptyList()
                                     if (questIndicators.isNotEmpty()) {
                                         QuestIndicatorIcons(questIndicators)
                                     }
                                 }
-                                val runeOwned = inventory[key] ?: 0
                                 Text(
                                     text  = stringResource(R.string.skills_rune_desc, rune.xpPerRune.toInt(), rune.levelRequired),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
-                                Text(
-                                    text  = stringResource(R.string.crafting_owned, runeOwned),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (runeOwned > 0) MaterialTheme.colorScheme.primary else dim,
-                                )
+                                Spacer(Modifier.height(4.dp))
+                                SkillOwnedPill(inventory[key] ?: 0)
                             }
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(text = " ", style = MaterialTheme.typography.bodyLarge)
+                            // The card is the tap target; only a full queue needs saying here.
+                            if (isQueueFull) {
+                                Spacer(Modifier.width(8.dp))
                                 Text(
-                                    text  = stringResource(R.string.btn_select),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.primary,
+                                    text  = stringResource(R.string.snackbar_queue_full),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
-                                if (isQueueFull) {
-                                    Text(
-                                        text  = stringResource(R.string.snackbar_queue_full),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = dim,
-                                    )
-                                }
                             }
                         }
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                     }
                 }
             }
@@ -209,25 +181,29 @@ internal fun RunecraftingSheet(
                 // ── Quantity picker ──────────────────────────────────────────
             val inventoryMax = sheet.essenceQty
             val maxQty = minOf(inventoryMax, tierMaxQty)
-            var qty by remember(selectedKey) { mutableIntStateOf(maxQty.coerceAtLeast(1)) }
-            var textValue by remember(selectedKey) { mutableStateOf(maxQty.coerceAtLeast(1).toString()) }
-            val rcLevel = XpTable.levelForXp(currentXp)
-            val rcBase = when {
-                rcLevel >= 75 -> 3
-                rcLevel >= 50 -> 2
-                else          -> 1
+            val maxCrafts = maxQty.coerceAtLeast(1)
+            val xpPerRune = selectedRune.xpPerRune
+            val rcBase = RuneYield.levelMultiplier(XpTable.levelForXp(currentXp))
+            // The picker counts runes, so a goal can be typed straight in; the session runs the
+            // fewest essence crafts that reach it with the chosen ash.
+            fun craftsFor(target: Int, ashKey: String?) =
+                RuneYield.craftsFor(target, currentXp, xpPerRune, RuneYield.ashBonus(ashKey), maxCrafts, levelUpsMidSession)
+            val maxRunes = remember(selectedKey, selectedAshKey, maxCrafts, currentXp) {
+                RuneYield.runesFor(maxCrafts, currentXp, xpPerRune, RuneYield.ashBonus(selectedAshKey), levelUpsMidSession)
             }
-            val ashBonus = when (selectedAshKey) {
-                "ashes"         -> 1
-                "oak_ashes"     -> 2
-                "willow_ashes"  -> 3
-                "maple_ashes"   -> 4
-                "yew_ashes"     -> 5
-                "magic_ashes"   -> 6
-                "redwood_ashes" -> 7
-                else            -> 0
+            var targetRunes by remember(selectedKey) { mutableIntStateOf(maxRunes) }
+            val qty = targetRunes.coerceIn(1, maxRunes)
+            var textValue by remember(selectedKey) { mutableStateOf(qty.toString()) }
+            LaunchedEffect(maxRunes) {
+                if (targetRunes > maxRunes) { targetRunes = maxRunes; textValue = maxRunes.toString() }
             }
-            val runeMultiplier = rcBase + ashBonus
+            val crafts = remember(qty, selectedAshKey, maxCrafts, currentXp, selectedKey) { craftsFor(qty, selectedAshKey) }
+            val producedRunes = remember(crafts, selectedAshKey, currentXp, selectedKey) {
+                RuneYield.runesFor(crafts, currentXp, xpPerRune, RuneYield.ashBonus(selectedAshKey), levelUpsMidSession)
+            }
+            fun setTarget(v: Int) {
+                targetRunes = v.coerceIn(1, maxRunes); textValue = targetRunes.toString()
+            }
 
             TextButton(
                 onClick  = { selectedKey = null },
@@ -260,7 +236,7 @@ internal fun RunecraftingSheet(
                     verticalAlignment     = Alignment.CenterVertically,
                 ) {
                     IconButton(
-                        onClick  = { qty = (qty - 1).coerceAtLeast(1); textValue = qty.toString() },
+                        onClick  = { setTarget(qty - 1) },
                         enabled  = qty > 1,
                     ) { Icon(Icons.Filled.Remove, contentDescription = "Decrease") }
 
@@ -270,8 +246,7 @@ internal fun RunecraftingSheet(
                             val filtered = new.filter { it.isDigit() }
                             val parsed   = filtered.toIntOrNull()
                             if (parsed != null) {
-                                val clamped = parsed.coerceIn(1, maxQty.coerceAtLeast(1))
-                                qty = clamped; textValue = clamped.toString()
+                                setTarget(parsed)
                             } else {
                                 textValue = filtered
                             }
@@ -281,8 +256,7 @@ internal fun RunecraftingSheet(
                             imeAction    = ImeAction.Done,
                         ),
                         keyboardActions = KeyboardActions(onDone = {
-                            val parsed = textValue.toIntOrNull()?.coerceIn(1, maxQty.coerceAtLeast(1)) ?: 1
-                            qty = parsed; textValue = parsed.toString()
+                            setTarget(textValue.toIntOrNull() ?: 1)
                         }),
                         textStyle  = MaterialTheme.typography.headlineSmall.copy(
                             fontWeight = FontWeight.Bold,
@@ -293,31 +267,36 @@ internal fun RunecraftingSheet(
                     )
 
                     IconButton(
-                        onClick  = { qty = (qty + 1).coerceAtMost(maxQty.coerceAtLeast(1)); textValue = qty.toString() },
-                        enabled  = qty < maxQty,
+                        onClick  = { setTarget(qty + 1) },
+                        enabled  = qty < maxRunes,
                     ) { Icon(Icons.Filled.Add, contentDescription = "Increase") }
                 }
                 Spacer(Modifier.height(8.dp))
-                QtyQuickButtons(qty, maxQty) { v -> qty = v; textValue = v.toString() }
-                QuestFillRow(questFills[selectedKey ?: ""] ?: emptyList(), qty, maxQty) { v -> qty = v; textValue = v.toString() }
+                QtyQuickButtons(qty, maxRunes) { setTarget(it) }
+                QuestFillRow(questFills[selectedKey ?: ""] ?: emptyList(), qty, maxRunes) { setTarget(it) }
                 Spacer(Modifier.height(8.dp))
 
                 Text(
-                    text       = projectedXpLabel(currentXp, (qty.toLong() * selectedRune.xpPerRune.toLong() * runeMultiplier * xpBonusMult * (1 + petBoostPct / 100.0)).toLong()),
+                    text       = projectedXpLabel(currentXp, (producedRunes.toLong() * selectedRune.xpPerRune.toLong() * xpBonusMult * (1 + petBoostPct / 100.0)).toLong()),
                     style      = MaterialTheme.typography.bodyMedium,
                     color      = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold,
                     modifier   = Modifier.padding(vertical = 8.dp),
                 )
                 Text(
-                    text     = stringResource(R.string.skills_rune_output, qty * runeMultiplier),
+                    text     = stringResource(R.string.skills_rune_output, producedRunes),
+                    style    = MaterialTheme.typography.bodySmall,
+                    color    = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text     = stringResource(R.string.crafting_craft_count, crafts),
                     style    = MaterialTheme.typography.bodySmall,
                     color    = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
                 if (sessionDurationMs > 0) {
                     Text(
-                        text     = "~${(qty.toLong() * (sessionDurationMs / 60)).formatDurationMs(context)}",
+                        text     = "~${(crafts.toLong() * (sessionDurationMs / 60)).formatDurationMs(context)}",
                         style    = MaterialTheme.typography.bodySmall,
                         color    = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 8.dp),
@@ -327,26 +306,18 @@ internal fun RunecraftingSheet(
 
             val ashTiers = listOf("ashes","oak_ashes","willow_ashes","maple_ashes","yew_ashes","magic_ashes","redwood_ashes")
             val ownedAshes = ashTiers.filter { (inventory[it] ?: 0) > 0 }
-            val ashNeeded = (qty + 9) / 10
-            LaunchedEffect(ashNeeded, inventory) {
-                selectedAshKey?.let { if ((inventory[it] ?: 0) < ashNeeded) selectedAshKey = null }
+            fun ashNeededFor(ashKey: String) = RuneYield.ashNeeded(craftsFor(qty, ashKey))
+            LaunchedEffect(qty, inventory) {
+                selectedAshKey?.let { if ((inventory[it] ?: 0) < ashNeededFor(it)) selectedAshKey = null }
             }
             if (ownedAshes.isNotEmpty()) {
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(R.string.catalyst_optional), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp))
                 Spacer(Modifier.height(4.dp))
                 (listOf(null) + ownedAshes).forEach { ashKey ->
-                    val totalRunes = rcBase + when (ashKey) {
-                        "ashes"         -> 1
-                        "oak_ashes"     -> 2
-                        "willow_ashes"  -> 3
-                        "maple_ashes"   -> 4
-                        "yew_ashes"     -> 5
-                        "magic_ashes"   -> 6
-                        "redwood_ashes" -> 7
-                        else            -> 0
-                    }
+                    val totalRunes = rcBase + RuneYield.ashBonus(ashKey)
                     val owned      = ashKey?.let { inventory[it] ?: 0 } ?: 0
+                    val ashNeeded  = ashKey?.let { ashNeededFor(it) } ?: 0
                     val affordable = ashKey == null || owned >= ashNeeded
                     Row(
                         modifier          = Modifier.fillMaxWidth().clickable(enabled = affordable) { selectedAshKey = ashKey }.padding(horizontal = 16.dp, vertical = 4.dp),
@@ -375,7 +346,7 @@ internal fun RunecraftingSheet(
             }
 
             Button(
-                onClick  = { onStart(selectedKey!!, qty, selectedAshKey) },
+                onClick  = { onStart(selectedKey!!, crafts, selectedAshKey) },
                 enabled  = !isStarting && qty > 0 && maxQty > 0 && !isQueueFull,
                 modifier = Modifier
                     .fillMaxWidth()

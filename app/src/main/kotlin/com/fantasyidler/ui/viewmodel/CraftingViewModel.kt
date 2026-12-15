@@ -3,6 +3,8 @@ package com.fantasyidler.ui.viewmodel
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fantasyidler.simulator.CraftPetRolls
+import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.R
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.OwnedPet
@@ -10,6 +12,7 @@ import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.QuestProgress
 import com.fantasyidler.data.model.QueuedAction
 import com.fantasyidler.data.model.SessionFrame
+import com.fantasyidler.data.model.Enchanting
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.repository.isleXpMult
 import com.fantasyidler.repository.BoostRepository
@@ -92,6 +95,10 @@ data class CraftableRecipe(
     val outputHealingValue: Int = 0,
     val outputDamage: Int = 0,
     val outputRequirements: Map<String, Int> = emptyMap(),
+    val outputRangedAttackBonus: Int = 0,
+    val outputRangedStrengthBonus: Int = 0,
+    val outputMagicAttackBonus: Int = 0,
+    val outputMagicDamageBonus: Int = 0,
     /** Broad category for filter chips (e.g. "Weapon", "Armour", "Bar", "Food"). */
     val category: String = "",
     /** Material tier for filter chips (e.g. "Bronze", "Iron", "Rune"). */
@@ -100,33 +107,6 @@ data class CraftableRecipe(
     val effects: Map<String, Int> = emptyMap(),
     /** Combat style of the output weapon, if applicable (e.g. "attack", "ranged", "magic"). */
     val outputCombatStyle: String? = null,
-)
-
-private fun tierFromKey(key: String) =
-    key.substringBefore('_').replaceFirstChar { it.uppercase() }
-
-/** Herblore filter category, derived from the recipe key: brews, super/overload potions, or plain potions. */
-private fun herbloreCategory(key: String): String = when {
-    key.endsWith("_brew")                              -> "Brew"
-    key.startsWith("super_") || key == "overload_potion" -> "Super Potion"
-    else                                                -> "Potion"
-}
-
-private val CONSTRUCTION_WOOD_TIERS = listOf("redwood", "magic", "yew", "maple", "willow", "oak")
-
-private fun constructionTierFromMaterials(materials: Map<String, Int>): String {
-    val woodTier = CONSTRUCTION_WOOD_TIERS.firstOrNull { "${it}_plank" in materials }
-    return when {
-        woodTier != null                                            -> woodTier.replaceFirstChar { it.uppercase() }
-        "plank" in materials                                        -> "Plank"
-        "stone" in materials || "carved_stone" in materials          -> "Stone"
-        else                                                         -> ""
-    }
-}
-
-private val ARMOUR_SLOTS = setOf(
-    EquipSlot.HEAD, EquipSlot.BODY, EquipSlot.LEGS,
-    EquipSlot.BOOTS, EquipSlot.CAPE, EquipSlot.SHIELD,
 )
 
 // ---------------------------------------------------------------------------
@@ -180,7 +160,7 @@ data class CraftingUiState(
         Skills.CRAFTING      -> craftingLevel      >= recipe.levelRequired
         Skills.HERBLORE      -> herbloreLevel      >= recipe.levelRequired
         Skills.CONSTRUCTION  -> constructionLevel  >= recipe.levelRequired
-        else                 -> false
+        else                 -> (skillLevels[recipe.skillName] ?: 1) >= recipe.levelRequired
     }
 }
 
@@ -239,19 +219,20 @@ class CraftingViewModel @Inject constructor(
                 else craftToolEfficiency(selectedRecipe, equipped, levels, flags)
             } else 1.0f
             val perItemMs = if (selectedRecipe != null) {
-                if (flags.onElderIsle) {
+                (if (flags.onElderIsle) {
                     SkillSimulator.elderSessionDurationMs(flags.elderSkillLevels[Skills.AGILITY] ?: 1) / 60
                 } else {
                     val agility = levels[Skills.AGILITY] ?: 1
                     (SkillSimulator.sessionDurationMs(agility, boostRepo.sessionFloorReductionMin(flags), townRepo.playerSessionDurationMultiplier(flags)) / 60 / selectedEff).toLong()
-                }
+                }) * Enchanting.minutesPerCraft(selectedRecipe.skillName)
             } else 0L
             val xpMult = if (selectedRecipe != null) {
                 // Isle payout: elder level scaling times Sapphires, no mainland boosts.
                 if (flags.onElderIsle) isleXpMult(flags.elderSkillLevels[selectedRecipe.skillName] ?: 1, flags.embeddedSigils)
                 else {
-                    val boostMult = if (flags.ironman) 1.0
-                                    else (if (flags.xpBoostExpiresAt > System.currentTimeMillis()) 2.0 else 1.0) * ChurchRepository.xpMultiplier(flags, blessingPrayerCapeMult(player, flags, gameData), gameData.blessings)
+                    // xpBoostFactor covers the post-prestige 2x as well as the purchased one, as collection does (issue #2205).
+                    val boostMult = boostRepo.xpBoostFactor(selectedRecipe.skillName, flags).toDouble() *
+                                    (if (flags.ironman) 1.0f else ChurchRepository.xpMultiplier(flags, blessingPrayerCapeMult(player, flags, gameData), gameData.blessings))
                     val petPct = petBoostFor(player.pets, selectedRecipe.skillName, flags.ironman)
                     val prestigeMult = 1.0 + boostRepo.prestigeXpPct(selectedRecipe.skillName, flags) / 100.0
                     selectedEff * boostMult * prestigeMult * (1.0 + petPct / 100.0)
@@ -284,119 +265,20 @@ class CraftingViewModel @Inject constructor(
     // Recipe lists (normalised)
     // ------------------------------------------------------------------
 
-    val smithingRecipes: List<CraftableRecipe> by lazy {
-        gameData.smithingRecipes.map { (key, r) ->
-            val equip = gameData.equipment[key]
-            val category = when (r.type) {
-                "bar"       -> "Bar"
-                "component" -> "Component"
-                "tool"      -> "Tool"
-                "equipment" -> when (equip?.slot) {
-                    EquipSlot.WEAPON -> "Weapon"
-                    in ARMOUR_SLOTS  -> "Armour"
-                    else             -> "Equipment"
-                }
-                else -> ""
-            }
-            CraftableRecipe(
-                key                 = key,
-                displayName         = r.displayName,
-                levelRequired       = r.levelRequired,
-                materials           = r.materials,
-                outputKey           = key,
-                outputQty           = r.outputQuantity,
-                xpPerItem           = r.xpPerItem,
-                skillName           = Skills.SMITHING,
-                outputAttackBonus   = equip?.attackBonus    ?: 0,
-                outputStrengthBonus = equip?.strengthBonus  ?: 0,
-                outputDefenseBonus  = equip?.defenseBonus   ?: 0,
-                outputRequirements  = equip?.requirements   ?: emptyMap(),
-                outputCombatStyle   = equip?.combatStyle,
-                category            = category,
-                tier                = tierFromKey(key),
-            )
-        }.sortedBy { it.levelRequired }
-    }
+    val smithingRecipes: List<CraftableRecipe> by lazy { buildSmithingRecipes(gameData) }
 
-    val cookingRecipes: List<CraftableRecipe> by lazy {
-        gameData.cookingRecipes.map { (key, r) ->
-            CraftableRecipe(
-                key                = key,
-                displayName        = r.displayName,
-                levelRequired      = r.levelRequired,
-                materials          = mapOf(r.rawItem to 1),
-                outputKey          = r.cookedItem,
-                outputQty          = 1,
-                xpPerItem          = r.xpPerItem,
-                skillName          = Skills.COOKING,
-                outputHealingValue = r.healingValue,
-                category           = "Food",
-            )
-        }.sortedBy { it.levelRequired }
-    }
+    val cookingRecipes: List<CraftableRecipe> by lazy { buildCookingRecipes(gameData) }
 
-    val fletchingRecipes: List<CraftableRecipe> by lazy {
-        gameData.fletchingRecipes.map { (_, r) ->
-            val isPlank = r.itemName == "plank" || r.itemName.endsWith("_plank")
-            val isStaff = r.itemName.startsWith("staff_of_")
-            // Base items with no material prefix would leak product words into the tier chips
-            val untiered = isStaff || r.itemName == "arrow_shaft"
-            val category = when {
-                isPlank                                               -> "Plank"
-                isStaff                                               -> "Staff"
-                r.type == "ammunition" || r.itemName == "arrow_shaft" -> "Arrow"
-                r.type == "weapon"                                    -> "Bow"
-                r.type == "component"                                 -> "Component"
-                else                                                  -> ""
-            }
-            CraftableRecipe(
-                key                 = r.itemName,
-                displayName         = r.displayName,
-                levelRequired       = r.levelRequired,
-                materials           = r.materials,
-                outputKey           = r.itemName,
-                outputQty           = r.outputQuantity,
-                xpPerItem           = r.xpPerItem,
-                skillName           = Skills.FLETCHING,
-                outputDamage        = r.damage        ?: 0,
-                outputAttackBonus   = r.attackBonus   ?: 0,
-                outputStrengthBonus = r.strengthBonus ?: 0,
-                outputCombatStyle   = gameData.equipment[r.itemName]?.combatStyle,
-                category            = category,
-                tier                = when {
-                    untiered                                        -> ""
-                    r.itemName == "plank" || r.itemName == "shortbow" -> "Logs"
-                    else                                            -> tierFromKey(r.itemName)
-                },
-            )
-        }.sortedBy { it.levelRequired }
-    }
+    val fletchingRecipes: List<CraftableRecipe> by lazy { buildFletchingRecipes(gameData) }
 
-    val jewelleryRecipes: List<CraftableRecipe> by lazy {
-        gameData.craftingRecipes.map { (key, r) ->
-            val equip = gameData.equipment[key]
-            CraftableRecipe(
-                key                 = key,
-                displayName         = r.displayName,
-                levelRequired       = r.levelRequired,
-                materials           = r.materials,
-                outputKey           = key,
-                outputQty           = r.outputQuantity,
-                xpPerItem           = r.xpPerItem,
-                skillName           = Skills.CRAFTING,
-                outputAttackBonus   = equip?.attackBonus    ?: 0,
-                outputStrengthBonus = equip?.strengthBonus  ?: 0,
-                outputDefenseBonus  = equip?.defenseBonus   ?: 0,
-                outputRequirements  = equip?.requirements   ?: emptyMap(),
-                outputCombatStyle   = equip?.combatStyle,
-                category            = "Jewellery",
-                tier                = tierFromKey(key),
-            )
-        }.sortedBy { it.levelRequired }
-    }
+    val jewelleryRecipes: List<CraftableRecipe> by lazy { buildCraftingRecipes(gameData) }
 
-    val herbloreRecipes: List<CraftableRecipe> by lazy {
-        gameData.herbloreRecipes.map { (key, r) ->
+    val herbloreRecipes: List<CraftableRecipe> by lazy { buildHerbloreRecipes(gameData) }
+
+    val constructionRecipes: List<CraftableRecipe> by lazy { buildConstructionRecipes(gameData) }
+
+    val enchantingRecipes: List<CraftableRecipe> by lazy {
+        gameData.enchantingRecipes.map { (key, r) ->
             CraftableRecipe(
                 key           = key,
                 displayName   = r.displayName,
@@ -405,26 +287,8 @@ class CraftingViewModel @Inject constructor(
                 outputKey     = key,
                 outputQty     = r.outputQuantity,
                 xpPerItem     = r.xpPerItem,
-                skillName     = Skills.HERBLORE,
-                category      = herbloreCategory(key),
-                effects       = r.effects,
-            )
-        }.sortedBy { it.levelRequired }
-    }
-
-    val constructionRecipes: List<CraftableRecipe> by lazy {
-        gameData.constructionRecipes.map { (key, r) ->
-            CraftableRecipe(
-                key           = key,
-                displayName   = r.displayName,
-                levelRequired = r.levelRequired,
-                materials     = r.materials,
-                outputKey     = key,
-                outputQty     = r.outputQuantity,
-                xpPerItem     = r.xpPerItem,
-                skillName     = Skills.CONSTRUCTION,
-                category      = "Furniture",
-                tier          = constructionTierFromMaterials(r.materials),
+                skillName     = Skills.ENCHANTING,
+                category      = "Scroll",
             )
         }.sortedBy { it.levelRequired }
     }
@@ -449,15 +313,14 @@ class CraftingViewModel @Inject constructor(
         gameData.craftDurationEfficiency(recipe.skillName, recipe.key, equipped, skillLevels, flags.heirloomXp)
 
     private fun petBoostFor(petsJson: String, skillKey: String, ironman: Boolean = false): Int {
-        if (ironman) return 0
         val pets = try {
             json.decodeFromString<List<OwnedPet>>(petsJson)
         } catch (_: Exception) {
             return 0
         }
-        return pets.sumOf { pet ->
+        return PetBattle.boostingPets(pets, ironman).sumOf { pet ->
             val pd = gameData.pets[pet.id]
-            if (pd != null && (pd.boostedSkill == skillKey || pd.boostedSkill == "all")) pd.boostPercent else 0
+            if (pd != null && (pd.boostedSkill == skillKey || pd.boostedSkill == "all")) PetBattle.boostPercent(pd.boostPercent, pet.xp) else 0
         }
     }
 
@@ -492,19 +355,22 @@ class CraftingViewModel @Inject constructor(
             val player = playerRepo.getOrCreatePlayer()
             val flags: PlayerFlags = json.decodeFromString(player.flags)
             val saveChance = townRepo.secondaryMaterialSaveChance(flags)
+            // Enchanting Thrift keeps a share of each input, taken off what the session consumes.
+            val thrift = if (recipe.skillName == Skills.ENCHANTING) boostRepo.inputSaveFraction(Skills.ENCHANTING, flags) else 0.0
             val matsToConsume = applyMaterialPreservation(recipe.materials, qty, saveChance)
+                .mapValues { (_, n) -> n - (n * thrift).toInt() }.filterValues { it > 0 }
             val ashQtyToConsume = if (ashKey != null) applyQtyPreservation(qty, saveChance) else 0
 
             // Enqueue if a session is already running
             if (sessionRepo.getActiveSession() != null) {
                 val isElder = flags.onElderIsle
                 val toolEff = if (isElder) 1.0f else craftToolEfficiency(recipe, json.decodeFromString(player.equipped), state.skillLevels, flags)
-                val perItemMs = if (isElder) {
+                val perItemMs = (if (isElder) {
                     SkillSimulator.elderSessionDurationMs(flags.elderSkillLevels[Skills.AGILITY] ?: 1) / 60
                 } else {
                     val agility = state.skillLevels[Skills.AGILITY] ?: 1
                     (SkillSimulator.sessionDurationMs(agility, boostRepo.sessionFloorReductionMin(flags), townRepo.playerSessionDurationMultiplier(flags)) / 60 / toolEff).toLong()
-                }
+                }) * Enchanting.minutesPerCraft(recipe.skillName)
                 val totalOutput = qty * recipe.outputQty
                 val xpQueueMult = if (isElder) 1.0 else (if (flags.ironman) 1.0 else (if (flags.xpBoostExpiresAt > System.currentTimeMillis()) 2.0 else 1.0) * ChurchRepository.xpMultiplier(flags, blessingPrayerCapeMult(player, flags, gameData), gameData.blessings))
                 val queuePetPct = if (isElder) 0 else petBoostFor(player.pets, recipe.skillName, flags.ironman)
@@ -559,14 +425,14 @@ class CraftingViewModel @Inject constructor(
             val levelAfter  = XpTable.levelForXp(xpAfter)
             val outputKey = if (ashKey != null && recipe.skillName == Skills.HERBLORE)
                 "enhanced_${recipe.outputKey}" else recipe.outputKey
-            // Cooking's pet (baby_kraken) is raid-only; every other craft skill rolls its
-            // pet 60 times per session at 1/1000, matching queued crafts.
+            // Cooking's pet (baby_kraken) is raid-only; every other craft skill rolls its pet
+            // once per minute the craft runs at 1/1000, matching queued crafts.
             val petDropKey = if (recipe.skillName == Skills.COOKING) null
                 else gameData.pets.values.firstOrNull { it.boostedSkill == recipe.skillName }?.id
-            val petDropped = petDropKey != null &&
-                (0 until 60).any { Random.nextDouble() < 1.0 / 1000.0 }
+            val petRolls = if (petDropKey != null) CraftPetRolls.rolls(qty * Enchanting.minutesPerCraft(recipe.skillName), efficiency) else 0
+            val petHits = if (petDropKey != null) CraftPetRolls.hits(petRolls) else emptyList()
             val craftedItems = mutableMapOf(outputKey to recipe.outputQty * qty)
-            if (petDropped) craftedItems[petDropKey!!] = 1
+            if (petHits.isNotEmpty()) craftedItems[petDropKey!!] = 1
             val frames = listOf(
                 SessionFrame(
                     minute      = 1,
@@ -578,6 +444,8 @@ class CraftingViewModel @Inject constructor(
                     items       = craftedItems,
                     leveledUp   = levelAfter > levelBefore,
                     kills       = qty,
+                    petRolls    = petRolls,
+                    petRollHits = petHits,
                 )
             )
 
@@ -585,12 +453,12 @@ class CraftingViewModel @Inject constructor(
             // 1 item per minute, reduced by agility (same formula as gathering skills) and
             // by tool efficiency. On isle the ceiling drops to elder Agility only and tool
             // efficiency neutralises to 1.0 (mainland tools don't reach the isle).
-            val perItemMs = if (isElder) {
+            val perItemMs = (if (isElder) {
                 SkillSimulator.elderSessionDurationMs(flags.elderSkillLevels[Skills.AGILITY] ?: 1) / 60
             } else {
                 val agilityLevel = levels[Skills.AGILITY] ?: 1
                 (SkillSimulator.sessionDurationMs(agilityLevel, boostRepo.sessionFloorReductionMin(flags), townRepo.playerSessionDurationMultiplier(flags)) / 60 / efficiency).toLong()
-            }
+            }) * Enchanting.minutesPerCraft(recipe.skillName)
 
             val framesJson = json.encodeToString(
                 json.serializersModule.serializer<List<SessionFrame>>(),
@@ -615,7 +483,7 @@ class CraftingViewModel @Inject constructor(
 
     fun snackbarConsumed() = _extra.update { it.copy(snackbarMessage = null) }
 
-    private val craftingSkills = setOf(Skills.SMITHING, Skills.COOKING, Skills.FLETCHING, Skills.CRAFTING, Skills.HERBLORE, Skills.CONSTRUCTION)
+    private val craftingSkills = setOf(Skills.SMITHING, Skills.COOKING, Skills.FLETCHING, Skills.CRAFTING, Skills.HERBLORE, Skills.CONSTRUCTION, Skills.ENCHANTING)
 
     private fun computeEffectiveInventory(inventory: Map<String, Int>): Map<String, Int> {
         // Materials are now consumed from inventory at session start/queue time,
@@ -648,7 +516,7 @@ class CraftingViewModel @Inject constructor(
                 val prereqDone = quest.requiresPrevious == null ||
                         progressById[quest.requiresPrevious]?.completed == true
                 if (remaining > 0 && prereqDone)
-                    fills += QuestFillSuggestion(GameStrings.questName(context, id, quest.name), ceilDiv(remaining, recipe.outputQty))
+                    fills += QuestFillSuggestion(GameStrings.questName(context, id, quest.name), remaining)
             }
         }
 
@@ -670,7 +538,7 @@ class CraftingViewModel @Inject constructor(
                 val effectiveAmount = guildRepo.effectiveQuestAmountFromFlags(quest, flags)
                 val remaining = effectiveAmount - progress
                 if (remaining > 0)
-                    fills += QuestFillSuggestion(GameStrings.questName(context, id, quest.name), ceilDiv(remaining, recipe.outputQty))
+                    fills += QuestFillSuggestion(GameStrings.questName(context, id, quest.name), remaining)
             }
         }
 
@@ -685,7 +553,7 @@ class CraftingViewModel @Inject constructor(
                 else        -> false
             }
             if (matches)
-                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_daily), ceilDiv(remaining, recipe.outputQty))
+                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_daily), remaining)
         }
 
         // Weekly quests
@@ -699,7 +567,7 @@ class CraftingViewModel @Inject constructor(
                 else        -> false
             }
             if (matches)
-                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_weekly), ceilDiv(remaining, recipe.outputQty))
+                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_weekly), remaining)
         }
 
         // Guild daily quests
@@ -716,7 +584,7 @@ class CraftingViewModel @Inject constructor(
                 else        -> false
             }
             if (matches)
-                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_guild), ceilDiv(remaining, recipe.outputQty))
+                fills += QuestFillSuggestion(context.withAppLocale().getString(R.string.quest_fill_guild), remaining)
         }
 
         // Seasonal Event Bounty Board
@@ -726,7 +594,7 @@ class CraftingViewModel @Inject constructor(
                 if (task.type != "craft" || task.target != recipe.outputKey) continue
                 val remaining = task.amount - bounty.progress
                 if (remaining > 0)
-                    fills += QuestFillSuggestion(GameStrings.seasonalEventName(context, event.id, event.displayName), ceilDiv(remaining, recipe.outputQty))
+                    fills += QuestFillSuggestion(GameStrings.seasonalEventName(context, event.id, event.displayName), remaining)
             }
         }
 
@@ -734,7 +602,7 @@ class CraftingViewModel @Inject constructor(
     }
 
     private val allRecipes: List<CraftableRecipe> by lazy {
-        smithingRecipes + cookingRecipes + fletchingRecipes + herbloreRecipes + constructionRecipes + jewelleryRecipes
+        smithingRecipes + cookingRecipes + fletchingRecipes + herbloreRecipes + constructionRecipes + jewelleryRecipes + enchantingRecipes
     }
 
     private fun computeRecipeQuests(

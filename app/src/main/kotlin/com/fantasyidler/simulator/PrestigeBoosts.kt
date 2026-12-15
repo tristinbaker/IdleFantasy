@@ -42,6 +42,12 @@ object PrestigeBoosts {
     const val BLESSING_COST_PCT = "blessing_cost_pct"
     const val POTION_BONUS_FLAT = "potion_bonus_flat"
     const val INPUT_SAVE_PCT = "input_save_pct"
+    /** Enchanting Steady Hand: chance Keep old refunds the scroll. */
+    const val ENCHANT_REFUND_PCT = "enchant_refund_pct"
+    /** Enchanting Mastery: +% to every enchant value rolled. */
+    const val ENCHANT_STRENGTH_PCT = "enchant_strength_pct"
+    /** Enchanting Mastery capstone: Legendary-enchanted items get a second line. */
+    const val ENCHANT_EXTRA_LINE = "enchant_extra_line"
     const val BUILDER_DISCOUNT_PCT = "builder_discount_pct"
     const val SLAYER_POINTS_PCT = "slayer_points_pct"
     const val SELL_PRICE_PCT = "sell_price_pct"

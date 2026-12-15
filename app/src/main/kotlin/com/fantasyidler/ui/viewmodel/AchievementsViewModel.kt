@@ -6,10 +6,9 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fantasyidler.R
-import com.fantasyidler.data.json.PrestigeNodeData
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerFlags
-import com.fantasyidler.data.model.Skills
+import com.fantasyidler.repository.BoostRepository
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.QuestRepository
@@ -19,7 +18,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import com.fantasyidler.simulator.PrestigeBoosts
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 
@@ -36,6 +34,8 @@ data class AchievementsUiState(
     val byGroup: Map<String, List<Achievement>> = emptyMap(),
     val unlockedCount: Int = 0,
     val totalCount: Int = 0,
+    /** Hidden achievements: shown in their own group, never part of the counts above. */
+    val hidden: List<Achievement> = emptyList(),
 )
 
 @HiltViewModel
@@ -45,6 +45,7 @@ class AchievementsViewModel @Inject constructor(
     private val questRepo: QuestRepository,
     private val gameData: GameDataRepository,
     private val json: Json,
+    private val boostRepo: BoostRepository,
 ) : ViewModel() {
 
     val uiState: StateFlow<AchievementsUiState> = combine(
@@ -58,94 +59,25 @@ class AchievementsViewModel @Inject constructor(
             json.decodeFromString(player.pets)
         } catch (_: Exception) { emptyList() }
         val flags: PlayerFlags = try { json.decodeFromString(player.flags) } catch (_: Exception) { PlayerFlags() }
-        val completedQuests = questProgress.count { it.completed && gameData.quests.keys.contains(it.questId)  }
-        val totalLevel  = totalLevelFrom(levels)
-        val combatLevel = combatLevelFrom(levels)
-        val prestigeMap = flags.skillPrestige
+        val worn: Map<String, String?> = try { json.decodeFromString(player.equipped) } catch (_: Exception) { emptyMap() }
+        val state = AchievementState(
+            levels          = levels,
+            pets            = pets,
+            flags           = flags,
+            equipped        = worn,
+            completedQuests = questProgress.count { it.completed && gameData.quests.keys.contains(it.questId) },
+            enchantMult     = boostRepo.enchantStrengthMult(flags),
+            gameData        = gameData,
+        )
 
         val groups = linkedMapOf<String, List<Achievement>>()
-
-        groups["Levelling"] = listOf(
-            ach("total_50",   R.string.achievement_total_50_name,   R.string.achievement_total_50_desc,   "⚔️",  totalLevel >= 50),
-            ach("total_100",  R.string.achievement_total_100_name,  R.string.achievement_total_100_desc,  "🗺️",  totalLevel >= 100),
-            ach("total_250",  R.string.achievement_total_250_name,  R.string.achievement_total_250_desc,  "📈",  totalLevel >= 250),
-            ach("total_500",  R.string.achievement_total_500_name,  R.string.achievement_total_500_desc,  "🏅",  totalLevel >= 500),
-            ach("total_750",  R.string.achievement_total_750_name,  R.string.achievement_total_750_desc,  "🥇",  totalLevel >= 750),
-            ach("total_1000", R.string.achievement_total_1000_name, R.string.achievement_total_1000_desc, "🌟",  totalLevel >= 1000),
-            ach("total_1500", R.string.achievement_total_1500_name, R.string.achievement_total_1500_desc, "👑",  totalLevel >= 1500),
-            ach("skill_99",   R.string.achievement_skill_99_name,   R.string.achievement_skill_99_desc,   "💯",  levels.values.any { it >= 99 } || prestigeMap.values.any { it >= 1 }),
-            ach("all_99",     R.string.achievement_all_99_name,     R.string.achievement_all_99_desc,     "🏆",  Skills.ALL.all { (levels[it] ?: 1) >= 99 }),
-        )
-
-        groups["Combat"] = listOf(
-            ach("combat_10", R.string.achievement_combat_10_name, R.string.achievement_combat_10_desc, "🗡️", combatLevel >= 10),
-            ach("combat_30", R.string.achievement_combat_30_name, R.string.achievement_combat_30_desc, "⚔️", combatLevel >= 30),
-            ach("combat_50", R.string.achievement_combat_50_name, R.string.achievement_combat_50_desc, "🛡️", combatLevel >= 50),
-            ach("combat_75",  R.string.achievement_combat_75_name,  R.string.achievement_combat_75_desc,  "💀", combatLevel >= 75),
-            ach("combat_99",  R.string.achievement_combat_99_name,  R.string.achievement_combat_99_desc,  "👹", combatLevel >= 99),
-            ach("combat_113", R.string.achievement_combat_113_name, R.string.achievement_combat_113_desc, "🏆", combatLevel >= 113),
-        )
-
-        groups["Quests"] = listOf(
-            ach("quest_1",   R.string.achievement_quest_1_name,   R.string.achievement_quest_1_desc,   "📜",  completedQuests >= 1),
-            ach("quest_5",   R.string.achievement_quest_5_name,   R.string.achievement_quest_5_desc,   "📜",  completedQuests >= 5),
-            ach("quest_25",  R.string.achievement_quest_25_name,  R.string.achievement_quest_25_desc,  "📚",  completedQuests >= 25),
-            ach("quest_50",  R.string.achievement_quest_50_name,  R.string.achievement_quest_50_desc,  "🏅",  completedQuests >= 50),
-            ach("quest_all", R.string.achievement_quest_all_name, R.string.achievement_quest_all_desc, "🏆",  completedQuests >= gameData.quests.size),
-        )
-
-        groups["Collection"] = listOf(
-            ach("pet_first", R.string.achievement_pet_first_name, R.string.achievement_pet_first_desc, "🐾", pets.isNotEmpty()),
-            ach("pet_all",   R.string.achievement_pet_all_name,   R.string.achievement_pet_all_desc,   "🦁", pets.size >= gameData.pets.size),
-        )
-
-        val race = PrestigeBoosts.playerRace(flags)
-        fun raceNodes(nodes: List<PrestigeNodeData>) =
-            nodes.filter { PrestigeBoosts.isNodeAvailableToRace(it, race) }
-        fun allOwned(skill: String, nodes: List<PrestigeNodeData>): Boolean {
-            val owned = flags.prestigeNodes[skill].orEmpty().toSet()
-            return nodes.isNotEmpty() && nodes.all { it.id in owned }
-        }
-        val anyNodeOwned    = flags.prestigeNodes.values.any { it.isNotEmpty() }
-        val anyPathComplete = gameData.prestigeTrees.any { (skill, tree) ->
-            tree.paths.filterNot { it.auto }.any { allOwned(skill, raceNodes(it.nodes)) }
-        }
-        val anyTreeMaxed    = gameData.prestigeTrees.any { (skill, tree) ->
-            val autoDone = tree.paths.filter { it.auto }
-                .all { (flags.skillPrestige[skill] ?: 0) >= it.nodes.size }
-            autoDone && allOwned(skill, raceNodes(tree.paths.filterNot { it.auto }.flatMap { it.nodes }))
+        AchievementRules.ALL.groupBy { it.group }.forEach { (group, defs) ->
+            groups[group] = defs.map { ach(it.id, it.nameRes, it.descRes, it.emoji, AchievementRules.isUnlocked(it, state)) }
         }
 
-        groups["Prestige"] = listOf(
-            ach("prestige_first",         R.string.achievement_prestige_first_name,         R.string.achievement_prestige_first_desc,         "⭐", prestigeMap.values.any { it >= 1 }),
-            ach("prestige_node_first",    R.string.achievement_prestige_node_first_name,    R.string.achievement_prestige_node_first_desc,    "🌱", anyNodeOwned),
-            ach("prestige_path_complete", R.string.achievement_prestige_path_complete_name, R.string.achievement_prestige_path_complete_desc, "🏁", anyPathComplete),
-            ach("prestige_all_1",         R.string.achievement_prestige_all_1_name,         R.string.achievement_prestige_all_1_desc,         "⭐⭐", Skills.ALL.all { (prestigeMap[it] ?: 0) >= 1 }),
-            ach("prestige_tree_one",      R.string.achievement_prestige_tree_one_name,      R.string.achievement_prestige_tree_one_desc,      "🌟", anyTreeMaxed),
-            ach("prestige_all_3",         R.string.achievement_prestige_all_3_name,         R.string.achievement_prestige_all_3_desc,         "👑", Skills.ALL.all { (prestigeMap[it] ?: 0) >= 3 }),
-        )
-
-        val townTiers = flags.townBuildingTiers
-        val allBuildingKeys = gameData.townBuildings.keys
-        groups["Town"] = listOf(
-            ach("town_first_upgrade", R.string.achievement_town_first_upgrade_name, R.string.achievement_town_first_upgrade_desc, "🏗️",
-                allBuildingKeys.any { (townTiers[it] ?: 0) >= 1 }),
-            ach("town_all_tier1", R.string.achievement_town_all_tier1_name, R.string.achievement_town_all_tier1_desc, "🏘️",
-                allBuildingKeys.all { (townTiers[it] ?: 0) >= 1 }),
-            ach("town_one_maxed", R.string.achievement_town_one_maxed_name, R.string.achievement_town_one_maxed_desc, "🏰",
-                allBuildingKeys.any { (townTiers[it] ?: 0) >= (gameData.townBuildings[it]?.tiers?.size ?: 0) }),
-            ach("town_all_maxed", R.string.achievement_town_all_maxed_name, R.string.achievement_town_all_maxed_desc, "👑",
-                allBuildingKeys.all { (townTiers[it] ?: 0) >= (gameData.townBuildings[it]?.tiers?.size ?: 0) }),
-        )
-
-        groups["Tower"] = listOf(
-            ach("tower_first_floor",      R.string.achievement_tower_first_floor_name,      R.string.achievement_tower_first_floor_desc,      "🗼", flags.towerBestFloor >= 1),
-            ach("tower_floor_10",         R.string.achievement_tower_floor_10_name,         R.string.achievement_tower_floor_10_desc,         "🗼", flags.towerBestFloor >= 10),
-            ach("tower_floor_50",         R.string.achievement_tower_floor_50_name,         R.string.achievement_tower_floor_50_desc,         "🗼", flags.towerBestFloor >= 50),
-            ach("tower_floor_100",        R.string.achievement_tower_floor_100_name,        R.string.achievement_tower_floor_100_desc,        "🏆", flags.towerBestFloor >= 100),
-            ach("tower_floor_250",        R.string.achievement_tower_floor_250_name,        R.string.achievement_tower_floor_250_desc,        "👑", flags.towerBestFloor >= 250),
-            ach("tower_all_milestones",   R.string.achievement_tower_all_milestones_name,   R.string.achievement_tower_all_milestones_desc,   "🌟", flags.towerMilestonesClaimed.size >= 25),
-        )
+        val hidden = HiddenAchievementCatalog.ALL.map { def ->
+            ach(def.id, def.nameRes, def.descRes, def.emoji, def.id in flags.hiddenAchievements)
+        }
 
         val all = groups.values.flatten()
         AchievementsUiState(
@@ -153,6 +85,7 @@ class AchievementsViewModel @Inject constructor(
             byGroup       = groups,
             unlockedCount = all.count { it.isUnlocked },
             totalCount    = all.size,
+            hidden        = hidden,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AchievementsUiState())
 

@@ -1,5 +1,7 @@
 package com.fantasyidler.data.model
 
+import com.fantasyidler.simulator.PetBattle
+import com.fantasyidler.simulator.SiegeSimulator
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -75,4 +77,26 @@ data class SessionFrame(
      *  potions, blessings, prestige), set on frame 0 only (empty = not recorded; the banner
      *  falls back to gear bonuses). Potions aren't recoverable from live state (issue #1569). */
     @SerialName("stats_at_start") val statsAtStart: Map<String, Int> = emptyMap(),
+    /** Dungeon and boss only: combat gear worn when the session started (armor slots plus the
+     *  active weapon under "weapon"), set on frame 0 only. Null = not recorded (sessions
+     *  started before 2.1.0); empty = nothing equipped. Read by the hidden achievements. */
+    @SerialName("gear_at_start") val gearAtStart: Map<String, String>? = null,
+    /** Craft sessions only, last frame: pet rolls the craft got (one per minute of session time). 0 = not recorded (older sessions). */
+    @SerialName("pet_rolls") val petRolls: Int = 0,
+    /** Craft sessions only, last frame: 1-based positions among [petRolls] that dropped the pet. */
+    @SerialName("pet_roll_hits") val petRollHits: List<Int> = emptyList(),
+    /** Pet Arena only: pet XP earned this minute, keyed by owned pet id. */
+    @SerialName("pet_xp") val petXp: Map<String, Long> = emptyMap(),
+    /** Pet Arena only, frame 0: the simulation seed, so the battle screen can replay the exact fight. */
+    @SerialName("pet_seed") val petSeed: Long? = null,
+    /** Pet Arena only, frame 0: the team as it fought (stats at the start). */
+    @SerialName("pet_team_start") val petTeamStart: List<PetBattle.Fighter> = emptyList(),
+    /** Pet Arena only, frame 0: each pet's HP going in (empty = full), so the replay matches. */
+    @SerialName("pet_start_hp") val petStartHp: List<Int> = emptyList(),
+    /** Pet Arena only, last frame: each pet's HP when the session ended (0 = knocked out). */
+    @SerialName("pet_hp_end") val petHpEnd: Map<String, Int> = emptyMap(),
+    /** Town siege only, frame 0: everything the siege was fought with, so the siege screen can replay it. */
+    @SerialName("siege_setup") val siegeSetup: SiegeSimulator.Setup? = null,
+    /** Town siege only, last frame: how it ended, the victory chest and the supplies spent. */
+    @SerialName("siege_outcome") val siegeOutcome: SiegeSimulator.Outcome? = null,
 )

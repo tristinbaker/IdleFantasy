@@ -106,6 +106,7 @@ class GuildRepository @Inject constructor(
         val ALL_GUILDS = listOf(
             "mining", "fishing", "woodcutting", "farming", "thieving", "firemaking", "agility",
             "smithing", "cooking", "fletching", "crafting", "runecrafting", "herblore", "construction",
+            "enchanting",
             "warriors", "archers", "mages", "slayer", "prayer", "mercantile",
         )
 
@@ -375,6 +376,29 @@ class GuildRepository @Inject constructor(
     }
 
     /**
+     * Saves that reached guild level 10 before guild capes existed never got one, because the
+     * cape is only granted on the level-up itself (issue #2157). Hands out any missing capes
+     * once per save; the flag stops a sold cape from being re-granted later.
+     */
+    suspend fun backfillMissingGuildCapes() {
+        if (playerRepo.getFlags().guildCapeBackfillDone) return
+        val completedQuestIds = questProgressDao.getAllProgress().filter { it.completed }.map { it.questId }.toSet()
+        val guilds = gameData.guildQuests.values.map { it.guild }.toSet()
+        playerRepo.withLock {
+            val flags = playerRepo.getFlagsUnlocked()
+            if (flags.guildCapeBackfillDone) return@withLock
+            val inventory = playerRepo.getInventoryUnlocked()
+            val equipped = playerRepo.getEquipped().values
+            val missing = guilds
+                .filter { guildLevel(it, flags.guildDailyTierCounts, completedQuestIds) >= DAILIES_REQUIRED_PER_TIER.size }
+                .map { "${it}_guild_cape" }
+                .filter { it in gameData.equipment && (inventory[it] ?: 0) <= 0 && it !in equipped }
+            playerRepo.updateFlagsUnlocked(flags.copy(guildCapeBackfillDone = true))
+            if (missing.isNotEmpty()) playerRepo.addItemsUnlocked(missing.associateWith { 1 })
+        }
+    }
+
+    /**
      * Returns [rewards] with the guild's cape added when [newLevel] just reached the top
      * guild rank. The cape is awarded on reaching level 10 itself, whichever gate closes
      * last (final quest or tier dailies), not on claiming the final quest. Skipped when
@@ -451,6 +475,8 @@ class GuildRepository @Inject constructor(
                 level("runecrafting") >= (gameData.runes[template.target]?.levelRequired ?: 1)
             template.guild == "construction" && template.type == "craft" ->
                 level("construction") >= (gameData.constructionRecipes[template.target]?.levelRequired ?: 1)
+            template.guild == "enchanting" && template.type == "craft" ->
+                level("enchanting") >= (gameData.enchantingRecipes[template.target]?.levelRequired ?: 1)
             template.guild == "mining" && template.type == "gather" ->
                 level("mining") >= (gameData.ores[template.target]?.levelRequired ?: 1)
             template.guild == "fishing" && template.type == "gather" ->
@@ -617,7 +643,9 @@ class GuildRepository @Inject constructor(
             guildDailyProgress      = emptyMap(),
             guildDailyClaimed       = emptyList(),
             guildDailyGeneratedAt   = now,
-            guildDailyNextResetAt   = nextResetMs(now, flags.dailyResetHour),
+            // The debug force-reset must not push the following reset a day out.
+            guildDailyNextResetAt   = if (randomSeed) nextResetMs(now, flags.dailyResetHour)
+                                      else nextResetMs(if (flags.guildDailyNextResetAt > 0L) maxOf(now, flags.guildDailyNextResetAt + DailyQuestRepository.MIN_RESET_GAP_MS - 1) else now, flags.dailyResetHour),
         )
     }
 

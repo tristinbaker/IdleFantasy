@@ -642,4 +642,24 @@
     <string name="quest_woodcutting_daily_7e_name">Мастерский лес</string>
     <string name="quest_woodcutting_daily_7f_name">Дополнительная добыча волшебных брёвен</string>
     <string name="quest_woodcutting_daily_7g_name">Дополнительный забег за секвойей</string>
+    <string name="quest_enchanting_guild_1_name">Бледные чернила</string>
+    <string name="quest_enchanting_guild_2_name">Устойчивое перо</string>
+    <string name="quest_enchanting_guild_3_name">Зелёные глифы</string>
+    <string name="quest_enchanting_guild_4_name">Скопировано дважды</string>
+    <string name="quest_enchanting_guild_5_name">Напевающие страницы</string>
+    <string name="quest_enchanting_guild_6_name">Заказы в библиотеку</string>
+    <string name="quest_enchanting_guild_7_name">Фиолетовый шрифт</string>
+    <string name="quest_enchanting_guild_8_name">Великий архив</string>
+    <string name="quest_enchanting_guild_9_name">Пламенные слова</string>
+    <string name="quest_enchanting_guild_10_name">Рука мастера</string>
+    <string name="quest_enchanting_daily_1a_name">Утечка чернил</string>
+    <string name="quest_enchanting_daily_1b_name">"Зеленый порядок "</string>
+    <string name="quest_enchanting_daily_2a_name">Партия гула</string>
+    <string name="quest_enchanting_daily_2b_name">Редакционный отдел</string>
+    <string name="quest_enchanting_daily_3a_name">Фиолетовый порядок</string>
+    <string name="quest_enchanting_daily_3b_name">Пополнение запасов библиотеки</string>
+    <string name="quest_enchanting_daily_4a_name">Партия сжигания</string>
+    <string name="quest_enchanting_daily_4b_name">Порядок архивирования</string>
+    <string name="quest_enchanting_daily_5a_name">Мифическая комиссия</string>
+    <string name="quest_enchanting_daily_5b_name">Золотая страница</string>
 </resources>

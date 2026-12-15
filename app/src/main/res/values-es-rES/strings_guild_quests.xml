@@ -642,4 +642,24 @@
     <string name="quest_woodcutting_daily_7e_name">Madera de Maestro</string>
     <string name="quest_woodcutting_daily_7f_name">Reserva de Cargamento Mágico</string>
     <string name="quest_woodcutting_daily_7g_name">Reserva de Ronda de Secuoya</string>
+    <string name="quest_enchanting_guild_1_name">Tinta Tenue</string>
+    <string name="quest_enchanting_guild_2_name">Pluma Estable</string>
+    <string name="quest_enchanting_guild_3_name">Glifos Verdes</string>
+    <string name="quest_enchanting_guild_4_name">Copiado Dos Veces</string>
+    <string name="quest_enchanting_guild_5_name">Páginas Zumbantes</string>
+    <string name="quest_enchanting_guild_6_name">Órdenes de la Biblioteca</string>
+    <string name="quest_enchanting_guild_7_name">Escritura Violeta</string>
+    <string name="quest_enchanting_guild_8_name">Gran Archivo</string>
+    <string name="quest_enchanting_guild_9_name">Palabras Ardientes</string>
+    <string name="quest_enchanting_guild_10_name">La Mano del Maestro</string>
+    <string name="quest_enchanting_daily_1a_name">Ronda de Tinta</string>
+    <string name="quest_enchanting_daily_1b_name">Orden Verde</string>
+    <string name="quest_enchanting_daily_2a_name">Lote Zumbante</string>
+    <string name="quest_enchanting_daily_2b_name">Mesa de Copias</string>
+    <string name="quest_enchanting_daily_3a_name">Orden Violeta</string>
+    <string name="quest_enchanting_daily_3b_name">Reposición de la Biblioteca</string>
+    <string name="quest_enchanting_daily_4a_name">Lote Ardiente</string>
+    <string name="quest_enchanting_daily_4b_name">Orden del Archivo</string>
+    <string name="quest_enchanting_daily_5a_name">Encargo Mítico</string>
+    <string name="quest_enchanting_daily_5b_name">Página Dorada</string>
 </resources>

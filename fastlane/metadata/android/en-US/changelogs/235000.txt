@@ -1,0 +1,3 @@
+• Enchanting scrolls scribe much faster, and every scroll quest asks for a third as many scrolls
+• Skipping a Slayer task and claiming a seasonal XP boost now need a short hold, so a stray tap can't spend them
+• Siege warbands crowd right up to the wall instead of the back rows hanging back, and fallen attackers no longer vanish and reappear before dying

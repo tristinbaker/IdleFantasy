@@ -1,0 +1,7 @@
+• Bones buried in Prayer sessions now count toward the Ossuary achievement, not just bones buried at the Bone Altar
+• A running Pet Arena battle is no longer lost when you switch to another character and back
+• Added a Pet Arena queue: line up fights and they run one after another, with one combined results screen
+• Added Auto-feed to the Pet Arena: before each battle, hurt pets eat your best treats until they're full
+• Added Battle again to the Pet Arena results screen
+• Pet treats no longer show up in the combat gear food list
+• Added a Treats tab to the Pet Arena showing the treats you have and how to cook more

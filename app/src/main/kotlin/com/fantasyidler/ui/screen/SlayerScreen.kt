@@ -29,7 +29,8 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.fantasyidler.ui.components.HoldToConfirmButton
+import com.fantasyidler.ui.components.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -383,13 +384,15 @@ fun SlayerScreen(
                 ) {
                     Text(stringResource(R.string.slayer_get_task))
                 }
-                OutlinedButton(
-                    onClick  = viewModel::skipTask,
-                    enabled  = state.activeTask != null && state.slayerPoints >= 30,
-                    modifier = Modifier.weight(1f),
-                ) {
-                    Text(stringResource(R.string.slayer_skip_task))
-                }
+                // Skipping spends 30 points with no undo, and it sat next to Get Task.
+                HoldToConfirmButton(
+                    text      = stringResource(R.string.slayer_skip_task),
+                    holdHint  = stringResource(R.string.hold_to_skip),
+                    onConfirm = viewModel::skipTask,
+                    enabled   = state.activeTask != null && state.slayerPoints >= 30,
+                    outlined  = true,
+                    modifier  = Modifier.weight(1f),
+                )
             }
 
             HorizontalDivider()

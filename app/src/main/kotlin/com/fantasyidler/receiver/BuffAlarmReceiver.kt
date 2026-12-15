@@ -4,18 +4,32 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import com.fantasyidler.notification.SessionNotificationManager
+import com.fantasyidler.repository.NotificationPrefsRepository
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
 class BuffAlarmReceiver : BroadcastReceiver() {
 
     @Inject lateinit var notificationManager: SessionNotificationManager
+    @Inject lateinit var notificationPrefs: NotificationPrefsRepository
 
     override fun onReceive(context: Context, intent: Intent) {
-        when (intent.getStringExtra(EXTRA_BUFF_TYPE)) {
-            BUFF_XP_BOOST -> notificationManager.showXpBoostExpired()
-            BUFF_BLESSING -> notificationManager.showBlessingExpired()
+        val buff = intent.getStringExtra(EXTRA_BUFF_TYPE) ?: return
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                if (notificationPrefs.get().boosts) when (buff) {
+                    BUFF_XP_BOOST -> notificationManager.showXpBoostExpired()
+                    BUFF_BLESSING -> notificationManager.showBlessingExpired()
+                }
+            } catch (_: Exception) {
+            } finally {
+                pending.finish()
+            }
         }
     }
 

@@ -11,8 +11,11 @@ import com.fantasyidler.data.json.CropData
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.util.toolEfficiency
 import com.fantasyidler.data.model.FarmingPatch
+import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.receiver.FarmPatchAlarmReceiver
+import com.fantasyidler.simulator.PlotHoeing
+import com.fantasyidler.simulator.PrestigeBoosts
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.Json
@@ -35,6 +38,8 @@ class FarmingRepository @Inject constructor(
 ) {
     fun observePatches(): Flow<List<FarmingPatch>> = patchDao.observeAllPatches()
 
+    suspend fun allPatches(): List<FarmingPatch> = patchDao.getAllPatches()
+
     fun patchCountForLevel(farmingLevel: Int): Int = when {
         farmingLevel >= 40 -> 5
         farmingLevel >= 20 -> 4
@@ -51,6 +56,7 @@ class FarmingRepository @Inject constructor(
     /** Consume seed (and optional fertilizer ash) from inventory and plant the crop. Returns false if seed is missing. */
     suspend fun plantCrop(patchNumber: Int, crop: CropData, ashKey: String? = null): Boolean {
         val success = playerRepo.withLock {
+            if (PlotHoeing.isHoeing(playerRepo.getFlagsUnlocked(), System.currentTimeMillis())) return@withLock false
             val player = playerRepo.getOrCreatePlayer()
             val inventory: Map<String, Int> = Json.decodeFromString(player.inventory)
             if ((inventory[crop.seedName] ?: 0) < 1) return@withLock false
@@ -182,8 +188,11 @@ class FarmingRepository @Inject constructor(
         seasonalEventRepo.recordGathering(items)
 
         val farmingPet = gameData.pets.values.firstOrNull { it.boostedSkill == Skills.FARMING }
-        if (farmingPet != null && Random.nextDouble() < 1.0 / 1000.0) {
-            playerRepo.addPetIfNew(farmingPet.id, farmingPet.boostPercent)
+        if (farmingPet != null) {
+            val petHit = Random.nextDouble() < 1.0 / 1000.0
+            if (petHit) playerRepo.awardPet(farmingPet.id, farmingPet.boostPercent)
+            // Rolls even once the pet is owned, so the hidden dry streaks stay earnable.
+            playerRepo.updateFlagsAtomically { HiddenAchievements.onFarmPetRoll(it, farmingPet.id, petHit) }
         }
 
         playerRepo.withLock {
@@ -206,6 +215,9 @@ class FarmingRepository @Inject constructor(
     }
 
     companion object {
+        // Shares the slot * 100 + n request-code space with patch alarms; patches stop at 15.
+        private const val HOE_ALARM_ID = 99
+
         fun ashYieldMultiplier(ashKey: String?): Float = when (ashKey) {
             "ashes"         -> 1.10f
             "oak_ashes"     -> 1.20f
@@ -221,7 +233,55 @@ class FarmingRepository @Inject constructor(
     /** Wipes every patch (used by Reset Progression) and cancels any pending grow-alarms. */
     suspend fun resetAllPatches() {
         patchDao.getAllPatches().forEach { cancelAlarm(it.patchNumber) }
+        cancelHoeAlarm()
         patchDao.clearAll()
+    }
+
+    // ------------------------------------------------------------------
+    // Hoe a New Plot
+    // ------------------------------------------------------------------
+
+    fun farmingPrestigeMaxed(flags: PlayerFlags): Boolean =
+        !PrestigeBoosts.prestigeHasReward(gameData.prestigeTrees, flags, Skills.FARMING)
+
+    /** Starts hoeing the next plot. False when farming prestige isn't maxed, a plot is already being hoed, or all are hoed. */
+    suspend fun startHoeing(): Boolean {
+        val now = System.currentTimeMillis()
+        var started = false
+        playerRepo.updateFlagsAtomically { flags ->
+            started = PlotHoeing.canStart(flags, farmingPrestigeMaxed(flags), now)
+            if (started) PlotHoeing.start(flags, now) else flags
+        }
+        if (started) scheduleHoeAlarm(now + PlotHoeing.DURATION_MS)
+        return started
+    }
+
+    /** Abandons the plot being hoed (its progress is lost) and unlocks planting. */
+    suspend fun stopHoeing() {
+        val now = System.currentTimeMillis()
+        playerRepo.updateFlagsAtomically { PlotHoeing.stop(it, now) }
+        cancelHoeAlarm()
+    }
+
+    /** Moves a 2.2.1 seven-day hoe onto the 3-day timer and re-arms its alarm for the new end. */
+    suspend fun fixLegacyHoeing() {
+        var fixedEnd = 0L
+        playerRepo.updateFlagsAtomically { flags ->
+            if (PlotHoeing.isLegacy(flags)) {
+                fixedEnd = PlotHoeing.endsAt(flags)
+                PlotHoeing.fixLegacy(flags)
+            } else flags
+        }
+        if (fixedEnd > 0L) {
+            cancelHoeAlarm()
+            if (fixedEnd > System.currentTimeMillis()) scheduleHoeAlarm(fixedEnd)
+        }
+    }
+
+    /** Records a plot whose timer has run out, so the saved count catches up with what the screen shows. */
+    suspend fun finishHoeingIfDone() {
+        val now = System.currentTimeMillis()
+        playerRepo.updateFlagsAtomically { PlotHoeing.finish(it, now) }
     }
 
     /** Remove the crop without reward, and claw back the planting XP. */
@@ -267,6 +327,28 @@ class FarmingRepository @Inject constructor(
             context, patchNumber, intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
+    }
+
+    private fun hoePendingIntent(slot: Int): PendingIntent {
+        val intent = Intent(context, FarmPatchAlarmReceiver::class.java).apply {
+            putExtra(FarmPatchAlarmReceiver.EXTRA_PLOT_HOED, true)
+            putExtra(FarmPatchAlarmReceiver.EXTRA_SAVE_SLOT, slot)
+        }
+        return PendingIntent.getBroadcast(
+            context, slot * 100 + HOE_ALARM_ID, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
+
+    private suspend fun scheduleHoeAlarm(triggerAt: Long) {
+        val slot = globalStateRepo.getActiveSaveSlot()
+        context.getSystemService(AlarmManager::class.java)
+            .setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, hoePendingIntent(slot))
+    }
+
+    private suspend fun cancelHoeAlarm() {
+        val slot = globalStateRepo.getActiveSaveSlot()
+        context.getSystemService(AlarmManager::class.java).cancel(hoePendingIntent(slot))
     }
 
     private suspend fun scheduleAlarm(patchNumber: Int, cropDisplayName: String, triggerAt: Long) {

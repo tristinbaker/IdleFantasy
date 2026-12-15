@@ -7,6 +7,30 @@ import kotlinx.serialization.Serializable
 // Deserialised sub-models stored inside Player's JSON columns
 // ---------------------------------------------------------------------------
 
+/**
+ * A saved combat loadout. [equipped] holds every combat slot (weapons and armor) at save
+ * time, null meaning the slot was empty. Loading skips gear no longer owned or not yet
+ * equippable and leaves that slot as it is.
+ */
+@Serializable
+data class GearPreset(
+    val name: String,
+    val equipped: Map<String, String?> = emptyMap(),
+    @SerialName("weapon_slot") val activeWeaponSlot: String? = null,
+    @SerialName("arrow") val arrowKey: String? = null,
+    @SerialName("spell") val spellName: String? = null,
+) {
+    companion object {
+        const val MAX_PRESETS = 10
+        const val MAX_NAME_LENGTH = 24
+    }
+}
+
+/** Gear sell protection treats as in use: per-style remembered armor plus saved gear loadouts. */
+fun PlayerFlags.sellProtectedLoadouts(): Map<String, Map<String, String?>> =
+    if (gearPresets.isEmpty()) armorLoadouts
+    else armorLoadouts + gearPresets.mapIndexed { i, preset -> "preset_$i" to preset.equipped }
+
 @Serializable
 data class PlayerFlags(
     @SerialName("current_hp") val currentHp: Int = 10,
@@ -28,11 +52,17 @@ data class PlayerFlags(
     @SerialName("ranged_loadout_arrow_key") val rangedLoadoutArrowKey: String? = null,
     /** Spell remembered for the magic style, auto-recorded/restored the same way as armorLoadouts. */
     @SerialName("magic_loadout_spell_name") val magicLoadoutSpellName: String? = null,
+    /** Named combat gear loadouts the player saved on the Gear tab, in display order. */
+    @SerialName("gear_presets") val gearPresets: List<GearPreset> = emptyList(),
     /** Global "start eating" threshold as % of max HP. Default 50 preserves the prior hardcoded behavior. */
     @SerialName("food_eat_threshold_pct") val foodEatThresholdPct: Int = 50,
     @SerialName("food_eat_order") val foodEatOrder: String = "descending",
     /** Heirloom item key -> accumulated item XP (capped at the level-99 threshold). Never reset by prestige. */
     @SerialName("heirloom_xp") val heirloomXp: Map<String, Long> = emptyMap(),
+    /** Enchanting (2.3.0): item key -> its enchant lines. Every copy of an item type shares them. */
+    @SerialName("enchantments") val enchantments: Map<String, List<EnchantLine>> = emptyMap(),
+    /** A rolled enchant waiting for Keep new / Keep old (the scroll is already spent). */
+    @SerialName("pending_enchant") val pendingEnchant: PendingEnchant? = null,
     /** Session id -> (skill -> heirloom item key) captured at session start, so heirloom XP goes
      * to the gear that actually ran the session rather than whatever is equipped at collection. */
     @SerialName("heirloom_mirror_targets") val heirloomMirrorTargets: Map<String, Map<String, String>> = emptyMap(),
@@ -190,6 +220,10 @@ data class PlayerFlags(
     @SerialName("show_monument_touch_indicator") val showMonumentTouchIndicator: Boolean = true,
     /** Whether to abbreviate large item quantities/numbers (e.g. 2.46M vs 2,461,940). */
     @SerialName("compact_numbers") val compactNumbers: Boolean = false,
+    /** Off = tabbed screens ignore swipes and only change tab when one is tapped (issue #2118). */
+    @SerialName("swipe_between_tabs") val swipeBetweenTabs: Boolean = true,
+    /** Skill screen accents: "skill" (each skill its own colour), "category" (one per section) or "theme" (theme primary) (issue #2219). */
+    @SerialName("skill_color_mode") val skillColorMode: String = "skill",
     /** Nav bar badge dots for combat/skill prestige availability. */
     @SerialName("show_prestige_notifications") val showPrestigeNotifications: Boolean = true,
     /** Shop: bulk and manual sells always leave one of each item for collectors. */
@@ -222,6 +256,12 @@ data class PlayerFlags(
     @SerialName("ironman_race_locked") val ironmanRaceLocked: Boolean = false,
     /** Ash fertilizer per farming patch: patchNumber.toString() → ash item key. */
     @SerialName("farming_fertilizer") val farmingFertilizer: Map<String, String> = emptyMap(),
+    /** Plots added through Hoe a New Plot (0 to PlotHoeing.MAX_HOED_PLOTS), on top of level, town and Monument plots. */
+    @SerialName("hoed_plots") val hoedPlots: Int = 0,
+    /** Epoch ms when the plot being hoed is done; 0 = not hoeing. Planting is locked until then. */
+    @SerialName("plot_hoeing_ends_at") val plotHoeingEndsAt: Long = 0L,
+    /** Epoch ms the plot being hoed was started. 0 alongside an end time marks a 2.2.1 run, which was timed for 7 days. */
+    @SerialName("plot_hoeing_started_at") val plotHoeingStartedAt: Long = 0L,
     /** Last-used potion key for combat sessions; persisted across app restarts. */
     @SerialName("active_potion_key") val activePotionKey: String? = null,
     /** Town building upgrade tiers: building key ("inn"|"guild_hall"|"church") → tier (1-3). Absent = tier 0 (not upgraded). */
@@ -260,6 +300,12 @@ data class PlayerFlags(
     @SerialName("tower_hp_bonus") val towerHpBonus: Int = 0,
     /** Infinite Tower: cumulative coin drop bonus % from milestones. */
     @SerialName("tower_coin_bonus_pct") val towerCoinBonusPct: Int = 0,
+    /** Infinite Tower: attack (and ranged/magic) levels from milestones, applied in the Tower only. */
+    @SerialName("tower_attack_bonus") val towerAttackBonus: Int = 0,
+    /** Infinite Tower: defense levels from milestones, applied in the Tower only. */
+    @SerialName("tower_defense_bonus") val towerDefenseBonus: Int = 0,
+    /** Character editor toggle for the Tower summit crown; only matters once it's earned. */
+    @SerialName("show_crown") val showCrown: Boolean = true,
     /** Seasonal Events: tokens earned so far per event id, toward that event's token_goal. */
     @SerialName("seasonal_tokens_by_event") val seasonalTokensByEvent: Map<String, Int> = emptyMap(),
     /** Game-day stamp (rolls at the daily reset hour) [seasonalBossTokensToday] counts for. */
@@ -343,6 +389,147 @@ data class PlayerFlags(
     /** True once the first-arrival welcome splash has been shown on Elder Isle. Stops
      *  the splash from popping every time you sail back after that first landing. */
     @SerialName("elder_isle_welcomed") val elderIsleWelcomed: Boolean = false,
+    /** Main story quest (v2.0.0, [MainStory]). Optional: nothing advances until the player begins it. */
+    @SerialName("story_started") val storyStarted: Boolean = false,
+    /** Set when a brand-new character finishes setup, so the one-time "Begin the story?" prompt shows.
+     *  Existing saves never get it; they start from the Story tab instead. */
+    @SerialName("story_prompt_pending") val storyPromptPending: Boolean = false,
+    /** Off = new notes skip the pop-up and wait unread in the Story tab. */
+    @SerialName("story_popups") val storyPopups: Boolean = true,
+    /** Off = the Story tab (and its unread count) is hidden from Quests, for players who don't want the story. */
+    @SerialName("story_tab_visible") val storyTabVisible: Boolean = true,
+    /** Index into [MainStory.CHAPTERS] of the active chapter; CHAPTERS.size once the story is finished. */
+    @SerialName("story_chapter") val storyChapter: Int = 0,
+    /** "chapterId.objectiveId" to progress, counted only while that chapter is active. */
+    @SerialName("story_counters") val storyCounters: Map<String, Int> = emptyMap(),
+    /** Every note delivered so far, in delivery order (the Story tab's reread history). */
+    @SerialName("story_delivered") val storyDelivered: List<String> = emptyList(),
+    @SerialName("story_read") val storyRead: Set<String> = emptySet(),
+    /** Delivered notes still waiting to pop up, oldest first. */
+    @SerialName("story_popup_queue") val storyPopupQueue: List<String> = emptyList(),
+    /** The island's name, if the player took Thaddius up on naming it. Blank = unnamed. */
+    @SerialName("island_name") val islandName: String = "",
+    /** The one-time "Name your island" dialog has been answered (named or skipped). */
+    @SerialName("island_name_asked") val islandNameAsked: Boolean = false,
+    /** One-time grant of guild capes to saves that hit guild level 10 before capes existed (#2157). */
+    @SerialName("guild_cape_backfill_done") val guildCapeBackfillDone: Boolean = false,
+    /** Hidden achievements earned: id → epoch ms. Never removed (see HiddenAchievements). */
+    @SerialName("hidden_achievements") val hiddenAchievements: Map<String, Long> = emptyMap(),
+    /** Hidden achievement ids whose unlock banner has been shown, so a slot switch or import never replays them. */
+    @SerialName("hidden_announced") val hiddenAnnounced: Set<String> = emptySet(),
+    /** Lifetime counters behind the hidden achievements (dry streaks, deaths, bones buried, ...). */
+    @SerialName("lifetime_stats") val lifetimeStats: Map<String, Long> = emptyMap(),
+    /** Pet Arena: the owned pet picked as the starter on the first visit (null = not chosen yet). */
+    @SerialName("pet_arena_starter") val petArenaStarter: String? = null,
+    /** Pet Arena team, up to 3 owned pet ids in fighting order. */
+    @SerialName("pet_team") val petTeam: List<String> = emptyList(),
+    /** Trainer ids beaten; each one is a badge. */
+    @SerialName("pet_badges") val petBadges: Set<String> = emptySet(),
+    @SerialName("pet_arena_wins") val petArenaWins: Long = 0L,
+    /** The 8-pet team for the Ultimate Challenge (separate from [petTeam]). */
+    @SerialName("pet_challenge_team") val petChallengeTeam: List<String> = emptyList(),
+    @SerialName("pet_ultimate_wins") val petUltimateWins: Int = 0,
+    /** Pet Arena: heal the team with treats right before each battle starts. */
+    @SerialName("pet_auto_feed") val petAutoFeed: Boolean = false,
+    /** Treats auto-feed leaves alone; stored as exclusions so treats added later are used by default. */
+    @SerialName("pet_treats_excluded") val petTreatsExcluded: Set<String> = emptySet(),
+    /** Auto-feed's eating order, the same keys as [foodEatOrder]: "descending", "ascending" or "least_quantity". */
+    @SerialName("pet_treat_order") val petTreatOrder: String = "descending",
+    /** Pet Arena fights waiting to start, as activity keys (zone:, trainer:, ultimate:); a trainer run of N carries "#N". */
+    @SerialName("pet_arena_queue") val petArenaQueue: List<String> = emptyList(),
+    /** Trainer run in progress: the trainer's activity key and how many of its fights are still to start. */
+    @SerialName("pet_arena_run_key") val petArenaRunKey: String? = null,
+    @SerialName("pet_arena_run_left") val petArenaRunLeft: Int = 0,
+    /** Queued fights already collected in the background, shown on the player's next collect. */
+    @SerialName("pet_arena_banked") val petArenaBanked: PetArenaBanked? = null,
+    /** Town Sieges (2.2.0): the player turned sieges off; no new warbands until they turn them back on. */
+    @SerialName("sieges_off") val siegesOff: Boolean = false,
+    /** The next warband's threat level: up 1 for every siege held, down 1 for every breach (never below 1). */
+    @SerialName("siege_threat") val siegeThreat: Int = 1,
+    /** Highest threat level held (titles and achievements). */
+    @SerialName("siege_best_threat") val siegeBestThreat: Int = 0,
+    /** The warband marching on the town, from sighting until its siege is collected. */
+    @SerialName("siege_warband") val siegeWarband: SiegeWarband? = null,
+    /** Start (ms) of the daily-reset day the last warband was sighted in: at most one a day. */
+    @SerialName("siege_last_sighted_day") val siegeLastSightedDay: Long = 0L,
+    /** When the last siege was collected; a warband sighted later that day can't come sooner. */
+    @SerialName("siege_last_collected_at") val siegeLastCollectedAt: Long = 0L,
+    @SerialName("siege_loadout") val siegeLoadout: SiegeLoadout = SiegeLoadout(),
+    /** Owned pet standing guard at the gate (its arena stats); null = none. */
+    @SerialName("siege_guard_pet") val siegeGuardPet: String? = null,
+    @SerialName("siege_wins") val siegeWins: Int = 0,
+    @SerialName("siege_losses") val siegeLosses: Int = 0,
+    @SerialName("siege_warlords_slain") val siegeWarlordsSlain: Int = 0,
+    /** Sieges held with the wall still at half HP or more. */
+    @SerialName("siege_steady_holds") val siegeSteadyHolds: Int = 0,
+    /** The last few sieges, newest first. */
+    @SerialName("siege_history") val siegeHistory: List<SiegeRecord> = emptyList(),
+    /** The last collected siege's setup, so it can be rewatched (the fight is seeded, so this replays it exactly). */
+    @SerialName("siege_last_replay") val siegeLastReplay: com.fantasyidler.simulator.SiegeSimulator.Setup? = null,
+    /** The Void Herald has fallen at least once: the Guardian armor set is earned (see SiegeRepository.GUARDIAN_SET). */
+    @SerialName("siege_guardian_earned") val siegeGuardianEarned: Boolean = false,
+)
+
+/** A warband on its way: sighted at [sightedAt], at the walls at [arrivesAt] (pushed back while the player is on Elder Isle). */
+@Serializable
+data class SiegeWarband(
+    @SerialName("faction") val factionId: String,
+    val threat: Int,
+    val warlord: Boolean = false,
+    @SerialName("sighted_at") val sightedAt: Long,
+    @SerialName("arrives_at") val arrivesAt: Long,
+    /** Set while the player is on Elder Isle: the clock stops here and resumes on return. */
+    @SerialName("paused_at") val pausedAt: Long? = null,
+    val seed: Long = 0L,
+)
+
+/**
+ * Supplies the town may spend in a siege, one item per kind. [BEST] picks the strongest one
+ * owned when the siege starts, null spends none of that kind.
+ */
+@Serializable
+data class SiegeLoadout(
+    val arrows: String? = BEST,
+    val runes: String? = BEST,
+    val logs: String? = BEST,
+    val food: String? = BEST,
+    val spikes: String? = BEST,
+    val repair: String? = BEST,
+) {
+    companion object { const val BEST = "best" }
+}
+
+@Serializable
+data class SiegeRecord(
+    val at: Long,
+    @SerialName("faction") val factionId: String,
+    val threat: Int,
+    val held: Boolean,
+    val kills: Int,
+    val warlord: Boolean = false,
+)
+
+/**
+ * Pet Arena fights collected in the background so the next queued fight could start with real
+ * HP. Their rewards are already applied; this only feeds the combined results dialog.
+ */
+@Serializable
+data class PetArenaBanked(
+    @SerialName("fights") val fights: Int = 0,
+    @SerialName("wins") val wins: Int = 0,
+    @SerialName("wiped") val wiped: Boolean = false,
+    @SerialName("loot_halved") val lootHalved: Boolean = false,
+    @SerialName("items") val items: Map<String, Int> = emptyMap(),
+    @SerialName("coins") val coins: Long = 0L,
+    @SerialName("badges") val badges: List<String> = emptyList(),
+    @SerialName("ultimate_won") val ultimateWon: Boolean = false,
+    @SerialName("pet_found") val petFound: String? = null,
+    /** Each pet's XP before the first banked fight and after the latest. */
+    @SerialName("xp_before") val xpBefore: Map<String, Long> = emptyMap(),
+    @SerialName("xp_after") val xpAfter: Map<String, Long> = emptyMap(),
+    @SerialName("hp_end") val hpEnd: Map<String, Double> = emptyMap(),
+    /** The latest fight's activity key, for Battle again. */
+    @SerialName("last_key") val lastKey: String = "",
 )
 
 /** One completed bulk sell: what was sold and what it paid. */
@@ -434,6 +621,11 @@ data class RecentSession(
     @SerialName("skill_name") val skillName: String,
     @SerialName("activity_display_name") val activityDisplayName: String,
     @SerialName("activity_key") val activityKey: String = "",
+    /** Bones or ashes offered in one altar visit; 0 = a collected session. Altar entries are
+     *  shown in Recent Activity but never count toward Flow-state streaks (issue #2111). */
+    @SerialName("altar_count") val altarCount: Int = 0,
+    /** Dungeon and boss only: "attack", "strength", "ranged" or "magic"; null when unknown. */
+    @SerialName("combat_style") val combatStyle: String? = null,
 )
 
 /** An active Slayer task assigned by the Slayer Master. */
@@ -572,6 +764,16 @@ data class HiredMercenary(
 data class OwnedPet(
     val id: String,
     @SerialName("boost_percent") val boostPercent: Int = 0,
+    /** Pet Arena XP; the pet's level comes from the skill XP table (see PetBattle). */
+    @SerialName("xp") val xp: Long = 0L,
+    /** Share of max HP left after its last battle, as of [hpAt]; pets rest back to full over time. */
+    @SerialName("hp") val hpFraction: Double = 1.0,
+    /** When [hpFraction] was recorded (0 = never fought: full). */
+    @SerialName("hp_at") val hpAt: Long = 0L,
+    /** Well Fed bonus (%) for the pet's next battle session; 0 = none. */
+    @SerialName("well_fed") val wellFed: Int = 0,
+    /** Duplicate drops so far; each raises the pet's battle stats one rarity tier (see PetBattle.battleRarity). */
+    @SerialName("ascension") val ascension: Int = 0,
 )
 
 /** Portable save file written by export and read by import. */
@@ -713,6 +915,8 @@ object Skills {
     const val RUNECRAFTING  = "runecrafting"
     const val HERBLORE      = "herblore"
     const val CONSTRUCTION  = "construction"
+    /** Scribes enchantment scrolls (2.3.0); the scrolls enchant gear on the Enchanting screen. */
+    const val ENCHANTING    = "enchanting"
 
     // Gathering / Stealth
     const val THIEVING      = "thieving"
@@ -729,7 +933,7 @@ object Skills {
     const val SLAYER      = "slayer"
 
     val GATHERING = listOf(MINING, FISHING, WOODCUTTING, FARMING, AGILITY, THIEVING)
-    val CRAFTING_SKILLS = listOf(SMITHING, COOKING, FLETCHING, CRAFTING, FIREMAKING, RUNECRAFTING, HERBLORE, CONSTRUCTION)
+    val CRAFTING_SKILLS = listOf(SMITHING, COOKING, FLETCHING, CRAFTING, FIREMAKING, RUNECRAFTING, HERBLORE, CONSTRUCTION, ENCHANTING)
     val COMBAT = listOf(ATTACK, STRENGTH, DEFENSE, RANGED, MAGIC, HITPOINTS, PRAYER)
     val SUPPORT = listOf(PRAYER, MERCANTILE)
     val ALL = GATHERING + CRAFTING_SKILLS + COMBAT + listOf(MERCANTILE, SLAYER)

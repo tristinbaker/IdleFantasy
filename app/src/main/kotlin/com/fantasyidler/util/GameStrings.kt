@@ -84,8 +84,43 @@ object GameStrings {
     fun petName(context: Context, key: String): String =
         context.stringByName("pet_${key}_name") ?: key.toTitleCase()
 
+    /** A pet's name for its Pet Arena evolution stage (1 = the base name). */
+    fun petStageName(context: Context, key: String, stage: Int): String =
+        if (stage <= 1) petName(context, key)
+        else context.stringByName("pet_${key}_stage${stage}_name") ?: petName(context, key)
+
+    fun petMoveName(context: Context, key: String): String =
+        context.stringByName("pet_move_${key}") ?: key.toTitleCase()
+
+    fun arenaCreatureName(context: Context, key: String): String =
+        context.stringByName("arena_creature_${key}_name") ?: key.toTitleCase()
+
+    /** Town siege warband ("Goblin Raiders"). */
+    fun siegeFactionName(context: Context, key: String): String =
+        context.stringByName("siege_faction_${key}_name") ?: key.toTitleCase()
+
+    fun siegeWarlordName(context: Context, key: String): String =
+        context.stringByName("siege_warlord_${key}_name") ?: key.toTitleCase()
+
+    fun arenaZoneName(context: Context, key: String): String =
+        context.stringByName("arena_zone_${key}_name") ?: key.toTitleCase()
+
+    fun arenaTrainerName(context: Context, key: String): String =
+        context.stringByName("arena_trainer_${key}_name") ?: key.toTitleCase()
+
+    fun arenaBadgeName(context: Context, key: String): String =
+        context.stringByName("arena_badge_${key}_name") ?: key.toTitleCase()
+
     fun petDesc(context: Context, key: String): String =
         context.stringByName("pet_${key}_desc") ?: ""
+
+    /** Where a pet comes from, for the Petpedia; null when no string exists yet. */
+    fun petSource(context: Context, key: String): String? =
+        context.stringByName("pet_${key}_source")
+
+    /** A pet's Petpedia entry: flavour only, the effect lives in [petDesc]. */
+    fun petLore(context: Context, key: String): String =
+        context.stringByName("pet_${key}_lore") ?: ""
 
     fun spellName(context: Context, key: String): String =
         context.stringByName("spell_${key}_name") ?: key.toTitleCase()
@@ -195,6 +230,7 @@ object GameStrings {
         "slayer"      -> "💀"
         "herblore"     -> "🌿"
         "construction" -> "🏗️"
+        "enchanting"   -> "✨"
         "thieving"     -> "🥷"
         "combat"       -> "⚔️"
         "carnival"     -> "🎪"
@@ -258,6 +294,9 @@ object GameStrings {
 
     fun themeName(context: Context, theme: String): String =
         context.stringByName("settings_theme_${theme}") ?: theme.toTitleCase()
+
+    fun genderName(context: Context, gender: String): String =
+        context.stringByName("character_gender_${gender}") ?: gender.toTitleCase()
 
     fun raceName(context: Context, race: String): String =
         context.stringByName("character_race_${race}") ?: race.toTitleCase()

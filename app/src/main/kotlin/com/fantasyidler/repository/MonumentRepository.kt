@@ -75,7 +75,7 @@ class MonumentRepository @Inject constructor(
         val nextStage = flags.monumentTier + 1
         if (nextStage > STAGE_COSTS.size) return@withLock false
         if (!playerRepo.spendCoinsUnlocked(STAGE_COSTS[nextStage - 1])) return@withLock false
-        if (nextStage == 4) playerRepo.addPetIfNewUnlocked(GOLDEN_GOOSE_PET_ID, 10)
+        if (nextStage == 4) playerRepo.awardPetUnlocked(GOLDEN_GOOSE_PET_ID, 10)
         val latest = playerRepo.getFlagsUnlocked()
         playerRepo.updateFlagsUnlocked(latest.copy(monumentTier = nextStage))
         true

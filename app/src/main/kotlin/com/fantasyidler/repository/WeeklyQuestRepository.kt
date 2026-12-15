@@ -64,6 +64,10 @@ class WeeklyQuestRepository @Inject constructor(
         return cal.timeInMillis
     }
 
+    /** The weekly reset after [previousResetAt]: the next Monday [resetHour], at least 3 days on, so a moved hour can't add a week. */
+    fun scheduledNextResetMs(now: Long, previousResetAt: Long, resetHour: Int): Long =
+        nextResetMs(if (previousResetAt > 0L) maxOf(now, previousResetAt + 3L * 24 * 3_600_000L - 1) else now, resetHour)
+
     fun shouldRefresh(nextResetAt: Long, generatedAt: Long = 0L, resetHour: Int = 6): Boolean {
         if (nextResetAt == 0L) return true
         val now = System.currentTimeMillis()
@@ -94,8 +98,11 @@ class WeeklyQuestRepository @Inject constructor(
         "runite_arrow"     to listOf("smithing" to 90),
     )
 
-    /** Pick 5 distinct quest IDs from the pool using a date-seeded RNG (same quests all week). */
-    fun selectFiveQuests(skillLevels: Map<String, Int>, resetHour: Int): List<String> {
+    /**
+     * Pick 5 distinct quest IDs from the pool using a date-seeded RNG (same quests all week).
+     * Siege quests only come up for players with town sieges on ([siegesActive]).
+     */
+    fun selectFiveQuests(skillLevels: Map<String, Int>, resetHour: Int, siegesActive: Boolean = false): List<String> {
         // Seed based on the most recent Monday reset boundary
         val now = System.currentTimeMillis()
         val cal = Calendar.getInstance().apply { timeInMillis = now }
@@ -112,6 +119,7 @@ class WeeklyQuestRepository @Inject constructor(
         val rng = Random(seed)
         val pool = gameData.weeklyQuestPool
         val eligible = pool.filter { quest ->
+            if (quest.type == SiegeRepository.SKILL_NAME && !siegesActive) return@filter false
             val playerLevel = if (quest.skill == "combat") {
                 combatSkills.maxOf { skillLevels[it] ?: 1 }
             } else {
@@ -126,14 +134,14 @@ class WeeklyQuestRepository @Inject constructor(
         }.shuffled(rng).take(5).toMutableList()
         if (eligible.size < 5) {
             val remaining = pool.sortedBy { it.levelRequired }
-                .filter { q -> eligible.none { it.id == q.id } }
+                .filter { q -> eligible.none { it.id == q.id } && (q.type != SiegeRepository.SKILL_NAME || siegesActive) }
             eligible += remaining.take(5 - eligible.size)
         }
         return eligible.map { it.id }
     }
 
     fun refreshFlags(flags: PlayerFlags, skillLevels: Map<String, Int>): PlayerFlags {
-        val ids = selectFiveQuests(skillLevels, flags.dailyResetHour)
+        val ids = selectFiveQuests(skillLevels, flags.dailyResetHour, SiegeRepository.active(flags))
         val now = System.currentTimeMillis()
         return flags.copy(
             weeklyQuestIds = ids,
@@ -141,7 +149,7 @@ class WeeklyQuestRepository @Inject constructor(
             weeklyQuestClaimed = emptyList(),
             weeklyBonusClaimed = false,
             weeklyQuestGeneratedAt = now,
-            weeklyQuestNextResetAt = nextResetMs(now, flags.dailyResetHour),
+            weeklyQuestNextResetAt = scheduledNextResetMs(now, flags.weeklyQuestNextResetAt, flags.dailyResetHour),
         )
     }
 
@@ -258,6 +266,8 @@ class WeeklyQuestRepository @Inject constructor(
             WeeklyBonusReward.CoinsReward()
         }
 
-        return newFlags to reward
+        // Hidden achievement: missed until the Divine roll became a guaranteed drop.
+        val pityMaxed = !dropped && missingPieces.isNotEmpty() && currentDivineDropChance(newFlags.divinePityMisses) >= 1.0
+        return (if (pityMaxed) HiddenAchievements.unlock(newFlags, HiddenAchievements.DIVINE_DENIED) else newFlags) to reward
     }
 }

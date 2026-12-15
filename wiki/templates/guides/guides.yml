@@ -1,9 +1,5 @@
 the_infinite_tower:
   title: The Infinite Tower
   author: Michael v
-  last_updated: 2026-08-01
-  images:
-   - tower_bestiary.png
-   - tower_defence.png
-   - tower_gear.png
-   - tower_milestones.png
+  last_updated: 2026-12-09
+  custom_generator: the_infinite_tower

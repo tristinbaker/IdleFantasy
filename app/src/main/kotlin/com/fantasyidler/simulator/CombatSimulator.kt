@@ -277,7 +277,9 @@ object CombatSimulator {
                     ate = false
                     val foodKey = foodOrder.firstOrNull { (foodSupply[it] ?: 0) > 0 } ?: break
                     val heal = foodHealValues[foodKey] ?: break
-                    if (currentHp <= enemyMaxHit || currentHp <= maxHp * eatThresholdFraction) {
+                    // The max-HP check stops an enemy that out-hits the player's whole pool from
+                    // triggering endless eating at full health (issue #2198).
+                    if (currentHp < maxHp && (currentHp <= enemyMaxHit || currentHp <= maxHp * eatThresholdFraction)) {
                         currentHp            = minOf(maxHp, currentHp + heal)
                         foodSupply[foodKey]  = (foodSupply[foodKey] ?: 0) - 1
                         frameFood[foodKey]   = (frameFood[foodKey] ?: 0) + 1
@@ -655,6 +657,7 @@ object CombatSimulator {
                         minute = frames.size, xpGain = 0, xpBefore = 0L, xpAfter = 0L,
                         levelBefore = 0, levelAfter = 0,
                         kills = 0, enemyKey = bossKey,
+                        died = true,
                         playerHits = pHits, doubleHitTicks = pDoubleHitTicks, enemyHits = eHits, playerHeals = pHeals, hpAfter = 0,
                         foodConsumed  = frameFood,
                         arrowsConsumed = frameArrows,
@@ -677,7 +680,8 @@ object CombatSimulator {
                     ate = false
                     val foodKey = foodOrder.firstOrNull { (foodSupply[it] ?: 0) > 0 } ?: break
                     val heal = foodHealValues[foodKey] ?: break
-                    if (currentHp <= bossMax || currentHp <= maxHp * eatThresholdFraction) {
+                    // See simulateDungeon: never eat at full HP (issue #2198).
+                    if (currentHp < maxHp && (currentHp <= bossMax || currentHp <= maxHp * eatThresholdFraction)) {
                         currentHp            = minOf(maxHp, currentHp + heal)
                         foodSupply[foodKey]  = (foodSupply[foodKey] ?: 0) - 1
                         frameFood[foodKey]   = (frameFood[foodKey] ?: 0) + 1

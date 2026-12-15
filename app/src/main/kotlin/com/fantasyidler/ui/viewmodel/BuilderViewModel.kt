@@ -11,6 +11,7 @@ import com.fantasyidler.data.model.Skills
 import com.fantasyidler.repository.BoostRepository
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PlayerRepository
+import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.repository.TownRepository
 import com.fantasyidler.repository.UpgradeBuildingResult
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -41,6 +42,8 @@ data class BuilderUiState(
     val artisansWorkshopTier: Int = 0,
     val chronosSpireTier: Int = 0,
     val dockTier: Int = 0,
+    /** Siege defenses by building key (SiegeRepository.DEFENSES). */
+    val defenseTiers: Map<String, Int> = emptyMap(),
     val snackbarMessage: String? = null,
     /** True after the Dock is first built (tier 0 → 1), until the player dismisses the
      *  Sea Serpent lore prompt. Consumed only via [BuilderViewModel.dismissDockUnlockedDialog]. */
@@ -53,6 +56,7 @@ class BuilderViewModel @Inject constructor(
     val townRepo: TownRepository,
     private val boostRepo: BoostRepository,
     private val playerRepo: PlayerRepository,
+    private val siegeRepo: SiegeRepository,
     @ApplicationContext private val context: Context,
     private val json: Json,
 ) : ViewModel() {
@@ -83,6 +87,7 @@ class BuilderViewModel @Inject constructor(
             artisansWorkshopTier = flags.townBuildingTiers["artisans_workshop"] ?: 0,
             chronosSpireTier  = flags.townBuildingTiers["chronos_spire"] ?: 0,
             dockTier          = flags.townBuildingTiers["dock"] ?: 0,
+            defenseTiers      = SiegeRepository.DEFENSES.associateWith { flags.townBuildingTiers[it] ?: 0 },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), BuilderUiState())
 
@@ -98,7 +103,7 @@ class BuilderViewModel @Inject constructor(
                 "artisans_workshop" -> uiState.value.artisansWorkshopTier
                 "chronos_spire"     -> uiState.value.chronosSpireTier
                 "dock"              -> uiState.value.dockTier
-                else                -> uiState.value.churchTier
+                else                -> uiState.value.defenseTiers[buildingKey] ?: uiState.value.churchTier
             }
             val def = gameData.townBuildings[buildingKey]
             when (townRepo.upgradeBuilding(buildingKey)) {
@@ -119,6 +124,8 @@ class BuilderViewModel @Inject constructor(
                     _extra.update { it.copy(snackbarMessage = context.withAppLocale().getString(R.string.town_upgrade_fail_mats)) }
                 else -> {}
             }
+            // Building the Palisade starts the siege schedule: the first warband is sighted right away.
+            if (buildingKey in SiegeRepository.DEFENSES) siegeRepo.tick()
         }
     }
 

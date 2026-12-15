@@ -36,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.R
+import com.fantasyidler.ui.components.rowPosition
 import com.fantasyidler.data.json.LogData
 import com.fantasyidler.data.model.Skills
 import androidx.compose.material.icons.filled.Add
@@ -88,32 +89,19 @@ internal fun FiremakingSheet(
     val selectedLog = selectedKey?.let { availableLogs[it] }
     val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 32.dp),
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         if (selectedLog == null) {
-            Text(
-                text     = stringResource(R.string.skill_firemaking_name),
-                style    = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            )
-            Text(
-                text     = stringResource(R.string.skill_firemaking_desc),
-                style    = MaterialTheme.typography.bodySmall,
-                color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
-            )
+            SkillSheetHeader(description = stringResource(R.string.skill_firemaking_desc))
             guildDailyButton?.invoke()
-            HorizontalDivider()
+            Spacer(Modifier.height(4.dp))
             if (availableLogs.isEmpty()) {
                 Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
                     Text(stringResource(R.string.skills_no_logs), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             } else {
                 Column(Modifier.verticalScroll(logScrollState, flingBehavior = rememberTapFriendlyFlingBehavior()).imePadding()) {
-                    availableLogs.entries.sortedBy { it.value.levelRequired }.forEach { (key, log) ->
+                    val rows = availableLogs.entries.sortedBy { it.value.levelRequired }
+                    rows.forEachIndexed { index, (key, log) ->
                         val ashKey = when (key) {
                             "oak_log" -> "oak_ashes"; "willow_log" -> "willow_ashes"
                             "maple_log" -> "maple_ashes"; "yew_log" -> "yew_ashes"
@@ -122,15 +110,12 @@ internal fun FiremakingSheet(
                         }
                         val ashName = GameStrings.itemName(context, ashKey)
                         val logsOwned = inventory[key] ?: 0
-                        val rowAlpha = if (logsOwned > 0) 1f else 0.38f
-                        Row(
-                            modifier          = Modifier.fillMaxWidth().clickable(enabled = logsOwned > 0) { selectedKey = key }.padding(horizontal = 16.dp, vertical = 12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
+                        SkillCard(enabled = logsOwned > 0, onClick = { selectedKey = key }, position = rowPosition(index, rows.size)) {
+                            SkillLevelTile(log.levelRequired, (LocalSkillSheetInfo.current?.level ?: Int.MAX_VALUE) >= log.levelRequired)
+                            Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(GameStrings.itemName(context, key), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = rowAlpha), modifier = Modifier.weight(1f, fill = false))
+                                    Text(GameStrings.itemName(context, key), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
                                     val questIndicators = activeQuests["${Skills.FIREMAKING}:$ashKey"] ?: emptyList()
                                     if (questIndicators.isNotEmpty()) {
                                         QuestIndicatorIcons(questIndicators)
@@ -140,31 +125,25 @@ internal fun FiremakingSheet(
                                 Text(
                                     text  = stringResource(R.string.firemaking_burns_to, ashName) + "  •  ${log.xpPerLog} XP",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = rowAlpha),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
+                                Spacer(Modifier.height(4.dp))
                                 Text(
-                                    text  = stringResource(R.string.firemaking_ashes_owned, ashOwned),
+                                    text  = "$logsOwned ${stringResource(R.string.firemaking_logs_in_inventory)}  ·  " + stringResource(R.string.firemaking_ashes_owned, ashOwned),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (ashOwned > 0) MaterialTheme.colorScheme.primary else dim,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(text = " ", style = MaterialTheme.typography.bodyLarge)
+                            // The card is the tap target; only a full queue needs saying here.
+                            if (isQueueFull) {
+                                Spacer(Modifier.width(8.dp))
                                 Text(
-                                    text = "$logsOwned ${stringResource(R.string.firemaking_logs_in_inventory)}",
+                                    text  = stringResource(R.string.snackbar_queue_full),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = rowAlpha),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
-                                if (isQueueFull) {
-                                    Text(
-                                        text = stringResource(R.string.snackbar_queue_full),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = dim,
-                                    )
-                                }
                             }
                         }
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
                     }
                 }
             }
@@ -252,9 +231,9 @@ internal fun FiremakingSheet(
                 }
                 Button(
                     onClick  = { onStart(key, qty); selectedKey = null },
-                    enabled  = !isStarting && maxQty > 0,
+                    enabled  = !isStarting && maxQty > 0 && !isQueueFull,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                ) { Text(stringResource(R.string.firemaking_burn)) }
+                ) { Text(stringResource(if (isQueueFull) R.string.snackbar_queue_full else R.string.btn_select)) }
             }
         }
     }

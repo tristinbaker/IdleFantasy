@@ -2,7 +2,10 @@ package com.fantasyidler.repository
 
 import android.content.Context
 import com.fantasyidler.data.json.BlessingData
+import com.fantasyidler.data.model.MainStory
 import com.fantasyidler.data.json.BoneData
+import com.fantasyidler.data.json.PetArenaData
+import com.fantasyidler.data.json.SiegeData
 import com.fantasyidler.data.json.SlayerTaskData
 import com.fantasyidler.data.json.CropData
 import com.fantasyidler.data.json.BossData
@@ -33,6 +36,10 @@ import com.fantasyidler.data.json.RuneData
 import com.fantasyidler.data.json.SkillData
 import com.fantasyidler.data.json.SmithingRecipe
 import com.fantasyidler.data.json.ConstructionRecipe
+import com.fantasyidler.data.json.EnchantingRecipe
+import com.fantasyidler.data.model.ActiveEnchantBonuses
+import com.fantasyidler.data.model.EnchantLine
+import com.fantasyidler.data.model.Enchanting
 import com.fantasyidler.data.json.HouseTilesData
 import com.fantasyidler.data.json.SeasonalEventData
 import com.fantasyidler.data.json.ThemeData
@@ -176,6 +183,16 @@ class GameDataRepository @Inject constructor(
         asset("data/pets.json")
     }
 
+    val petArena: PetArenaData by lazy {
+        asset("data/pet_arena.json")
+    }
+
+    // ------------------------------------------------------------------ town sieges
+
+    val siege: SiegeData by lazy {
+        asset("data/siege.json")
+    }
+
     // ------------------------------------------------------------------ bosses
 
     val bosses: Map<String, BossData> by lazy {
@@ -202,8 +219,33 @@ class GameDataRepository @Inject constructor(
 
     // ------------------------------------------------------------------ equipment
 
-    val equipment: Map<String, EquipmentData> by lazy {
+    /** Gear exactly as equipment.json defines it, before the active save's enchants. */
+    val baseEquipment: Map<String, EquipmentData> by lazy {
         asset("data/equipment.json")
+    }
+
+    @Volatile private var enchantedEquipment: Map<String, EquipmentData>? = null
+    @Volatile private var enchantSyncKey: Int = 0
+
+    /**
+     * Gear stats for the active save, enchants included. Every stat, tool-efficiency and
+     * display path reads this, so enchants reach fights, sessions and screens without
+     * each call site knowing about them. [baseEquipment] holds the unenchanted values.
+     */
+    val equipment: Map<String, EquipmentData>
+        get() = enchantedEquipment ?: baseEquipment
+
+    /** Worn-gear enchant totals (HP, ammo saving, tool XP) for the active save. */
+    @Volatile var activeEnchants: ActiveEnchantBonuses = ActiveEnchantBonuses()
+        private set
+
+    /** Rebuilds [equipment] and [activeEnchants] when the save's enchants or worn gear change. */
+    fun syncEnchants(enchantments: Map<String, List<EnchantLine>>, equipped: Map<String, String?>) {
+        val key = 31 * enchantments.hashCode() + equipped.hashCode()
+        if (key == enchantSyncKey && (enchantments.isEmpty() || enchantedEquipment != null)) return
+        enchantedEquipment = if (enchantments.isEmpty()) null else Enchanting.applyAll(baseEquipment, enchantments)
+        activeEnchants = Enchanting.activeBonuses(equipped, enchantments, baseEquipment)
+        enchantSyncKey = key
     }
     
     // ------------------------------------------------------------------ items
@@ -246,6 +288,11 @@ class GameDataRepository @Inject constructor(
 
     val constructionRecipes: Map<String, ConstructionRecipe> by lazy {
         asset("data/recipes/construction.json")
+    }
+
+    /** Enchantment scrolls in tier order, Minor first. */
+    val enchantingRecipes: Map<String, EnchantingRecipe> by lazy {
+        asset("data/recipes/enchanting.json")
     }
 
     val thievingNpcs: Map<String, ThievingNpcData> by lazy {
@@ -340,7 +387,8 @@ class GameDataRepository @Inject constructor(
 
     /** Maps cooked-item key → HP healed per eat (from cooking recipes). */
     val foodHealValues: Map<String, Int> by lazy {
-        cookingRecipes.values.associate { it.cookedItem to it.healingValue }
+        // Pet treats are cooked but heal nothing, so they never count as food.
+        cookingRecipes.values.filter { it.healingValue > 0 }.associate { it.cookedItem to it.healingValue }
     }
 
     // ------------------------------------------------------------------ trade routes (mercantile)
@@ -381,6 +429,7 @@ class GameDataRepository @Inject constructor(
             fletchingRecipes.forEach { (k, r) -> add(k); addAll(r.materials.keys) }
             craftingRecipes.forEach { (k, r) -> add(k); addAll(r.materials.keys) }
             constructionRecipes.forEach { (k, r) -> add(k); addAll(r.materials.keys) }
+            enchantingRecipes.forEach { (k, r) -> add(k); addAll(r.materials.keys) }
             addAll(ores.keys)
             addAll(gems.keys)
             addAll(logs.keys)
@@ -402,6 +451,8 @@ class GameDataRepository @Inject constructor(
             addAll(marketplace.values.flatMap { it.items.keys })
             // All elder materials
             addAll(itemsJson["elder_materials"].orEmpty())
+            // Main story keepsakes are never junk
+            addAll(MainStory.KEEPSAKES)
         }
     }
 }

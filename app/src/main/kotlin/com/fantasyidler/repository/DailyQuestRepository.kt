@@ -25,6 +25,8 @@ class DailyQuestRepository @Inject constructor(
 ) {
 
     companion object {
+        /** Shortest a daily set can last, so a reset hour moved later can't come round twice. */
+        const val MIN_RESET_GAP_MS = 20L * 3_600_000L
         const val DWARVEN_BASE_DENOMINATOR = 100
 
         /** Pity-adjusted Dwarven drop odds, expressed as 1 in the returned value: every claimed
@@ -32,6 +34,15 @@ class DailyQuestRepository @Inject constructor(
          *  piece drops, which resets the streak. Floors at 1, i.e. a guaranteed drop. */
         fun dwarvenDropDenominator(pityClaims: Int): Int =
             (DWARVEN_BASE_DENOMINATOR - 2 * pityClaims.coerceAtLeast(0)).coerceAtLeast(1)
+
+        internal val DWARVEN_DROP_POOL = listOf(
+            "dwarven_sword", "dwarven_scimitar", "dwarven_warhammer",
+            "dwarven_pickaxe", "dwarven_axe", "dwarven_fishing_rod", "dwarven_hoe",
+            "dwarven_helm", "dwarven_platebody", "dwarven_platelegs",
+            "dwarven_shield", "dwarven_boots",
+            "dwarven_hammer", "dwarven_tinderbox", "dwarven_frying_pan", "dwarven_grappling_hook",
+            "dwarven_lockpick",
+        )
     }
 
     /** Denominator for the quests screen, or null when every Dwarven and Divine piece is owned
@@ -41,14 +52,7 @@ class DailyQuestRepository @Inject constructor(
         return dwarvenDropDenominator(flags.dwarvenPityClaims)
     }
 
-    internal val dwarvenDropPool = listOf(
-        "dwarven_sword", "dwarven_scimitar", "dwarven_warhammer",
-        "dwarven_pickaxe", "dwarven_axe", "dwarven_fishing_rod", "dwarven_hoe",
-        "dwarven_helm", "dwarven_platebody", "dwarven_platelegs",
-        "dwarven_shield", "dwarven_boots",
-        "dwarven_hammer", "dwarven_tinderbox", "dwarven_frying_pan", "dwarven_grappling_hook",
-        "dwarven_lockpick",
-    )
+    internal val dwarvenDropPool = DWARVEN_DROP_POOL
 
     /** Returns epoch ms of the next daily reset ([resetHour] local time) after [fromMs]. */
     fun nextResetMs(fromMs: Long = System.currentTimeMillis(), resetHour: Int): Long {
@@ -60,6 +64,14 @@ class DailyQuestRepository @Inject constructor(
         if (cal.timeInMillis <= fromMs) cal.add(Calendar.DAY_OF_YEAR, 1)
         return cal.timeInMillis
     }
+
+    /**
+     * The reset after the one at [previousResetAt]: the next [resetHour], but never sooner than
+     * [MIN_RESET_GAP_MS] after it. A changed reset hour only applies from here, so moving it
+     * can't squeeze in an extra set of dailies (moving it every hour farmed one per hour).
+     */
+    fun scheduledNextResetMs(now: Long, previousResetAt: Long, resetHour: Int): Long =
+        nextResetMs(if (previousResetAt > 0L) maxOf(now, previousResetAt + MIN_RESET_GAP_MS - 1) else now, resetHour)
 
     fun shouldRefresh(nextResetAt: Long, generatedAt: Long = 0L, resetHour: Int = 6): Boolean {
         if (nextResetAt == 0L) return true
@@ -126,7 +138,7 @@ class DailyQuestRepository @Inject constructor(
             dailyQuestProgress = emptyMap(),
             dailyQuestClaimed = emptyList(),
             dailyQuestGeneratedAt = now,
-            dailyQuestNextResetAt = nextResetMs(now, flags.dailyResetHour),
+            dailyQuestNextResetAt = scheduledNextResetMs(now, flags.dailyQuestNextResetAt, flags.dailyResetHour),
         )
     }
 
@@ -226,6 +238,6 @@ class DailyQuestRepository @Inject constructor(
                 else                    -> flags.dwarvenPityClaims + 1
             },
         )
-        return newFlags to reward
+        return HiddenAchievements.onDailyClaim(flags, newFlags, dropped) to reward
     }
 }

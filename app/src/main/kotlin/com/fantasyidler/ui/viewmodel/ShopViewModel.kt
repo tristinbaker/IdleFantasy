@@ -5,7 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.fantasyidler.data.json.MarketplaceItem
 import com.fantasyidler.data.model.BulkSellReceipt
 import com.fantasyidler.data.model.EquipSlot
+import com.fantasyidler.data.model.MainStory
 import com.fantasyidler.data.model.PlayerFlags
+import com.fantasyidler.data.model.sellProtectedLoadouts
 import com.fantasyidler.data.model.QueuedAction
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.repository.BoostRepository
@@ -142,7 +144,7 @@ class ShopViewModel @Inject constructor(
                 dailyResetHour   = flags.dailyResetHour,
                 isLoading        = false,
                 reservedItems    = computeReserved(flags.sessionQueue),
-                armorLoadouts    = flags.armorLoadouts,
+                armorLoadouts    = flags.sellProtectedLoadouts(),
                 lockedItems      = flags.lockedItems.toSet(),
                 mercantileLevel  = levels[Skills.MERCANTILE] ?: 0,
                 townBuildingTiers = flags.townBuildingTiers,
@@ -234,13 +236,25 @@ class ShopViewModel @Inject constructor(
     // Sell price lookup
     // ------------------------------------------------------------------
 
+    // Buy-back capes are priced as a recovery fee, not market value; using that price
+    // here would let re-awarded skill capes be sold for a third of it.
+    private fun marketPriceOf(itemKey: String): Int? = gameData.marketplace.values
+        .filter { it.categoryName != CAPES_CATEGORY }
+        .mapNotNull { it.items[itemKey]?.price }
+        .firstOrNull()
+
     fun sellPriceFor(itemKey: String): Int {
-        // Buy-back capes are priced as a recovery fee, not market value; using that price
-        // here would let re-awarded skill capes be sold for a third of it.
-        val marketPrice = gameData.marketplace.values
-            .filter { it.categoryName != CAPES_CATEGORY }
-            .mapNotNull { it.items[itemKey]?.price }
-            .firstOrNull()
+        val marketPrice = marketPriceOf(itemKey)
+        val result = (baseSellPrice(itemKey) * mercantileSellBonus(uiState.value.mercantileLevel) * uiState.value.sellPriceMult).toInt().coerceAtLeast(1)
+        // Clamp to the actual current buy price (not the undiscounted list price), so selling
+        // can never turn a profit once Mercantile discounts push the buy price down.
+        val buyPrice = marketPrice?.let { (it * mercantileBuyDiscount()).toInt().coerceAtLeast(1) }
+        return if (buyPrice != null) minOf(result, buyPrice - 1).coerceAtLeast(1) else result
+    }
+
+    /** Sell value before Mercantile and other sell-price bonuses. */
+    private fun baseSellPrice(itemKey: String): Int {
+        val marketPrice = marketPriceOf(itemKey)
 
         val equipData = gameData.equipment[itemKey]
         val basePrice: Int = if (equipData != null) {
@@ -252,6 +266,7 @@ class ShopViewModel @Inject constructor(
                 else -> {
                     val slotMult  = SLOT_MULTIPLIER[equipData.slot] ?: 2.0f
                     val metalBase = METAL_BASE[itemKey.substringBefore("_")]
+                        ?: LIGHT_ARMOR_BASE[itemKey.substringBefore("_")]?.takeIf { equipData.slot in LIGHT_ARMOR_SLOTS }
                     val bowBase   = BOW_BASE.entries.firstOrNull { itemKey.startsWith(it.key) }?.value
                     val jewelBase = if (equipData.slot == EquipSlot.RING || equipData.slot == EquipSlot.NECKLACE)
                         JEWEL_BASE.entries.firstOrNull { itemKey.startsWith(it.key) }?.value else null
@@ -270,13 +285,26 @@ class ShopViewModel @Inject constructor(
             val gem  = gameData.gems[itemKey]
             val crop = gameData.crops[itemKey]
             when {
+                // A scroll is worth what went into it, so leftovers aren't junk.
+                itemKey in gameData.enchantingRecipes -> gameData.enchantingRecipes.getValue(itemKey).materials
+                    .entries.sumOf { (mat, qty) -> baseSellPrice(mat) * qty }
                 itemKey in CONSTRUCTION_SELL -> CONSTRUCTION_SELL.getValue(itemKey)
+                itemKey in ARMOR_MATERIAL_SELL -> ARMOR_MATERIAL_SELL.getValue(itemKey)
                 "arrow_shaft" in itemKey -> 1
                 "_arrow_tip" in itemKey -> when {
                     "runite"     in itemKey -> 8
                     "adamantite" in itemKey -> 5
                     "mithril"    in itemKey -> 3
                     "steel"      in itemKey -> 2
+                    else                   -> 1
+                }
+                // Siege spike traps: five from a bar, so about a fifth of the bar's price each.
+                "_spikes" in itemKey -> when {
+                    "runite"     in itemKey -> 46
+                    "adamantite" in itemKey -> 26
+                    "mithril"    in itemKey -> 13
+                    "steel"      in itemKey -> 4
+                    "iron"       in itemKey -> 3
                     else                   -> 1
                 }
                 "_arrow" in itemKey -> when {
@@ -324,12 +352,7 @@ class ShopViewModel @Inject constructor(
             }
         }
 
-        val base = if (marketPrice != null) maxOf(basePrice, maxOf(1, marketPrice / 3)) else basePrice
-        val result = (base * mercantileSellBonus(uiState.value.mercantileLevel) * uiState.value.sellPriceMult).toInt().coerceAtLeast(1)
-        // Clamp to the actual current buy price (not the undiscounted list price), so selling
-        // can never turn a profit once Mercantile discounts push the buy price down.
-        val buyPrice = marketPrice?.let { (it * mercantileBuyDiscount()).toInt().coerceAtLeast(1) }
-        return if (buyPrice != null) minOf(result, buyPrice - 1).coerceAtLeast(1) else result
+        return if (marketPrice != null) maxOf(basePrice, maxOf(1, marketPrice / 3)) else basePrice
     }
 
     fun discountedPrice(entry: ShopEntry): Int =
@@ -444,7 +467,7 @@ class ShopViewModel @Inject constructor(
                     catch (_: Exception) { emptyList() }
                 } ?: emptyList()
             }
-            val loadoutKeys = flags.armorLoadouts.values.flatMapTo(mutableSetOf()) { it.values.filterNotNull() } + queuedGearKeys
+            val loadoutKeys = flags.sellProtectedLoadouts().values.flatMapTo(mutableSetOf()) { it.values.filterNotNull() } + queuedGearKeys
 
             val toSell = mutableMapOf<String, Int>()
             val prices = mutableMapOf<String, Int>()
@@ -502,7 +525,7 @@ class ShopViewModel @Inject constructor(
                     catch (_: Exception) { emptyList() }
                 } ?: emptyList()
             }
-            val loadoutKeys = flags.armorLoadouts.values.flatMapTo(mutableSetOf()) { it.values.filterNotNull() } + queuedGearKeys
+            val loadoutKeys = flags.sellProtectedLoadouts().values.flatMapTo(mutableSetOf()) { it.values.filterNotNull() } + queuedGearKeys
             maxOf(equipped.values.count { it == itemKey }, if (itemKey in loadoutKeys) 1 else 0)
         } else 0
         val reserved = computeReserved(flags.sessionQueue)[itemKey] ?: 0
@@ -560,6 +583,10 @@ class ShopViewModel @Inject constructor(
         }
         if (gameData.equipment[itemKey]?.heirloomSkill != null) {
             _extra.update { it.copy(snackbarMessage = context.withAppLocale().getString(R.string.shop_sell_blocked_heirloom, displayName)) }
+            return
+        }
+        if (itemKey in MainStory.KEEPSAKES) {
+            _extra.update { it.copy(snackbarMessage = context.withAppLocale().getString(R.string.shop_sell_blocked_keepsake, displayName)) }
             return
         }
         val have          = state.inventory[itemKey] ?: 0
@@ -779,6 +806,31 @@ class ShopViewModel @Inject constructor(
             "dwarven"    to 250,
             "dragon"     to 200,
             "balrog"     to 350,
+        )
+
+        /** Hide (ranged) and robe (magic) armour tiers, priced like the metal tier of the same level. */
+        private val LIGHT_ARMOR_BASE = mapOf(
+            "leather"     to 8,   "wool"       to 8,
+            "hardleather" to 20,  "apprentice" to 20,
+            "trollhide"   to 50,  "silk"       to 50,
+            "hellhound"   to 100, "mystic"     to 100,
+            "dragonhide"  to 150, "warlock"    to 150,
+            "serpentskin" to 200, "arcane"     to 200,
+            "wyvernhide"  to 250, "celestial"  to 250,
+        )
+
+        /** Only these slots use [LIGHT_ARMOR_BASE], so the Arcane Staff and Apprentice Staff keep their own price. */
+        private val LIGHT_ARMOR_SLOTS = setOf(EquipSlot.HEAD, EquipSlot.BODY, EquipSlot.LEGS, EquipSlot.BOOTS)
+
+        private val ARMOR_MATERIAL_SELL = mapOf(
+            "cloth"          to 3,
+            "silk_cloth"     to 8,
+            "troll_hide"     to 12,
+            "hellhound_hide" to 20,
+            "dragon_hide"    to 35,
+            "serpent_hide"   to 50,
+            "shadow_silk"    to 50,
+            "wyvern_hide"    to 70,
         )
 
         private val BOW_BASE = mapOf(

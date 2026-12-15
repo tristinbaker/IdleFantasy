@@ -14,7 +14,7 @@ Idle Fantasy is a free and open source offline idle RPG inspired by classic MMOR
 
 • <b>Equipment system</b>: Equip weapons, armour, tools, and jewellery to boost stats and skill efficiency.
 
-• <b>Quest system</b>: 189 quests spanning all skills. Earn XP rewards on completion.
+• <b>Quest system</b>: 195 quests spanning all skills. Earn XP rewards on completion.
 
 • <b>Pet system</b>: Rare pets can drop while training skills. Each pet provides a permanent XP boost to their linked skill.
 

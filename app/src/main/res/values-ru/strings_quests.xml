@@ -574,4 +574,20 @@
     <string name="skilling_dungeon_shadow_vault_note_3">Один футляр для свитков отличается от других. На нем стоит печать королевской сокровищницы. Он пуст.</string>
     <string name="skilling_dungeon_shadow_vault_note_4">Из личного дневника: \"Гильдия Теней - это не просто гильдия. Это правительство. Они всегда наблюдали\".</string>
     <string name="skilling_dungeon_shadow_vault_note_5">Самое глубокое хранилище не заперто. Оно охраняется. То, что ждёт внутри —величайший секрет Гильдии и её самые опасные защитники.</string>
+    <string name="quest_enchanting_1_name">Зачарование I</string>
+    <string name="quest_enchanting_1_objective">Изготовьте 8 свитков незначительного зачарования</string>
+    <string name="quest_enchanting_2_name">Зачарование II</string>
+    <string name="quest_enchanting_2_objective">Изготовьте 17 свитков малого зачарования</string>
+    <string name="quest_enchanting_3_name">Зачарование III</string>
+    <string name="quest_enchanting_3_objective">Изготовьте 25 свитков большого зачарования</string>
+    <string name="quest_enchanting_4_name">Зачарование IV</string>
+    <string name="quest_enchanting_4_objective">Изготовьте 33 свитков великого зачарования</string>
+    <string name="quest_enchanting_5_name">Зачарование V</string>
+    <string name="quest_enchanting_5_objective">Изготовьте 50 свитков мифического зачарования</string>
+    <string name="quest_enchanting_6_name">Зачарование VI</string>
+    <string name="quest_enchanting_6_objective">Изготовьте 17 свитков легендарного зачарования</string>
+    <string name="quest_daily_scribe_minor_name">Практика свитков</string>
+    <string name="quest_daily_scribe_minor_objective">Изготовьте 13 свитков незначительного зачарования</string>
+    <string name="quest_daily_scribe_grand_name">Великая комиссия</string>
+    <string name="quest_daily_scribe_grand_objective">Изготовьте 10 свитков великого зачарования</string>
 </resources>

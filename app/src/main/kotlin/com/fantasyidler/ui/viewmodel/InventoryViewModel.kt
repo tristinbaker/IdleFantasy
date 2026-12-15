@@ -84,6 +84,7 @@ class InventoryViewModel @Inject constructor(
 
     data class UiState(
         val coins: Long = 0L,
+        val compactNumbers: Boolean = false,
         /** item key → quantity, sorted by qty descending */
         val inventory: Map<String, Int> = emptyMap(),
         val skillLevels: Map<String, Int> = emptyMap(),
@@ -92,6 +93,10 @@ class InventoryViewModel @Inject constructor(
         val equipped: Map<String, String?> = emptyMap(),
         /** Owned pets (active, providing XP boosts). */
         val ownedPetIds: Set<String> = emptySet(),
+        /** Pet Arena XP per owned pet; boosts and evolution names follow its level. */
+        val petXp: Map<String, Long> = emptyMap(),
+        /** Duplicate-drop ascension tiers per owned pet. */
+        val petAscension: Map<String, Int> = emptyMap(),
         /** Non-null while the equip-picker sheet is open. */
         val pickingSlot: String? = null,
         val isLoading: Boolean = true,
@@ -106,6 +111,8 @@ class InventoryViewModel @Inject constructor(
         val characterEyeStyle: Int = 1,
         val characterBeardStyle: Int = 0,
         val characterBeardColor: String = "a",
+        val characterCrownUnlocked: Boolean = false,
+        val characterShowCrown: Boolean = true,
         val snackbarMessage: String? = null,
         val skillingDungeonNotes: Map<String, Int> = emptyMap(),
         val unlockedDungeons: List<String> = emptyList(),
@@ -120,6 +127,8 @@ class InventoryViewModel @Inject constructor(
         val towerXpBonusPct: Int = 0,
         val towerCoinBonusPct: Int = 0,
         val towerHpBonus: Int = 0,
+        val towerAttackBonus: Int = 0,
+        val towerDefenseBonus: Int = 0,
         val skillPrestige: Map<String, Int> = emptyMap(),
         val capeScalingBySkill: Map<String, Int> = emptyMap(),
         val elderIsleUnlocked: Boolean = false,
@@ -144,6 +153,8 @@ class InventoryViewModel @Inject constructor(
         val foodEatOrder: String = "descending",
         /** Heirloom item key -> accumulated item XP. */
         val heirloomXp: Map<String, Long> = emptyMap(),
+        /** Item key -> enchant lines, shown on gear rows. */
+        val enchantments: Map<String, List<com.fantasyidler.data.model.EnchantLine>> = emptyMap(),
         /** True once an ancient_signet has ever entered inventory. Gates the Signet
          *  armor slot in the gear picker, so it stays hidden for every pre-drop player. */
         val ancientSignetSeen: Boolean = false,
@@ -209,6 +220,7 @@ class InventoryViewModel @Inject constructor(
             val flags: PlayerFlags = json.decodeFromString(player.flags)
             extra.copy(
                 coins       = player.coins,
+                compactNumbers = flags.compactNumbers,
                 inventory   = inventory.entries
                     .sortedByDescending { it.value }
                     .associate { it.key to it.value },
@@ -219,6 +231,8 @@ class InventoryViewModel @Inject constructor(
                 elderSkillXp      = flags.elderSkillXp,
                 equipped    = json.decodeFromString(player.equipped),
                 ownedPetIds = pets.map { it.id }.toSet(),
+                petXp       = pets.associate { it.id to it.xp },
+                petAscension = pets.associate { it.id to it.ascension },
                 equippedFood          = flags.equippedFood,
                 characterName         = flags.characterName,
                 characterGender       = flags.characterGender,
@@ -229,6 +243,8 @@ class InventoryViewModel @Inject constructor(
                 characterEyeStyle     = flags.characterEyeStyle,
                 characterBeardStyle   = flags.characterBeardStyle,
                 characterBeardColor   = flags.characterBeardColor,
+                characterCrownUnlocked = TowerViewModel.crownUnlocked(flags.towerBestFloor),
+                characterShowCrown    = flags.showCrown,
                 skillingDungeonNotes  = flags.skillingDungeonNotes,
                 unlockedDungeons      = flags.unlockedDungeons,
                 xpBoostExpiresAt        = flags.xpBoostExpiresAt,
@@ -247,6 +263,8 @@ class InventoryViewModel @Inject constructor(
                 towerXpBonusPct         = flags.towerXpBonusPct,
                 towerCoinBonusPct       = flags.towerCoinBonusPct,
                 towerHpBonus            = flags.towerHpBonus,
+                towerAttackBonus        = flags.towerAttackBonus,
+                towerDefenseBonus       = flags.towerDefenseBonus,
                 skillPrestige           = flags.skillPrestige,
                 capeScalingBySkill      = boostRepo.capeScalingBySkill(flags),
                 prestigeUnspentBySkill  = boostRepo.unspentPointsBySkill(flags),
@@ -262,6 +280,7 @@ class InventoryViewModel @Inject constructor(
                 foodEatThresholdPct     = flags.foodEatThresholdPct,
                 foodEatOrder            = flags.foodEatOrder,
                 heirloomXp              = flags.heirloomXp,
+                enchantments            = flags.enchantments,
                 ancientSignetSeen       = "ancient_signet" in flags.seenItemKeys,
                 displayName             = run {
                     val baseName = flags.characterName.ifBlank { context.withAppLocale().getString(R.string.profile_unnamed) }
@@ -336,7 +355,13 @@ class InventoryViewModel @Inject constructor(
             val before = playerRepo.getEquipped()
             val current = before.toMutableMap()
             current[slot] = itemKey
+            // Two-handed weapons and shields replace each other; say so, or the other
+            // slot silently reading "None" looks like a reset bug (issue #2151).
+            var handsNotice: String? = null
             if (slot in EquipSlot.WEAPON_SLOTS && itemData?.twoHanded == true) {
+                if (current[EquipSlot.SHIELD] != null) {
+                    handsNotice = context.withAppLocale().getString(R.string.equip_two_handed_removed_shield, GameStrings.itemName(context.withAppLocale(), itemKey))
+                }
                 current[EquipSlot.SHIELD] = null
             } else if (slot == EquipSlot.SHIELD) {
                 // Only the active style's weapon conflicts with the shield right now; other
@@ -345,13 +370,15 @@ class InventoryViewModel @Inject constructor(
                 val activeSlot = playerRepo.getFlags().activeWeaponSlot
                     ?: EquipSlot.WEAPON_SLOTS.firstOrNull { current[it] != null }
                     ?: EquipSlot.WEAPON_ATK
-                if (gameData.equipment[current[activeSlot]]?.twoHanded == true) {
+                val activeWeapon = current[activeSlot]
+                if (gameData.equipment[activeWeapon]?.twoHanded == true) {
+                    handsNotice = context.withAppLocale().getString(R.string.equip_shield_removed_two_handed, GameStrings.itemName(context.withAppLocale(), activeWeapon!!))
                     current[activeSlot] = null
                 }
             }
             playerRepo.updateEquipped(current)
             recordArmorLoadoutChanges(before, current)
-            _extra.update { it.copy(pickingSlot = null) }
+            _extra.update { it.copy(pickingSlot = null, snackbarMessage = handsNotice ?: it.snackbarMessage) }
         }
     }
 
@@ -585,10 +612,12 @@ class InventoryViewModel @Inject constructor(
         beardColor: String,
         race: String,
         useToken: Boolean = false,
+        showCrown: Boolean = true,
     ) {
         viewModelScope.launch {
             val flags = playerRepo.getFlags()
             playerRepo.updateFlags(flags.copy(
+                showCrown           = showCrown,
                 characterSkinTone   = skinTone,
                 characterHairStyle  = hairStyle,
                 characterHairColor  = hairColor,
@@ -650,6 +679,7 @@ class InventoryViewModel @Inject constructor(
     val agilityCourses: Map<String, AgilityCourseData> get() = gameData.agilityCourses
     val thievingNpcs: Map<String, ThievingNpcData> get() = gameData.thievingNpcs
     val constructionRecipes: Map<String, ConstructionRecipe> get() = gameData.constructionRecipes
+    val enchantingRecipes: Map<String, com.fantasyidler.data.json.EnchantingRecipe> get() = gameData.enchantingRecipes
 
     fun categoryFor(key: String): InventoryCategory {
         val equip = gameData.equipment[key]
@@ -671,9 +701,15 @@ class InventoryViewModel @Inject constructor(
                                              return InventoryCategory.SEEDS
         if (key in gameData.logs || key in gameData.bones || key in gameData.runes ||
             key == "rune_essence" || key.endsWith("_ashes") || key == "ashes" ||
-            key.endsWith("_herb")
+            key.endsWith("_herb") || key in craftingMaterialKeys
         ) return InventoryCategory.MATERIALS
         return InventoryCategory.OTHER
+    }
+
+    /** Hides, wool, silk and cloth: Crafting inputs and the tanned or spun materials made from them. */
+    private val craftingMaterialKeys: Set<String> by lazy {
+        gameData.craftingRecipes.values.flatMap { it.materials.keys }.toSet() +
+            gameData.craftingRecipes.filterValues { it.type == "material" }.keys
     }
 
     private val constructionItemKeys: Set<String> by lazy {

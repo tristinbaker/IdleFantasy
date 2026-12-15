@@ -1,5 +1,7 @@
 package com.fantasyidler.ui.viewmodel
 
+import com.fantasyidler.simulator.ArrowStats
+import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.util.withAppLocale
 
 import android.content.Context
@@ -16,6 +18,8 @@ import com.fantasyidler.data.json.EnemyData
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.json.SpellData
 import com.fantasyidler.data.model.EquipSlot
+import com.fantasyidler.data.model.GearPreset
+import com.fantasyidler.data.model.MainStory
 import com.fantasyidler.data.model.DungeonRunStats
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.Player
@@ -49,7 +53,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -96,6 +99,8 @@ data class CombatUiState(
     val noFoodWarningPending: Boolean = false,
     val pendingDungeonKey: String? = null,
     val equippedFood: Map<String, Int> = emptyMap(),
+    /** Saved combat gear loadouts, shown on the Gear tab. */
+    val gearPresets: List<GearPreset> = emptyList(),
     val selectedPotionKey: String? = null,
     val availablePotions: Map<String, Int> = emptyMap(),
     val dungeonRuns: Map<String, Int> = emptyMap(),
@@ -132,6 +137,8 @@ data class CombatUiState(
     val monumentComplete: Boolean = false,
     /** True once the town Dock has been built (unlocks the Voyage / Elder Isle path). */
     val dockBuilt: Boolean = false,
+    /** Main story reached the Kur'zul chapter, so the story boss is listed. */
+    val storyBossUnlocked: Boolean = false,
     /** Player total level across all Skills.ALL, used to gate dock-side bosses. */
     val totalLevel: Int = 0,
     /** True when the player is currently sailed to the Elder Isle. */
@@ -230,17 +237,6 @@ class CombatViewModel @Inject constructor(
     private val _simulatedRatings = MutableStateFlow<Map<String, CombatSimulator.SurvivalRating>>(emptyMap())
     private var simJob: Job? = null
     private var lastSimFingerprint = ""
-
-    init {
-        // AlarmManager delivery can be deferred by Doze; while the app is open this
-        // ticker ends overdue sessions on time regardless of the alarm.
-        viewModelScope.launch {
-            while (true) {
-                try { sessionRepo.completeOverdueSessions(queuedSessionStarter) } catch (_: Exception) {}
-                delay(1_000L)
-            }
-        }
-    }
 
     init {
         viewModelScope.launch {
@@ -343,6 +339,7 @@ class CombatViewModel @Inject constructor(
                 skillLevels             = levels,
                 skillXp                 = xpMap,
                 equipped                = equipped,
+                gearPresets             = flags.gearPresets,
                 inventory               = inventory,
                 equippedWeapon          = equippedWeapon,
                 equippedWeapons         = equippedWeapons,
@@ -402,6 +399,7 @@ class CombatViewModel @Inject constructor(
                 bossFullCoinKillsLeft   = playerRepo.bossFullCoinKillsLeft(flags, extra.selectedBoss?.id ?: ""),
                 monumentComplete        = flags.monumentTier >= 5,
                 dockBuilt               = (flags.townBuildingTiers["dock"] ?: 0) >= 1,
+                storyBossUnlocked       = MainStory.storyBossUnlocked(flags.storyStarted, flags.storyChapter),
                 totalLevel              = Skills.ALL.sumOf { levels[it] ?: 1 },
                 onElderIsle             = flags.onElderIsle,
                 hasFullElderSet         = ELDER_PIECE_KEYS.all { (inventory[it] ?: 0) >= 1 },
@@ -426,13 +424,14 @@ class CombatViewModel @Inject constructor(
     val dungeonList: List<DungeonData> get() = dungeonList(onElderIsle = false)
 
     /** Monument-gated bosses appear only once the Eternal Flame is lit, so this reads flags per call. */
-    fun bossList(monumentComplete: Boolean, dockBuilt: Boolean = false, totalLevel: Int = 0, onElderIsle: Boolean = false, hasFullElderSet: Boolean = false): List<BossData> {
+    fun bossList(monumentComplete: Boolean, dockBuilt: Boolean = false, totalLevel: Int = 0, onElderIsle: Boolean = false, hasFullElderSet: Boolean = false, storyBossUnlocked: Boolean = false): List<BossData> {
         val activeSeries = seasonalEventRepo.activeEvent()?.series
         return gameData.bosses.values
             .filter { !it.raid }
             .filter { it.eventKey == null || it.eventKey == activeSeries }
             .filter { !it.requiresMonument || monumentComplete }
             .filter { !it.requiresDock || dockBuilt }
+            .filter { !it.requiresStory || storyBossUnlocked }
             .filter { it.totalLevelRequired == 0 || totalLevel >= it.totalLevelRequired }
             .filter { (it.id in ELDER_BOSS_KEYS) == onElderIsle }
             .sortedBy { it.combatLevelRequired }
@@ -527,6 +526,57 @@ class CombatViewModel @Inject constructor(
                 activeSpell = spell?.name,
                 magicLoadoutSpellName = if (activeStyle == "magic") spell?.name else flags.magicLoadoutSpellName,
             ))
+        }
+    }
+
+    /** Saves what's worn now (all combat slots, style, arrows, spell) as a loadout: a new one, or over [index]. */
+    fun saveGearPreset(name: String, index: Int? = null) {
+        val trimmed = name.trim().take(GearPreset.MAX_NAME_LENGTH)
+        if (trimmed.isEmpty()) return
+        val state = uiState.value
+        val preset = GearPreset(
+            name             = trimmed,
+            equipped         = EquipSlot.COMBAT_SLOTS.associateWith { state.equipped[it] },
+            activeWeaponSlot = state.selectedWeaponSlot,
+            arrowKey         = state.selectedArrowKey,
+            spellName        = state.selectedSpell?.name,
+        )
+        viewModelScope.launch {
+            playerRepo.updateGearPresets { list ->
+                if (index != null && index in list.indices) list.toMutableList().also { it[index] = preset }
+                else if (list.size < GearPreset.MAX_PRESETS) list + preset
+                else list
+            }
+            _extra.update { it.copy(snackbarMessage = context.withAppLocale().getString(R.string.gear_preset_saved, trimmed)) }
+        }
+    }
+
+    fun renameGearPreset(index: Int, name: String) {
+        val trimmed = name.trim().take(GearPreset.MAX_NAME_LENGTH)
+        if (trimmed.isEmpty()) return
+        viewModelScope.launch {
+            playerRepo.updateGearPresets { list ->
+                if (index in list.indices) list.toMutableList().also { it[index] = it[index].copy(name = trimmed) } else list
+            }
+        }
+    }
+
+    fun deleteGearPreset(index: Int) {
+        viewModelScope.launch {
+            playerRepo.updateGearPresets { list -> if (index in list.indices) list.filterIndexed { i, _ -> i != index } else list }
+        }
+    }
+
+    fun loadGearPreset(index: Int) {
+        val preset = uiState.value.gearPresets.getOrNull(index) ?: return
+        viewModelScope.launch {
+            val skipped = playerRepo.applyGearPreset(preset, gameData.equipment)
+            // Drop the transient picks so the screen reads the style, arrow and spell the preset just wrote.
+            _extra.update { it.copy(selectedWeaponSlot = null, selectedArrowKey = null, selectedSpell = null) }
+            val ctx = context.withAppLocale()
+            val msg = if (skipped.isEmpty()) ctx.getString(R.string.gear_preset_loaded, preset.name)
+                      else ctx.getString(R.string.gear_preset_loaded_skipped, preset.name, skipped.distinct().joinToString(", ") { GameStrings.itemName(ctx, it) })
+            _extra.update { it.copy(snackbarMessage = msg) }
         }
     }
 
@@ -770,7 +820,7 @@ class CombatViewModel @Inject constructor(
                     playerStrength      = (levels[Skills.STRENGTH]  ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
                     playerDefence       = (levels[Skills.DEFENSE]   ?: 1) + totalDefenseBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
                     blessingDefBonus    = ChurchRepository.defBonus(flags, blessingPrayerCapeMult(flags, equipped, inventory.keys, gameData), gameData.blessings),
-                    playerHp            = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.combatStatBonus(Skills.HITPOINTS, flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
+                    playerHp            = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.hpLevelBonus(flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
                     weaponAttackBonus   = totalAttackBonus,
                     weaponStrengthBonus = totalStrengthBonus,
                     combatStyle         = combatStyle,
@@ -995,7 +1045,7 @@ class CombatViewModel @Inject constructor(
                     playerAttack       = (levels[Skills.ATTACK]    ?: 1) + (potionBonuses["attack"]   ?: 0) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1),
                     playerStrength     = (levels[Skills.STRENGTH]  ?: 1) + (potionBonuses["strength"] ?: 0) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
                     playerDefence      = (levels[Skills.DEFENSE]   ?: 1) + totalDefBonus + (potionBonuses["defense"] ?: 0) + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
-                    playerHp           = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.combatStatBonus(Skills.HITPOINTS, flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
+                    playerHp           = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.hpLevelBonus(flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
                     weaponAttackBonus  = totalAtkBonus,
                     weaponStrBonus     = totalStrBonus,
                     combatStyle        = combatStyle,
@@ -1185,89 +1235,119 @@ class CombatViewModel @Inject constructor(
         // Pending-aware remainder so badges refresh when the backlog changes.
         val remaining = FoodReservation.remaining(flags.equippedFood.keys.associateWith { inventory[it] ?: 0 }, pending)
         val foodQtys  = flags.equippedFood.keys.sorted().joinToString(",") { "$it=${remaining[it] ?: 0}" }
-        val combatLevels = listOf(
+        val ratedSkills = listOf(
             Skills.ATTACK, Skills.STRENGTH, Skills.DEFENSE,
             Skills.HITPOINTS, Skills.RANGED, Skills.MAGIC, Skills.AGILITY,
-        ).joinToString(",") { "${it}=${levels[it] ?: 1}" }
-        return "$combatLevels|${player.equipped}|${flags.equippedFood}|$foodQtys|${flags.prestigeNodes},${flags.characterRace}|${flags.activeWeaponSlot}|${flags.activeSpell}|${flags.activeBlessingKey}|${flags.activeBlessingExpiresAt}"
+        )
+        val combatLevels = ratedSkills.joinToString(",") { "${it}=${levels[it] ?: 1}" }
+        val elderCombatLevels = ratedSkills.joinToString(",") { "${it}=${flags.elderSkillLevels[it] ?: 1}" }
+        return "$combatLevels|$elderCombatLevels|${player.equipped}|${flags.equippedFood}|$foodQtys|${flags.prestigeNodes},${flags.characterRace}|${flags.activeWeaponSlot}|${flags.activeSpell}|${flags.activeBlessingKey}|${flags.activeBlessingExpiresAt}"
     }
 
+    /** Gear and stats a rating run fights with, resolved on one location's levels. */
+    private class RatingLoadout(
+        val weapon: EquipmentData?,
+        val combatStyle: String,
+        val totalAtk: Int,
+        val totalStr: Int,
+        val atk: Int,
+        val str: Int,
+        val def: Int,
+        val hp: Int,
+        val rng: Int,
+        val mgc: Int,
+        val spellMaxHit: Int,
+    )
+
     private fun simulateAllDungeons(player: Player, pending: Map<String, Int> = emptyMap()): Map<String, CombatSimulator.SurvivalRating> {
-        val levels    = try { json.decodeFromString<Map<String, Int>>(player.skillLevels) } catch (_: Exception) { emptyMap() }
+        val mainlandLevels = try { json.decodeFromString<Map<String, Int>>(player.skillLevels) } catch (_: Exception) { emptyMap() }
         val equipped  = try { json.decodeFromString<Map<String, String?>>(player.equipped) } catch (_: Exception) { emptyMap() }
         val flags     = try { json.decodeFromString<PlayerFlags>(player.flags) } catch (_: Exception) { PlayerFlags() }
         val inventory = try { json.decodeFromString<Map<String, Int>>(player.inventory) } catch (_: Exception) { emptyMap() }
-        val equipMap = HeirloomStats.resolveAll(gameData.equipment, levels, flags.heirloomXp)
 
         val activeWeaponSlot = flags.activeWeaponSlot
             ?: EquipSlot.WEAPON_SLOTS.firstOrNull { equipped[it] != null }
             ?: EquipSlot.WEAPON_ATK
-        val weapon       = equipped[activeWeaponSlot]?.let { equipMap[it] }
-        val combatStyle  = when (weapon?.combatStyle) {
-            "ranged" -> "ranged"; "magic" -> "magic"; "strength" -> "strength"; else -> "attack"
-        }
+        val activeSpell = flags.activeSpell?.let { gameData.spells[it] }
 
-        val armorAtk = EquipSlot.ARMOR_SLOTS.sumOf { slot ->
-            val eq = equipMap[equipped[slot]] ?: return@sumOf 0
-            eq.attackBonus + when (combatStyle) {
-                "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0
+        fun loadoutFor(levels: Map<String, Int>): RatingLoadout {
+            val equipMap = HeirloomStats.resolveAll(gameData.equipment, levels, flags.heirloomXp)
+            val weapon       = equipped[activeWeaponSlot]?.let { equipMap[it] }
+            val combatStyle  = when (weapon?.combatStyle) {
+                "ranged" -> "ranged"; "magic" -> "magic"; "strength" -> "strength"; else -> "attack"
             }
-        }
-        val armorStr = when (combatStyle) {
-            "ranged" -> EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.rangedStrengthBonus ?: 0 }
-            else     -> EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.strengthBonus ?: 0 }
-        }
-        val armorDef = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.defenseBonus ?: 0 }
 
-        val totalAtk = armorAtk + (weapon?.attackBonus ?: 0) + when (combatStyle) {
-            "ranged" -> weapon?.rangedAttackBonus ?: 0; "magic" -> weapon?.magicAttackBonus ?: 0; else -> 0
+            val armorAtk = EquipSlot.ARMOR_SLOTS.sumOf { slot ->
+                val eq = equipMap[equipped[slot]] ?: return@sumOf 0
+                eq.attackBonus + when (combatStyle) {
+                    "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0
+                }
+            }
+            val armorStr = when (combatStyle) {
+                "ranged" -> EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.rangedStrengthBonus ?: 0 }
+                else     -> EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.strengthBonus ?: 0 }
+            }
+            val armorDef = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.defenseBonus ?: 0 }
+
+            val totalAtk = armorAtk + (weapon?.attackBonus ?: 0) + when (combatStyle) {
+                "ranged" -> weapon?.rangedAttackBonus ?: 0; "magic" -> weapon?.magicAttackBonus ?: 0; else -> 0
+            }
+            val totalStr = armorStr + when (combatStyle) {
+                "ranged" -> weapon?.rangedStrengthBonus ?: 0; else -> weapon?.strengthBonus ?: 0
+            }
+            val totalDef = armorDef + (weapon?.defenseBonus ?: 0)
+
+            return RatingLoadout(
+                weapon      = weapon,
+                combatStyle = combatStyle,
+                totalAtk    = totalAtk,
+                totalStr    = totalStr,
+                atk = (levels[Skills.ATTACK]    ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1),
+                str = (levels[Skills.STRENGTH]  ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
+                def = (levels[Skills.DEFENSE]   ?: 1) + totalDef + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
+                hp  = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.hpLevelBonus(flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
+                rng = (levels[Skills.RANGED]    ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1),
+                mgc = (levels[Skills.MAGIC]     ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1),
+                spellMaxHit = if (combatStyle == "magic") activeSpell?.maxHit ?: 0 else 0,
+            )
         }
-        val totalStr = armorStr + when (combatStyle) {
-            "ranged" -> weapon?.rangedStrengthBonus ?: 0; else -> weapon?.strengthBonus ?: 0
-        }
-        val totalDef = armorDef + (weapon?.defenseBonus ?: 0)
+        val mainland = loadoutFor(mainlandLevels)
+        // Isle fights run on isle levels, and heirloom gear scales with the wielder's level, so
+        // the same equipped gear is rated the way a real isle start would resolve it.
+        val isle = loadoutFor(mainlandLevels.mapValues { flags.elderSkillLevels[it.key] ?: 1 })
 
         val availableArrows = ARROW_TIERS.filter { (inventory[it] ?: 0) > 0 }.associate { it to (inventory[it] ?: 0) }
 
-        val activeSpell = flags.activeSpell?.let { gameData.spells[it] }
-        val spellMaxHit = if (combatStyle == "magic") activeSpell?.maxHit ?: 0 else 0
-
         // Pending-aware estimate input (issue #1960): same source as real starts.
         val foodQtys = FoodReservation.available(inventory, flags.equippedFood.keys, pending)
-
-        val atk     = (levels[Skills.ATTACK]    ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1)
-        val str     = (levels[Skills.STRENGTH]  ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1)
-        val def     = (levels[Skills.DEFENSE]   ?: 1) + totalDef + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1)
-        val hp      = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.combatStatBonus(Skills.HITPOINTS, flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus
-        val rng     = (levels[Skills.RANGED]    ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1)
-        val mgc     = (levels[Skills.MAGIC]     ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1)
-        val agility = levels[Skills.AGILITY]    ?: 1
+        val agility = mainlandLevels[Skills.AGILITY] ?: 1
 
         return gameData.dungeons.mapValues { (_, dungeon) ->
+            val lo = if (dungeon.name in ELDER_DUNGEON_KEYS) isle else mainland
             var survived = 0
             repeat(SURVIVAL_SIM_RUNS) {
                 val result = CombatSimulator.simulateDungeon(
                     dungeon             = dungeon,
                     enemies             = gameData.enemies,
-                    playerAttack        = atk,
-                    playerStrength      = str,
-                    playerDefence       = def,
+                    playerAttack        = lo.atk,
+                    playerStrength      = lo.str,
+                    playerDefence       = lo.def,
                     blessingDefBonus    = ChurchRepository.defBonus(flags, blessingPrayerCapeMult(flags, equipped, inventory.keys, gameData), gameData.blessings),
-                    playerHp            = hp,
-                    weaponAttackBonus   = totalAtk,
-                    weaponStrengthBonus = totalStr,
-                    combatStyle         = combatStyle,
-                    playerRanged        = rng,
-                    playerMagic         = mgc,
-                    rangedGearStrengthBonus = if (combatStyle == "ranged") totalStr else 0,
-                    spellMaxHit         = spellMaxHit,
+                    playerHp            = lo.hp,
+                    weaponAttackBonus   = lo.totalAtk,
+                    weaponStrengthBonus = lo.totalStr,
+                    combatStyle         = lo.combatStyle,
+                    playerRanged        = lo.rng,
+                    playerMagic         = lo.mgc,
+                    rangedGearStrengthBonus = if (lo.combatStyle == "ranged") lo.totalStr else 0,
+                    spellMaxHit         = lo.spellMaxHit,
                     agilityLevel        = agility,
                     floorReductionMin     = boostRepo.sessionFloorReductionMin(flags),
                     equippedFood        = foodQtys,
                     foodHealValues      = gameData.foodHealValues,
                     availableArrows     = availableArrows,
                     arrowStrengthBonuses = ARROW_STRENGTH_BONUS,
-                    attackSpeedSec      = weapon?.attackSpeed ?: CombatSimulator.BASE_ATTACK_SPEED_SEC,
+                    attackSpeedSec      = lo.weapon?.attackSpeed ?: CombatSimulator.BASE_ATTACK_SPEED_SEC,
                     eatThresholdPct     = flags.foodEatThresholdPct,
                     foodEatOrder        = flags.foodEatOrder,
                     chronosMultiplier   = townRepo.playerSessionDurationMultiplier(flags),
@@ -1297,24 +1377,16 @@ class CombatViewModel @Inject constructor(
     )
 
     /** Strength bonus each arrow tier contributes to the max-hit formula. */
-    private val ARROW_STRENGTH_BONUS = mapOf(
-        "bronze_arrow"     to 7,
-        "iron_arrow"       to 10,
-        "steel_arrow"      to 16,
-        "mithril_arrow"    to 22,
-        "adamantite_arrow" to 31,
-        "runite_arrow"     to 49,
-    )
+    private val ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 
     /** Returns the combined XP boost % from all "combat" and "all" pets the player owns. */
     private fun petBoostFor(petsJson: String, ironman: Boolean = false): Int {
-        if (ironman) return 0
         val pets = try {
             json.decodeFromString<List<OwnedPet>>(petsJson)
         } catch (_: Exception) { return 0 }
-        return pets.sumOf { pet ->
+        return PetBattle.boostingPets(pets, ironman).sumOf { pet ->
             val pd = gameData.pets[pet.id]
-            if (pd != null && (pd.boostedSkill == "combat" || pd.boostedSkill == "all")) pd.boostPercent else 0
+            if (pd != null && (pd.boostedSkill == "combat" || pd.boostedSkill == "all")) PetBattle.boostPercent(pd.boostPercent, pet.xp) else 0
         }
     }
 
@@ -1379,7 +1451,7 @@ class CombatViewModel @Inject constructor(
             playerAttack       = (levels[Skills.ATTACK]    ?: 1) + (potionBonuses["attack"]   ?: 0) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1),
             playerStrength     = (levels[Skills.STRENGTH]  ?: 1) + (potionBonuses["strength"] ?: 0) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
             playerDefence      = (levels[Skills.DEFENSE]   ?: 1) + totalDefBonus + (potionBonuses["defense"] ?: 0) + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
-            playerHp           = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.combatStatBonus(Skills.HITPOINTS, flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
+            playerHp           = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.hpLevelBonus(flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
             weaponAttackBonus  = totalAtkBonus,
             weaponStrBonus     = totalStrBonus,
             combatStyle        = combatStyle,

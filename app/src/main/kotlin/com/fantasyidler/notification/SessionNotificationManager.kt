@@ -12,6 +12,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.NotificationChannelCompat
 import com.fantasyidler.MainActivity
 import com.fantasyidler.R
+import com.fantasyidler.util.formatDurationMs
 import com.fantasyidler.util.withAppLocale
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -33,8 +34,11 @@ class SessionNotificationManager @Inject constructor(
 
         private const val NOTIF_ID_SESSION_COMPLETE = 1001
         private const val NOTIF_ID_FARMING_READY    = 2001
+        private const val NOTIF_ID_PLOT_HOED        = 2002
+        private const val NOTIF_ID_PET_ARENA_PAUSED = 1002
         private const val NOTIF_ID_XP_BOOST_EXPIRED = 3001
         private const val NOTIF_ID_BLESSING_EXPIRED  = 3002
+        private const val NOTIF_ID_SIEGE            = 4001
     }
 
     @Volatile
@@ -132,6 +136,52 @@ class SessionNotificationManager @Inject constructor(
         postIfPermitted(NOTIF_ID_FARMING_READY, notification)
     }
 
+    /** Show "N patches are ready" once the last growing crop finishes (queue-empty mode). */
+    fun showFarmingAllReady(readyCount: Int, saveSlot: Int = 0) {
+        val lc = localizedContext()
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID_FARMING)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(lc.getString(R.string.notif_farming_ready_title))
+            .setContentText(lc.getString(R.string.notif_farming_ready_body_multi, readyCount))
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setContentIntent(farmingLaunchIntent(saveSlot))
+            .setAutoCancel(true)
+            .build()
+
+        postIfPermitted(NOTIF_ID_FARMING_READY, notification)
+    }
+
+    /** Show "Pet Arena paused" when queued fights are waiting but the next one couldn't start. */
+    fun showPetArenaPaused() {
+        val lc = localizedContext()
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID_SESSIONS)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(lc.getString(R.string.notif_pet_arena_paused_title))
+            .setContentText(lc.getString(R.string.notif_pet_arena_paused_body))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(lc.getString(R.string.notif_pet_arena_paused_body)))
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setContentIntent(launchIntent())
+            .setAutoCancel(true)
+            .build()
+
+        postIfPermitted(NOTIF_ID_PET_ARENA_PAUSED, notification)
+    }
+
+    /** Show "Your new farming plot is ready" once Hoe a New Plot finishes. */
+    fun showPlotHoed(saveSlot: Int = 0) {
+        val lc = localizedContext()
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID_FARMING)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(lc.getString(R.string.notif_plot_hoed_title))
+            .setContentText(lc.getString(R.string.notif_plot_hoed_body))
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setContentIntent(farmingLaunchIntent(saveSlot))
+            .setAutoCancel(true)
+            .build()
+
+        postIfPermitted(NOTIF_ID_PLOT_HOED, notification)
+    }
+
     /** Show "Your 2x XP boost has run out" notification. */
     fun showXpBoostExpired() {
         val lc = localizedContext()
@@ -158,6 +208,37 @@ class SessionNotificationManager @Inject constructor(
             .setAutoCancel(true)
             .build()
         postIfPermitted(NOTIF_ID_BLESSING_EXPIRED, notification)
+    }
+
+    /** "A goblin warband has been sighted: it reaches the walls in 8h." */
+    fun showSiegeSighted(factionName: String, arrivesInMs: Long) {
+        val lc = localizedContext()
+        post(NOTIF_ID_SIEGE, lc.getString(R.string.notif_siege_sighted_title),
+            lc.getString(R.string.notif_siege_sighted_body, factionName, arrivesInMs.coerceAtLeast(0L).formatDurationMs(lc)))
+    }
+
+    fun showSiegeStarted(factionName: String) {
+        val lc = localizedContext()
+        post(NOTIF_ID_SIEGE, lc.getString(R.string.notif_siege_started_title), lc.getString(R.string.notif_siege_started_body, factionName))
+    }
+
+    fun showSiegeOver(held: Boolean) {
+        val lc = localizedContext()
+        post(NOTIF_ID_SIEGE,
+            lc.getString(if (held) R.string.notif_siege_held_title else R.string.notif_siege_breached_title),
+            lc.getString(R.string.notif_siege_over_body))
+    }
+
+    private fun post(id: Int, title: String, body: String) {
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID_SESSIONS)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setContentIntent(launchIntent())
+            .setAutoCancel(true)
+            .build()
+        postIfPermitted(id, notification)
     }
 
     private fun postIfPermitted(id: Int, notification: Notification) {

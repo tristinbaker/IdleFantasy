@@ -1,5 +1,8 @@
 package com.fantasyidler.ui.screen
 
+import com.fantasyidler.data.model.EnchantLine
+import com.fantasyidler.data.model.GearPreset
+import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
 import android.R as AndroidR
 import android.content.Context
 import androidx.compose.foundation.Image
@@ -23,12 +26,16 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
 import androidx.compose.material3.AlertDialog
+import com.fantasyidler.ui.components.RowGroupPosition
+import com.fantasyidler.ui.components.rowPosition
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.fantasyidler.ui.components.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -78,7 +85,6 @@ import com.fantasyidler.R
 import com.fantasyidler.repository.MercenaryRepository
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.data.json.BossData
-import com.fantasyidler.data.json.CookingRecipe
 import com.fantasyidler.data.json.DungeonData
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.json.SpellData
@@ -133,10 +139,13 @@ fun CombatScreen(
     }
     LaunchedEffect(initialDungeonKey, initialBossKey) {
         initialDungeonKey?.let { key -> viewModel.dungeonList(state.onElderIsle).firstOrNull { it.name == key }?.let(viewModel::selectDungeon) }
-        initialBossKey?.let { key -> viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet).firstOrNull { it.id == key }?.let(viewModel::selectBoss) }
+        initialBossKey?.let { key -> viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked).firstOrNull { it.id == key }?.let(viewModel::selectBoss) }
     }
 
     AppBannerEffect(state.snackbarMessage, viewModel::snackbarConsumed)
+    // Gear-tab equips run through InventoryViewModel, so its notices (level requirement,
+    // two-handed vs shield) need surfacing here too.
+    AppBannerEffect(invState.snackbarMessage, inventoryVm::snackbarConsumed)
 
     state.petFoundName?.let { petName ->
         AlertDialog(
@@ -221,14 +230,14 @@ fun CombatScreen(
                         text     = { Text(skillsTabLabel) },
                     )
                 }
-                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f)) { page ->
+                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
                     when (page) {
                         0 -> CombatSessionBanner(
                             session        = combatSession,
                             dungeons       = visibleDungeons,
                             // Raid bosses included: the banner resolves the boss's name,
                             // emoji, and HP panel from this list.
-                            bosses         = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet) + (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
+                            bosses         = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked) + (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
                             hiredMercs     = state.hiredMercs,
                             enemies        = viewModel.enemyMap,
                             skillLevels    = state.skillLevels,
@@ -248,7 +257,7 @@ fun CombatScreen(
                         )
                         1 -> CombatSelectionList(
                             dungeons            = visibleDungeons,
-                            bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet),
+                            bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked),
                             skillLevels         = state.skillLevels,
                             survivalRatings     = state.dungeonSurvivalRatings,
                             dungeonRuns         = state.dungeonRuns,
@@ -274,9 +283,9 @@ fun CombatScreen(
                             inventory      = invState.inventory,
                             equippedFood   = invState.equippedFood,
                             foodHealValues = inventoryVm.foodHealValues,
-                            cookingRecipes = inventoryVm.cookingRecipes,
                             allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
                             heirloomXp     = invState.heirloomXp,
+                            enchantments   = invState.enchantments,
                             context        = context,
                             totalAttack    = state.totalAttack,
                             totalStrength  = state.totalStrength,
@@ -291,6 +300,11 @@ fun CombatScreen(
                             onSlotTap      = inventoryVm::openSlotPicker,
                             onUnequip      = inventoryVm::unequip,
                             onEquipBest    = inventoryVm::equipBestGear,
+                            gearPresets    = state.gearPresets,
+                            onLoadPreset   = viewModel::loadGearPreset,
+                            onSavePreset   = viewModel::saveGearPreset,
+                            onRenamePreset = viewModel::renameGearPreset,
+                            onDeletePreset = viewModel::deleteGearPreset,
                             onEquipFood    = inventoryVm::equipFood,
                             onUnequipFood  = inventoryVm::unequipFood,
                             onSelectStyle  = viewModel::selectWeaponSlot,
@@ -345,11 +359,11 @@ fun CombatScreen(
                         text     = { Text(skillsTabLabel) },
                     )
                 }
-                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f)) { page ->
+                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
                     when (page) {
                         0 -> CombatSelectionList(
                             dungeons            = visibleDungeons,
-                            bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet),
+                            bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked),
                             skillLevels         = state.skillLevels,
                             survivalRatings     = state.dungeonSurvivalRatings,
                             dungeonRuns         = state.dungeonRuns,
@@ -375,9 +389,9 @@ fun CombatScreen(
                             inventory      = invState.inventory,
                             equippedFood   = invState.equippedFood,
                             foodHealValues = inventoryVm.foodHealValues,
-                            cookingRecipes = inventoryVm.cookingRecipes,
                             allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
                             heirloomXp     = invState.heirloomXp,
+                            enchantments   = invState.enchantments,
                             context        = context,
                             totalAttack    = state.totalAttack,
                             totalStrength  = state.totalStrength,
@@ -392,6 +406,11 @@ fun CombatScreen(
                             onSlotTap      = inventoryVm::openSlotPicker,
                             onUnequip      = inventoryVm::unequip,
                             onEquipBest    = inventoryVm::equipBestGear,
+                            gearPresets    = state.gearPresets,
+                            onLoadPreset   = viewModel::loadGearPreset,
+                            onSavePreset   = viewModel::saveGearPreset,
+                            onRenamePreset = viewModel::renameGearPreset,
+                            onDeletePreset = viewModel::deleteGearPreset,
                             onEquipFood    = inventoryVm::equipFood,
                             onUnequipFood  = inventoryVm::unequipFood,
                             onSelectStyle  = viewModel::selectWeaponSlot,
@@ -672,9 +691,9 @@ private fun CombatGearTab(
     inventory: Map<String, Int>,
     equippedFood: Map<String, Int>,
     foodHealValues: Map<String, Int>,
-    cookingRecipes: Map<String, CookingRecipe>,
     allEquipment: Map<String, EquipmentData>,
     heirloomXp: Map<String, Long>,
+    enchantments: Map<String, List<EnchantLine>>,
     context: Context,
     totalAttack: Int,
     totalStrength: Int,
@@ -689,6 +708,11 @@ private fun CombatGearTab(
     onSlotTap: (String) -> Unit,
     onUnequip: (String) -> Unit,
     onEquipBest: () -> Unit,
+    gearPresets: List<GearPreset>,
+    onLoadPreset: (Int) -> Unit,
+    onSavePreset: (String, Int?) -> Unit,
+    onRenamePreset: (Int, String) -> Unit,
+    onDeletePreset: (Int) -> Unit,
     onEquipFood: (String) -> Unit,
     onUnequipFood: (String) -> Unit,
     onSelectStyle: (String) -> Unit,
@@ -701,11 +725,9 @@ private fun CombatGearTab(
     val visibleArmorSlots = remember(ancientSignetSeen) {
         if (ancientSignetSeen) EquipSlot.ARMOR_SLOTS else EquipSlot.ARMOR_SLOTS - EquipSlot.SIGNET
     }
-    val cookedItemKeys = remember(cookingRecipes) {
-        cookingRecipes.values.map { it.cookedItem }.toSet()
-    }
-    val foodInInventory = remember(inventory, cookedItemKeys, foodHealValues, foodEatOrder) {
-        inventory.filterKeys { it in cookedItemKeys }.entries
+    // Pet treats heal nothing in combat, so they only show while still equipped from before (to take off).
+    val foodInInventory = remember(inventory, equippedFood, foodHealValues, foodEatOrder) {
+        inventory.filterKeys { it in foodHealValues || it in equippedFood }.entries
             .sortedBy {
                 when (foodEatOrder) {
                     "descending" -> -(foodHealValues[it.key] ?: 0)
@@ -765,6 +787,7 @@ private fun CombatGearTab(
                 xpLabel   = weaponXpLabel(allEquipment[equipped[weaponSlot]]?.combatStyle, context),
                 equipment = allEquipment[equipped[weaponSlot]],
                 heirloomXp = heirloomXp,
+                enchants  = equipped[weaponSlot]?.let { enchantments[it] }.orEmpty(),
                 onTap     = { onSlotTap(weaponSlot) },
                 onUnequip = { onUnequip(weaponSlot) },
             )
@@ -802,6 +825,7 @@ private fun CombatGearTab(
                 itemKey   = equipped[slot],
                 equipment = allEquipment[equipped[slot]],
                 heirloomXp = heirloomXp,
+                enchants  = equipped[slot]?.let { enchantments[it] }.orEmpty(),
                 onTap     = { onSlotTap(slot) },
                 onUnequip = { onUnequip(slot) },
             )
@@ -813,6 +837,16 @@ private fun CombatGearTab(
             ) {
                 Text(stringResource(R.string.profile_equip_best))
             }
+        }
+        item { SlotSectionHeader(stringResource(R.string.gear_preset_section)) }
+        item {
+            GearPresetsBlock(
+                presets  = gearPresets,
+                onLoad   = onLoadPreset,
+                onSave   = onSavePreset,
+                onRename = onRenamePreset,
+                onDelete = onDeletePreset,
+            )
         }
         item { SlotSectionHeader(stringResource(R.string.profile_food_dungeon)) }
         if (foodInInventory.isEmpty()) {
@@ -926,8 +960,8 @@ private fun CombatSkillsTab(
         )
     }
 
-    LazyColumn(Modifier.fillMaxSize()) {
-        items(COMBAT_SKILLS) { key ->
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 8.dp)) {
+        itemsIndexed(COMBAT_SKILLS) { index, key ->
             val gearBonus = when (key) {
                 Skills.ATTACK   -> totalAttackBonus
                 Skills.STRENGTH -> totalStrengthBonus
@@ -944,6 +978,7 @@ private fun CombatSkillsTab(
                 isPrestigeMaxed = key in prestigeMaxedSkills,
                 onOpenPrestige = onOpenPrestige.let { cb -> { cb(key) } },
                 onClick       = { tappedSkill = key },
+                position      = rowPosition(index, COMBAT_SKILLS.size),
             )
         }
         item { Spacer(Modifier.height(16.dp)) }
@@ -962,20 +997,24 @@ private fun CombatSkillRow(
     isPrestigeMaxed: Boolean = false,
     onOpenPrestige: (() -> Unit)? = null,
     onClick: () -> Unit = {},
+    position: RowGroupPosition = RowGroupPosition.SINGLE,
 ) {
     val context  = LocalContext.current
     val name     = GameStrings.skillName(context, skillKey)
     val emoji    = GameStrings.skillEmoji(skillKey)
     val progress = xpProgressFraction(xp)
+    val accent   = com.fantasyidler.ui.screen.skills.skillAccent(skillKey)
 
     SkillRowCard(
-        onClick = onClick,
+        onClick  = onClick,
+        accent   = accent,
+        position = position,
         icon = {
             Box(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    .background(accent.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center,
             ) {
                 val iconRes = GameStrings.skillIconRes(skillKey)

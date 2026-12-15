@@ -1,0 +1,15 @@
+services:
+  idlefantasy-sync:
+    build: .
+    image: idlefantasy-sync:latest
+    restart: unless-stopped
+    environment:
+      # Behind the reverse proxy, rate limits use the client address it forwards.
+      IF_SYNC_TRUST_PROXY: "1"
+    volumes:
+      - sync-data:/data
+    ports:
+      - "8085:8080"
+
+volumes:
+  sync-data:

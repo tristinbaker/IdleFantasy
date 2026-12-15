@@ -7,7 +7,11 @@ import kotlinx.serialization.Serializable
 data class TownBuildingData(
     val key: String,
     val tiers: List<TownBuildingTierData>,
-)
+    /** "town" for the town's own buildings, "defense" for the siege defenses (2.2.0). */
+    val category: String = "town",
+) {
+    val isDefense: Boolean get() = category == "defense"
+}
 
 @Serializable
 data class TownBuildingTierData(

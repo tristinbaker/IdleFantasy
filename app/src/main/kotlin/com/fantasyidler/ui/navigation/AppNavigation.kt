@@ -48,10 +48,15 @@ import androidx.navigation.NavController
 import com.fantasyidler.data.model.CombatGuilds
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.notification.SessionNotificationManager
+import com.fantasyidler.ui.screen.AppBannerCenter
 import com.fantasyidler.ui.screen.AppBannerHost
 import com.fantasyidler.ui.screen.BoneAltarScreen
 import com.fantasyidler.ui.screen.HouseScreen
 import com.fantasyidler.ui.screen.CarnivalScreen
+import com.fantasyidler.ui.screen.PetArenaScreen
+import com.fantasyidler.ui.screen.PetBattleScreen
+import com.fantasyidler.ui.screen.SiegeBattleScreen
+import com.fantasyidler.ui.screen.SiegeScreen
 import com.fantasyidler.ui.screen.TowerScreen
 import com.fantasyidler.ui.screen.ChurchScreen
 import com.fantasyidler.ui.screen.MonumentScreen
@@ -67,7 +72,8 @@ import com.fantasyidler.ui.screen.PrestigeDetailScreen
 import com.fantasyidler.ui.screen.HomeScreen
 import com.fantasyidler.ui.screen.InnScreen
 import com.fantasyidler.ui.screen.OnboardingScreen
-import com.fantasyidler.ui.screen.ProfileScreen
+import com.fantasyidler.ui.screen.StoryNoteHost
+import com.fantasyidler.ui.screen.profile.ProfileScreen
 import com.fantasyidler.ui.screen.QuestsScreen
 import com.fantasyidler.ui.screen.SeasonalEventScreen
 import com.fantasyidler.ui.screen.HomeScreenSettingsScreen
@@ -80,9 +86,13 @@ import com.fantasyidler.ui.screen.ThemeSettingsScreen
 import com.fantasyidler.ui.screen.ShopScreen
 import com.fantasyidler.ui.screen.SkillsScreen
 import com.fantasyidler.ui.screen.SlayerScreen
+import com.fantasyidler.ui.screen.skills.EnchantingScreen
 import com.fantasyidler.ui.screen.WorkerSkillsScreen
+import com.fantasyidler.ui.screen.CloudSyncHost
+import com.fantasyidler.ui.viewmodel.HiddenAchievementsViewModel
 import com.fantasyidler.ui.viewmodel.NavBadgeViewModel
 import com.fantasyidler.ui.viewmodel.OnboardingViewModel
+import com.fantasyidler.ui.viewmodel.StoryViewModel
 import com.fantasyidler.ui.viewmodel.SettingsViewModel
 
 @Composable
@@ -107,6 +117,12 @@ fun AppNavigation(
     }
 
     val navController = rememberNavController()
+    val storyVm: StoryViewModel = hiltViewModel()
+    val hiddenAchievementsVm: HiddenAchievementsViewModel = hiltViewModel()
+    LaunchedEffect(hiddenAchievementsVm) {
+        hiddenAchievementsVm.unlockBanners.collect { AppBannerCenter.enqueue(it) }
+    }
+    CloudSyncHost()
 
     LaunchedEffect(pendingNavigateTo) {
         when (pendingNavigateTo) {
@@ -135,11 +151,11 @@ fun AppNavigation(
     val currentDestination = backStackEntry?.destination
 
     val tabSubScreens: Map<String, Set<String>> = mapOf(
-        "home"   to setOf("shop", "settings", "inn", Screen.WorkerSkills.route, "guild_hall", "guild_detail/{guild}", "church", "slayer", "carnival", Screen.SeasonalEvent.route, Screen.Skills.openSkillRoute, Screen.Combat.startWithTab(CombatTabName.DUNGEONS)),
-        "skills" to setOf("farming", "mercantile", Screen.Slayer.route, Screen.BoneAltar.route, Screen.PrestigeDetail.route),
+        "home"   to setOf("shop", "settings", "inn", Screen.WorkerSkills.route, "guild_hall", "guild_detail/{guild}", "church", "slayer", "carnival", Screen.SeasonalEvent.route, Screen.Skills.openSkillRoute, Screen.Enchanting.route, Screen.Combat.startWithTab(CombatTabName.DUNGEONS)),
+        "skills" to setOf("farming", "mercantile", Screen.Slayer.route, Screen.Enchanting.route, Screen.BoneAltar.route, Screen.PrestigeDetail.route),
         "combat" to setOf(Screen.Tower.route),
         "profile" to setOf(Screen.Combat.startWithTab(CombatTabName.GEAR), Screen.PrestigeDetail.route),
-        "quests" to setOf(Screen.Skills.openSkillRoute, Screen.Slayer.route, Screen.Combat.route),
+        "quests" to setOf(Screen.Skills.openSkillRoute, Screen.Slayer.route, Screen.Enchanting.route, Screen.Combat.route),
     )
 
     Scaffold(
@@ -150,7 +166,7 @@ fun AppNavigation(
             ) {
                 Screen.bottomNavItems.forEach { screen ->
                     val onTabRoot = currentDestination?.hierarchy?.any { it.route == screen.route } == true
-                    val onSkillsDeepLink = screen is Screen.Skills && currentDestination?.route == Screen.Skills.openSkillRoute
+                    val onSkillsDeepLink = screen is Screen.Skills && currentDestination?.route in setOf(Screen.Skills.openSkillRoute, Screen.Enchanting.route)
                     val selected = onTabRoot || onSkillsDeepLink
 
                     val isHome = screen is Screen.Home
@@ -256,6 +272,10 @@ fun AppNavigation(
                     onNavigateToBuilder      = { navController.navigate(Screen.Builder.route) },
                     onNavigateToHouse        = { navController.navigate(Screen.House.route) },
                     onNavigateToCarnival     = { navController.navigate(Screen.Carnival.route) },
+                    onNavigateToPetArena     = { navController.navigate(Screen.PetArena.route) },
+                    onNavigateToPetBattle    = { navController.navigate(Screen.PetBattle.route) },
+                    onNavigateToSiege        = { navController.navigate(Screen.Siege.route) },
+                    onNavigateToSiegeBattle  = { navController.navigate(Screen.SiegeBattle.route) },
                     onNavigateToSeasonalEvent = { navController.navigate(Screen.SeasonalEvent.route) },
                     onNavigateToElderIsleShop = { navController.navigate(Screen.ElderIsleShop.route) },
                     onNavigateToElderArmorMaster = { navController.navigate(Screen.ElderArmorMaster.route) },
@@ -426,6 +446,12 @@ fun AppNavigation(
                     onNavigateToPrestige = { skill -> navController.navigate(Screen.PrestigeDetail.createRoute(skill)) },
                 )
             }
+            paneComposable(Screen.Enchanting.route) { entry ->
+                EnchantingScreen(
+                    onBack = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                    onNavigateToPrestige = { skill -> navController.navigate(Screen.PrestigeDetail.createRoute(skill)) },
+                )
+            }
             paneComposable(Screen.BoneAltar.route) { entry ->
                 BoneAltarScreen(
                     onBack = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
@@ -445,6 +471,36 @@ fun AppNavigation(
             paneComposable(Screen.Carnival.route) { entry ->
                 CarnivalScreen(
                     onBack = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                )
+            }
+            paneComposable(Screen.PetArena.route) { entry ->
+                PetArenaScreen(
+                    onBack  = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                    onWatch = { navController.navigate(Screen.PetBattle.route) },
+                )
+            }
+            paneComposable(Screen.PetBattle.route) { entry ->
+                PetBattleScreen(
+                    onBack = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                )
+            }
+            paneComposable(Screen.Siege.route) { entry ->
+                SiegeScreen(
+                    onBack        = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                    onWatch       = { navController.navigate(Screen.SiegeBattle.route) },
+                    onOpenBuilder = { navController.navigate(Screen.Builder.route) },
+                    onRewatch     = { navController.navigate(Screen.SiegeRewatch.route) },
+                )
+            }
+            paneComposable(Screen.SiegeBattle.route) { entry ->
+                SiegeBattleScreen(
+                    onBack = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                )
+            }
+            paneComposable(Screen.SiegeRewatch.route) { entry ->
+                SiegeBattleScreen(
+                    onBack  = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                    rewatch = true,
                 )
             }
             paneComposable(Screen.Tower.route) { entry ->
@@ -476,6 +532,9 @@ fun AppNavigation(
             }
         }
     }
+    // Main story notes pop up over whatever screen is showing (e.g. a dungeon's
+    // "upon selection" note right after tapping Start on the Combat screen).
+    StoryNoteHost(storyVm)
     AppBannerHost()
 }
 
@@ -491,6 +550,7 @@ private fun BoundSkillsScreen(
     SkillsScreen(
         openSkill             = openSkill,
         onNavigateToSlayer    = { navController.navigate(Screen.Slayer.route) },
+        onNavigateToEnchanting = { navController.navigate(Screen.Enchanting.route) },
         onNavigateToBoneAltar = { navController.navigate(Screen.BoneAltar.route) },
         onNavigateToPrestige  = { skill -> navController.navigate(Screen.PrestigeDetail.createRoute(skill)) },
     )

@@ -1,3 +1,147 @@
+v2.3.6
+• Achievements now stay unlocked once earned, even when new content is added
+• Enchant rolls now give every value in the range equal odds
+• Rune, arrow and nail pickers now count items made, and run just enough crafts for your selected ash
+• Changing the daily reset time no longer resets dailies, weeklies or daily limits; the new time applies from the next reset
+
+v2.3.5
+• Enchanting scrolls scribe much faster, and every scroll quest asks for a third as many scrolls
+• Skipping a Slayer task and claiming a seasonal XP boost now need a short hold, so a stray tap can't spend them
+• Siege warbands crowd right up to the wall instead of the back rows hanging back, and fallen attackers no longer vanish and reappear before dying
+
+v2.3.4
+• Enchanting scrolls take much longer to scribe, so reaching 99 now takes about as long as Runecrafting
+• The Rime Wyrm now has boss art
+• Skill menus no longer leave empty space below the list (thanks Am3lia-dev!)
+• German translation is now complete (thanks fulmeek!), plus Russian, Italian and Spanish updates (thanks jmmartinell!)
+
+v2.3.3
+• Fixed Go to skill on enchanting quests and the Enchanters' Guild taking over the Quests or Home tab
+• Collect messages now include the Emerald sigil loot bonus, and quests count those extra items
+• Petpedia shows each pet's ascension stars, and a new Not ascended filter lists pets with tiers left to gain
+• Skill bonus lines on small screens now wrap between bonuses instead of in the middle of one
+• Skill and trade route cards no longer resize and jump when your queue fills up
+• Tower collect summaries now show the food, arrows and runes you used
+• Fixed the Tower floor 250 milestone listing the wrong Void Staff stats
+
+v2.3.2
+• New Skill colours setting: per skill, by category, or your theme's colour (so custom themes apply)
+• Craft lists are more compact, and the skill header scrolls away while the filters stay pinned
+• Swipe left or right on a craft list to change category; the metal you picked stays selected
+• New Quests filter in craft menus shows only recipes a quest needs
+• Craft, Firemaking, Runecrafting and Prayer cards drop the Select button; just tap the card
+• Enchanting now has the Quests and Skill Tree buttons like other skills
+• Mercantile and Farming match the new skill screen look
+• Selected filter chips are now clearly highlighted in your theme colour
+• Infinite Tower now keeps getting harder past floor 250, up to floor 1,000; only the best enchanted gear reaches the top
+• Higher Tower floors pay more coins and XP per kill, up to +75% at floor 1,000 (ironmen get the coins)
+• New Tower milestones at 300 and every 100 floors after: Tower XP, Tower-only attack and defense, and coin drops
+• New titles at floors 500 and 1,000
+• If your current Tower floor is now too tough, you'll drop back to your last checkpoint and keep your best floor
+• Fixed crafting pets: crafts now roll once per minute they run, so tiny crafts no longer drop pets far too often and long crafts no longer too rarely
+• Deja Vu and Pet Hater count crafting by time spent, like gathering
+• Pet Arena auto-feed settings moved to the Treats tab
+
+v2.3.1
+• Saved gear loadouts: save your combat gear, style, arrows and spell under a name and swap back in one tap
+• Enchant tab: search, sort by level, name or enchant, and filter by style, slot or enchanted
+• Enchanting shows each item's base and enchanted stats, and the reveal shows stats for the old and new roll
+• Legendary Empowered capes also raise the cape's XP bonus, worn or on the Cape Rack
+• Skill screens redesigned to match Enchanting: a level header, cards with level badges and material chips, and clear Start, Queue and Make buttons
+• The skills list is grouped into clean sections with skill colors, and the running session card shows a progress bar
+• Fixed skill menus closing when you flick quickly back to the top of the list
+• Inn workers' Crafting, Herblore and Construction lists have the same filters as yours
+• Deja Vu can now be earned from crafting skills: each crafting session counts as one roll
+• Pet Arena fights now end the moment your team wins or loses instead of running out the minute
+• Enchant quality labels now match the number shown: only the top value of a range is Perfect
+• The Enchanters Guild now shows its icon in the Guild Hall
+
+v2.3.0
+• Petpedia: replaces the Pets tab with a full catalogue of every pet, showing stats, where to find it, evolutions, moves and a lore entry you unlock by finding it
+• The running dungeon card and Recent Activity show the combat style, Repeat Action keeps it, and dungeons are called Dungeon everywhere
+• Items gathered on expeditions now count toward seasonal event bounties
+• The crafting screen's XP preview now includes the 2x XP boost after prestiging a skill
+• Enchanting: a new skill. Scribe scrolls from runes and logs, then enchant your weapons, armor and tools
+• Add a gem to an enchant to guarantee a stronger roll
+• Fuse 4 enchantment scrolls into 1 of the next tier, and sell spare scrolls for what went into them
+• Enchanting prestige tree: Thrift, Salvage and Mastery, including a second enchant line on Legendary gear
+• Enchanters Guild, Enchanting quests, dailies and weeklies, the Enchanting cape and the Master Enchanter title
+• New pet: the Spellbound Owlet, found while scribing
+• Six Enchanting achievements
+
+v2.2.2
+• Hoeing a new plot takes 3 days as intended. Plots already being hoed finish 4 days sooner
+
+v2.2.1
+• Fixed combat eating your whole food supply at full HP when an enemy can hit harder than your max HP
+• Redesigned Settings: grouped cards with icons, clearer sections, and simpler controls
+• Hoe a new plot: once farming prestige is maxed, spend 7 days hoeing each of up to 7 extra plots
+• Notification settings: choose after every session or when the queue is empty, and turn each type on or off
+• Fixed a Pet Arena queue paused for rest sending a session complete notification
+
+v2.2.0
+• Town Sieges: build the Palisade and a warband marches on your town each day. Hold the walls for loot and a tougher warband next time
+• Six siege defenses to build, each spending the arrows, runes, logs, food, spikes or planks you choose
+• Watch sieges live on the battlefield, or rewatch the last one from History
+• Clean holds climb up to 3 threat levels at once. Every fifth level a warlord leads the attack and may drop the new Warhound pet
+• Slay the Void Herald to earn the Guardian armor set, the best defense outside Elder Isle
+• Siege titles, achievements and a weekly quest. Sieges are optional and can be turned off in Settings
+• Smithing: spike traps from bronze to runite
+• Pet Arena auto-feed: choose which treats it uses and the order it eats them
+• Duplicate pet drops ascend a pet one tier, up to Legendary strength. Pets you can only get once start at Legendary strength
+• The Carnival's Juggling Imp can be bought again to ascend it
+• Tap a pet in the Pet Arena to see its moves, matchups and tier
+• Tap the battle message box for the full battle log
+• Two new Arena achievements for ascending pets
+
+v2.1.3
+• Cloud save sync: keep all three save slots in sync between your phone and PC. Off until you turn it on in Settings, and you can use your own server
+• A Pet Arena queue keeps going while you play another character or while the app is closed, and catches up on any fights it missed
+• Added a Combat Basics page to the wiki: a plain overview of combat for new players
+
+v2.1.2
+• The Bone Dry hidden achievement now counts any boss with a pet, so 500 dry wins on Balrog or Void Sovereign unlock it too
+• Lower battery use in the background: on-screen timers pause while the app isn't visible
+• Updated French, German, Italian, Russian and Spanish translations
+• Elder Isle survival predictions and queued isle fights now use your isle levels for heirloom gear and combat stats, matching a direct isle start
+• Pet Arena trainers can now be challenged ×1 to ×100 times in a row, like bosses; a loss ends the run
+• A running Pet Arena battle can now be abandoned from Home or the arena, like any other session
+• The Pet Arena queue now shows about how long each fight and the whole queue will take
+• New Pet Arena battles start from the mainland only; queued battles keep running on the Elder Isle and can be collected there
+
+v2.1.1
+• Bones buried in Prayer sessions now count toward the Ossuary achievement, not just bones buried at the Bone Altar
+• A running Pet Arena battle is no longer lost when you switch to another character and back
+• Added a Pet Arena queue: line up fights and they run one after another, with one combined results screen
+• Added Auto-feed to the Pet Arena: before each battle, hurt pets eat your best treats until they're full
+• Added Battle again to the Pet Arena results screen
+• Pet treats no longer show up in the combat gear food list
+• Added a Treats tab to the Pet Arena showing the treats you have and how to cook more
+
+v2.1.0
+• Added 30 hidden achievements: extra challenges that don't count toward completion
+• Added ranged and magic armour: 7 tiers each of hide and robes, crafted with Crafting
+• Added the Pet Arena: level up your pets, evolve them, battle wild zones and earn 8 trainer badges
+• Pet boosts now grow as your pets level up, up to double at level 99
+• Added pet treats, cooked from crops: they heal your pets and make them Well Fed for their next battle
+• Pet battles play out live on a Pokemon-style battle screen, with moves, critical hits, burns and evolution scenes
+• Added the Ultimate Challenge: 8 fully trained pets against Aetherion, the First Beast, for a 1 in 100 shot at the rarest pet
+
+v2.0.0
+• Idle Fantasy now has a main story
+• Fixed a crash when hiding completed quests
+• The Burn button now shows when the queue is full
+• Isle quest progress no longer wraps one digit per line at large font sizes
+• A message now explains when a two-handed weapon and a shield replace each other
+• Guild capes are now granted to players who reached guild level 10 before capes existed
+• Compact Numbers now also applies to your coin total
+• Boss losses now count as deaths in your combat history
+• Inventory, Bestiary and Armory filters now scroll away with the list
+• New setting to turn off swiping between tabs
+• Altar visits now show in Recent Activity
+• Clearer Flow-state tooltips
+• Updated Czech, Dutch, French, German, Italian, Polish and Ukrainian translations
+
 v1.16.0
 • Seasonal events now rotate automatically every season, year after year
 • New winter event: Frostfall, with two expeditions, the Rime Wyrm boss, Snowball Toss and a new reward track

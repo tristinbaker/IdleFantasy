@@ -1,0 +1,68 @@
+{
+  "minor_enchant_scroll": {
+    "display_name": "Minor Enchantment Scroll",
+    "level_required": 1,
+    "materials": {
+      "log": 2,
+      "air_rune": 10
+    },
+    "output_quantity": 1,
+    "xp_per_item": 60,
+    "time_per_item": 60
+  },
+  "lesser_enchant_scroll": {
+    "display_name": "Lesser Enchantment Scroll",
+    "level_required": 20,
+    "materials": {
+      "oak_log": 2,
+      "water_rune": 10
+    },
+    "output_quantity": 1,
+    "xp_per_item": 300,
+    "time_per_item": 60
+  },
+  "greater_enchant_scroll": {
+    "display_name": "Greater Enchantment Scroll",
+    "level_required": 40,
+    "materials": {
+      "maple_log": 2,
+      "fire_rune": 10
+    },
+    "output_quantity": 1,
+    "xp_per_item": 1200,
+    "time_per_item": 60
+  },
+  "grand_enchant_scroll": {
+    "display_name": "Grand Enchantment Scroll",
+    "level_required": 60,
+    "materials": {
+      "yew_log": 2,
+      "chaos_rune": 10
+    },
+    "output_quantity": 1,
+    "xp_per_item": 4000,
+    "time_per_item": 60
+  },
+  "mythic_enchant_scroll": {
+    "display_name": "Mythic Enchantment Scroll",
+    "level_required": 80,
+    "materials": {
+      "magic_log": 2,
+      "death_rune": 15
+    },
+    "output_quantity": 1,
+    "xp_per_item": 9000,
+    "time_per_item": 60
+  },
+  "legendary_enchant_scroll": {
+    "display_name": "Legendary Enchantment Scroll",
+    "level_required": 99,
+    "materials": {
+      "redwood_log": 3,
+      "blood_rune": 20
+    },
+    "output_quantity": 1,
+    "xp_per_item": 15000,
+    "time_per_item": 60
+  }
+}

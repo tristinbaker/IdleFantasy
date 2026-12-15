@@ -1,5 +1,7 @@
 package com.fantasyidler.ui.viewmodel
 
+import com.fantasyidler.simulator.ArrowStats
+import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.data.json.SpellData
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.OwnedPet
@@ -20,14 +22,7 @@ internal val PREVIEW_ARROW_TIERS = listOf(
     "steel_arrow", "iron_arrow", "bronze_arrow",
 )
 
-internal val PREVIEW_ARROW_STRENGTH_BONUS = mapOf(
-    "bronze_arrow"     to 7,
-    "iron_arrow"       to 10,
-    "steel_arrow"      to 16,
-    "mithril_arrow"    to 22,
-    "adamantite_arrow" to 31,
-    "runite_arrow"     to 49,
-)
+internal val PREVIEW_ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 
 /**
  * Pre-simulates one dungeon run to estimate the XP a queued action will pay out.
@@ -84,10 +79,10 @@ internal fun estimateDungeonPreviewXp(
     val staffCoversRune  = combatStyle == "magic" && selectedSpell != null && (weapon?.infiniteRunes == "all" || weapon?.infiniteRunes == selectedSpell.runeType)
     val simulatorRuneKey = if (combatStyle == "magic" && selectedSpell != null && !staffCoversRune) selectedSpell.runeType else null
 
-    val petBoostPct = if (flags.ironman) 0 else try {
-        json.decodeFromString<List<OwnedPet>>(petsJson).sumOf { pet ->
+    val petBoostPct = try {
+        PetBattle.boostingPets(json.decodeFromString<List<OwnedPet>>(petsJson), flags.ironman).sumOf { pet ->
             val pd = gameData.pets[pet.id]
-            if (pd != null && (pd.boostedSkill == "combat" || pd.boostedSkill == "all")) pd.boostPercent else 0
+            if (pd != null && (pd.boostedSkill == "combat" || pd.boostedSkill == "all")) PetBattle.boostPercent(pd.boostPercent, pet.xp) else 0
         }
     } catch (_: Exception) { 0 }
 
@@ -98,7 +93,7 @@ internal fun estimateDungeonPreviewXp(
         playerStrength      = (levels[Skills.STRENGTH]  ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
         playerDefence       = (levels[Skills.DEFENSE]   ?: 1) + totalDefenseBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),
         blessingDefBonus    = ChurchRepository.defBonus(flags, blessingPrayerCapeMult(flags, equipped, inventory.keys, gameData), gameData.blessings),
-        playerHp            = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.combatStatBonus(Skills.HITPOINTS, flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
+        playerHp            = (levels[Skills.HITPOINTS] ?: 1) + boostRepo.hpLevelBonus(flags, levels[Skills.HITPOINTS] ?: 1) + flags.towerHpBonus,
         weaponAttackBonus   = totalAttackBonus,
         weaponStrengthBonus = totalStrengthBonus,
         combatStyle         = combatStyle,

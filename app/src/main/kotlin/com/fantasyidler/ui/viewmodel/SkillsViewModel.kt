@@ -1,5 +1,6 @@
 package com.fantasyidler.ui.viewmodel
 
+import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.util.withAppLocale
 
 import androidx.lifecycle.ViewModel
@@ -263,7 +264,7 @@ class SkillsViewModel @Inject constructor(
                 },
                 blessingXpPct         = blessingXpPercent(flags.ironman, flags.onElderIsle, ChurchRepository.xpMultiplier(flags, capeMult, gameData.blessings)),
                 petBoosts             = listOf(Skills.MINING, Skills.WOODCUTTING, Skills.FISHING, Skills.AGILITY)
-                    .associateWith { if (flags.ironman || flags.onElderIsle) 0 else petBoostFor(player.pets, it) },
+                    .associateWith { if (flags.onElderIsle) 0 else petBoostFor(player.pets, it, flags.ironman) },
                 sessionDurationMs     = if (flags.onElderIsle)
                     SkillSimulator.elderSessionDurationMs(flags.elderSkillLevels[Skills.AGILITY] ?: 1)
                     else SkillSimulator.sessionDurationMs(levels[Skills.AGILITY] ?: 1, boostRepo.sessionFloorReductionMin(flags), townRepo.playerSessionDurationMultiplier(flags)),
@@ -287,7 +288,7 @@ class SkillsViewModel @Inject constructor(
                 inventory             = inv,
                 cropsReadyCount       = cropsReady,
                 petBoostBySkill       = if (flags.onElderIsle) emptyMap() else (Skills.GATHERING + Skills.CRAFTING_SKILLS + Skills.SUPPORT + listOf(Skills.AGILITY, Skills.SLAYER))
-                    .associateWith { key -> if (flags.ironman) 0 else petBoostFor(player.pets, key) }
+                    .associateWith { key -> petBoostFor(player.pets, key, flags.ironman) }
                     .filterValues { it > 0 },
                 thievingSuccessBonus  = if (flags.onElderIsle) 0.0 else boostRepo.thievingSuccessBonus(flags),
                 activeQuests          = activeQuests,
@@ -444,6 +445,27 @@ class SkillsViewModel @Inject constructor(
     }
 
     fun dismissSheet() = _uiState.update { it.copy(sheetSkill = null) }
+
+    /**
+     * Every activity [skill] unlocks on the current side of the sea, as (kind, key, level).
+     * Kind tells the sheet header how to name the key: "item", "agility" or "npc".
+     * Crafting skills read their recipes from CraftingViewModel instead.
+     */
+    fun unlockLadder(skill: String): List<Triple<String, String, Int>> {
+        val onIsle = uiState.value.onElderIsle
+        fun keep(key: String, elderSet: Set<String>) = if (onIsle) key in elderSet else key !in elderSet
+        val E = com.fantasyidler.data.model.ElderContent
+        return when (skill) {
+            Skills.MINING       -> gameData.ores.filter { keep(it.key, E.ORES) }.map { Triple("item", it.key, it.value.levelRequired) }
+            Skills.WOODCUTTING  -> gameData.trees.filter { keep(it.key, E.TREES) }.map { Triple("item", it.value.logName, it.value.levelRequired) }
+            Skills.FISHING      -> gameData.fish.filter { keep(it.key, E.FISH) }.map { Triple("item", it.key, it.value.levelRequired) }
+            Skills.AGILITY      -> gameData.agilityCourses.filter { keep(it.key, E.AGILITY_COURSES) }.map { Triple("agility", it.key, it.value.levelRequired) }
+            Skills.FIREMAKING   -> gameData.logs.filter { keep(it.key, E.LOGS) }.map { Triple("item", it.key, it.value.levelRequired) }
+            Skills.RUNECRAFTING -> if (onIsle) emptyList() else gameData.runes.map { Triple("item", it.key, it.value.levelRequired) }
+            Skills.THIEVING     -> if (onIsle) emptyList() else gameData.thievingNpcs.map { Triple("npc", it.key, it.value.levelRequired) }
+            else                -> emptyList()
+        }
+    }
 
     // ------------------------------------------------------------------
     // Session start
@@ -1278,7 +1300,7 @@ class SkillsViewModel @Inject constructor(
         Skills.MINING, Skills.FISHING, Skills.WOODCUTTING, Skills.FARMING, Skills.THIEVING,
         Skills.FIREMAKING, Skills.AGILITY, Skills.SMITHING, Skills.COOKING, Skills.FLETCHING,
         Skills.CRAFTING, Skills.RUNECRAFTING, Skills.HERBLORE, Skills.CONSTRUCTION,
-        Skills.PRAYER, Skills.MERCANTILE, Skills.SLAYER,
+        Skills.ENCHANTING, Skills.PRAYER, Skills.MERCANTILE, Skills.SLAYER,
     )
 
     private fun computeSheetQuests(
@@ -1619,15 +1641,14 @@ class SkillsViewModel @Inject constructor(
     }
 
     private fun petBoostFor(petsJson: String, skillKey: String, ironman: Boolean = false): Int {
-        if (ironman) return 0
         val pets = try {
             json.decodeFromString<List<OwnedPet>>(petsJson)
         } catch (_: Exception) {
             return 0
         }
-        return pets.sumOf { pet ->
+        return PetBattle.boostingPets(pets, ironman).sumOf { pet ->
             val pd = gameData.pets[pet.id]
-            if (pd != null && (pd.boostedSkill == skillKey || pd.boostedSkill == "all")) pd.boostPercent else 0
+            if (pd != null && (pd.boostedSkill == skillKey || pd.boostedSkill == "all")) PetBattle.boostPercent(pd.boostPercent, pet.xp) else 0
         }
     }
 

@@ -7,6 +7,9 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fantasyidler.data.db.AppDatabase
 import com.fantasyidler.data.model.SessionFrame
+import com.fantasyidler.repository.PetArenaRepository
+import com.fantasyidler.repository.SiegeAlarmScheduler
+import com.fantasyidler.repository.SiegeRepository
 import com.fantasyidler.repository.BackupScheduler
 import com.fantasyidler.repository.BoostRepository
 import com.fantasyidler.repository.BuffNotificationScheduler
@@ -28,6 +31,7 @@ import com.fantasyidler.repository.TitleRepository
 import com.fantasyidler.repository.TownRepository
 import com.fantasyidler.repository.WeeklyQuestRepository
 import com.fantasyidler.repository.WorkerQueuedSessionStarter
+import com.fantasyidler.repository.StoryRepository
 import javax.inject.Provider
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -91,6 +95,7 @@ class DungeonRuneCollectTest {
             gameData,
             db.playerDao(),
             playerRepo,
+            StoryRepository(playerRepo),
         )
         val questRepo = QuestRepository(db.questProgressDao(), gameData)
         val townRepo = TownRepository(gameData, playerRepo, questRepo, boostRepo)
@@ -116,12 +121,16 @@ class DungeonRuneCollectTest {
         val backupScheduler = BackupScheduler(context, sessionRepo, globalStateRepo)
         val saveSlotRepo = SaveSlotRepository(
             context, playerRepo, sessionRepo, questRepo, farmingRepo, guildRepo,
-            globalStateRepo, queuedStarter, workerStarter, backupScheduler, buffScheduler, json,
+            globalStateRepo, queuedStarter, workerStarter, backupScheduler, buffScheduler, json, PetArenaRepository(playerRepo, sessionRepo, gameData, json),
+            SiegeRepository(playerRepo, sessionRepo, gameData, MercenaryRepository(playerRepo, gameData), SiegeAlarmScheduler(context), json),
         )
         viewModel = HomeViewModel(
             boostRepo, context, playerRepo, sessionRepo, gameData, questRepo, guildRepo,
             townRepo, queuedStarter, workerStarter, slayerRepo, monumentRepo, seasonalRepo,
-            titleRepo, saveSlotRepo, json,
+            titleRepo, saveSlotRepo, StoryRepository(playerRepo), json,
+            PetArenaRepository(playerRepo, sessionRepo, gameData, json),
+            SiegeRepository(playerRepo, sessionRepo, gameData, MercenaryRepository(playerRepo, gameData), SiegeAlarmScheduler(context), json),
+            farmingRepo,
         )
         runBlocking { playerRepo.getOrCreatePlayer() }
     }

@@ -173,17 +173,17 @@
 
     <!-- Crafting -->
     <string name="quest_crafting_1_name">Artesanía I</string>
-    <string name="quest_crafting_1_objective">Craft 100 Anillos de Plata</string>
+    <string name="quest_crafting_1_objective">Fabrica 100 Anillos de Plata</string>
     <string name="quest_crafting_2_name">Artesanía II</string>
-    <string name="quest_crafting_2_objective">Craft 250 Anillos de Oro</string>
+    <string name="quest_crafting_2_objective">Fabrica 250 Anillos de Oro</string>
     <string name="quest_crafting_3_name">Artesanía III</string>
-    <string name="quest_crafting_3_objective">Craft 500 Anillos de Platino</string>
+    <string name="quest_crafting_3_objective">Fabrica 500 Anillos de Platino</string>
     <string name="quest_crafting_4_name">Artesanía IV</string>
-    <string name="quest_crafting_4_objective">Craft 750 Anillos de Plata con Zafiro</string>
+    <string name="quest_crafting_4_objective">Fabrica 750 Anillos de Plata con Zafiro</string>
     <string name="quest_crafting_5_name">Artesanía V</string>
-    <string name="quest_crafting_5_objective">Craft 1000 Anillos de Oro con Zafiro</string>
+    <string name="quest_crafting_5_objective">Fabrica 1000 Anillos de Oro con Zafiro</string>
     <string name="quest_crafting_6_name">Artesanía VI</string>
-    <string name="quest_crafting_6_objective">Craft 1500 Anillos de Platino con Diamante</string>
+    <string name="quest_crafting_6_objective">Fabrica 1500 Anillos de Platino con Diamante</string>
 
     <!-- Monster slayer chains -->
     <string name="quest_goblin_slayer_1_name">Cazador de Goblins I</string>
@@ -522,7 +522,7 @@
     <string name="quest_obj_dungeon_magic_only">Completa %1$s usando solo magia</string>
     <string name="quest_obj_dungeon_no_food">Completa %1$s sin usar comida</string>
     <string name="quest_obj_collect">Recoge %1$d %2$s en combate</string>
-    <string name="quest_obj_slayer_task">Completa %1$d tareas del Cazador</string>
+    <string name="quest_obj_slayer_task">Completa %1$d tareas de Slayer</string>
 
     <string name="skilling_dungeon_shattered_spire_note_1">Piedra carbonizada y vidrio fundido en cien metros a la redonda. Lo que haya ocurrido aquí fue catastrófico.</string>
     <string name="skilling_dungeon_shattered_spire_note_2">Una página arrancada de un diario de investigación: «El experimento de convergencia supera todas las previsiones. Debemos seguir adelante».</string>
@@ -574,4 +574,20 @@
     <string name="skilling_dungeon_shadow_vault_note_3">Un estuche es distinto de los demás. Lleva el sello del tesoro real. Está vacío.</string>
     <string name="skilling_dungeon_shadow_vault_note_4">Un diario privado: «El Gremio de las Sombras no es solo un gremio. Es un gobierno. Siempre han estado vigilando».</string>
     <string name="skilling_dungeon_shadow_vault_note_5">La cámara más profunda no está cerrada con llave. Está vigilada. Lo que espera dentro es el mayor secreto del Gremio, y sus protectores más peligrosos.</string>
+    <string name="quest_enchanting_1_name">Encantamiento I</string>
+    <string name="quest_enchanting_1_objective">Inscribe 8 Pergaminos de Encantamiento Mínimos</string>
+    <string name="quest_enchanting_2_name">Encantamiento II</string>
+    <string name="quest_enchanting_2_objective">Inscribe 17 Pergaminos de Encantamiento Menores</string>
+    <string name="quest_enchanting_3_name">Encantamiento III</string>
+    <string name="quest_enchanting_3_objective">Inscribe 25 Pergaminos de Encantamiento Mayores</string>
+    <string name="quest_enchanting_4_name">Encantamiento IV</string>
+    <string name="quest_enchanting_4_objective">Inscribe 33 Pergaminos de Encantamiento Grandiosos</string>
+    <string name="quest_enchanting_5_name">Encantamiento V</string>
+    <string name="quest_enchanting_5_objective">Inscribe 50 Pergaminos de Encantamiento Míticos</string>
+    <string name="quest_enchanting_6_name">Encantamiento VI</string>
+    <string name="quest_enchanting_6_objective">Inscribe 17 Pergaminos de Encantamiento Legendarios</string>
+    <string name="quest_daily_scribe_minor_name">Práctica de Pergaminos</string>
+    <string name="quest_daily_scribe_minor_objective">Inscribe 13 pergaminos de encantamiento mínimos.</string>
+    <string name="quest_daily_scribe_grand_name">Gran Encargo</string>
+    <string name="quest_daily_scribe_grand_objective">Inscribe 10 pergaminos de encantamiento grandiosos.</string>
 </resources>

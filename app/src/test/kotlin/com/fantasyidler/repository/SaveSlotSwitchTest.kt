@@ -71,7 +71,7 @@ class SaveSlotSwitchTest {
             boostRepo,
             db,
         )
-        sessionRepo = SessionRepository(db.skillSessionDao(), context, json, gameData, db.playerDao(), playerRepo)
+        sessionRepo = SessionRepository(db.skillSessionDao(), context, json, gameData, db.playerDao(), playerRepo, StoryRepository(playerRepo))
         val backupScheduler = BackupScheduler(context, sessionRepo, GlobalStateRepository(db.globalStateDao()))
         val questRepo = QuestRepository(db.questProgressDao(), gameData)
         globalStateRepo = GlobalStateRepository(db.globalStateDao())
@@ -91,7 +91,8 @@ class SaveSlotSwitchTest {
         saveSlotRepo = SaveSlotRepository(
             context, playerRepo, sessionRepo, questRepo, farmingRepo, guildRepo,
             globalStateRepo, queuedSessionStarter, workerStarter, backupScheduler,
-            buffNotifScheduler, json,
+            buffNotifScheduler, json, PetArenaRepository(playerRepo, sessionRepo, gameData, json),
+            SiegeRepository(playerRepo, sessionRepo, gameData, MercenaryRepository(playerRepo, gameData), SiegeAlarmScheduler(context), json),
         )
     }
 
@@ -232,6 +233,33 @@ class SaveSlotSwitchTest {
         assertEquals(listOf("a_completed"), completed.map { it.sessionId })
 
         assertTrue(File(context.filesDir, "save_slots/slot_2.json").exists())
+    }
+
+    @Test
+    fun `switching away and back keeps a running pet arena battle`() = runBlocking {
+        globalStateRepo.setActiveSaveSlot(1)
+        val base = System.currentTimeMillis()
+        seedCharacterA(base)
+        sessionRepo.insertSession(
+            SkillSession(
+                sessionId = "a_arena",
+                skillName = PetArenaRepository.SKILL_NAME,
+                startedAt = base,
+                endsAt = base + 3_600_000L,
+                completed = false,
+                activityKey = "meadow",
+                isWorkerSession = true,
+                workerSlot = PetArenaRepository.PET_ARENA_SLOT,
+            )
+        )
+        saveSlotRepo.switchTo(2)
+        assertNull(sessionRepo.getActiveWorkerSession(PetArenaRepository.PET_ARENA_SLOT))
+
+        saveSlotRepo.switchTo(1)
+
+        val arena = sessionRepo.getActiveWorkerSession(PetArenaRepository.PET_ARENA_SLOT)
+        assertEquals("a_arena", arena?.sessionId)
+        assertEquals(base + 3_600_000L, arena!!.endsAt)
     }
 
     @Test

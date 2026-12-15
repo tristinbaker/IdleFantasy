@@ -290,6 +290,16 @@
     "level_required": 1
   },
   {
+    "id": "weekly_siege_defender",
+    "display_name": "Hold the Walls",
+    "skill": "construction",
+    "type": "siege",
+    "target": "any",
+    "amount": 3,
+    "description": "Hold the town walls in 3 sieges this week.",
+    "level_required": 20
+  },
+  {
     "id": "weekly_guild_supporter",
     "display_name": "Guild Contributor",
     "skill": "combat",
@@ -298,5 +308,25 @@
     "amount": 20,
     "description": "Complete 20 guild daily requests this week.",
     "level_required": 1
+  },
+  {
+    "id": "weekly_scribe_minor",
+    "display_name": "Ink and Ink Again",
+    "skill": "enchanting",
+    "type": "craft",
+    "target": "minor_enchant_scroll",
+    "amount": 100,
+    "description": "Scribe 100 Minor Enchantment Scrolls this week.",
+    "level_required": 1
+  },
+  {
+    "id": "weekly_scribe_mythic",
+    "display_name": "Burning Pages",
+    "skill": "enchanting",
+    "type": "craft",
+    "target": "mythic_enchant_scroll",
+    "amount": 50,
+    "description": "Scribe 50 Mythic Enchantment Scrolls this week.",
+    "level_required": 80
   }
 ]

@@ -4,11 +4,13 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import com.fantasyidler.data.model.EquipSlot
+import com.fantasyidler.data.model.FarmingPatch
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerExport
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.SkillSessionExport
 import com.fantasyidler.data.model.Skills
+import com.fantasyidler.data.model.SyncBundle
 import com.fantasyidler.data.model.toExport
 import com.fantasyidler.data.model.toSkillSession
 import com.fantasyidler.simulator.XpTable
@@ -75,15 +77,29 @@ class SaveSlotRepository @Inject constructor(
     private val backupScheduler: BackupScheduler,
     private val buffNotifScheduler: BuffNotificationScheduler,
     private val json: Json,
+    private val petArenaRepo: PetArenaRepository,
+    private val siegeRepo: SiegeRepository,
 ) {
     private val slotsDir: File get() = File(context.filesDir, "save_slots")
 
     private fun slotFile(slot: Int) = File(slotsDir, "slot_$slot.json")
+
+    /** The farming patches stored for an inactive [slot]; null when its file is missing or unreadable. */
+    suspend fun inactiveSlotPatches(slot: Int): List<FarmingPatch>? = withContext(Dispatchers.IO) {
+        runCatching {
+            json.decodeFromString<PlayerExport>(playerRepo.stripJsonGarbage(slotFile(slot).readText())).farmingPatches
+        }.getOrNull()
+    }
     private fun metaFile(slot: Int) = File(slotsDir, "slot_$slot.meta.json")
     // Marker written before a switch begins and deleted on success; its presence at startup means
     // a switch crashed mid-way. Contents: a bare slot (pre-snapshot and legacy — disambiguated by
     // identity), "ready:<slot>" or "fresh:<ironman>:<slot>" (both written after the snapshot).
     private fun pendingSwitchFile() = File(slotsDir, "pending_switch.marker")
+    // Written once a cloud download's slot files are on disk and removed after the live import;
+    // holds the slot to import. Its presence at startup means that import was cut short.
+    private fun syncMarkerFile() = File(slotsDir, "pending_sync.marker")
+    /** This device's saves from before the last cloud download, for an undo. */
+    private fun syncBackupFile() = File(slotsDir, "sync_backup.json")
 
     // Serializes concurrent switches and lets other code (e.g. HomeViewModel.collectSession)
     // refuse to start work while a switch is running.
@@ -95,11 +111,11 @@ class SaveSlotRepository @Inject constructor(
     // Full-save export/import — shared with SettingsViewModel
     // ------------------------------------------------------------------
 
-    /** All sessions worth persisting: the active one plus completed ones, player and both worker slots. */
+    /** All sessions worth persisting: the active one plus completed ones, player, both worker slots and the Pet Arena. */
     suspend fun collectSessionExports(): List<SkillSessionExport> = buildList {
         sessionRepo.getActiveSession()?.let { add(it.toExport()) }
         addAll(sessionRepo.getAllCompletedSessions().map { it.toExport() })
-        for (slot in 1..2) {
+        for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT)) {
             sessionRepo.getActiveWorkerSession(slot)?.let { add(it.toExport()) }
             addAll(sessionRepo.getAllCompletedWorkerSessions(slot).map { it.toExport() })
         }
@@ -123,6 +139,7 @@ class SaveSlotRepository @Inject constructor(
         // and importing overwrites the current save's migration state wholesale, so this
         // must re-run here rather than relying on the one-time app-startup call.
         guildRepo.migrateLegacyGuildReputation()
+        farmingRepo.fixLegacyHoeing()
         sessionRepo.deleteAllSessions()
         sessionRepo.deleteAllWorkerSessions()
         val now = System.currentTimeMillis()
@@ -147,8 +164,121 @@ class SaveSlotRepository @Inject constructor(
         sessionRepo.recoverActiveSession(queuedSessionStarter)
         sessionRepo.recoverActiveWorkerSession(1, workerStarter)
         sessionRepo.recoverActiveWorkerSession(2, workerStarter)
+        sessionRepo.recoverPetArenaSession()
+        // The arena queue kept going while this character was away: run it forward to now.
+        petArenaRepo.advanceQueue()
+        // So did the siege clock: sight, start or finish whatever came due while away.
+        sessionRepo.recoverQueuelessSlotSession(SiegeRepository.SIEGE_SLOT)
+        siegeRepo.tick()
         rescheduleAlarmsFromFlags()
         return ironmanDemoted
+    }
+
+    // ------------------------------------------------------------------
+    // Cloud sync bundles (CloudSyncRepository)
+    // ------------------------------------------------------------------
+
+    /** Every slot as cloud sync uploads it: the live character exported fresh, the others from their files. */
+    suspend fun exportBundle(): SyncBundle = withContext(Dispatchers.IO) { switchMutex.withLock { exportBundleUnlocked() } }
+
+    private suspend fun exportBundleUnlocked(): SyncBundle {
+        val active = globalStateRepo.getActiveSaveSlot()
+        val slots = (1..MAX_SLOTS).mapNotNull { slot ->
+            when {
+                slot == active          -> slot to exportFullSave()
+                slotFile(slot).exists() -> slot to slotFile(slot).readText()
+                else                    -> null
+            }
+        }.toMap()
+        return SyncBundle(activeSlot = active, slots = slots)
+    }
+
+    /**
+     * Replaces every slot with [bundle] (a cloud download) and loads its active character,
+     * keeping what was here in [syncBackupFile] for an undo. Crash-safe like a switch: the slot
+     * files are written first, then a marker, then the live import, so recovery can finish it.
+     */
+    suspend fun applyBundle(bundle: SyncBundle) = withContext(Dispatchers.IO) {
+        require(bundle.activeSlot in 1..MAX_SLOTS && bundle.slots.containsKey(bundle.activeSlot)) { "Bundle has no active slot" }
+        require(bundle.slots.keys.all { it in 1..MAX_SLOTS }) { "Bundle slot out of range" }
+        switchMutex.withLock {
+            switchInProgress = true
+            try {
+                slotsDir.mkdirs()
+                writeAtomic(syncBackupFile(), json.encodeToString(SyncBundle.serializer(), exportBundleUnlocked()))
+                for (slot in 1..MAX_SLOTS) {
+                    val text = bundle.slots[slot]
+                    if (text == null) {
+                        slotFile(slot).delete()
+                        metaFile(slot).delete()
+                    } else {
+                        writeAtomic(slotFile(slot), text)
+                        writeMetaFor(slot, text)
+                    }
+                }
+                writeAtomic(syncMarkerFile(), bundle.activeSlot.toString())
+                finishSyncApply(bundle.activeSlot)
+            } finally {
+                switchInProgress = false
+            }
+        }
+    }
+
+    suspend fun hasSyncBackup(): Boolean = withContext(Dispatchers.IO) { syncBackupFile().exists() }
+
+    /** Keeps [bundle] as the undo backup without loading it (the cloud copy a player chose not to keep). */
+    suspend fun writeSyncBackup(bundle: SyncBundle) = withContext(Dispatchers.IO) {
+        switchMutex.withLock { writeAtomic(syncBackupFile(), json.encodeToString(SyncBundle.serializer(), bundle)) }
+    }
+
+    /** Puts back the saves from before the last cloud download; what is live now becomes the new backup. */
+    suspend fun restoreSyncBackup(): Boolean {
+        val text = withContext(Dispatchers.IO) { syncBackupFile().takeIf { it.exists() }?.readText() } ?: return false
+        val bundle = try { json.decodeFromString(SyncBundle.serializer(), text) } catch (_: Exception) { return false }
+        applyBundle(bundle)
+        return true
+    }
+
+    /** No progress on this device: a fresh live character and no other slot files. */
+    suspend fun isFreshDevice(): Boolean = withContext(Dispatchers.IO) {
+        val active = globalStateRepo.getActiveSaveSlot()
+        (1..MAX_SLOTS).none { it != active && slotFile(it).exists() } && roomHoldsNoMaterialProgress()
+    }
+
+    private suspend fun finishSyncApply(activeSlot: Int) {
+        importFullSave(slotFile(activeSlot).readText(), freezeSessionTimers = false)
+        globalStateRepo.setActiveSaveSlot(activeSlot)
+        syncMarkerFile().delete()
+        _switchEvents.tryEmit(Unit)
+    }
+
+    private fun writeMetaFor(slot: Int, exportText: String) {
+        try {
+            val export: PlayerExport = json.decodeFromString(playerRepo.stripJsonGarbage(exportText))
+            val meta = SaveSlotMeta(export.flags, export.skillLevels, export.coins, export.exportedAt)
+            writeAtomic(metaFile(slot), json.encodeToString(json.serializersModule.serializer<SaveSlotMeta>(), meta))
+        } catch (_: Exception) {
+            // The picker falls back to the full slot file when the summary is missing.
+            metaFile(slot).delete()
+        }
+    }
+
+    /** Finishes a cloud download whose live import was cut short; called under [switchMutex]. */
+    private suspend fun recoverSyncApplyLocked(): Boolean {
+        val marker = syncMarkerFile()
+        if (!marker.exists()) return false
+        val slot = try { marker.readText().trim().toIntOrNull() } catch (_: Exception) { null }
+        if (slot == null || slot !in 1..MAX_SLOTS || !slotFile(slot).exists()) {
+            marker.delete()
+            return false
+        }
+        switchInProgress = true
+        try {
+            finishSyncApply(slot)
+        } finally {
+            switchInProgress = false
+        }
+        return true
     }
 
     // ------------------------------------------------------------------
@@ -304,8 +434,9 @@ class SaveSlotRepository @Inject constructor(
         // completed switch reverted by stale marker data. Lock is held across one small
         // marker-file read + string parse (bounded).
         switchMutex.withLock {
+            val syncRecovered = recoverSyncApplyLocked()
             val marker = pendingSwitchFile()
-            if (!marker.exists()) return@withLock false
+            if (!marker.exists()) return@withLock syncRecovered
             val pending = try { parsePendingSwitch(marker.readText()) } catch (_: Exception) { null }
             if (pending == null) {
                 deletePendingSwitchMarker()
@@ -505,7 +636,7 @@ class SaveSlotRepository @Inject constructor(
             if (!livePlayerMatchesExport(export)) return null
             if (sessionRepo.getActiveSession() != null) return null
             if (sessionRepo.getAllCompletedSessions().isNotEmpty()) return null
-            for (slot in 1..2) {
+            for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT)) {
                 if (sessionRepo.getActiveWorkerSession(slot) != null) return null
                 if (sessionRepo.getAllCompletedWorkerSessions(slot).isNotEmpty()) return null
             }

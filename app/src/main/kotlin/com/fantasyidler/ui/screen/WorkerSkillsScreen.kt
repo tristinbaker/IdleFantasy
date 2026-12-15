@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,12 +31,23 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import com.fantasyidler.ui.components.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import com.fantasyidler.ui.components.rowPosition
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import com.fantasyidler.ui.screen.skills.LocalSkillSheetInfo
+import com.fantasyidler.ui.screen.skills.SkillSheetInfo
+import com.fantasyidler.ui.screen.skills.SkillSheetHeader
+import com.fantasyidler.ui.screen.skills.SkillCard
+import com.fantasyidler.ui.screen.skills.MaterialsLine
+import com.fantasyidler.ui.screen.skills.SkillOwnedPill
+import com.fantasyidler.ui.screen.skills.currentSkillAccent
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -47,6 +59,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -68,6 +81,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
+import com.fantasyidler.ui.screen.skills.craftsForItems
 import com.fantasyidler.data.model.SkillSession
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.data.model.WorkerTier
@@ -204,7 +218,8 @@ fun WorkerSkillsScreen(
 
             // Gathering skills (no farming, no agility)
             item(key = "header_gathering") { SectionHeader(stringResource(R.string.label_gathering_skills)) }
-            items(Skills.GATHERING.filter { it != Skills.FARMING && it != Skills.AGILITY }, key = { "worker_gather_$it" }) { key ->
+            val workerGather = Skills.GATHERING.filter { it != Skills.FARMING && it != Skills.AGILITY }
+            itemsIndexed(workerGather, key = { _, it -> "worker_gather_$it" }) { index, key ->
                 val efficiency = when (key) {
                     Skills.MINING      -> state.miningEfficiency
                     Skills.WOODCUTTING -> state.woodcuttingEfficiency
@@ -218,13 +233,17 @@ fun WorkerSkillsScreen(
                     isActive       = state.currentSession?.skillName == key && state.currentSession?.completed == false,
                     onClick        = { viewModel.onSkillTapped(key) },
                     toolEfficiency = efficiency,
+                    position       = rowPosition(index, workerGather.size),
                 )
             }
 
             // Crafting skills
             item(key = "header_crafting") { SectionHeader(stringResource(R.string.label_crafting_skills)) }
-            items(Skills.CRAFTING_SKILLS, key = { "worker_craft_$it" }) { key ->
+            // Workers can't scribe: Enchanting sessions are the player's own.
+            val workerCraft = Skills.CRAFTING_SKILLS.filter { it != Skills.ENCHANTING }
+            itemsIndexed(workerCraft, key = { _, it -> "worker_craft_$it" }) { index, key ->
                 SkillRow(
+                    position = rowPosition(index, workerCraft.size),
                     skillKey = key,
                     level    = state.skillLevels[key] ?: 1,
                     xp       = state.skillXp[key] ?: 0L,
@@ -263,6 +282,9 @@ fun WorkerSkillsScreen(
     state.sheetSkill?.let { sheet ->
         val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         ModalBottomSheet(
+            // Full-height sheets (long activity lists) otherwise run up under the status bar,
+            // hiding the drag handle and the top of the skill header.
+            modifier         = Modifier.statusBarsPadding(),
             onDismissRequest = {
                 // System back / scrim tap fire while the sheet is still visible; step back to
                 // the recipe list instead of closing the whole sheet (issue #1330). A swipe-down
@@ -285,6 +307,11 @@ fun WorkerSkillsScreen(
                 if (state.selectedRecipe != null) viewModel.dismissRecipe()
                 else viewModel.dismissSheet()
             }
+            val headerSkill = sheet.skillKey()
+            val sheetInfo = headerSkill?.let {
+                SkillSheetInfo(skill = it, level = state.skillLevels[it] ?: 1, xp = state.skillXp[it] ?: 0L)
+            }
+            CompositionLocalProvider(LocalSkillSheetInfo provides sheetInfo) {
             ScaledSheetContent {
             // For workers: always pass hasActiveSession=true so button says "Add to Queue",
             // and isQueueFull=state.workerQueueFull.
@@ -360,6 +387,7 @@ fun WorkerSkillsScreen(
                     },
                     currentXp = state.skillXp[Skills.RUNECRAFTING] ?: 0L,
                     tierMaxQty = state.maxCraftQty,
+                    levelUpsMidSession = false,
                 )
                 is SheetState.Prayer -> PrayerSheet(
                     availableBones = sheet.availableBones,
@@ -399,6 +427,7 @@ fun WorkerSkillsScreen(
                 SheetState.ComingSoon -> ComingSoonSheet()
             }
             }
+            }
         }
     }
 }
@@ -416,8 +445,9 @@ private fun WorkerActiveSessionBanner(
     val context = LocalContext.current
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     val endsAt = session.endsAt
-    LaunchedEffect(endsAt) {
-        while (System.currentTimeMillis() < endsAt) {
+    StartedEffect(endsAt) {
+        now = System.currentTimeMillis()
+        while (now < endsAt) {
             delay(1_000L)
             now = System.currentTimeMillis()
         }
@@ -556,17 +586,14 @@ private fun WorkerCraftSkillSheet(
                 .fillMaxWidth()
                 .padding(bottom = 32.dp),
         ) {
+            SkillSheetHeader(description = GameStrings.skillDesc(context, skillName), skill = skillName)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                    .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text     = GameStrings.skillName(context, skillName),
-                    style    = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f),
-                )
+                Spacer(Modifier.weight(1f))
                 Text(
                     text  = stringResource(R.string.skills_only_craftable),
                     style = MaterialTheme.typography.labelMedium,
@@ -578,13 +605,6 @@ private fun WorkerCraftSkillSheet(
                     onCheckedChange = { onlyCraftable = it },
                 )
             }
-            HorizontalDivider()
-            Text(
-                text     = GameStrings.skillDesc(context, skillName),
-                style    = MaterialTheme.typography.bodySmall,
-                color    = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp),
-            )
             if (categories.size > 1) {
                 Row(
                     modifier            = Modifier
@@ -636,8 +656,9 @@ private fun WorkerCraftSkillSheet(
                 }
             }
             LazyColumn(state = recipeListState, modifier = Modifier.fillMaxWidth()) {
-                items(recipes, key = { it.key }) { recipe ->
+                itemsIndexed(recipes, key = { _, it -> it.key }) { index, recipe ->
                     WorkerCraftRecipeRow(
+                        position = rowPosition(index, recipes.size),
                         recipe  = recipe,
                         state   = state,
                         context = context,
@@ -653,25 +674,22 @@ private fun WorkerCraftSkillSheet(
 private fun workerMeetsLevel(state: WorkerSkillsUiState, recipe: CraftableRecipe): Boolean =
     (state.skillLevels[recipe.skillName] ?: 1) >= recipe.levelRequired
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WorkerCraftRecipeRow(
     recipe: CraftableRecipe,
     state: WorkerSkillsUiState,
     context: Context,
     onTap: () -> Unit,
+    position: com.fantasyidler.ui.components.RowGroupPosition = com.fantasyidler.ui.components.RowGroupPosition.SINGLE,
 ) {
     val meetsLvl = workerMeetsLevel(state, recipe)
     val canMake  = state.maxCraftable(recipe)
     val enabled  = meetsLvl && canMake > 0
-    val dim      = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    // The card fades as a whole when the recipe can't be made, so text keeps normal colours.
+    val dim      = MaterialTheme.colorScheme.onSurfaceVariant
 
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(enabled = enabled, onClick = onTap)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    SkillCard(enabled = enabled, onClick = onTap, position = position) {
         Column(Modifier.weight(1f)) {
             Text(
                 text       = GameStrings.itemName(context, recipe.outputKey),
@@ -686,23 +704,12 @@ private fun WorkerCraftRecipeRow(
                     color = if (enabled) MaterialTheme.colorScheme.primary else dim,
                 )
             }
-            val matText = recipe.materials.entries.joinToString("  ") { (item, qty) ->
-                "${GameStrings.itemName(context, item)} ${state.inventory[item] ?: 0}/$qty"
-            }
-            Text(
-                text  = matText,
-                style = MaterialTheme.typography.bodySmall,
-                color = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else dim,
-            )
+            MaterialsLine(recipe.materials, state.inventory, flagShort = meetsLvl)
             // Ash-catalyst brews produce enhanced_* variants; count them too, same as
             // quest/guild/event tallies (issue #1201).
             val ownedQty = (state.inventory[recipe.outputKey] ?: 0) +
                 (state.inventory["enhanced_${recipe.outputKey}"] ?: 0)
-            Text(
-                text  = stringResource(R.string.crafting_owned, ownedQty),
-                style = MaterialTheme.typography.labelSmall,
-                color = if (ownedQty > 0) MaterialTheme.colorScheme.primary else dim,
-            )
+            SkillOwnedPill(ownedQty)
             recipe.outputCombatStyle?.let { style ->
 
                 Text(
@@ -712,11 +719,15 @@ private fun WorkerCraftRecipeRow(
                 )
             }
             val statParts = buildList {
-                if (recipe.outputAttackBonus   > 0) add("+${recipe.outputAttackBonus} Atk")
-                if (recipe.outputStrengthBonus > 0) add("+${recipe.outputStrengthBonus} Str")
-                if (recipe.outputDefenseBonus  > 0) add("+${recipe.outputDefenseBonus} Def")
-                if (recipe.outputHealingValue  > 0) add("Heals ${recipe.outputHealingValue} HP")
-                if (recipe.outputDamage        > 0) add("+${recipe.outputDamage} Ranged Str")
+                if (recipe.outputAttackBonus   > 0) add("+${recipe.outputAttackBonus} ${context.getString(R.string.profile_stat_atk)}")
+                if (recipe.outputStrengthBonus > 0) add("+${recipe.outputStrengthBonus} ${context.getString(R.string.profile_stat_str)}")
+                if (recipe.outputDefenseBonus  > 0) add("+${recipe.outputDefenseBonus} ${context.getString(R.string.profile_stat_def)}")
+                if (recipe.outputRangedAttackBonus   > 0) add("+${recipe.outputRangedAttackBonus} ${context.getString(R.string.armory_stat_ranged_atk)}")
+                if (recipe.outputRangedStrengthBonus > 0) add("+${recipe.outputRangedStrengthBonus} ${context.getString(R.string.armory_stat_ranged_str)}")
+                if (recipe.outputMagicAttackBonus    > 0) add("+${recipe.outputMagicAttackBonus} ${context.getString(R.string.armory_stat_magic_atk)}")
+                if (recipe.outputMagicDamageBonus    > 0) add("+${recipe.outputMagicDamageBonus} ${context.getString(R.string.armory_stat_magic_dmg)}")
+                if (recipe.outputHealingValue  > 0) add(context.getString(R.string.combat_heals_hp, recipe.outputHealingValue))
+                if (recipe.outputDamage        > 0) add("+${recipe.outputDamage} ${context.getString(R.string.armory_stat_ranged_str)}")
             }
             if (statParts.isNotEmpty()) {
                 Text(
@@ -746,7 +757,8 @@ private fun WorkerCraftRecipeRow(
                 }
             }
         }
-        Column(horizontalAlignment = Alignment.End) {
+        Spacer(Modifier.width(8.dp))
+        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             when {
                 !meetsLvl  -> Text(
                     text  = "Lv. ${recipe.levelRequired}",
@@ -755,10 +767,10 @@ private fun WorkerCraftRecipeRow(
                 )
                 canMake > 0 -> {
                     Text(
-                        text       = "×$canMake",
+                        text       = stringResource(R.string.skill_row_can_make, "%,d".format(canMake)),
                         style      = MaterialTheme.typography.labelMedium,
-                        color      = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.SemiBold,
+                        color      = currentSkillAccent(),
                     )
                     Text(
                         text  = "${recipe.xpPerItem.toInt()} XP",
@@ -774,7 +786,6 @@ private fun WorkerCraftRecipeRow(
             }
         }
     }
-    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 }
 
 @Composable
@@ -790,12 +801,16 @@ private fun WorkerCraftQuantityContent(
     // Quantity is sheet-local state: pushing it through the ViewModel re-ran the
     // full player-state combine (JSON decodes) on every keystroke (issue #1310).
     val max      = minOf(state.maxCraftable(recipe), state.maxCraftQty)
-    var quantity by remember(recipe) { mutableIntStateOf(max.coerceAtLeast(1)) }
-    val qty      = quantity.coerceIn(1, max.coerceAtLeast(1))
+    // Batch recipes (arrows, nails) count items made, so a goal can be typed straight in.
+    val perCraft = recipe.outputQty.coerceAtLeast(1)
+    val maxItems = max.coerceAtLeast(1) * perCraft
+    var quantity by remember(recipe) { mutableIntStateOf(maxItems) }
+    val items    = quantity.coerceIn(1, maxItems)
+    val qty      = craftsForItems(items, perCraft)
     val totalXp  = recipe.xpPerItem * qty
-    var textValue by remember(recipe) { mutableStateOf(qty.toString()) }
+    var textValue by remember(recipe) { mutableStateOf(items.toString()) }
     fun setQuantity(value: Int) {
-        quantity  = value.coerceIn(1, max.coerceAtLeast(1))
+        quantity  = value.coerceIn(1, maxItems)
         textValue = quantity.toString()
     }
 
@@ -848,7 +863,7 @@ private fun WorkerCraftQuantityContent(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment     = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = { setQuantity(qty - 1) }, enabled = qty > 1) {
+            IconButton(onClick = { setQuantity(items - perCraft) }, enabled = items > 1) {
                 Icon(Icons.Filled.Remove, contentDescription = "Decrease")
             }
             OutlinedTextField(
@@ -856,7 +871,7 @@ private fun WorkerCraftQuantityContent(
                 onValueChange = { new ->
                     val filtered = new.filter { it.isDigit() }
                     textValue = filtered
-                    filtered.toIntOrNull()?.let { quantity = it.coerceIn(1, max.coerceAtLeast(1)) }
+                    filtered.toIntOrNull()?.let { quantity = it.coerceIn(1, maxItems) }
                 },
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Number,
@@ -864,8 +879,7 @@ private fun WorkerCraftQuantityContent(
                 ),
                 keyboardActions = KeyboardActions(
                     onDone = {
-                        val parsed = textValue.toIntOrNull()?.coerceIn(1, max.coerceAtLeast(1)) ?: 1
-                        setQuantity(parsed)
+                        setQuantity(textValue.toIntOrNull() ?: 1)
                     },
                 ),
                 textStyle = MaterialTheme.typography.headlineSmall.copy(
@@ -877,12 +891,20 @@ private fun WorkerCraftQuantityContent(
                 // Long Laborer's five-digit quantities (issue #1533).
                 modifier   = Modifier.width(130.dp),
             )
-            IconButton(onClick = { setQuantity(qty + 1) }, enabled = qty < max) {
+            IconButton(onClick = { setQuantity(items + perCraft) }, enabled = items < maxItems) {
                 Icon(Icons.Filled.Add, contentDescription = "Increase")
             }
         }
         Spacer(Modifier.height(8.dp))
-        QtyQuickButtons(qty, max) { setQuantity(it) }
+        QtyQuickButtons(items, maxItems) { setQuantity(it) }
+        if (perCraft > 1) {
+            Text(
+                text     = stringResource(R.string.crafting_craft_count, qty),
+                style    = MaterialTheme.typography.bodySmall,
+                color    = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp),
+            )
+        }
         Spacer(Modifier.height(8.dp))
         Text(
             text     = projectedXpLabel(state.skillXp[recipe.skillName] ?: 0L, totalXp.toLong()),
@@ -962,13 +984,11 @@ private fun WorkerCraftQuantityContent(
 
 @Composable
 private fun SectionHeader(title: String) {
-    Column {
-        HorizontalDivider()
-        Text(
-            text     = title.uppercase(Locale.getDefault()),
-            style    = MaterialTheme.typography.labelSmall,
-            color    = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-        )
-    }
+    Text(
+        text       = title.uppercase(Locale.getDefault()),
+        style      = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.SemiBold,
+        color      = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier   = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
+    )
 }

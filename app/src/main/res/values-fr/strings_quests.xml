@@ -574,4 +574,20 @@
     <string name="skilling_dungeon_shadow_vault_note_3">Un étui à parchemin se distingue des autres. Il porte le sceau du trésor royal. Il est vide.</string>
     <string name="skilling_dungeon_shadow_vault_note_4">Un journal intime : « La Guilde des Ombres n\'est pas qu\'une simple guilde. C\'est un gouvernement. Ils ont toujours observé. »</string>
     <string name="skilling_dungeon_shadow_vault_note_5">La plus profonde chambre forte n\'est pas verrouillée. Elle est gardée. Ce qui s\'y trouve est le plus grand secret de la Guilde — ainsi que ses protecteurs les plus dangereux.</string>
+    <string name="quest_enchanting_1_name">Enchantement I</string>
+    <string name="quest_enchanting_1_objective">Calligraphier 8 Parchemins d\'enchantement mineur</string>
+    <string name="quest_enchanting_2_name">Enchantement II</string>
+    <string name="quest_enchanting_2_objective">Calligraphier 17 Parchemins d\'enchantement inférieur</string>
+    <string name="quest_enchanting_3_name">Enchantement III</string>
+    <string name="quest_enchanting_3_objective">Calligraphier 25 Parchemins d\'enchantement supérieur</string>
+    <string name="quest_enchanting_4_name">Enchantement IV</string>
+    <string name="quest_enchanting_4_objective">Calligraphier 33 Parchemins d\'enchantement majeur</string>
+    <string name="quest_enchanting_5_name">Enchantement V</string>
+    <string name="quest_enchanting_5_objective">Calligraphier 50 Parchemins d\'enchantement mythique</string>
+    <string name="quest_enchanting_6_name">Enchantement VI</string>
+    <string name="quest_enchanting_6_objective">Calligraphier 17 Parchemins d\'enchantement légendaire</string>
+    <string name="quest_daily_scribe_minor_name">Pratique des parchemins</string>
+    <string name="quest_daily_scribe_minor_objective">Calligraphiez 13 Parchemins d\'enchantement mineur.</string>
+    <string name="quest_daily_scribe_grand_name">Commission majeure</string>
+    <string name="quest_daily_scribe_grand_objective">Calligraphiez 10 Parchemins d\'enchantement majeur.</string>
 </resources>

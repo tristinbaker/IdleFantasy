@@ -63,6 +63,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.fantasyidler.ui.components.HoldToConfirmButton
 import com.fantasyidler.BuildConfig
 import com.fantasyidler.R
 import com.fantasyidler.data.json.NightMarketOfferData
@@ -358,6 +359,12 @@ private fun RewardTierRow(
                 style      = MaterialTheme.typography.labelMedium,
                 color      = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold,
+            )
+            // A boost starts the moment it's claimed; players expected it to wait in the inventory.
+            hasPayload && tokens >= tier.tokens && tier.xpBoost -> HoldToConfirmButton(
+                text      = stringResource(R.string.seasonal_claim),
+                holdHint  = stringResource(R.string.hold_to_claim),
+                onConfirm = onClaim,
             )
             hasPayload && tokens >= tier.tokens -> Button(onClick = onClaim) { Text(stringResource(R.string.seasonal_claim)) }
             else -> Text("🔒", style = MaterialTheme.typography.titleMedium)

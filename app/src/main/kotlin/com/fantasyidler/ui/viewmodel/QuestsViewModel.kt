@@ -311,6 +311,7 @@ class QuestsViewModel @Inject constructor(
     private val craftingSkills = setOf(
         Skills.SMITHING, Skills.COOKING, Skills.FLETCHING, Skills.CRAFTING,
         Skills.HERBLORE, Skills.PRAYER, Skills.FIREMAKING, Skills.RUNECRAFTING, Skills.CONSTRUCTION,
+        Skills.ENCHANTING,
     )
     private val combatTypes = setOf("kill", "kill_enemy", "dungeon", "boss")
     private val specialTypes = setOf(
