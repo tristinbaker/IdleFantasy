@@ -684,7 +684,7 @@
     <string name="combat_label_arrow">Pfeil</string>
     <string name="combat_arrow_ranged_str">+%1$d Fernkampf-Stärke</string>
     <string name="combat_select_loadout">Loadout auswählen</string>
-    <string name="combat_enemies">Feinde</string>
+    <string name="combat_enemies">Gegner</string>
     <string name="combat_no_spells">Für dein Magie-Level sind keine Zauber verfügbar.</string>
     <string name="combat_only_castable">Nur zauberbare</string>
     <string name="combat_max_hit">maximaler Treffer</string>
@@ -759,7 +759,7 @@
     <string name="profile_stat_farming">Landwirtschaft</string>
     <string name="profile_stat_smithing">Schmieden</string>
     <string name="profile_stat_firemaking">Feuermachen</string>
-    <string name="profile_stat_agility">Beweglichkeit</string>
+    <string name="profile_stat_agility">Geschicklichkeit</string>
     <string name="profile_stat_cooking">Kochen</string>
     <string name="profile_stat_thieving">Diebstahl</string>
     <string name="profile_stat_def">VER</string>
@@ -1074,7 +1074,7 @@
     <string name="worker_skills_title_nav">Arbeiterfähigkeiten</string>
 
     <!-- Guild Hall -->
-    <string name="guild_hall_title">Gildenhaus</string>
+    <string name="guild_hall_title">Gildenhalle</string>
     <string name="guild_hall_desc">Tretet Gilden bei und erledigt Tagesaufgaben, um aufzusteigen</string>
     <string name="guild_hall_intro">Gilden belohnen dich für Aktivitäten, die du ohnehin erledigst. Schließe Quests und Tagesaufgaben ab, um Materialien, Münzen und EP für verschiedene Fähigkeiten zu erhalten. So können auch Spezialisten Ressourcen bekommen, in denen sie wenig geübt sind.</string>
     <string name="guild_level_label">Level %1$d</string>
@@ -1730,7 +1730,7 @@
     <string name="elder_isle_zone_beach">Strand &amp; Klippen</string>
     <string name="elder_isle_zone_forest">Uralter Forst</string>
     <string name="elder_isle_zone_volcano">Vulkanspitze</string>
-    <string name="elder_isle_zone_abyss">Ewige Tiefen</string>
+    <string name="elder_isle_zone_abyss">Tiefen des Abgrunds</string>
     <string name="elder_isle_zone_locked">Gesperrt</string>
     <string name="elder_isle_coming_soon">Demnächst verfügbar</string>
     <string name="elder_isle_boss_sea_serpent">Seeschlange</string>
@@ -2622,7 +2622,7 @@
     <string name="armory_source_carnival">Karnevals-Preisladen</string>
     <string name="armory_source_smithing">Schmieden</string>
     <string name="armory_source_crafting">Handwerk</string>
-    <string name="armory_source_fletching">Bogenbau</string>
+    <string name="armory_source_fletching">Bogen- und Pfeilherstellung</string>
     <string name="armory_source_prestige_locked">%1$s (erfordert die Prestige Boni %2$s und %3$s)</string>
     <string name="armory_source_prestige_locked_any">%1$s (erfordert den Prestige Bonus %2$s)</string>
     <string name="armory_source_drop_always">Beute von %1$s (immer)</string>
@@ -2899,7 +2899,7 @@
     <string name="seasonal_bounty_sunspire_embers_brew_name">Braue Angriffstränke für die Sonnenwenden-Wache</string>
     <string name="seasonal_bounty_sunspire_embers_brew_hint">Kräuterkunde</string>
     <string name="seasonal_bounty_sunspire_sunfire_arrows_name">Fertige Mithrilpfeile, um die Irrlichter in Schach zu halten</string>
-    <string name="seasonal_bounty_sunspire_sunfire_arrows_hint">Pfeilfertigung</string>
+    <string name="seasonal_bounty_sunspire_sunfire_arrows_hint">Bogen- und Pfeilherstellung</string>
     <string name="seasonal_bounty_sunspire_wisps_name">Vertreibt die Sonnenirrlichter</string>
     <string name="seasonal_bounty_sunspire_wisps_hint">Nur im Verlies Sommerturm zu finden</string>
     <string name="seasonal_bounty_sunspire_hounds_name">Verjagt die Glutschufte</string>
@@ -2928,7 +2928,7 @@
     <string name="seasonal_market_price">%1$s Münzen</string>
     <string name="seasonal_reward_gloomharvest_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_gloomharvest_60_desc">Geisterknochen-Ring</string>
-    <string name="seasonal_reward_gloomharvest_100_desc">Gratis 48h-EP-Verstärkung</string>
+    <string name="seasonal_reward_gloomharvest_100_desc">Kostenloser 48h-EP-Bonus</string>
     <string name="seasonal_reward_gloomharvest_150_desc">Schnittersense</string>
     <string name="seasonal_reward_gloomharvest_200_desc">Geldbeutel (250 000 Münzen)</string>
     <string name="seasonal_reward_gloomharvest_250_desc">Haustier Grabspross</string>
@@ -2949,13 +2949,13 @@
     <string name="seasonal_bounty_gloom_brews_name">Braue Verteidigungstränke für die Nachtwache</string>
     <string name="seasonal_bounty_gloom_brews_hint">Kräuterkunde</string>
     <string name="seasonal_bounty_gloom_shortbows_name">Fertige Ahorn-Kurzbögen für die Wächter</string>
-    <string name="seasonal_bounty_gloom_shortbows_hint">Pfeilfertigung</string>
+    <string name="seasonal_bounty_gloom_shortbows_hint">Bogen- und Pfeilherstellung</string>
     <string name="seasonal_bounty_gloom_feast_name">Koche Schwertfisch für das Erntefest</string>
     <string name="seasonal_bounty_gloom_feast_hint">Kochen</string>
     <string name="seasonal_bounty_gloom_bars_name">Schmelzt Adamantit für Grabeisen</string>
     <string name="seasonal_bounty_gloom_bars_hint">Schmieden</string>
     <string name="seasonal_bounty_gloom_runes_name">Fertige Todesrunen, um die Geister zu besänftigen</string>
-    <string name="seasonal_bounty_gloom_runes_hint">Runenfertigung</string>
+    <string name="seasonal_bounty_gloom_runes_hint">Runenherstellung</string>
     <string name="seasonal_bounty_gloom_wisps_name">Löscht die Irrwische aus</string>
     <string name="seasonal_bounty_gloom_wisps_hint">Nur in der Hollowfen-Expedition zu finden</string>
     <string name="seasonal_bounty_gloom_ghouls_name">Erlegt die Grabghule</string>
@@ -3512,7 +3512,7 @@
     <string name="prestige_path_slayer_foresight">Weitsicht</string>
 
     <!-- Prestige path names (generic) -->
-    <string name="prestige_path_xp">EP Verstärkung</string>
+    <string name="prestige_path_xp">EP-Bonus</string>
     <string name="prestige_path_yield">Ertrag</string>
     <string name="prestige_path_flow">Flow-Zustand</string>
     <string name="prestige_path_endurance">Ausdauer</string>
@@ -3613,7 +3613,7 @@
     <string name="seasonal_minigame_garden_chimes_name">Glockenblume</string>
     <string name="seasonal_reward_sunspire_solstice_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_sunspire_solstice_60_desc">Sonnenstein Ring</string>
-    <string name="seasonal_reward_sunspire_solstice_100_desc">Kostenloser 48h-EP-Boost</string>
+    <string name="seasonal_reward_sunspire_solstice_100_desc">Kostenloser 48h-EP-Bonus</string>
     <string name="seasonal_reward_sunspire_solstice_150_desc">Sonnengeschmiedeter Säbel</string>
     <string name="seasonal_reward_sunspire_solstice_200_desc">Geldbeutel (250 000 Münzen)</string>
     <string name="seasonal_reward_sunspire_solstice_250_desc">Sonnenvogelküken</string>
@@ -3621,7 +3621,7 @@
     <string name="seasonal_market_bonfire_restoke_name">Lagerfeuer anschüren (überspringt Minigame Abklingzeit)</string>
     <string name="seasonal_reward_frostfall_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_frostfall_60_desc">Frostgebundener Ring</string>
-    <string name="seasonal_reward_frostfall_100_desc">Kostenloser 48h-EP-Boost</string>
+    <string name="seasonal_reward_frostfall_100_desc">Kostenloser 48h-EP-Bonus</string>
     <string name="seasonal_reward_frostfall_150_desc">Eisiger Langbogen</string>
     <string name="seasonal_reward_frostfall_200_desc">Geldbeutel (250 000 Münzen)</string>
     <string name="seasonal_reward_frostfall_250_desc">Schneehase</string>
@@ -3630,7 +3630,7 @@
     <string name="seasonal_market_snowball_restock_name">Schneebälle auffüllen (überspringt Minigame Abklingzeit)</string>
     <string name="seasonal_reward_bloomtide_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_bloomtide_60_desc">Samenherzring</string>
-    <string name="seasonal_reward_bloomtide_100_desc">Kostenloser 48h-EP-Boost</string>
+    <string name="seasonal_reward_bloomtide_100_desc">Kostenloser 48h-EP-Bonus</string>
     <string name="seasonal_reward_bloomtide_150_desc">Blütenholzstab</string>
     <string name="seasonal_reward_bloomtide_200_desc">Geldbeutel (250 000 Münzen)</string>
     <string name="seasonal_reward_bloomtide_250_desc">Haustier-Hummel</string>
@@ -3672,7 +3672,7 @@
     <string name="seasonal_bounty_frost_steel_name">Schmelze Stahl für die Schlittenfahrer</string>
     <string name="seasonal_bounty_frost_steel_hint">Schmieden</string>
     <string name="seasonal_bounty_frost_arrows_name">Fertige Adamantpfeile für die Mauerwache</string>
-    <string name="seasonal_bounty_frost_arrows_hint">Pfeilherstellung</string>
+    <string name="seasonal_bounty_frost_arrows_hint">Bogen- und Pfeilherstellung</string>
     <string name="seasonal_bounty_frost_ranging_name">Braue Reichweitentränke für die Bogenschützen der Mauer</string>
     <string name="seasonal_bounty_frost_ranging_hint">Kräuterkunde</string>
     <string name="seasonal_bounty_frost_water_runes_name">Fertige Wasserrunen, um das Eis zu bändigen</string>
@@ -3716,7 +3716,7 @@
     <string name="seasonal_bounty_bloom_emerald_rings_name">Fertige Smaragdringe für den Hof von Blütentide</string>
     <string name="seasonal_bounty_bloom_emerald_rings_hint">Herstellung</string>
     <string name="seasonal_bounty_bloom_shortbows_name">Fertige Weiden-Kurzbögen für die Wiesenwächter</string>
-    <string name="seasonal_bounty_bloom_shortbows_hint">Pfeilherstellung</string>
+    <string name="seasonal_bounty_bloom_shortbows_hint">Bogen- und Pfeilherstellung</string>
     <string name="seasonal_bounty_bloom_earth_runes_name">Fertige Erdrunen, um den Boden zu erwecken</string>
     <string name="seasonal_bounty_bloom_earth_runes_hint">Runenherstellung</string>
     <string name="seasonal_bounty_bloom_lobster_feast_name">Koche Hummer für das Frühlingsfest</string>
