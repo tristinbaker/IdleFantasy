@@ -786,8 +786,8 @@
     <string name="item_adamantite_med_helmet_name">Adamantithelm</string>
     <string name="item_adamantite_plateskirt_name">Adamantit-Plattenrock</string>
     <string name="item_adamantite_square_shield_name">Quadratischer Adamantit-Schild</string>
-    <string name="item_agility_cape_name">Beweglichkeitsumhang</string>
-    <string name="item_agility_guild_cape_name">Beweglichkeitsgildenumhang</string>
+    <string name="item_agility_cape_name">Geschicklichkeitsumhang</string>
+    <string name="item_agility_guild_cape_name">Gildenumhang der Geschicklichkeit</string>
     <string name="item_amulet_of_fury_name">Amulett der Wut</string>
     <string name="item_amulet_of_fury_desc">Ein mächtiges Amulett, das Boni auf alle Kampfstile gewährt. Zum Kauf ist Level 80 in Handel erforderlich.</string>
     <string name="item_amulet_of_strength_name">Amulett der Stärke</string>
@@ -861,8 +861,8 @@
     <string name="item_fishing_cape_name">Anglerumhang</string>
     <string name="item_fishing_guild_cape_name">Anglergildenumhang</string>
     <string name="item_flame_heart_amulet_name">Flammenherzamulett</string>
-    <string name="item_fletching_cape_name">Pfeilmacherumhang</string>
-    <string name="item_fletching_guild_cape_name">Pfeilmachergildenumhang</string>
+    <string name="item_fletching_cape_name">Umhang der Bogen- und Pfeilherstellung</string>
+    <string name="item_fletching_guild_cape_name">Gildenumhang der Bogen- und Pfeilherstellung</string>
     <string name="item_forge_pickaxe_name">Schmiedespitzhacke</string>
     <string name="item_hellfire_staff_name">Höllenfeuerstab</string>
     <string name="item_herblore_guild_cape_name">Kräuterkundegildenumhang</string>
@@ -1123,8 +1123,8 @@
     <string name="item_smithing_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Schmiedegilde vergeben. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
     <string name="item_cooking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Kochen verliehen. Gewährt 10 % mehr Nahrung pro Aktivität.</string>
     <string name="item_cooking_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Küchengilde vergeben. Gewährt 5 % mehr Nahrung pro Aktivität.</string>
-    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Pfeilherstellung verliehen. Gewährt 10 % mehr Pfeile pro Aktivität.</string>
-    <string name="item_fletching_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Pfeilmacher vergeben. Gewährt 5 % mehr Pfeile pro Aktivität.</string>
+    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Bogen- und Pfeilherstellung verliehen. Gewährt 10 % mehr Pfeile pro Aktivität.</string>
+    <string name="item_fletching_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Bogen- und Pfeilherstellung vergeben. Gewährt 5 % mehr Pfeile pro Aktivität.</string>
     <string name="item_crafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Herstellung verliehen. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
     <string name="item_crafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Herstellungsgilde verliehen. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
     <string name="item_firemaking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Feuermachen verliehen. Gewährt 10 % mehr Asche pro Aktivität.</string>
@@ -1141,8 +1141,8 @@
     <string name="item_mercantile_cape_name">Umhang der Händler</string>
     <string name="item_mercantile_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Handel vergeben. Gewährt 10 % bessere Ladenpreise und Handelserträge.</string>
     <string name="item_mercantile_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Handelsgilde verliehen. Gewährt 5 % bessere Ladenpreise und Handelserträge.</string>
-    <string name="item_agility_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Beweglichkeit vergeben. Gewährt 10 % mehr EP pro Aktivität.</string>
-    <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Geschickten vergeben. Gewährt 5 % mehr EP pro Aktivität.</string>
+    <string name="item_agility_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Geschicklichkeit vergeben. Gewährt 10 % mehr EP pro Aktivität.</string>
+    <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Geschicklichkeit vergeben. Gewährt 5 % mehr EP pro Aktivität.</string>
     <string name="item_slayer_cape_name">Umhang der Trophäenjäger</string>
     <string name="item_slayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Trophäenjagd vergeben. Gewährt 10 % mehr Trophäenjagd-Punkte.</string>
     <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Angriff verliehen. Gewährt 10 % zusätzliche Angriffs-EP.</string>
