@@ -2893,7 +2893,7 @@
     <string name="seasonal_bounty_sunspire_kindling_name">Sammle Anzündmaterial für das Lagerfeuer</string>
     <string name="seasonal_bounty_sunspire_kindling_hint">Fälle Weidenstämme — Holzfällerei</string>
     <string name="seasonal_bounty_sunspire_sunore_name">Baue Gold ab, um den Sonnenturm zu vergolden</string>
-    <string name="seasonal_bounty_sunspire_sunore_hint">Grabt nach Gold — Bergbau</string>
+    <string name="seasonal_bounty_sunspire_sunore_hint">Baue Golderz ab (Bergbau)</string>
     <string name="seasonal_bounty_sunspire_draughts_name">Braue Stärketränke</string>
     <string name="seasonal_bounty_sunspire_draughts_hint">Kräuterkunde</string>
     <string name="seasonal_bounty_sunspire_embers_brew_name">Braue Angriffstränke für die Sonnenwendwache</string>
@@ -2945,7 +2945,7 @@
     <string name="seasonal_bounty_gloom_swordfish_name">Fange Schwertfische für das Festmahl</string>
     <string name="seasonal_bounty_gloom_swordfish_hint">Fange rohe Schwertfische (Angeln)</string>
     <string name="seasonal_bounty_gloom_mithril_name">Grabt Mithril, um die Tore zu schützen</string>
-    <string name="seasonal_bounty_gloom_mithril_hint">Grabt nach Mithril-Erz (Bergbau)</string>
+    <string name="seasonal_bounty_gloom_mithril_hint">Baue Mithril-Erz ab (Bergbau)</string>
     <string name="seasonal_bounty_gloom_brews_name">Braue Verteidigungstränke für die Nachtwache</string>
     <string name="seasonal_bounty_gloom_brews_hint">Kräuterkunde</string>
     <string name="seasonal_bounty_gloom_shortbows_name">Fertige Ahorn-Kurzbögen für die Wächter</string>
@@ -3627,7 +3627,7 @@
     <string name="seasonal_reward_frostfall_250_desc">Schneehase</string>
     <string name="seasonal_reward_frostfall_300_desc">Raureif-Banner</string>
     <string name="seasonal_market_frostweave_cape_name">Frostgewebter Umhang</string>
-    <string name="seasonal_market_snowball_restock_name">Schneebälle auffüllen (überspringt Minigame Abklingzeit)</string>
+    <string name="seasonal_market_snowball_restock_name">Schneebälle auffüllen (Minispiel-Abklingzeit überspringen)</string>
     <string name="seasonal_reward_bloomtide_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_bloomtide_60_desc">Samenherzring</string>
     <string name="seasonal_reward_bloomtide_100_desc">Kostenloser 48h-EP-Bonus</string>
@@ -3669,7 +3669,7 @@
     <string name="seasonal_bounty_frost_sharks_hint">Fange rohe Haie (Angeln)</string>
     <string name="seasonal_bounty_frost_potatoes_name">Grabe Kartoffeln für den Wintervorrat aus</string>
     <string name="seasonal_bounty_frost_potatoes_hint">Baue Kartoffeln an (Landwirtschaft)</string>
-    <string name="seasonal_bounty_frost_steel_name">Schmelze Stahl für die Schlittenfahrer</string>
+    <string name="seasonal_bounty_frost_steel_name">Schmelze Stahl für die Schlittenkufen</string>
     <string name="seasonal_bounty_frost_steel_hint">Schmieden</string>
     <string name="seasonal_bounty_frost_arrows_name">Fertige Adamantpfeile für die Mauerwache</string>
     <string name="seasonal_bounty_frost_arrows_hint">Bogen- und Pfeilherstellung</string>
