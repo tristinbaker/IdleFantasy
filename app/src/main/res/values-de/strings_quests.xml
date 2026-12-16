@@ -61,17 +61,17 @@
 
     <!-- Cooking - Fish -->
     <string name="quest_cooking_fish_1_name">Kochen – Fisch I</string>
-    <string name="quest_cooking_fish_1_objective">Brate 500 Fische</string>
+    <string name="quest_cooking_fish_1_objective">Koche 500 Fische</string>
     <string name="quest_cooking_fish_2_name">Kochen – Fisch II</string>
-    <string name="quest_cooking_fish_2_objective">Brate 750 Fische</string>
+    <string name="quest_cooking_fish_2_objective">Koche 750 Fische</string>
     <string name="quest_cooking_fish_3_name">Kochen – Fisch III</string>
-    <string name="quest_cooking_fish_3_objective">Brate 1100 Fische</string>
+    <string name="quest_cooking_fish_3_objective">Koche 1100 Fische</string>
     <string name="quest_cooking_fish_4_name">Kochen – Fisch IV</string>
-    <string name="quest_cooking_fish_4_objective">Brate 1650 Fische</string>
+    <string name="quest_cooking_fish_4_objective">Koche 1650 Fische</string>
     <string name="quest_cooking_fish_5_name">Kochen – Fisch V</string>
-    <string name="quest_cooking_fish_5_objective">Brate 2450 Fische</string>
+    <string name="quest_cooking_fish_5_objective">Koche 2450 Fische</string>
     <string name="quest_cooking_fish_6_name">Kochen – Fisch VI</string>
-    <string name="quest_cooking_fish_6_objective">Brate 3650 Fische</string>
+    <string name="quest_cooking_fish_6_objective">Koche 3650 Fische</string>
 
     <!-- Cooking - Beef -->
     <string name="quest_cooking_beef_1_name">Kochen - Rindfleisch I</string>
