@@ -803,7 +803,7 @@
     <string name="item_balrog_name">Gothische Glut, Uralte Flamme aus der Tiefe</string>
     <string name="item_balrog_whip_name">Flammende Peitsche der Gothischen Glut</string>
     <string name="item_balrog_wings_name">Flügel der Gothischen Glut</string>
-    <string name="item_beef_name">Gebratenes Rindfleisch</string>
+    <string name="item_beef_name">Gekochtes Rindfleisch</string>
     <string name="item_berserker_ring_name">Berserkerring</string>
     <string name="item_berserker_ring_desc">Erhöht die Stärke im Nahkampf. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="item_blessed_fishing_rod_name">Gesegnete Angelrute</string>
@@ -816,7 +816,7 @@
     <string name="item_bronze_med_helmet_name">Bronzehelm</string>
     <string name="item_bronze_plateskirt_name">Bronzener Plattenrock</string>
     <string name="item_bronze_square_shield_name">Quadratischer Bronze-Schild</string>
-    <string name="item_chicken_name">Gebratenes Hähnchen</string>
+    <string name="item_chicken_name">Gekochtes Hähnchen</string>
     <string name="item_construction_guild_cape_name">Baumeistergildenumhang</string>
     <string name="item_cooking_cape_name">Küchenumhang</string>
     <string name="item_cooking_guild_cape_name">Küchengildenumhang</string>
@@ -901,14 +901,14 @@
     <string name="item_mithril_med_helmet_name">Mithril Helm</string>
     <string name="item_mithril_plateskirt_name">Mithril-Plattenrock</string>
     <string name="item_mithril_square_shield_name">Quadratischer Mithril-Schild</string>
-    <string name="item_mutton_name">Gebratenes Hammelfleisch</string>
+    <string name="item_mutton_name">Gekochtes Hammelfleisch</string>
     <string name="item_necklace_of_anguish_name">Halskette der Qual</string>
     <string name="item_necklace_of_anguish_desc">Bietet hervorragende Boni für Fernkampfangriffe. Zum Kauf ist Level 99 in Handel erforderlich.</string>
     <string name="item_oak_shortbow_name">Eichen-Kurzbogen</string>
     <string name="item_prayer_cape_name">Gebetsumhang</string>
     <string name="item_prayer_guild_cape_name">Gebetsgildenumhang</string>
     <string name="item_ranged_cape_name">Fernkampfumhang</string>
-    <string name="item_rat_meat_name">Gebratenes Rattenfleisch</string>
+    <string name="item_rat_meat_name">Gekochtes Rattenfleisch</string>
     <string name="item_ring_of_dragons_might_name">Ring der Macht des Drachen</string>
     <string name="item_ring_of_flame_name">Ring der Flamme</string>
     <string name="item_ring_of_recoil_name">Ring des Rückstoßes</string>
