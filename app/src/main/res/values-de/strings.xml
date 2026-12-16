@@ -2892,11 +2892,11 @@
     <string name="seasonal_bounty_sunspire_firewood_hint">Fälle Eichenstämme — Holzfällerei</string>
     <string name="seasonal_bounty_sunspire_kindling_name">Sammle Anzündmaterial für das Lagerfeuer</string>
     <string name="seasonal_bounty_sunspire_kindling_hint">Fälle Weidenstämme — Holzfällerei</string>
-    <string name="seasonal_bounty_sunspire_sunore_name">Grabt nach Gold um den Sonnenturm zu vergolden	</string>
+    <string name="seasonal_bounty_sunspire_sunore_name">Baue Gold ab, um den Sonnenturm zu vergolden</string>
     <string name="seasonal_bounty_sunspire_sunore_hint">Grabt nach Gold — Bergbau</string>
     <string name="seasonal_bounty_sunspire_draughts_name">Braue Stärketränke</string>
     <string name="seasonal_bounty_sunspire_draughts_hint">Kräuterkunde</string>
-    <string name="seasonal_bounty_sunspire_embers_brew_name">Braue Angriffstränke für die Sonnenwenden-Wache</string>
+    <string name="seasonal_bounty_sunspire_embers_brew_name">Braue Angriffstränke für die Sonnenwendwache</string>
     <string name="seasonal_bounty_sunspire_embers_brew_hint">Kräuterkunde</string>
     <string name="seasonal_bounty_sunspire_sunfire_arrows_name">Fertige Mithrilpfeile, um die Irrlichter in Schach zu halten</string>
     <string name="seasonal_bounty_sunspire_sunfire_arrows_hint">Bogen- und Pfeilherstellung</string>
@@ -2965,7 +2965,7 @@
     <string name="seasonal_bounty_gloom_stalkers_name">Jagt die Schattenschleicher</string>
     <string name="seasonal_bounty_gloom_stalkers_hint">Nur in der Expedition zum Verdorbenen Wald zu finden</string>
     <string name="seasonal_bounty_gloom_wights_name">Stürzt die Grabhügel-Wiedergänger</string>
-    <string name="seasonal_bounty_gloom_wights_hint">Nur in der Hollowfen-Expedition zu finden (selten)</string>
+    <string name="seasonal_bounty_gloom_wights_hint">Nur in der Expedition ins Hohlmoor zu finden (selten)</string>
     <string name="seasonal_bounty_gloom_tithe_pumpkins_name">Zehnt: Spendet Kürbisse</string>
     <string name="seasonal_bounty_gloom_tithe_pumpkins_hint">Wird direkt aus dem Inventar gespendet</string>
     <string name="seasonal_bounty_gloom_tithe_maple_name">Zehnt: Spendet Ahorn-Scheite</string>
@@ -3606,11 +3606,11 @@
 
     <!-- Seasonal rotation: Sunspire upgrade, Frostfall, Bloomtide -->
     <string name="seasonal_event_frostfall_name">Frostherbst</string>
-    <string name="seasonal_event_frostfall_banner">Hat am Frostherbst %1$d teilgenommen</string>
+    <string name="seasonal_event_frostfall_banner">Teilnahme am Frostherbst %1$d</string>
     <string name="seasonal_minigame_snowball_toss_name">Schneeballwerfen</string>
     <string name="seasonal_event_bloomtide_name">Blütenstrom</string>
     <string name="seasonal_event_bloomtide_banner">Teilnahme am Blütenstrom-Ereignis %1$d</string>
-    <string name="seasonal_minigame_garden_chimes_name">Glockenblume</string>
+    <string name="seasonal_minigame_garden_chimes_name">Gartenglockenspiel</string>
     <string name="seasonal_reward_sunspire_solstice_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_sunspire_solstice_60_desc">Sonnensteinring</string>
     <string name="seasonal_reward_sunspire_solstice_100_desc">Kostenloser 48h-EP-Bonus</string>
@@ -3661,7 +3661,7 @@
     <string name="seasonal_bounty_frost_yew_hint">Fälle Eibenstämme (Holzfällerei)</string>
     <string name="seasonal_bounty_frost_coal_name">Baue Kohle ab, um die Schmieden heiß zu halten</string>
     <string name="seasonal_bounty_frost_coal_hint">Baue Kohle ab (Bergbau)</string>
-    <string name="seasonal_bounty_frost_iron_name">Baue Eisen für die Schlittenfahrer ab</string>
+    <string name="seasonal_bounty_frost_iron_name">Baue Eisen für die Schlittenkufen ab</string>
     <string name="seasonal_bounty_frost_iron_hint">Baue Eisenerz ab (Bergbau)</string>
     <string name="seasonal_bounty_frost_trout_name">Fange Forellen unter dem Eis</string>
     <string name="seasonal_bounty_frost_trout_hint">Fange rohe Forellen (Angeln)</string>
@@ -3673,13 +3673,13 @@
     <string name="seasonal_bounty_frost_steel_hint">Schmieden</string>
     <string name="seasonal_bounty_frost_arrows_name">Fertige Adamantpfeile für die Mauerwache</string>
     <string name="seasonal_bounty_frost_arrows_hint">Bogen- und Pfeilherstellung</string>
-    <string name="seasonal_bounty_frost_ranging_name">Braue Reichweitentränke für die Bogenschützen der Mauer</string>
+    <string name="seasonal_bounty_frost_ranging_name">Braue Fernkampftränke für die Bogenschützen der Mauer</string>
     <string name="seasonal_bounty_frost_ranging_hint">Kräuterkunde</string>
     <string name="seasonal_bounty_frost_water_runes_name">Fertige Wasserrunen, um das Eis zu bändigen</string>
     <string name="seasonal_bounty_frost_water_runes_hint">Runenherstellung</string>
     <string name="seasonal_bounty_frost_sapphires_name">Fertige Saphirringe für die Frostwächter</string>
     <string name="seasonal_bounty_frost_sapphires_hint">Herstellung</string>
-    <string name="seasonal_bounty_frost_stew_name">Koche Fisch für die lange Nacht</string>
+    <string name="seasonal_bounty_frost_stew_name">Koche Lachs für die lange Nacht</string>
     <string name="seasonal_bounty_frost_stew_hint">Kochen</string>
     <string name="seasonal_bounty_frost_sprites_name">Vertreibe die Frostgeister</string>
     <string name="seasonal_bounty_frost_sprites_hint">Nur in der Reifödnis zu finden</string>
@@ -3699,7 +3699,7 @@
     <string name="seasonal_bounty_frost_tithe_trout_hint">Wird direkt aus dem Inventar gespendet</string>
     <string name="seasonal_bounty_bloom_cabbages_name">Pflanze Kohl für den Frühjahrsmarkt</string>
     <string name="seasonal_bounty_bloom_cabbages_hint">Baue Kohl an (Landwirtschaft)</string>
-    <string name="seasonal_bounty_bloom_strawberries_name">Ziehe Erdbeeren für den Blütentide-Jahrmarkt</string>
+    <string name="seasonal_bounty_bloom_strawberries_name">Ziehe Erdbeeren für den Blütenstrom-Jahrmarkt</string>
     <string name="seasonal_bounty_bloom_strawberries_hint">Pflanze Erdbeeren an (Landwirtschaft)</string>
     <string name="seasonal_bounty_bloom_oaks_name">Schlage Eichen für den Maibaum</string>
     <string name="seasonal_bounty_bloom_oaks_hint">Fälle Eichenstämme (Holzfällerei)</string>
@@ -3713,7 +3713,7 @@
     <string name="seasonal_bounty_bloom_silver_hint">Baue Silbererz ab (Bergbau)</string>
     <string name="seasonal_bounty_bloom_magic_brews_name">Braue magische Tränke für die Hainwächter</string>
     <string name="seasonal_bounty_bloom_magic_brews_hint">Kräuterkunde</string>
-    <string name="seasonal_bounty_bloom_emerald_rings_name">Fertige Smaragdringe für den Hof von Blütentide</string>
+    <string name="seasonal_bounty_bloom_emerald_rings_name">Fertige Smaragdringe für den Hof des Blütenstroms</string>
     <string name="seasonal_bounty_bloom_emerald_rings_hint">Herstellung</string>
     <string name="seasonal_bounty_bloom_shortbows_name">Fertige Weiden-Kurzbögen für die Wiesenwächter</string>
     <string name="seasonal_bounty_bloom_shortbows_hint">Bogen- und Pfeilherstellung</string>
@@ -3740,7 +3740,7 @@
     <string name="seasonal_bounty_bloom_tithe_salmon_name">Zehnt: Spendet gekochten Lachs</string>
     <string name="seasonal_bounty_bloom_tithe_salmon_hint">Wird direkt aus dem Inventar gespendet</string>
     <string name="seasonal_minigame_snowball_toss_hint">Treffe %1$d von %2$d Schneemännern, bevor sie sich wegducken!</string>
-    <string name="seasonal_minigame_garden_chimes_hint">Beobachte die Blüten, dann wiederhole die Reihenfolge. Erreiche %1$d von %2$d um ein Los zu gewinnen!</string>
+    <string name="seasonal_minigame_garden_chimes_hint">Beobachte die Blüten und wiederhole anschließend die Reihenfolge. Erreiche Runde %1$d von %2$d, um einen Token zu gewinnen!</string>
     <string name="item_sunstone_ring_name">Sonnensteinring</string>
     <string name="item_sunforged_sabre_name">Sonnengeschmiedeter Säbel</string>
     <string name="item_sunweave_cape_name">Sonnengewebter Umhang</string>
