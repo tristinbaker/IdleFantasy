@@ -109,7 +109,7 @@
 
     <!-- ===== Event dungeon names ===== -->
     <string name="dungeon_sunspire_name">Sonnenturm</string>
-    <string name="dungeon_sunspire_desc">Die Ruinen eines Sonnenturms, der zur Sonnenwende aufgebrochen wurde und nun Hitzegeister in der Umgebung freisetzt. Teil des Sonnenwendfest-Events.</string>
+    <string name="dungeon_sunspire_desc">Die Ruinen eines Sonnenturms, der zur Sonnenwende aufgebrochen wurde und nun Hitzegeister in der Umgebung freisetzt. Teil des Ereignisses „Sonnenwende am Sonnenturm“.</string>
     <string name="dungeon_hollowfen_name">Hohlmoor</string>
     <string name="dungeon_hollowfen_desc">Ein nebelverhangener Sumpf mit versunkenen Grabhügeln, in dem die Erntetoten umherwandeln. Teil des Düsterernte-Events.</string>
     <string name="dungeon_cloud_kingdom_name">Wolkenkönigreich</string>
@@ -207,15 +207,15 @@
     <string name="enemy_blossom_treant_name">Blütenbaumhirte</string>
     <string name="enemy_bramble_titan_name">Dornenkoloss</string>
     <string name="dungeon_rimewaste_name">Reifödnis</string>
-    <string name="dungeon_rimewaste_desc">Eine vom Wind gepeitschte Schneefläche, auf die die Kreaturen des Frostfalls von den Gipfeln herabziehen. Teil des Frostfall-Events.</string>
+    <string name="dungeon_rimewaste_desc">Eine vom Wind gepeitschte Schneefläche, auf die die Kreaturen des Frostherbsts von den Gipfeln herabziehen. Teil des Frostherbst-Ereignisses.</string>
     <string name="dungeon_glacier_hollows_name">Gletscherhöhlen</string>
-    <string name="dungeon_glacier_hollows_desc">Blau schimmernde Höhlen, die in den Gletscher geschlagen wurden und die wildesten Bestien des Frostfalls beherbergen. Teil des Frostfall-Events.</string>
+    <string name="dungeon_glacier_hollows_desc">Blau schimmernde Höhlen, die in den Gletscher geschlagen wurden und die wildesten Bestien des Frostherbsts beherbergen. Teil des Frostherbst-Ereignisses.</string>
     <string name="dungeon_thornmeadow_name">Dornenwiese</string>
-    <string name="dungeon_thornmeadow_desc">Eine Wiese, die mit dem Tauwetter im Frühling verwildert ist und deren Blumen Dornen und Zähne verbergen. Teil des Blütenflut-Events.</string>
+    <string name="dungeon_thornmeadow_desc">Eine Wiese, die mit dem Tauwetter im Frühling verwildert ist und deren Blumen Dornen und Zähne verbergen. Teil des Blütenstrom-Ereignisses.</string>
     <string name="dungeon_wildgrove_name">Der Wildhain</string>
-    <string name="dungeon_wildgrove_desc">Ein uralter Hain hinter der Dornenwiese, in dem der Hof der Dornenkönigin Wurzeln schlägt. Teil des Blütenflut-Events.</string>
+    <string name="dungeon_wildgrove_desc">Ein uralter Hain hinter der Dornenwiese, in dem der Hof der Dornenkönigin Wurzeln schlägt. Teil des Blütenstrom-Ereignisses.</string>
     <string name="boss_the_rime_wyrm_name">Der Reifwyrm</string>
-    <string name="boss_the_rime_wyrm_desc">Ein uralter Wyrm aus lebendigem Eis, der bei jedem Frostfall erwacht und die Gletscherhöhlen in einen endlosen Winter hüllt.</string>
+    <string name="boss_the_rime_wyrm_desc">Ein uralter Wyrm aus lebendigem Eis, der bei jedem Frostherbst erwacht und die Gletscherhöhlen in einen endlosen Winter hüllt.</string>
     <string name="boss_the_thorn_queen_name">Die Dornenkönigin</string>
     <string name="boss_the_thorn_queen_desc">Die mit einer Dornenkrone geschmückte Herrscherin des Wildhains, deren Rosen jeden Frühling mit schwertlangen Dornen erblühen.</string>
 </resources>
