@@ -312,7 +312,7 @@
     <string name="quest_construction_5_objective">Baue 25 magische Throne</string>
     <string name="quest_construction_upgrade_inn_name">Renoviere die Schänke</string>
     <string name="quest_construction_upgrade_inn_objective">Verbessere die Schänke mindestens einmal</string>
-    <string name="quest_construction_upgrade_guild_name">Erweitere das Gildenhaus</string>
+    <string name="quest_construction_upgrade_guild_name">Erweitere die Gildenhalle</string>
     <string name="quest_construction_upgrade_guild_objective">Verbessere das Gildenhaus mindestens einmal</string>
     <string name="quest_construction_upgrade_church_name">Stelle die Kirche wieder her</string>
     <string name="quest_construction_upgrade_church_objective">Verbessere die Kirche mindestens einmal</string>
