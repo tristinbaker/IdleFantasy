@@ -330,7 +330,7 @@
     <string name="label_switch_character">Charakter wechseln</string>
     <string name="settings_daily_reset_time">Zeit zum Zurücksetzen</string>
     <string name="settings_daily_reset_time_desc">Ortszeit, zu der Tagesquests, Gildenquests und Wochenquests zurückgesetzt werden. Wenn du diese Zeit änderst, erhältst du dadurch keinen zusätzlichen Reset.</string>
-    <string name="settings_daily_reset_time_delay">A new time takes effect after your next reset.</string> <!-- untranslated -->
+    <string name="settings_daily_reset_time_delay">Die neue Uhrzeit wird nach deinem nächsten Reset übernommen.</string>
     <string name="recent_activity_altar">%1$s ×%2$d am Altar</string>
     <string name="settings_swipe_tabs">Zwischen den Registerkarten wischen</string>
     <string name="settings_swipe_tabs_desc">Wische nach links oder rechts, um zwischen den Registerkarten zu wechseln. Deaktiviere diese Funktion, wenn du versehentlich zwischen den Registerkarten wechselst, zum Beispiel mit einer TV-Fernbedienung.</string>
@@ -866,7 +866,7 @@
     <string name="crafting_increase">Mehr</string>
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (%2$d vorhanden)</string>
-    <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
+    <string name="crafting_craft_count">Herstellvorgänge: %1$d</string>
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">In Besitz: ×%1$d</string>
     <string name="crafting_quest_targets">Aufgabenziele</string>
