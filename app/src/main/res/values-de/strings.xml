@@ -3617,7 +3617,7 @@
     <string name="seasonal_reward_sunspire_solstice_150_desc">Sonnengeschmiedeter Säbel</string>
     <string name="seasonal_reward_sunspire_solstice_200_desc">Geldbeutel (250 000 Münzen)</string>
     <string name="seasonal_reward_sunspire_solstice_250_desc">Sonnenvogelküken</string>
-    <string name="seasonal_market_sunweave_cape_name">Sonnengewebeumhang</string>
+    <string name="seasonal_market_sunweave_cape_name">Sonnengewebter Umhang</string>
     <string name="seasonal_market_bonfire_restoke_name">Lagerfeuer anschüren (Minispiel-Abklingzeit überspringen)</string>
     <string name="seasonal_reward_frostfall_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_frostfall_60_desc">Frostgebundener Ring</string>
@@ -3626,7 +3626,7 @@
     <string name="seasonal_reward_frostfall_200_desc">Geldbeutel (250 000 Münzen)</string>
     <string name="seasonal_reward_frostfall_250_desc">Schneehase</string>
     <string name="seasonal_reward_frostfall_300_desc">Raureif-Banner</string>
-    <string name="seasonal_market_frostweave_cape_name">Frostgewebeumhang</string>
+    <string name="seasonal_market_frostweave_cape_name">Frostgewebter Umhang</string>
     <string name="seasonal_market_snowball_restock_name">Schneebälle auffüllen (überspringt Minigame Abklingzeit)</string>
     <string name="seasonal_reward_bloomtide_25_desc">Geldbeutel (50 000 Münzen)</string>
     <string name="seasonal_reward_bloomtide_60_desc">Samenherzring</string>
