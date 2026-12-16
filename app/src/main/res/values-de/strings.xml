@@ -773,7 +773,7 @@
     <string name="skills_only_craftable">Nur herstellbare</string>
     <string name="skills_filter_all">Alle</string>
     <string name="skills_add_to_queue">Aktivität einreihen</string>
-    <string name="skills_add_queue_short">Zur Warteschlange hinzufügen</string>
+    <string name="skills_add_queue_short">Einreihen</string>
     <!-- Translator note: %1$d = level required, %2$s = XP per action -->
     <string name="skills_level_req_xp">Lv. %1$d  •  %2$s EP/Erz</string>
     <!-- Translator note: %1$s = formatted multiplier (e.g. "1.15") -->
