@@ -1,20 +1,20 @@
 {
   "repo": {
-    "timestamp": 1797250564203
+    "timestamp": 1797551822572
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1797250519018
+        "lastUpdated": 1797551777515
       },
       "versions": {
         "5dd6c886e53bec03433a91d0e283765df6e17035892b4afb9703e243a30bf4ff": null,
-        "15657b910cf43230a523734cb75bf524e459361620b362710bd69bfa640eb42a": {
-          "added": 1797250519018,
+        "19a51a412c32756a5a080d4cbad01573d9c0fd682b8712a1bc031a893bab3c32": {
+          "added": 1797551777515,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_236000.apk",
-            "sha256": "15657b910cf43230a523734cb75bf524e459361620b362710bd69bfa640eb42a",
-            "size": 13777219
+            "name": "/com.tristinbaker.idlefantasy_237000.apk",
+            "sha256": "19a51a412c32756a5a080d4cbad01573d9c0fd682b8712a1bc031a893bab3c32",
+            "size": 13950183
           },
           "manifest": {
             "nativecode": [
@@ -23,8 +23,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.3.6",
-            "versionCode": 236000,
+            "versionName": "2.3.7",
+            "versionCode": 237000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -59,7 +59,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Achievements now stay unlocked once earned, even when new content is added\n• Enchant rolls now give every value in the range equal odds\n• Rune, arrow and nail pickers now count items made, and run just enough crafts for your selected ash\n• Changing the daily reset time no longer resets dailies, weeklies or daily limits; the new time applies from the next reset\n"
+            "en-US": "• Queueing a Slayer task with no food now shows the same no-food warning as the Combat screen\n• Enchanting scroll cards now show quest icons like every other skill\n• The New Enchant pop-up now shows roll ranges boosted by Mastery\n• Batch and rune crafting quick buttons are back to 1, 60 and 180 crafts\n• Dungeon cards keep their size while survival ratings load, so taps land on the right dungeon\n• Boss fight chains now keep fighting back to back while the app is closed\n• Activities already in you"
           }
         }
       }

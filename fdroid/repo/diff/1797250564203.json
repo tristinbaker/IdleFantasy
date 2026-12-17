@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1797551822572
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1797551777515
+      },
+      "versions": {
+        "15657b910cf43230a523734cb75bf524e459361620b362710bd69bfa640eb42a": null,
+        "19a51a412c32756a5a080d4cbad01573d9c0fd682b8712a1bc031a893bab3c32": {
+          "added": 1797551777515,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_237000.apk",
+            "sha256": "19a51a412c32756a5a080d4cbad01573d9c0fd682b8712a1bc031a893bab3c32",
+            "size": 13950183
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.3.7",
+            "versionCode": 237000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Queueing a Slayer task with no food now shows the same no-food warning as the Combat screen\n• Enchanting scroll cards now show quest icons like every other skill\n• The New Enchant pop-up now shows roll ranges boosted by Mastery\n• Batch and rune crafting quick buttons are back to 1, 60 and 180 crafts\n• Dungeon cards keep their size while survival ratings load, so taps land on the right dungeon\n• Boss fight chains now keep fighting back to back while the app is closed\n• Activities already in you"
+          }
+        }
+      }
+    }
+  }
+}
