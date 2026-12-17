@@ -65,7 +65,7 @@
     <string name="label_bestiary">Бестіарій</string>
     <string name="label_enemies">Вороги</string>
     <string name="label_bosses">Боси</string>
-    <string name="label_mainland">Mainland</string> <!-- untranslated -->
+    <string name="label_mainland">Материк</string>
     <string name="label_elder">Elder</string> <!-- untranslated -->
     <string name="label_by_location">За місцем розташування</string>
     <string name="bestiary_not_encountered">Ще не зустрічались</string>
@@ -76,35 +76,35 @@
     <string name="label_completion_progress">%1$d / %2$d %3$s</string>
     <string name="achievements_progress_bar">отримано</string>
     <string name="bestiary_progress_bar">зустрів</string>
-    <string name="bestiary_always_drops">Always Drops</string> <!-- untranslated -->
+    <string name="bestiary_always_drops">Завжди випадає</string>
     <string name="bestiary_rare_drops">Rare Drops</string> <!-- untranslated -->
     <string name="bestiary_common_loot">Звичайна здобич</string>
     <string name="bestiary_pet_drop">Pet Drop</string> <!-- untranslated -->
     <string name="bestiary_atk_def">Захист від атаки</string>
     <string name="bestiary_str_def">Str Def</string>
     <string name="bestiary_rng_def">Rng Def</string> <!-- untranslated -->
-    <string name="bestiary_mag_def">Mag Def</string> <!-- untranslated -->
+    <string name="bestiary_mag_def">Маг Зах</string>
     <string name="label_session_in_progress">Сеанс триває</string>
     <string name="label_session_active">Сеанс активний</string>
     <string name="label_no_active_session">Немає активного сеансу</string>
     <string name="label_session_complete">Сеанс завершено!</string>
-    <string name="home_sessions_complete_title">%1$d Sessions Complete!</string> <!-- untranslated -->
-    <string name="home_boss_defeated_title">Defeated %1$s!</string> <!-- untranslated -->
-    <string name="home_boss_defeated_by_title">Defeated by %1$s.</string> <!-- untranslated -->
-    <string name="home_dungeon_died_title">%1$s — You Died</string> <!-- untranslated -->
-    <string name="home_dungeon_complete_title">%1$s Complete!</string> <!-- untranslated -->
-    <string name="home_expedition_complete_title">%1$s Expedition Complete</string> <!-- untranslated -->
-    <string name="home_skill_session_complete_title">%1$s Session Complete</string> <!-- untranslated -->
-    <string name="home_bones_buried_row">%1$s buried</string> <!-- untranslated -->
-    <string name="worker_sessions_complete_title">Worker: %1$d Sessions Complete!</string> <!-- untranslated -->
-    <string name="worker_boss_defeated_title">Worker: Defeated %1$s!</string> <!-- untranslated -->
-    <string name="worker_dungeon_died_title">Worker: %1$s — Died</string> <!-- untranslated -->
-    <string name="worker_dungeon_complete_title">Worker: %1$s Complete!</string> <!-- untranslated -->
-    <string name="worker_skill_complete_title">Worker: %1$s Complete</string> <!-- untranslated -->
+    <string name="home_sessions_complete_title">%1$d Сеанси завершено!</string>
+    <string name="home_boss_defeated_title">Переможений %1$s!</string>
+    <string name="home_boss_defeated_by_title">Переможений %1$s.</string>
+    <string name="home_dungeon_died_title">%1$s — Ти вмер</string>
+    <string name="home_dungeon_complete_title">%1$s Завершено!</string>
+    <string name="home_expedition_complete_title">%1$s Експедицію завершено</string>
+    <string name="home_skill_session_complete_title">%1$s Сеанс завершено</string>
+    <string name="home_bones_buried_row">%1$s похований</string>
+    <string name="worker_sessions_complete_title">Працівник: %1$d Сеанси завершено!</string>
+    <string name="worker_boss_defeated_title">Працівник: Переможений %1$s!</string>
+    <string name="worker_dungeon_died_title">Працівник: %1$s — Помер</string>
+    <string name="worker_dungeon_complete_title">Працівник: %1$s Завершено!</string>
+    <string name="worker_skill_complete_title">Працівник: %1$s Завершено</string>
     <string name="label_training">Тренування</string>
-    <string name="label_gathering_skills">Gathering</string> <!-- untranslated -->
-    <string name="label_crafting_skills">Crafting Skills</string> <!-- untranslated -->
-    <string name="label_choose_activity">Choose Activity</string> <!-- untranslated -->
+    <string name="label_gathering_skills">Збір</string>
+    <string name="label_crafting_skills">Навички Ремесла</string>
+    <string name="label_choose_activity">Виберіть Активність</string>
     <string name="label_coming_soon">Скоро</string>
     <string name="label_time_remaining">Часу залишилось</string>
     <!-- Translator note: compact duration units; English puts the letter(s) right after the number -->
@@ -143,7 +143,7 @@
     <string name="inventory_cat_materials">Матеріали</string>
     <string name="inventory_cat_other">Інше</string>
     <string name="inventory_cat_raw_food">Сира їжа</string>
-    <string name="inventory_cat_ammunition">Ammunition</string> <!-- untranslated -->
+    <string name="inventory_cat_ammunition">Боєприпаси</string>
     <string name="inventory_cat_ores">Руди та Дорогоцінні камені</string>
     <string name="inventory_cat_construction">Будівництво</string>
     <string name="inventory_cat_seeds">Насіння та Зернові культури</string>
@@ -157,9 +157,9 @@
     <string name="label_completed">Завершено</string>
     <string name="label_in_progress">В процесі</string>
     <string name="label_available_quests">Доступно</string>
-    <string name="label_stats">Stats</string> <!-- untranslated -->
+    <string name="label_stats">Статистика</string>
     <string name="label_skills">Навички</string>
-    <string name="tab_label_with_count">%1$s (%2$d)</string> <!-- untranslated -->
+    <string name="tab_label_with_count">%1$s (%2$d)</string>
     <string name="label_shop">Магазин</string>
     <string name="label_sell_items">Продати Речі</string>
     <string name="label_total_level">Загальний рівень</string>
@@ -180,7 +180,7 @@
     <string name="label_arrows">Стріли</string>
     <string name="label_runes">Руни</string>
     <string name="label_spell">Заклинання</string>
-    <string name="label_none">None</string> <!-- untranslated -->
+    <string name="label_none">Жоден</string>
     <string name="label_melee">Ближній бій</string>
     <string name="label_ranged_style">Дальний бій</string>
     <string name="label_magic_style">Магія</string>
@@ -191,19 +191,19 @@
     <string name="label_recipe">Рецепт</string>
     <string name="label_recipes">Рецепти</string>
     <string name="label_ingredients">Інгрідієнти</string>
-    <string name="label_output">Output</string> <!-- untranslated -->
+    <string name="label_output">Вихід</string>
     <string name="label_xp_per_action">XP за дію</string>
     <string name="label_unlocked_at">Розблокується на рівні</string>
     <string name="label_kills">Вбивств</string>
     <string name="label_personal_best">Особистий рекорд</string>
-    <string name="label_daily_dig">Daily Dig</string> <!-- untranslated -->
+    <string name="label_daily_dig">Щоденні копання</string>
     <string name="label_dig_depth">Глибина діри</string>
     <string name="label_version">Версія</string>
 
 
     <!-- ===== Format strings — all use positional args for Weblate ===== -->
     <!-- Translator note: %1$d = level number, %2$s = formatted XP string -->
-    <string name="format_level_xp">Level %1$d — %2$s XP</string> <!-- untranslated -->
+    <string name="format_level_xp">Рівень %1$d — %2$s XP</string>
     <!-- Translator note: %1$s = formatted XP amount, %2$d = target level number -->
     <string name="format_xp_to_next">%1$s XP до рівня %2$d</string>
     <!-- Translator note: %1$s = formatted XP amount remaining to reach the level cap (99) -->
@@ -227,7 +227,7 @@
     <!-- Translator note: %1$s = skill display name, %2$d = level number -->
     <string name="format_skill_level">%1$s: Рівень %2$d</string>
     <!-- Translator note: %1$d = boost percentage -->
-    <string name="format_xp_boost_percent">+%1$d%% XP</string> <!-- untranslated -->
+    <string name="format_xp_boost_percent">+%1$d%% XP</string>
     <string name="format_coin_boost_percent">+%1$d%% Монет</string>
     <!-- Translator note: %1$s = item/resource name, %2$d = quantity drop amount -->
 
@@ -306,7 +306,7 @@
 
     <!-- ===== Onboarding ===== -->
     <string name="onboarding_welcome_title">Вітаємо в Idle Fantasy</string>
-    <string name="onboarding_welcome_body">Start a skill session and watch your character grow. Sessions run for one hour, even when the app is closed.</string> <!-- untranslated -->
+    <string name="onboarding_welcome_body">Розпочніть тренування навичок і спостерігайте за зростанням вашого персонажа. Тренування тривають одну годину, навіть коли додаток закрито.</string>
     <string name="onboarding_first_session_hint">Натисни на будь-яку навичку, щоб розпочати.</string>
 
     <!-- ===== Settings ===== -->
@@ -324,15 +324,15 @@
     <string name="label_player_stats">Параметри персонажа</string>
     <string name="label_combat_level">Бойовий Рівень</string>
     <string name="label_shop_desc">Купити екіп і продати лут</string>
-    <string name="label_no_session_hint">Head to Skills or Combat to start training.</string> <!-- untranslated -->
+    <string name="label_no_session_hint">Щоб розпочати тренування, перейдіть до розділу «Навички» або «Бій».</string>
     <string name="label_recent_activity">Нещодавно Активність</string>
-    <string name="settings_profile_layout">Profile layout</string> <!-- untranslated -->
-    <string name="settings_profile_layout_desc">Choose between a sidebar rail or top tabs</string> <!-- untranslated -->
+    <string name="settings_profile_layout">Макет профілю</string>
+    <string name="settings_profile_layout_desc">Вибір між бічною панеллю або верхніми вкладками</string>
     <string name="settings_profile_layout_rail">Rail</string> <!-- untranslated -->
-    <string name="settings_profile_layout_tabs">Tabs</string> <!-- untranslated -->
-    <string name="settings_skill_colors">Skill colours</string> <!-- untranslated -->
-    <string name="settings_skill_colors_desc">How skill screens are tinted</string> <!-- untranslated -->
-    <string name="settings_skill_colors_skill">Per skill</string> <!-- untranslated -->
+    <string name="settings_profile_layout_tabs">Вкладки</string>
+    <string name="settings_skill_colors">Кольори навичок</string>
+    <string name="settings_skill_colors_desc">Як тонуються екрани навичок</string>
+    <string name="settings_skill_colors_skill">За навичку</string>
     <string name="settings_skill_colors_category">By category</string> <!-- untranslated -->
     <string name="settings_skill_colors_theme">Theme colour</string> <!-- untranslated -->
     <string name="settings_quest_dots">Quest dots on skills</string> <!-- untranslated -->
