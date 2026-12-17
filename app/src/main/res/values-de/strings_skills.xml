@@ -110,7 +110,7 @@
     <string name="agility_elder_volcano_scramble_name">Vulkanaufstieg</string>
     <string name="agility_elder_volcano_scramble_desc">Ein Aufstieg über die rauchenden Hänge des Gipfels. Der Stein erinnert sich daran, einst ein Altar gewesen zu sein.</string>
     <string name="agility_elder_abyssal_ascent_name">Aufstieg in den Abgrund</string>
-    <string name="agility_elder_abyssal_ascent_desc">Ein senkrechter Weg an den druckzerklüfteten Wänden der Abgrundtiefen hinauf. Nur wenige erreichen den Gipfel.</string>
+    <string name="agility_elder_abyssal_ascent_desc">Ein senkrechter Weg an den druckzerklüfteten Wänden der Tiefen des Abgrunds hinauf. Nur wenige erreichen den Gipfel.</string>
 
     <!-- ===== Session skill type labels ===== -->
     <string name="skill_expedition_name">Entdeckungsreise</string>

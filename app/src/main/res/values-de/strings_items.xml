@@ -786,8 +786,8 @@
     <string name="item_adamantite_med_helmet_name">Adamantithelm</string>
     <string name="item_adamantite_plateskirt_name">Adamantit-Plattenrock</string>
     <string name="item_adamantite_square_shield_name">Quadratischer Adamantit-Schild</string>
-    <string name="item_agility_cape_name">Beweglichkeitsumhang</string>
-    <string name="item_agility_guild_cape_name">Beweglichkeitsgildenumhang</string>
+    <string name="item_agility_cape_name">Geschicklichkeitsumhang</string>
+    <string name="item_agility_guild_cape_name">Gildenumhang der Geschicklichkeit</string>
     <string name="item_amulet_of_fury_name">Amulett der Wut</string>
     <string name="item_amulet_of_fury_desc">Ein mächtiges Amulett, das Boni auf alle Kampfstile gewährt. Zum Kauf ist Level 80 in Handel erforderlich.</string>
     <string name="item_amulet_of_strength_name">Amulett der Stärke</string>
@@ -803,7 +803,7 @@
     <string name="item_balrog_name">Gothische Glut, Uralte Flamme aus der Tiefe</string>
     <string name="item_balrog_whip_name">Flammende Peitsche der Gothischen Glut</string>
     <string name="item_balrog_wings_name">Flügel der Gothischen Glut</string>
-    <string name="item_beef_name">Gebratenes Rindfleisch</string>
+    <string name="item_beef_name">Gekochtes Rindfleisch</string>
     <string name="item_berserker_ring_name">Berserkerring</string>
     <string name="item_berserker_ring_desc">Erhöht die Stärke im Nahkampf. Zum Kauf ist Level 60 in Handel erforderlich.</string>
     <string name="item_blessed_fishing_rod_name">Gesegnete Angelrute</string>
@@ -816,7 +816,7 @@
     <string name="item_bronze_med_helmet_name">Bronzehelm</string>
     <string name="item_bronze_plateskirt_name">Bronzener Plattenrock</string>
     <string name="item_bronze_square_shield_name">Quadratischer Bronze-Schild</string>
-    <string name="item_chicken_name">Gebratenes Hähnchen</string>
+    <string name="item_chicken_name">Gekochtes Hähnchen</string>
     <string name="item_construction_guild_cape_name">Baumeistergildenumhang</string>
     <string name="item_cooking_cape_name">Küchenumhang</string>
     <string name="item_cooking_guild_cape_name">Küchengildenumhang</string>
@@ -861,8 +861,8 @@
     <string name="item_fishing_cape_name">Anglerumhang</string>
     <string name="item_fishing_guild_cape_name">Anglergildenumhang</string>
     <string name="item_flame_heart_amulet_name">Flammenherzamulett</string>
-    <string name="item_fletching_cape_name">Pfeilmacherumhang</string>
-    <string name="item_fletching_guild_cape_name">Pfeilmachergildenumhang</string>
+    <string name="item_fletching_cape_name">Umhang der Bogen- und Pfeilherstellung</string>
+    <string name="item_fletching_guild_cape_name">Gildenumhang der Bogen- und Pfeilherstellung</string>
     <string name="item_forge_pickaxe_name">Schmiedespitzhacke</string>
     <string name="item_hellfire_staff_name">Höllenfeuerstab</string>
     <string name="item_herblore_guild_cape_name">Kräuterkundegildenumhang</string>
@@ -878,7 +878,7 @@
     <string name="item_iron_plateskirt_name">Eisen-Plattenrock</string>
     <string name="item_iron_square_shield_name">Quadratischer Eisen-Schild</string>
     <string name="item_ironwood_axe_name">Eisenholzaxt</string>
-    <string name="item_king_black_dragon_name">König Schwarzer Drache</string>
+    <string name="item_king_black_dragon_name">König der Schwarzdrachen</string>
     <string name="item_kraken_name">Krake</string>
     <string name="item_kraken_tentacle_name">Krakententakel</string>
     <string name="item_mages_guild_cape_name">Magiergildenumhang</string>
@@ -901,14 +901,14 @@
     <string name="item_mithril_med_helmet_name">Mithril Helm</string>
     <string name="item_mithril_plateskirt_name">Mithril-Plattenrock</string>
     <string name="item_mithril_square_shield_name">Quadratischer Mithril-Schild</string>
-    <string name="item_mutton_name">Gebratenes Hammelfleisch</string>
+    <string name="item_mutton_name">Gekochtes Hammelfleisch</string>
     <string name="item_necklace_of_anguish_name">Halskette der Qual</string>
     <string name="item_necklace_of_anguish_desc">Bietet hervorragende Boni für Fernkampfangriffe. Zum Kauf ist Level 99 in Handel erforderlich.</string>
     <string name="item_oak_shortbow_name">Eichen-Kurzbogen</string>
     <string name="item_prayer_cape_name">Gebetsumhang</string>
     <string name="item_prayer_guild_cape_name">Gebetsgildenumhang</string>
     <string name="item_ranged_cape_name">Fernkampfumhang</string>
-    <string name="item_rat_meat_name">Gebratenes Rattenfleisch</string>
+    <string name="item_rat_meat_name">Gekochtes Rattenfleisch</string>
     <string name="item_ring_of_dragons_might_name">Ring der Macht des Drachen</string>
     <string name="item_ring_of_flame_name">Ring der Flamme</string>
     <string name="item_ring_of_recoil_name">Ring des Rückstoßes</string>
@@ -1123,8 +1123,8 @@
     <string name="item_smithing_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Schmiedegilde vergeben. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
     <string name="item_cooking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Kochen verliehen. Gewährt 10 % mehr Nahrung pro Aktivität.</string>
     <string name="item_cooking_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Küchengilde vergeben. Gewährt 5 % mehr Nahrung pro Aktivität.</string>
-    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Pfeilherstellung verliehen. Gewährt 10 % mehr Pfeile pro Aktivität.</string>
-    <string name="item_fletching_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Pfeilmacher vergeben. Gewährt 5 % mehr Pfeile pro Aktivität.</string>
+    <string name="item_fletching_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Bogen- und Pfeilherstellung verliehen. Gewährt 10 % mehr Pfeile pro Aktivität.</string>
+    <string name="item_fletching_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Bogen- und Pfeilherstellung vergeben. Gewährt 5 % mehr Pfeile pro Aktivität.</string>
     <string name="item_crafting_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in der Herstellung verliehen. Gewährt 10 % mehr Gegenstände pro Aktivität.</string>
     <string name="item_crafting_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Herstellungsgilde verliehen. Gewährt 5 % mehr Gegenstände pro Aktivität.</string>
     <string name="item_firemaking_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Feuermachen verliehen. Gewährt 10 % mehr Asche pro Aktivität.</string>
@@ -1141,8 +1141,8 @@
     <string name="item_mercantile_cape_name">Umhang der Händler</string>
     <string name="item_mercantile_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Handel vergeben. Gewährt 10 % bessere Ladenpreise und Handelserträge.</string>
     <string name="item_mercantile_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Handelsgilde verliehen. Gewährt 5 % bessere Ladenpreise und Handelserträge.</string>
-    <string name="item_agility_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Beweglichkeit vergeben. Gewährt 10 % mehr EP pro Aktivität.</string>
-    <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Geschickten vergeben. Gewährt 5 % mehr EP pro Aktivität.</string>
+    <string name="item_agility_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Geschicklichkeit vergeben. Gewährt 10 % mehr EP pro Aktivität.</string>
+    <string name="item_agility_guild_cape_desc" formatted="false">Wird für das Erreichen von Level 10 der Gilde der Geschicklichkeit vergeben. Gewährt 5 % mehr EP pro Aktivität.</string>
     <string name="item_slayer_cape_name">Umhang der Trophäenjäger</string>
     <string name="item_slayer_cape_desc" formatted="false">Wird für das Erreichen von Level 99 in Trophäenjagd vergeben. Gewährt 10 % mehr Trophäenjagd-Punkte.</string>
     <string name="item_attack_cape_desc" formatted="false">Wird für das Erreichen von Level 99 im Angriff verliehen. Gewährt 10 % zusätzliche Angriffs-EP.</string>
@@ -1163,7 +1163,7 @@
     <string name="item_sanctum_axe_desc">Geschmiedet im Schatten des verdorbenen Heiligtums. Seine Klinge durchschneidet selbst magische Holzscheite mit Leichtigkeit.</string>
     <string name="item_blessed_fishing_rod_desc">Hergestellt aus Treibholz, das aus dem versunkenen Tempel geborgen wurde, und durch uralte Meeresrituale gesegnet.</string>
     <string name="item_dwarven_fishing_rod_desc">Eine von Zwergen gefertigte Angelrute. Zieht Fische geradezu aus dem Wasser.</string>
-    <string name="item_abyssal_rod_desc">Gewebt aus einem vom Void berührten Filament, das aus den Abyssal-Ruinen geborgen wurde. Fische springen geradezu darauf.</string>
+    <string name="item_abyssal_rod_desc">Gewebt aus einer von der Leere berührten Faser aus den Ruinen des Abgrunds. Fische springen geradezu darauf.</string>
     <string name="item_bronze_hoe_desc">Eine einfache Hacke aus Bronze. Erhöht den Ernteertrag geringfügig.</string>
     <string name="item_iron_hoe_desc">Eine Eisenhacke. Erhöht den Ernteertrag.</string>
     <string name="item_steel_hoe_desc">Eine Stahlhacke. Steigert den Ernteertrag spürbar.</string>
