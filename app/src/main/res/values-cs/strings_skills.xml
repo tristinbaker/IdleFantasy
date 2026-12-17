@@ -14,11 +14,11 @@
     <string name="skill_firemaking_name">Uhlířství</string>
     <string name="skill_firemaking_desc">Spaluj polena z inventáře a získávej XP z uhlířství. Z každého spáleného polena navíc vznikne popel, který můžeš v dovednosti Zbožnost rozprášit a získat tak bonusové XP zbožnosti.</string>
     <string name="skill_agility_name">Hbitost</string>
-    <string name="skill_agility_desc">Trénuj hbitost, aby se zkrátila délka střetnutí ve všech dovednostech. Na 99. úrovni zkrátíš každou hodinu o %1$d minut (60 min → %2$d min); zkracování probíhá plynule a lineárně s každou dosaženou úrovní.</string>
+    <string name="skill_agility_desc">Trénuj hbitost, aby se zkrátila délka aktivit ve všech dovednostech. Na 99. úrovni zkrátíš každou hodinu o %1$d minut (60 min → %2$d min); zkracování probíhá plynule a lineárně s každou dosaženou úrovní.</string>
 
     <!-- Crafting skills -->
     <string name="skill_smithing_name">Kovářství</string>
-    <string name="skill_smithing_desc">Přetavuj rudy na ingoty a kuj mocné kovové vybavení.</string>
+    <string name="skill_smithing_desc">Přetavuj rudy na ingoty a kuj mocné kovovou výbavu.</string>
     <string name="skill_cooking_name">Vaření</string>
     <string name="skill_cooking_desc">Uvař ze syrových surovin jídlo, které v boji obnovuje životy.</string>
     <string name="skill_fletching_name">Dřevařství</string>
@@ -63,7 +63,7 @@
     <string name="tree_willow_tree_name">Vrba košatá</string>
     <string name="tree_maple_tree_name">Javor cukrový</string>
     <string name="tree_yew_tree_name">Tis červený</string>
-    <string name="tree_magic_tree_name">Magický strom</string>
+    <string name="tree_magic_tree_name">Kouzelný strom</string>
     <string name="tree_redwood_tree_name">Sekvoje vždyzelená</string>
     <!-- Elder Isle woodcutting targets -->
     <string name="tree_coastal_pine_name">Pobřežní borovice</string>
@@ -116,5 +116,5 @@
     <string name="skill_expedition_name">Výprava</string>
     <string name="skill_boss_name">Boss</string>
     <string name="skill_mercantile_name">Kupectví</string>
-    <string name="skill_mercantile_desc">Vysílejte obchodní karavany po trasách a získávejte zlaté a XP. Vyšší úrovně zlepšují ceny při nákupu a prodeji v obchodě a odemykají exkluzivní zboží Kupeckého cechu.</string>
+    <string name="skill_mercantile_desc">Vysílej obchodní karavany po trasách a získávej zlaté a XP. Vyšší úrovně zlepšují ceny při nákupu a prodeji v obchodě a odemykají exkluzivní zboží Kupeckého cechu.</string>
 </resources>

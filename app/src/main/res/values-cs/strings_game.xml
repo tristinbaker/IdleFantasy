@@ -8,13 +8,13 @@
     <string name="game_max_level">Dosaženo maximální úrovně!</string>
 
     <!-- ===== Session result summaries ===== -->
-    <string name="game_session_results_title">Výsledky střetnutí</string>
+    <string name="game_session_results_title">Výsledky aktivity</string>
     <!-- Translator note: %1$s = skill display name -->
     <string name="game_session_summary_header">Střetnutí dokončeno: %1$s</string>
     <!-- Translator note: %1$s = formatted XP amount (e.g. "1,234") -->
     <string name="game_session_xp_total">+%1$s XP získáno</string>
     <string name="game_session_no_items">Nebyly získány žádné předměty</string>
-    <string name="game_session_no_level_ups">V tomto střetnutí žádná nová úroveň</string>
+    <string name="game_session_no_level_ups">V této aktivitě žádná nová úroveň</string>
     <!-- Translator note: %1$d = number of level ups -->
     <string name="game_session_level_up_count">Nové úrovně: %1$d</string>
 
@@ -50,9 +50,9 @@
 
     <!-- ===== Shop messages ===== -->
     <!-- Translator note: %1$d = quantity, %2$s = item display name, %3$d = total cost -->
-    <string name="game_shop_purchased">Koupeno: %1$d× %2$s. Utraceno mincí: %3$d.</string>
+    <string name="game_shop_purchased">Koupeno: %1$d× %2$s. Utraceno zlatých: %3$d.</string>
     <!-- Translator note: %1$d = quantity, %2$s = item display name, %3$d = coins received -->
-    <string name="game_shop_sold">Prodáno: %1$d× %2$s. Získáno mincí: %3$d.</string>
+    <string name="game_shop_sold">Prodáno: %1$d× %2$s. Získáno zlatých: %3$d.</string>
 
     <!-- ===== Prayer / burying ===== -->
     <!-- Translator note: %1$s = bone display name, %2$s = formatted XP gained -->
@@ -78,7 +78,7 @@
     <string name="game_arena_victory">Vítězství!</string>
     <string name="game_arena_defeat">Porážka.</string>
     <!-- Translator note: %1$d = coins won -->
-    <string name="game_arena_coins_won">Vyhráno mincí: %1$d.</string>
+    <string name="game_arena_coins_won">Vyhráno zlatých: %1$d.</string>
 
     <!-- ===== Easter egg / dig ===== -->
     <string name="game_dig_you_dig">Zaryješ se do země…</string>

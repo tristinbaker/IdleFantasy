@@ -14,7 +14,7 @@
     <string name="quest_weekly_yew_logger_name">Kácec tisů</string>
     <string name="quest_weekly_yew_logger_desc">Nakácej tento týden 300 tisových polen.</string>
     <string name="quest_weekly_magic_logger_name">Tajemný dřevorubec</string>
-    <string name="quest_weekly_magic_logger_desc">Nakácej tento týden 150 magických polen.</string>
+    <string name="quest_weekly_magic_logger_desc">Nakácej tento týden 150 kouzelných polen.</string>
     <string name="quest_weekly_trout_fisher_name">Říční rybář</string>
     <string name="quest_weekly_trout_fisher_desc">Chyť tento týden 600 syrových pstruhů.</string>
     <string name="quest_weekly_swordfish_fisher_name">Hlubokomořský rybář</string>
@@ -43,7 +43,7 @@
     <string name="quest_weekly_skeleton_hunter_desc">Zab tento týden 450 kostlivců.</string>
     <string name="quest_weekly_monster_hunter_name">Lovec nestvůr</string>
     <string name="quest_weekly_monster_hunter_desc">Zab tento týden 1500 nepřátel libovolného druhu.</string>
-    <string name="quest_weekly_demon_slayer_name">Zabiják démonů</string>
+    <string name="quest_weekly_demon_slayer_name">Popravčí démonů</string>
     <string name="quest_weekly_demon_slayer_desc">Zab tento týden 225 démonů.</string>
     <string name="quest_weekly_boss_hunter_name">Lovec bossů</string>
     <string name="quest_weekly_boss_hunter_desc">Poraz tento týden 10 bossů.</string>
@@ -52,17 +52,17 @@
     <string name="quest_weekly_void_champion_name">Šampion prázdnoty</string>
     <string name="quest_weekly_void_champion_desc">Poraz Vládce prázdnoty 5×.</string>
     <string name="quest_weekly_slayer_novice_name">Plnitel zakázek</string>
-    <string name="quest_weekly_slayer_novice_desc">Splň tento týden 15 zabijáckých úkolů.</string>
-    <string name="quest_weekly_slayer_master_name">Šampion zabijáků</string>
-    <string name="quest_weekly_slayer_master_desc">Splň tento týden 30 zabijáckých úkolů.</string>
+    <string name="quest_weekly_slayer_novice_desc">Splň tento týden 15 úkolů popravčího.</string>
+    <string name="quest_weekly_slayer_master_name">Šampion popravčích</string>
+    <string name="quest_weekly_slayer_master_desc">Splň tento týden 30 úkolů popravčího.</string>
     <string name="quest_weekly_devout_name">Oddaný</string>
     <string name="quest_weekly_devout_desc">Pohřbi tento týden 450 kostí.</string>
     <string name="quest_weekly_farmer_name">Sklizeň roku</string>
     <string name="quest_weekly_farmer_desc">Sklid tento týden 30 plodin.</string>
     <string name="quest_weekly_guild_supporter_name">Přispěvatel cechu</string>
     <string name="quest_weekly_guild_supporter_desc">Splň tento týden 20 denních úkolů cechu.</string>
-    <string name="quest_weekly_scribe_minor_name">Ink and Ink Again</string> <!-- untranslated -->
-    <string name="quest_weekly_scribe_minor_desc">Scribe 100 Minor Enchantment Scrolls this week.</string> <!-- untranslated -->
-    <string name="quest_weekly_scribe_mythic_name">Burning Pages</string> <!-- untranslated -->
-    <string name="quest_weekly_scribe_mythic_desc">Scribe 50 Mythic Enchantment Scrolls this week.</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_minor_name">Inkoust a zase inkoust</string>
+    <string name="quest_weekly_scribe_minor_desc">Napiš tento týden 100 nižších svitků očarování.</string>
+    <string name="quest_weekly_scribe_mythic_name">Hořící stránky</string>
+    <string name="quest_weekly_scribe_mythic_desc">Napiš tento týden 50 mýtických svitků očarování.</string>
 </resources>
