@@ -167,6 +167,7 @@ private fun TradeRouteRow(
                 if (questIndicators.isNotEmpty()) {
                     QuestIndicatorIcons(questIndicators)
                 }
+                QueuedIndicator(Skills.MERCANTILE, route.id)
             }
             Text(
                 text  = GameStrings.tradeRouteDesc(context, route.id, route.description),

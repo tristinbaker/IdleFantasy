@@ -926,6 +926,8 @@
 
     <!-- Quantity picker quick buttons -->
     <string name="qty_max">Máx.</string>
+    <string name="queued_indicator_desc">Queued</string> <!-- untranslated -->
+    <string name="queued_indicator_desc_many">Queued %1$d times</string> <!-- untranslated -->
 
     <!-- ===== Inn / Worker ===== -->
     <string-array name="worker_names">

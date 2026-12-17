@@ -108,7 +108,9 @@ import com.fantasyidler.ui.viewmodel.xpToMaxLevel
 import com.fantasyidler.ui.viewmodel.xpToNextLevel
 import com.fantasyidler.ui.viewmodel.QuestCategory
 import com.fantasyidler.ui.viewmodel.QuestIndicator
+import com.fantasyidler.ui.screen.skills.LocalQueuedActivities
 import com.fantasyidler.ui.screen.skills.QuestIndicatorIcons
+import com.fantasyidler.ui.screen.skills.QueuedIndicator
 import com.fantasyidler.ui.screen.skills.superscriptCount
 import com.fantasyidler.util.GameStrings
 import com.fantasyidler.util.formatXp
@@ -179,258 +181,260 @@ fun CombatScreen(
             )
         },
     ) { padding ->
-        if (state.isLoading) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
-            }
-            return@Scaffold
-        }
-
-        val combatSession = state.combatSession
-        val skillsPrestigeReadyCount = if (!state.showPrestigeNotifications) 0
-            else COMBAT_SKILLS.count { it in state.prestigeReadySkills }
-        val skillsTabLabel = if (skillsPrestigeReadyCount > 0)
-            stringResource(R.string.tab_label_with_count, stringResource(R.string.label_skills), skillsPrestigeReadyCount)
-        else
-            stringResource(R.string.label_skills)
-        if (combatSession != null) {
-            var savedPage by rememberSaveable {
-                mutableIntStateOf(when (startingPage) {
-                    CombatTabName.GEAR -> 2
-                    CombatTabName.DUNGEONS -> 1
-                    else -> 0
-                })
-            }
-            val pagerState = rememberPagerState(initialPage = savedPage, pageCount = { 4 })
-            LaunchedEffect(Unit) {
-                if (pagerState.currentPage != savedPage) pagerState.scrollToPage(savedPage)
-            }
-            LaunchedEffect(pagerState.currentPage) { savedPage = pagerState.currentPage }
-            val scope = rememberCoroutineScope()
-            Column(Modifier.padding(padding).fillMaxSize()) {
-                ScrollableTabRow(selectedTabIndex = pagerState.currentPage, edgePadding = 0.dp) {
-                    Tab(
-                        selected = pagerState.currentPage == 0,
-                        onClick  = { scope.launch { pagerState.animateScrollToPage(0) } },
-                        text     = { Text(stringResource(R.string.combat_log_label)) },
-                    )
-                    Tab(
-                        selected = pagerState.currentPage == 1,
-                        onClick  = { scope.launch { pagerState.animateScrollToPage(1) } },
-                        text     = { Text(stringResource(R.string.label_dungeons_tab)) },
-                    )
-                    Tab(
-                        selected = pagerState.currentPage == 2,
-                        onClick  = { scope.launch { pagerState.animateScrollToPage(2) } },
-                        text     = { Text(stringResource(R.string.label_combat_equipment)) },
-                    )
-                    Tab(
-                        selected = pagerState.currentPage == 3,
-                        onClick  = { scope.launch { pagerState.animateScrollToPage(3) } },
-                        text     = { Text(skillsTabLabel) },
-                    )
+        CompositionLocalProvider(LocalQueuedActivities provides state.queuedActivities) {
+            if (state.isLoading) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
                 }
-                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
-                    when (page) {
-                        0 -> CombatSessionBanner(
-                            session        = combatSession,
-                            dungeons       = visibleDungeons,
-                            // Raid bosses included: the banner resolves the boss's name,
-                            // emoji, and HP panel from this list.
-                            bosses         = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked) + (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
-                            hiredMercs     = state.hiredMercs,
-                            enemies        = viewModel.enemyMap,
-                            skillLevels    = state.skillLevels,
-                            hpPrestigeBonus = state.combatPrestigeBonus[Skills.HITPOINTS] ?: 0,
-                            towerHpBonus   = state.towerHpBonus,
-                            attackBonus    = state.totalAttackBonus,
-                            strengthBonus  = state.totalStrengthBonus,
-                            defenseBonus   = state.totalDefenseBonus,
-                            equippedFood   = state.equippedFood,
-                            foodHealValues = viewModel.foodHealValues,
-                            foodEatOrder   = invState.foodEatOrder,
-                            showEndTime    = state.showSessionEndTime,
-                            repeatIndex    = if (combatSession.skillName == "boss") state.activeBossRepeatIndex else state.activeDungeonRepeatIndex,
-                            repeatTotal    = if (combatSession.skillName == "boss") state.activeBossRepeatTotal else state.activeDungeonRepeatTotal,
-                            onAbandon      = viewModel::abandonSession,
-                            onDebugFinish  = viewModel::debugFinishSession,
+                return@CompositionLocalProvider
+            }
+
+            val combatSession = state.combatSession
+            val skillsPrestigeReadyCount = if (!state.showPrestigeNotifications) 0
+                else COMBAT_SKILLS.count { it in state.prestigeReadySkills }
+            val skillsTabLabel = if (skillsPrestigeReadyCount > 0)
+                stringResource(R.string.tab_label_with_count, stringResource(R.string.label_skills), skillsPrestigeReadyCount)
+            else
+                stringResource(R.string.label_skills)
+            if (combatSession != null) {
+                var savedPage by rememberSaveable {
+                    mutableIntStateOf(when (startingPage) {
+                        CombatTabName.GEAR -> 2
+                        CombatTabName.DUNGEONS -> 1
+                        else -> 0
+                    })
+                }
+                val pagerState = rememberPagerState(initialPage = savedPage, pageCount = { 4 })
+                LaunchedEffect(Unit) {
+                    if (pagerState.currentPage != savedPage) pagerState.scrollToPage(savedPage)
+                }
+                LaunchedEffect(pagerState.currentPage) { savedPage = pagerState.currentPage }
+                val scope = rememberCoroutineScope()
+                Column(Modifier.padding(padding).fillMaxSize()) {
+                    ScrollableTabRow(selectedTabIndex = pagerState.currentPage, edgePadding = 0.dp) {
+                        Tab(
+                            selected = pagerState.currentPage == 0,
+                            onClick  = { scope.launch { pagerState.animateScrollToPage(0) } },
+                            text     = { Text(stringResource(R.string.combat_log_label)) },
                         )
-                        1 -> CombatSelectionList(
-                            dungeons            = visibleDungeons,
-                            bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked),
-                            skillLevels         = state.skillLevels,
-                            survivalRatings     = state.dungeonSurvivalRatings,
-                            dungeonRuns         = state.dungeonRuns,
-                            dungeonLastRunStats = state.dungeonLastRunStats,
-                            unlockedDungeons    = state.unlockedDungeons,
-                            slayerTargetEnemies = state.slayerTargetEnemies,
-                            questTargetEnemies  = state.questTargetEnemies,
-                            towerBestFloor      = state.towerBestFloor,
-                            bossKillCounts      = state.bossKillCounts,
-                            isQueueFull         = state.isQueueFull,
-                            raidBosses          = (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
-                            hiredMercCount      = state.hiredMercs.size,
-                            maxParty            = MercenaryRepository.MAX_PARTY,
-                            onDungeon           = viewModel::selectDungeon,
-                            onBoss              = viewModel::selectBoss,
-                            onTower             = onNavigateToTower,
-                            onOpenMercCamp      = { showMercCamp = true },
-                            onElderIsle         = state.onElderIsle,
-                            hasFullElderSet     = state.hasFullElderSet,
+                        Tab(
+                            selected = pagerState.currentPage == 1,
+                            onClick  = { scope.launch { pagerState.animateScrollToPage(1) } },
+                            text     = { Text(stringResource(R.string.label_dungeons_tab)) },
                         )
-                        2 -> CombatGearTab(
-                            equipped       = invState.equipped,
-                            inventory      = invState.inventory,
-                            equippedFood   = invState.equippedFood,
-                            foodHealValues = inventoryVm.foodHealValues,
-                            allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
-                            heirloomXp     = invState.heirloomXp,
-                            enchantments   = invState.enchantments,
-                            context        = context,
-                            totalAttack    = state.totalAttack,
-                            totalStrength  = state.totalStrength,
-                            totalDefense   = state.totalDefense,
-                            activeWeaponSlot    = state.selectedWeaponSlot,
-                            foodEatThresholdPct = invState.foodEatThresholdPct,
-                            foodEatOrder        = invState.foodEatOrder,
-                            availableSpells  = viewModel.availableSpells(),
-                            magicLevel       = state.skillLevels[Skills.MAGIC] ?: 1,
-                            selectedArrowKey = state.selectedArrowKey,
-                            selectedSpell    = state.selectedSpell,
-                            onSlotTap      = inventoryVm::openSlotPicker,
-                            onUnequip      = inventoryVm::unequip,
-                            onEquipBest    = inventoryVm::equipBestGear,
-                            gearPresets    = state.gearPresets,
-                            onLoadPreset   = viewModel::loadGearPreset,
-                            onSavePreset   = viewModel::saveGearPreset,
-                            onRenamePreset = viewModel::renameGearPreset,
-                            onDeletePreset = viewModel::deleteGearPreset,
-                            onEquipFood    = inventoryVm::equipFood,
-                            onUnequipFood  = inventoryVm::unequipFood,
-                            onSelectStyle  = viewModel::selectWeaponSlot,
-                            onArrowSelected = viewModel::selectArrow,
-                            onSpellSelected = viewModel::selectSpell,
-                            onFoodThresholdChanged = inventoryVm::setFoodEatThresholdPct,
-                            onFoodOrderChanged     = inventoryVm::setFoodEatOrder,
-                            ancientSignetSeen      = invState.ancientSignetSeen,
+                        Tab(
+                            selected = pagerState.currentPage == 2,
+                            onClick  = { scope.launch { pagerState.animateScrollToPage(2) } },
+                            text     = { Text(stringResource(R.string.label_combat_equipment)) },
                         )
-                        else -> CombatSkillsTab(
-                            skillLevels         = state.skillLevels,
-                            skillXp             = state.skillXp,
-                            totalAttackBonus    = state.totalAttackBonus,
-                            totalStrengthBonus  = state.totalStrengthBonus,
-                            totalDefenseBonus   = state.totalDefenseBonus,
-                            skillPrestigeLevels = state.skillPrestigeLevels,
-                            combatPrestigeBonus = state.combatPrestigeBonus,
-                            prestigeMaxedSkills = state.prestigeMaxedSkills,
-                            onOpenPrestige      = onNavigateToPrestige,
+                        Tab(
+                            selected = pagerState.currentPage == 3,
+                            onClick  = { scope.launch { pagerState.animateScrollToPage(3) } },
+                            text     = { Text(skillsTabLabel) },
                         )
                     }
+                    HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+                        when (page) {
+                            0 -> CombatSessionBanner(
+                                session        = combatSession,
+                                dungeons       = visibleDungeons,
+                                // Raid bosses included: the banner resolves the boss's name,
+                                // emoji, and HP panel from this list.
+                                bosses         = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked) + (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
+                                hiredMercs     = state.hiredMercs,
+                                enemies        = viewModel.enemyMap,
+                                skillLevels    = state.skillLevels,
+                                hpPrestigeBonus = state.combatPrestigeBonus[Skills.HITPOINTS] ?: 0,
+                                towerHpBonus   = state.towerHpBonus,
+                                attackBonus    = state.totalAttackBonus,
+                                strengthBonus  = state.totalStrengthBonus,
+                                defenseBonus   = state.totalDefenseBonus,
+                                equippedFood   = state.equippedFood,
+                                foodHealValues = viewModel.foodHealValues,
+                                foodEatOrder   = invState.foodEatOrder,
+                                showEndTime    = state.showSessionEndTime,
+                                repeatIndex    = if (combatSession.skillName == "boss") state.activeBossRepeatIndex else state.activeDungeonRepeatIndex,
+                                repeatTotal    = if (combatSession.skillName == "boss") state.activeBossRepeatTotal else state.activeDungeonRepeatTotal,
+                                onAbandon      = viewModel::abandonSession,
+                                onDebugFinish  = viewModel::debugFinishSession,
+                            )
+                            1 -> CombatSelectionList(
+                                dungeons            = visibleDungeons,
+                                bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked),
+                                skillLevels         = state.skillLevels,
+                                survivalRatings     = state.dungeonSurvivalRatings,
+                                dungeonRuns         = state.dungeonRuns,
+                                dungeonLastRunStats = state.dungeonLastRunStats,
+                                unlockedDungeons    = state.unlockedDungeons,
+                                slayerTargetEnemies = state.slayerTargetEnemies,
+                                questTargetEnemies  = state.questTargetEnemies,
+                                towerBestFloor      = state.towerBestFloor,
+                                bossKillCounts      = state.bossKillCounts,
+                                isQueueFull         = state.isQueueFull,
+                                raidBosses          = (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
+                                hiredMercCount      = state.hiredMercs.size,
+                                maxParty            = MercenaryRepository.MAX_PARTY,
+                                onDungeon           = viewModel::selectDungeon,
+                                onBoss              = viewModel::selectBoss,
+                                onTower             = onNavigateToTower,
+                                onOpenMercCamp      = { showMercCamp = true },
+                                onElderIsle         = state.onElderIsle,
+                                hasFullElderSet     = state.hasFullElderSet,
+                            )
+                            2 -> CombatGearTab(
+                                equipped       = invState.equipped,
+                                inventory      = invState.inventory,
+                                equippedFood   = invState.equippedFood,
+                                foodHealValues = inventoryVm.foodHealValues,
+                                allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
+                                heirloomXp     = invState.heirloomXp,
+                                enchantments   = invState.enchantments,
+                                context        = context,
+                                totalAttack    = state.totalAttack,
+                                totalStrength  = state.totalStrength,
+                                totalDefense   = state.totalDefense,
+                                activeWeaponSlot    = state.selectedWeaponSlot,
+                                foodEatThresholdPct = invState.foodEatThresholdPct,
+                                foodEatOrder        = invState.foodEatOrder,
+                                availableSpells  = viewModel.availableSpells(),
+                                magicLevel       = state.skillLevels[Skills.MAGIC] ?: 1,
+                                selectedArrowKey = state.selectedArrowKey,
+                                selectedSpell    = state.selectedSpell,
+                                onSlotTap      = inventoryVm::openSlotPicker,
+                                onUnequip      = inventoryVm::unequip,
+                                onEquipBest    = inventoryVm::equipBestGear,
+                                gearPresets    = state.gearPresets,
+                                onLoadPreset   = viewModel::loadGearPreset,
+                                onSavePreset   = viewModel::saveGearPreset,
+                                onRenamePreset = viewModel::renameGearPreset,
+                                onDeletePreset = viewModel::deleteGearPreset,
+                                onEquipFood    = inventoryVm::equipFood,
+                                onUnequipFood  = inventoryVm::unequipFood,
+                                onSelectStyle  = viewModel::selectWeaponSlot,
+                                onArrowSelected = viewModel::selectArrow,
+                                onSpellSelected = viewModel::selectSpell,
+                                onFoodThresholdChanged = inventoryVm::setFoodEatThresholdPct,
+                                onFoodOrderChanged     = inventoryVm::setFoodEatOrder,
+                                ancientSignetSeen      = invState.ancientSignetSeen,
+                            )
+                            else -> CombatSkillsTab(
+                                skillLevels         = state.skillLevels,
+                                skillXp             = state.skillXp,
+                                totalAttackBonus    = state.totalAttackBonus,
+                                totalStrengthBonus  = state.totalStrengthBonus,
+                                totalDefenseBonus   = state.totalDefenseBonus,
+                                skillPrestigeLevels = state.skillPrestigeLevels,
+                                combatPrestigeBonus = state.combatPrestigeBonus,
+                                prestigeMaxedSkills = state.prestigeMaxedSkills,
+                                onOpenPrestige      = onNavigateToPrestige,
+                            )
+                        }
+                    }
                 }
-            }
-        } else {
-            var savedPage by rememberSaveable {
-                mutableIntStateOf(when (startingPage) {
-                    CombatTabName.GEAR -> 1
-                    else -> 0
-                })
-            }
-            val pagerState = rememberPagerState(initialPage = savedPage, pageCount = { 3 })
-            LaunchedEffect(Unit) {
-                if (pagerState.currentPage != savedPage) pagerState.scrollToPage(savedPage)
-            }
-            LaunchedEffect(pagerState.currentPage) { savedPage = pagerState.currentPage }
-            val scope = rememberCoroutineScope()
-            Column(Modifier.padding(padding).fillMaxSize()) {
-                TabRow(selectedTabIndex = pagerState.currentPage) {
-                    Tab(
-                        selected = pagerState.currentPage == 0,
-                        onClick  = { scope.launch { pagerState.animateScrollToPage(0) } },
-                        text     = { Text(stringResource(R.string.label_dungeons_tab)) },
-                    )
-                    Tab(
-                        selected = pagerState.currentPage == 1,
-                        onClick  = { scope.launch { pagerState.animateScrollToPage(1) } },
-                        text     = { Text(stringResource(R.string.label_combat_equipment)) },
-                    )
-                    Tab(
-                        selected = pagerState.currentPage == 2,
-                        onClick  = { scope.launch { pagerState.animateScrollToPage(2) } },
-                        text     = { Text(skillsTabLabel) },
-                    )
+            } else {
+                var savedPage by rememberSaveable {
+                    mutableIntStateOf(when (startingPage) {
+                        CombatTabName.GEAR -> 1
+                        else -> 0
+                    })
                 }
-                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
-                    when (page) {
-                        0 -> CombatSelectionList(
-                            dungeons            = visibleDungeons,
-                            bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked),
-                            skillLevels         = state.skillLevels,
-                            survivalRatings     = state.dungeonSurvivalRatings,
-                            dungeonRuns         = state.dungeonRuns,
-                            dungeonLastRunStats = state.dungeonLastRunStats,
-                            unlockedDungeons    = state.unlockedDungeons,
-                            slayerTargetEnemies = state.slayerTargetEnemies,
-                            questTargetEnemies  = state.questTargetEnemies,
-                            towerBestFloor      = state.towerBestFloor,
-                            bossKillCounts      = state.bossKillCounts,
-                            isQueueFull         = state.isQueueFull,
-                            raidBosses          = (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
-                            hiredMercCount      = state.hiredMercs.size,
-                            maxParty            = MercenaryRepository.MAX_PARTY,
-                            onDungeon           = viewModel::selectDungeon,
-                            onBoss              = viewModel::selectBoss,
-                            onTower             = onNavigateToTower,
-                            onOpenMercCamp      = { showMercCamp = true },
-                            onElderIsle         = state.onElderIsle,
-                            hasFullElderSet     = state.hasFullElderSet,
+                val pagerState = rememberPagerState(initialPage = savedPage, pageCount = { 3 })
+                LaunchedEffect(Unit) {
+                    if (pagerState.currentPage != savedPage) pagerState.scrollToPage(savedPage)
+                }
+                LaunchedEffect(pagerState.currentPage) { savedPage = pagerState.currentPage }
+                val scope = rememberCoroutineScope()
+                Column(Modifier.padding(padding).fillMaxSize()) {
+                    TabRow(selectedTabIndex = pagerState.currentPage) {
+                        Tab(
+                            selected = pagerState.currentPage == 0,
+                            onClick  = { scope.launch { pagerState.animateScrollToPage(0) } },
+                            text     = { Text(stringResource(R.string.label_dungeons_tab)) },
                         )
-                        1 -> CombatGearTab(
-                            equipped       = invState.equipped,
-                            inventory      = invState.inventory,
-                            equippedFood   = invState.equippedFood,
-                            foodHealValues = inventoryVm.foodHealValues,
-                            allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
-                            heirloomXp     = invState.heirloomXp,
-                            enchantments   = invState.enchantments,
-                            context        = context,
-                            totalAttack    = state.totalAttack,
-                            totalStrength  = state.totalStrength,
-                            totalDefense   = state.totalDefense,
-                            activeWeaponSlot    = state.selectedWeaponSlot,
-                            foodEatThresholdPct = invState.foodEatThresholdPct,
-                            foodEatOrder        = invState.foodEatOrder,
-                            availableSpells  = viewModel.availableSpells(),
-                            magicLevel       = state.skillLevels[Skills.MAGIC] ?: 1,
-                            selectedArrowKey = state.selectedArrowKey,
-                            selectedSpell    = state.selectedSpell,
-                            onSlotTap      = inventoryVm::openSlotPicker,
-                            onUnequip      = inventoryVm::unequip,
-                            onEquipBest    = inventoryVm::equipBestGear,
-                            gearPresets    = state.gearPresets,
-                            onLoadPreset   = viewModel::loadGearPreset,
-                            onSavePreset   = viewModel::saveGearPreset,
-                            onRenamePreset = viewModel::renameGearPreset,
-                            onDeletePreset = viewModel::deleteGearPreset,
-                            onEquipFood    = inventoryVm::equipFood,
-                            onUnequipFood  = inventoryVm::unequipFood,
-                            onSelectStyle  = viewModel::selectWeaponSlot,
-                            onArrowSelected = viewModel::selectArrow,
-                            onSpellSelected = viewModel::selectSpell,
-                            onFoodThresholdChanged = inventoryVm::setFoodEatThresholdPct,
-                            onFoodOrderChanged     = inventoryVm::setFoodEatOrder,
-                            ancientSignetSeen      = invState.ancientSignetSeen,
+                        Tab(
+                            selected = pagerState.currentPage == 1,
+                            onClick  = { scope.launch { pagerState.animateScrollToPage(1) } },
+                            text     = { Text(stringResource(R.string.label_combat_equipment)) },
                         )
-                        else -> CombatSkillsTab(
-                            skillLevels         = state.skillLevels,
-                            skillXp             = state.skillXp,
-                            totalAttackBonus    = state.totalAttackBonus,
-                            totalStrengthBonus  = state.totalStrengthBonus,
-                            totalDefenseBonus   = state.totalDefenseBonus,
-                            skillPrestigeLevels = state.skillPrestigeLevels,
-                            combatPrestigeBonus = state.combatPrestigeBonus,
-                            prestigeMaxedSkills = state.prestigeMaxedSkills,
-                            onOpenPrestige      = onNavigateToPrestige,
+                        Tab(
+                            selected = pagerState.currentPage == 2,
+                            onClick  = { scope.launch { pagerState.animateScrollToPage(2) } },
+                            text     = { Text(skillsTabLabel) },
                         )
+                    }
+                    HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+                        when (page) {
+                            0 -> CombatSelectionList(
+                                dungeons            = visibleDungeons,
+                                bosses              = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked),
+                                skillLevels         = state.skillLevels,
+                                survivalRatings     = state.dungeonSurvivalRatings,
+                                dungeonRuns         = state.dungeonRuns,
+                                dungeonLastRunStats = state.dungeonLastRunStats,
+                                unlockedDungeons    = state.unlockedDungeons,
+                                slayerTargetEnemies = state.slayerTargetEnemies,
+                                questTargetEnemies  = state.questTargetEnemies,
+                                towerBestFloor      = state.towerBestFloor,
+                                bossKillCounts      = state.bossKillCounts,
+                                isQueueFull         = state.isQueueFull,
+                                raidBosses          = (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
+                                hiredMercCount      = state.hiredMercs.size,
+                                maxParty            = MercenaryRepository.MAX_PARTY,
+                                onDungeon           = viewModel::selectDungeon,
+                                onBoss              = viewModel::selectBoss,
+                                onTower             = onNavigateToTower,
+                                onOpenMercCamp      = { showMercCamp = true },
+                                onElderIsle         = state.onElderIsle,
+                                hasFullElderSet     = state.hasFullElderSet,
+                            )
+                            1 -> CombatGearTab(
+                                equipped       = invState.equipped,
+                                inventory      = invState.inventory,
+                                equippedFood   = invState.equippedFood,
+                                foodHealValues = inventoryVm.foodHealValues,
+                                allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
+                                heirloomXp     = invState.heirloomXp,
+                                enchantments   = invState.enchantments,
+                                context        = context,
+                                totalAttack    = state.totalAttack,
+                                totalStrength  = state.totalStrength,
+                                totalDefense   = state.totalDefense,
+                                activeWeaponSlot    = state.selectedWeaponSlot,
+                                foodEatThresholdPct = invState.foodEatThresholdPct,
+                                foodEatOrder        = invState.foodEatOrder,
+                                availableSpells  = viewModel.availableSpells(),
+                                magicLevel       = state.skillLevels[Skills.MAGIC] ?: 1,
+                                selectedArrowKey = state.selectedArrowKey,
+                                selectedSpell    = state.selectedSpell,
+                                onSlotTap      = inventoryVm::openSlotPicker,
+                                onUnequip      = inventoryVm::unequip,
+                                onEquipBest    = inventoryVm::equipBestGear,
+                                gearPresets    = state.gearPresets,
+                                onLoadPreset   = viewModel::loadGearPreset,
+                                onSavePreset   = viewModel::saveGearPreset,
+                                onRenamePreset = viewModel::renameGearPreset,
+                                onDeletePreset = viewModel::deleteGearPreset,
+                                onEquipFood    = inventoryVm::equipFood,
+                                onUnequipFood  = inventoryVm::unequipFood,
+                                onSelectStyle  = viewModel::selectWeaponSlot,
+                                onArrowSelected = viewModel::selectArrow,
+                                onSpellSelected = viewModel::selectSpell,
+                                onFoodThresholdChanged = inventoryVm::setFoodEatThresholdPct,
+                                onFoodOrderChanged     = inventoryVm::setFoodEatOrder,
+                                ancientSignetSeen      = invState.ancientSignetSeen,
+                            )
+                            else -> CombatSkillsTab(
+                                skillLevels         = state.skillLevels,
+                                skillXp             = state.skillXp,
+                                totalAttackBonus    = state.totalAttackBonus,
+                                totalStrengthBonus  = state.totalStrengthBonus,
+                                totalDefenseBonus   = state.totalDefenseBonus,
+                                skillPrestigeLevels = state.skillPrestigeLevels,
+                                combatPrestigeBonus = state.combatPrestigeBonus,
+                                prestigeMaxedSkills = state.prestigeMaxedSkills,
+                                onOpenPrestige      = onNavigateToPrestige,
+                            )
+                        }
                     }
                 }
             }
@@ -1187,13 +1191,17 @@ private fun BossRow(
         }
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f)) {
-            Text(
-                text       = if (masked) stringResource(R.string.boss_masked_name)
-                             else GameStrings.bossName(context, boss.id),
-                style      = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                color      = if (unlocked && !masked) MaterialTheme.colorScheme.onSurface else dimColor,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text       = if (masked) stringResource(R.string.boss_masked_name)
+                                 else GameStrings.bossName(context, boss.id),
+                    style      = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color      = if (unlocked && !masked) MaterialTheme.colorScheme.onSurface else dimColor,
+                    modifier   = Modifier.weight(1f, fill = false),
+                )
+                if (unlocked && !masked) QueuedIndicator("boss", boss.id)
+            }
             Text(
                 text     = when {
                     masked && maskedDescRes != null -> stringResource(maskedDescRes)
@@ -1337,6 +1345,7 @@ private fun DungeonRow(
                     }
                 }
                 QuestIndicatorIcons(questIndicators)
+                if (unlocked) QueuedIndicator("combat", dungeon.name)
             }
             Text(
                 text     = GameStrings.dungeonDesc(context, dungeon.name).takeIf { it.isNotBlank() } ?: dungeon.description,
@@ -1356,6 +1365,13 @@ private fun DungeonRow(
                     text  = ratingText,
                     style = MaterialTheme.typography.labelSmall,
                     color = ratingColor,
+                )
+            } else if (unlocked) {
+                // Holds the rating's line while it simulates so cards don't jump under a tap (issue #2253).
+                Text(
+                    text  = "…",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = dimColor,
                 )
             }
             if (runCount > 0) {

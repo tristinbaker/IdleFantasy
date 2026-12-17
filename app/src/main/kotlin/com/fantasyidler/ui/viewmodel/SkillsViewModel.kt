@@ -119,6 +119,7 @@ data class SkillsUiState(
     val activeQuests: Map<String, List<QuestIndicator>> = emptyMap(),
     /** Timed (daily/weekly/guild daily) quest indicators per skill, for the overview rows. */
     val timedQuestsBySkill: Map<String, List<QuestIndicator>> = emptyMap(),
+    val queuedActivities: QueuedActivities = QueuedActivities(),
     val showSessionEndTime: Boolean = true,
     val showQuestDots: Boolean = true,
     /** Guild dailies plus daily/weekly quests for each sheet skill, keyed by skill (guild keys match skill keys). */
@@ -292,6 +293,7 @@ class SkillsViewModel @Inject constructor(
                     .filterValues { it > 0 },
                 thievingSuccessBonus  = if (flags.onElderIsle) 0.0 else boostRepo.thievingSuccessBonus(flags),
                 activeQuests          = activeQuests,
+                queuedActivities      = QueuedActivities.from(flags, session),
                 timedQuestsBySkill    = if (flags.onElderIsle) emptyMap() else activeQuests.entries
                     .groupBy({ it.key.substringBefore(':') }, { it.value })
                     .mapValues { (_, lists) ->

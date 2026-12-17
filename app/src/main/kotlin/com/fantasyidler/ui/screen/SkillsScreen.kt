@@ -50,6 +50,8 @@ import androidx.compose.material3.MaterialTheme
 import com.fantasyidler.ui.components.rowPosition
 import com.fantasyidler.ui.components.RowGroupPosition
 import androidx.compose.foundation.lazy.itemsIndexed
+import com.fantasyidler.ui.screen.skills.LocalQueuedActivities
+import com.fantasyidler.ui.screen.skills.QueuedIndicator
 import com.fantasyidler.ui.screen.skills.SkillIconTile
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.BorderStroke
@@ -390,7 +392,7 @@ fun SkillActivitySheet(
                 )
             }
             val sheetInfo = rememberSkillSheetInfo(sheet, state, viewModel, craftingViewModel)
-            CompositionLocalProvider(LocalSkillSheetInfo provides sheetInfo) {
+            CompositionLocalProvider(LocalSkillSheetInfo provides sheetInfo, LocalQueuedActivities provides state.queuedActivities) {
             ScaledSheetContent(sheetState, onSwipeDismissed) {
                 when (sheet) {
                     is SheetState.Mining -> MiningSheet(
@@ -855,6 +857,7 @@ private fun SkillsTabContent(
                 blessingXpPct  = state.blessingXpPct,
                 guildDailyOpen = state.showQuestDots && state.sheetQuests[key]?.any { !it.claimed && !(it.source == SheetQuestSource.GUILD && it.guildMaxed) } == true,
                 questIndicators = state.timedQuestsBySkill[key] ?: emptyList(),
+                queuedCount    = state.queuedActivities.countForSkill(key),
             )
         }
 
@@ -887,6 +890,7 @@ private fun SkillsTabContent(
                 onOpenPrestige = { onNavigateToPrestige(key) },
                 guildDailyOpen = state.showQuestDots && state.sheetQuests[key]?.any { !it.claimed && !(it.source == SheetQuestSource.GUILD && it.guildMaxed) } == true,
                 questIndicators = state.timedQuestsBySkill[key] ?: emptyList(),
+                queuedCount    = state.queuedActivities.countForSkill(key),
             )
         }
 
@@ -912,6 +916,7 @@ private fun SkillsTabContent(
                 onOpenPrestige = { onNavigateToPrestige(key) },
                 guildDailyOpen = !state.onElderIsle && state.showQuestDots && state.sheetQuests[key]?.any { !it.claimed && !(it.source == SheetQuestSource.GUILD && it.guildMaxed) } == true,
                 questIndicators = if (state.onElderIsle) emptyList() else state.timedQuestsBySkill[key] ?: emptyList(),
+                queuedCount    = state.queuedActivities.countForSkill(key),
             )
         }
 
@@ -1089,6 +1094,8 @@ internal fun SkillRow(
     guildDailyOpen: Boolean = false,
     /** Timed quest indicators (daily/weekly/guild daily) shown next to the skill name. */
     questIndicators: List<QuestIndicator> = emptyList(),
+    /** Queued or running sessions for this skill (discussion #1568). */
+    queuedCount: Int = 0,
     position: RowGroupPosition = RowGroupPosition.SINGLE,
 ) {
     val context  = LocalContext.current
@@ -1166,6 +1173,7 @@ internal fun SkillRow(
                         modifier   = Modifier.weight(1f, fill = false).basicMarquee(),
                     )
                     QuestIndicatorIcons(questIndicators)
+                    QueuedIndicator(queuedCount)
                     if (prestigeLevel > 0) {
                         Text(
                             text       = if (isPrestigeMaxed) stringResource(R.string.skills_prestige_max, prestigeLevel)

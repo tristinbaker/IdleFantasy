@@ -1,3 +1,13 @@
+v2.3.7
+• Queueing a Slayer task with no food now shows the same no-food warning as the Combat screen
+• Enchanting scroll cards now show quest icons like every other skill
+• The New Enchant pop-up now shows roll ranges boosted by Mastery
+• Batch and rune crafting quick buttons are back to 1, 60 and 180 crafts
+• Dungeon cards keep their size while survival ratings load, so taps land on the right dungeon
+• Boss fight chains now keep fighting back to back while the app is closed
+• Activities already in your queue or running now show a ⏳ marker in skill lists, dungeons and bosses, with a count on the Skills tab
+• Translation updates for Czech, German, Italian, Russian and Ukrainian
+
 v2.3.6
 • Achievements now stay unlocked once earned, even when new content is added
 • Enchant rolls now give every value in the range equal odds

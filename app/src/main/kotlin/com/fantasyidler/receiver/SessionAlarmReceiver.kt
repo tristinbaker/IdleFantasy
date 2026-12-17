@@ -65,8 +65,11 @@ class SessionAlarmReceiver : BroadcastReceiver() {
         // current app language (issue #1399).
         val notifName = localizedSessionName(session, skillDisplayName).ifBlank { skillDisplayName }
         // Compute how late the alarm fired so the next session can be backdated.
+        // A boss's endsAt is its full time limit; the fight really ended at bossFightEndMs, where
+        // the alarm was set, so measuring from endsAt dropped every Doze delay (issue #2257).
         val now = System.currentTimeMillis()
-        val backdateMs = maxOf(0L, now - session.endsAt)
+        val endMs = if (session.skillName == "boss") sessionRepository.bossFightEndMs(session) else session.endsAt
+        val backdateMs = maxOf(0L, now - endMs)
         val prefs = notificationPrefs.get()
         // Whether to notify is decided from what is still running once the hand-off is done,
         // not from whether this alarm started the next session: the app may already have

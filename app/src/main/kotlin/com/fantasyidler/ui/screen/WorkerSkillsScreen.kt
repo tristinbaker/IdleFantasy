@@ -896,7 +896,8 @@ private fun WorkerCraftQuantityContent(
             }
         }
         Spacer(Modifier.height(8.dp))
-        QtyQuickButtons(items, maxItems) { setQuantity(it) }
+        // Presets stay 1/60/180 crafts now that the picker counts items (issue #2251).
+        QtyQuickButtons(items, maxItems, presets = listOf(1, 60, 180).map { it * perCraft }) { setQuantity(it) }
         if (perCraft > 1) {
             Text(
                 text     = stringResource(R.string.crafting_craft_count, qty),

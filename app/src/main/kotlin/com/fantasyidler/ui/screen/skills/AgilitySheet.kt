@@ -66,6 +66,7 @@ internal fun AgilitySheet(
                         hasActiveSession = hasActiveSession,
                         isQueueFull      = isQueueFull,
                         questIndicators  = activeQuests["${Skills.AGILITY}:$key"] ?: emptyList(),
+                        queuedCount      = LocalQueuedActivities.current.count(Skills.AGILITY, key),
                         position         = rowPosition(index, rows.size),
                         onClick          = { onSelect(key) },
                     )

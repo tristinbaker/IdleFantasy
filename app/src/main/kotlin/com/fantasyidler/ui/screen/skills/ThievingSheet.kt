@@ -65,6 +65,7 @@ internal fun ThievingSheet(
                         hasActiveSession = hasActiveSession,
                         isQueueFull      = isQueueFull,
                         questIndicators  = activeQuests["${Skills.THIEVING}:${npc.key}"] ?: emptyList(),
+                        queuedCount      = LocalQueuedActivities.current.count(Skills.THIEVING, npc.key),
                         position         = rowPosition(index, rows.size),
                         onClick          = { onSelect(npc.key) },
                     )

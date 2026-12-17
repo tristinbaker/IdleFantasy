@@ -856,7 +856,7 @@ internal fun EnchantRevealDialog(
                         QualityPips(quality, accent)
                     }
                     EnchantEffect.forKey(line.effect)?.let { effect ->
-                        val (min, max) = Enchanting.range(effect, tier)
+                        val (min, max) = Enchanting.scaledRange(effect, tier, strengthMult)
                         if (min != max) {
                             Spacer(Modifier.height(4.dp))
                             Text(

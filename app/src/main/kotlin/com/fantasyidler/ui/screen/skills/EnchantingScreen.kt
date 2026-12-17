@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -78,6 +79,7 @@ import com.fantasyidler.ui.viewmodel.CraftableRecipe
 import com.fantasyidler.ui.viewmodel.CraftingUiState
 import com.fantasyidler.ui.viewmodel.CraftingViewModel
 import com.fantasyidler.ui.viewmodel.EnchantingViewModel
+import com.fantasyidler.ui.viewmodel.QuestIndicator
 import com.fantasyidler.ui.viewmodel.SkillsViewModel
 import com.fantasyidler.util.GameStrings
 import com.fantasyidler.util.formatXp
@@ -155,14 +157,14 @@ fun EnchantingScreen(
                 Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.enchanting_tab_enchant)) })
             }
             when (tab) {
-                0    -> ScribeTab(
+                0    -> CompositionLocalProvider(LocalQueuedActivities provides skillsState.queuedActivities) { ScribeTab(
                     recipes    = recipes,
                     craftState = craftState,
                     level      = level,
                     onElderIsle = skillsState.onElderIsle,
                     onOpen     = craftingViewModel::openRecipe,
                     onFuse     = { tier -> fuseTier = tier.key },
-                )
+                ) }
                 else -> EnchantTab(
                     state  = enchantState,
                     onOpen = { key -> openGearKey = key },
@@ -348,6 +350,7 @@ private fun ScribeTab(
                 maxScribe = if (onElderIsle) 0 else craftState.maxCraftable(recipe),
                 owned    = owned,
                 inventory = craftState.effectiveInventory,
+                questIndicators = if (onElderIsle) emptyList() else craftState.recipeQuests[recipe.outputKey].orEmpty(),
                 onOpen   = { onOpen(recipe) },
             )
         }
@@ -365,6 +368,7 @@ private fun ScrollTierCard(
     maxScribe: Int,
     owned: Int,
     inventory: Map<String, Int>,
+    questIndicators: List<QuestIndicator>,
     onOpen: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -399,11 +403,16 @@ private fun ScrollTierCard(
                         color      = accent,
                         fontWeight = FontWeight.Bold,
                     )
-                    Text(
-                        text       = GameStrings.itemName(context, recipe.outputKey),
-                        style      = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            text       = GameStrings.itemName(context, recipe.outputKey),
+                            style      = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier   = Modifier.weight(1f, fill = false),
+                        )
+                        QuestIndicatorIcons(questIndicators)
+                        QueuedIndicator(Skills.ENCHANTING, recipe.key)
+                    }
                     Text(
                         text  = stringResource(R.string.enchanting_scroll_xp, recipe.levelRequired, recipe.xpPerItem.toLong().formatXp()),
                         style = MaterialTheme.typography.bodySmall,

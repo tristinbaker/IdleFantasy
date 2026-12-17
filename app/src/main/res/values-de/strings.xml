@@ -937,6 +937,8 @@
 
     <!-- Quantity picker quick buttons -->
     <string name="qty_max">Maximum</string>
+    <string name="queued_indicator_desc">Queued</string> <!-- untranslated -->
+    <string name="queued_indicator_desc_many">Queued %1$d times</string> <!-- untranslated -->
 
     <!-- ===== Inn / Worker ===== -->
     <string-array name="worker_names"><!-- Not really translations, but alphabet close ancient German first names, the English original seems mixing surnames and first names; ignored possible gender -->

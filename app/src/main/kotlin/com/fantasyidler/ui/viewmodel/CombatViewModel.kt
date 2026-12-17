@@ -148,6 +148,7 @@ data class CombatUiState(
      *  full set is assembled. Matches the story chain's IV.2 requirement. */
     val hasFullElderSet: Boolean = false,
     val isQueueFull: Boolean = false,
+    val queuedActivities: QueuedActivities = QueuedActivities(),
     /** Today's hireable raid mercenaries (rotates at the daily reset). */
     val mercPool: List<MercenaryData> = emptyList(),
     /** Mercenaries currently under contract (max 3). */
@@ -404,6 +405,7 @@ class CombatViewModel @Inject constructor(
                 onElderIsle             = flags.onElderIsle,
                 hasFullElderSet         = ELDER_PIECE_KEYS.all { (inventory[it] ?: 0) >= 1 },
                 isQueueFull             = flags.sessionQueue.size >= playerRepo.maxQueueSize(flags),
+                queuedActivities        = QueuedActivities.from(flags, session),
                 mercPool                = mercRepo.dailyPool(flags),
                 hiredMercs              = mercRepo.activeContracts(flags).map { (m, h) -> MercContract(m, h.expiresAt) },
             )

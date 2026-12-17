@@ -21,7 +21,7 @@ import com.fantasyidler.R
  * All values are clamped to [1, max] before calling [onSet].
  */
 @Composable
-fun QtyQuickButtons(qty: Int, max: Int, onSet: (Int) -> Unit) {
+fun QtyQuickButtons(qty: Int, max: Int, presets: List<Int> = listOf(1, 60, 180), onSet: (Int) -> Unit) {
     val safeMax = max.coerceAtLeast(1)
     val set = { v: Int -> onSet(v.coerceIn(1, safeMax)) }
 
@@ -29,7 +29,7 @@ fun QtyQuickButtons(qty: Int, max: Int, onSet: (Int) -> Unit) {
         modifier              = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
     ) {
-        listOf(1, 60, 180).forEach { preset ->
+        presets.forEach { preset ->
             SuggestionChip(
                 onClick = { set(preset) },
                 label   = { Text("$preset") },

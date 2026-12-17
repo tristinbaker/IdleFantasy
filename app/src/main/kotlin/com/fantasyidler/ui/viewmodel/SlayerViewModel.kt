@@ -18,7 +18,9 @@ import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.GuildRepository
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.QuestRepository
+import com.fantasyidler.repository.FoodReservation
 import com.fantasyidler.repository.QueuedSessionStarter
+import com.fantasyidler.repository.SessionRepository
 import com.fantasyidler.repository.SlayerRepository
 import com.fantasyidler.repository.TownRepository
 import com.fantasyidler.repository.WeeklyQuestRepository
@@ -87,6 +89,9 @@ data class SlayerUiState(
     val maxForetellSlots: Int = 3,
     /** Guild daily / daily / weekly quests tied to the Slayer guild, for the "Quests" button. */
     val slayerQuests: List<SheetQuestSummary> = emptyList(),
+    /** Non-empty while the no-food warning is showing; the batch to queue if the player confirms. */
+    val noFoodPendingKeys: List<String> = emptyList(),
+    val noFoodPendingWeaponSlot: String? = null,
 )
 
 @HiltViewModel
@@ -96,6 +101,7 @@ class SlayerViewModel @Inject constructor(
     private val slayerRepo: SlayerRepository,
     val gameData: GameDataRepository,
     private val queuedSessionStarter: QueuedSessionStarter,
+    private val sessionRepo: SessionRepository,
     @ApplicationContext private val context: Context,
     private val townRepo: TownRepository,
     private val questRepo: QuestRepository,
@@ -388,8 +394,28 @@ class SlayerViewModel @Inject constructor(
     fun dismissSlayerDungeonPicker() =
         _extra.update { it.copy(pendingSlayerDungeonKey = null, pendingSlayerDungeonKeys = emptyList(), slayerSelectedWeaponSlot = null) }
 
-    private fun doQueueTaskDungeons(dungeonKeys: List<String>, weaponSlot: String?) {
+    fun confirmQueueWithoutFood() {
+        val state = _extra.value
+        if (state.noFoodPendingKeys.isEmpty()) return
+        dismissNoFoodWarning()
+        doQueueTaskDungeons(state.noFoodPendingKeys, state.noFoodPendingWeaponSlot, bypassFoodWarning = true)
+    }
+
+    fun dismissNoFoodWarning() =
+        _extra.update { it.copy(noFoodPendingKeys = emptyList(), noFoodPendingWeaponSlot = null) }
+
+    private fun doQueueTaskDungeons(dungeonKeys: List<String>, weaponSlot: String?, bypassFoodWarning: Boolean = false) {
         viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            // Same pending-aware gate as the Combat screen (issue #2242).
+            if (!bypassFoodWarning) {
+                val player = playerRepo.getOrCreatePlayer()
+                val flags: PlayerFlags = try { json.decodeFromString(player.flags) } catch (_: Exception) { PlayerFlags() }
+                val inventory: Map<String, Int> = json.decodeFromString(player.inventory)
+                if (!FoodReservation.hasUsableFood(flags.equippedFood.keys, inventory, sessionRepo.pendingFoodConsumed())) {
+                    _extra.update { it.copy(noFoodPendingKeys = dungeonKeys, noFoodPendingWeaponSlot = weaponSlot) }
+                    return@launch
+                }
+            }
             // Finish an accepted batch even if navigating back clears this ViewModel.
             // Dungeon previews simulate combat, so keep this work off the UI thread.
             withContext(NonCancellable + Dispatchers.Default) {

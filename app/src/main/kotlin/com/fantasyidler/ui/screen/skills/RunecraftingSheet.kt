@@ -148,6 +148,7 @@ internal fun RunecraftingSheet(
                                     if (questIndicators.isNotEmpty()) {
                                         QuestIndicatorIcons(questIndicators)
                                     }
+                                    QueuedIndicator(Skills.RUNECRAFTING, key)
                                 }
                                 Text(
                                     text  = stringResource(R.string.skills_rune_desc, rune.xpPerRune.toInt(), rune.levelRequired),
@@ -272,7 +273,11 @@ internal fun RunecraftingSheet(
                     ) { Icon(Icons.Filled.Add, contentDescription = "Increase") }
                 }
                 Spacer(Modifier.height(8.dp))
-                QtyQuickButtons(qty, maxRunes) { setTarget(it) }
+                // Presets stay 1/60/180 essence crafts now that the picker counts runes (issue #2251).
+                val runePresets = remember(selectedKey, selectedAshKey, currentXp) {
+                    listOf(1, 60, 180).map { RuneYield.runesFor(it, currentXp, xpPerRune, RuneYield.ashBonus(selectedAshKey), levelUpsMidSession) }
+                }
+                QtyQuickButtons(qty, maxRunes, presets = runePresets) { setTarget(it) }
                 QuestFillRow(questFills[selectedKey ?: ""] ?: emptyList(), qty, maxRunes) { setTarget(it) }
                 Spacer(Modifier.height(8.dp))
 

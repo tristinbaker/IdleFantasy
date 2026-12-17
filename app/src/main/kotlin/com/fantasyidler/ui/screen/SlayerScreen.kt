@@ -1,5 +1,6 @@
 package com.fantasyidler.ui.screen
 
+import android.R as AndroidR
 import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -127,7 +128,25 @@ fun SlayerScreen(
         }
     }
 
-    if (showQuestsDialog) {
+    if (state.noFoodPendingKeys.isNotEmpty()) {
+        AlertDialog(
+            onDismissRequest = viewModel::dismissNoFoodWarning,
+            title = { Text(stringResource(R.string.combat_no_food_title)) },
+            text  = { Text(stringResource(R.string.combat_no_food_body)) },
+            confirmButton = {
+                TextButton(onClick = viewModel::confirmQueueWithoutFood) {
+                    Text(stringResource(R.string.combat_start_anyway))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismissNoFoodWarning) {
+                    Text(stringResource(AndroidR.string.cancel))
+                }
+            },
+        )
+    }
+
+        if (showQuestsDialog) {
         val sections = listOf(
             SheetQuestSource.GUILD    to R.string.guild_daily_button,
             SheetQuestSource.DAILY    to R.string.label_daily,

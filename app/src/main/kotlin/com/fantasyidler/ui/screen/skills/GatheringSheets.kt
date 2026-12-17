@@ -82,6 +82,7 @@ internal fun MiningSheet(
                         hasActiveSession = hasActiveSession,
                         isQueueFull      = isQueueFull,
                         questIndicators  = activeQuests["${Skills.MINING}:$key"] ?: emptyList(),
+                        queuedCount      = LocalQueuedActivities.current.count(Skills.MINING, key),
                         ownedQty         = inventory[key] ?: 0,
                         position         = rowPosition(index, rows.size),
                         onClick          = { onSelect(key) },
@@ -129,6 +130,7 @@ internal fun WoodcuttingSheet(
                         hasActiveSession = hasActiveSession,
                         isQueueFull      = isQueueFull,
                         questIndicators  = activeQuests["${Skills.WOODCUTTING}:${tree.logName}"] ?: emptyList(),
+                        queuedCount      = LocalQueuedActivities.current.count(Skills.WOODCUTTING, key),
                         ownedQty         = inventory[tree.logName] ?: 0,
                         position         = rowPosition(index, rows.size),
                         onClick          = { onSelect(key) },
@@ -176,6 +178,7 @@ internal fun FishingSheet(
                         hasActiveSession = hasActiveSession,
                         isQueueFull      = isQueueFull,
                         questIndicators  = activeQuests["${Skills.FISHING}:$key"] ?: emptyList(),
+                        queuedCount      = LocalQueuedActivities.current.count(Skills.FISHING, key),
                         ownedQty         = inventory[key] ?: 0,
                         position         = rowPosition(index, rows.size),
                         onClick          = { onSelect(key) },
@@ -225,6 +228,7 @@ internal fun ActivityRow(
     hasActiveSession: Boolean,
     isQueueFull: Boolean,
     questIndicators: List<QuestIndicator> = emptyList(),
+    queuedCount: Int = 0,
     ownedQty: Int? = null,
     position: com.fantasyidler.ui.components.RowGroupPosition = com.fantasyidler.ui.components.RowGroupPosition.SINGLE,
     onClick: () -> Unit,
@@ -252,6 +256,7 @@ internal fun ActivityRow(
                 if (questIndicators.isNotEmpty()) {
                     QuestIndicatorIcons(questIndicators)
                 }
+                QueuedIndicator(queuedCount)
             }
             Text(
                 text  = stringResource(R.string.skill_row_xp_each, xpEach),

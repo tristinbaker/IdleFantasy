@@ -3,9 +3,15 @@ package com.fantasyidler.ui.screen.skills
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.fantasyidler.R
 import com.fantasyidler.ui.viewmodel.QuestIndicator
+import com.fantasyidler.ui.viewmodel.QueuedActivities
 
 private const val SUPERSCRIPTS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 
@@ -29,3 +35,23 @@ internal fun QuestIndicatorIcons(indicators: List<QuestIndicator>) {
         )
     }
 }
+
+/** Marks an activity already queued or running, with a superscript count for duplicates (discussion #1568). */
+@Composable
+internal fun QueuedIndicator(count: Int) {
+    if (count <= 0) return
+    val desc = if (count == 1) stringResource(R.string.queued_indicator_desc)
+               else stringResource(R.string.queued_indicator_desc_many, count)
+    Text(
+        text     = " ⏳${superscriptCount(count)}",
+        style    = MaterialTheme.typography.bodyMedium,
+        modifier = Modifier.semantics { contentDescription = desc },
+    )
+}
+
+/** Provided by each screen that lists activities, so rows can mark queued ones without threading it through every sheet. */
+internal val LocalQueuedActivities = compositionLocalOf { QueuedActivities() }
+
+@Composable
+internal fun QueuedIndicator(skill: String, activityKey: String) =
+    QueuedIndicator(LocalQueuedActivities.current.count(skill, activityKey))

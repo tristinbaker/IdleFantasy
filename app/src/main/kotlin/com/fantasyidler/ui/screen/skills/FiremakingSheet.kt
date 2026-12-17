@@ -120,6 +120,7 @@ internal fun FiremakingSheet(
                                     if (questIndicators.isNotEmpty()) {
                                         QuestIndicatorIcons(questIndicators)
                                     }
+                                    QueuedIndicator(Skills.FIREMAKING, key)
                                 }
                                 val ashOwned = inventory[ashKey] ?: 0
                                 Text(

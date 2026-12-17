@@ -383,6 +383,7 @@ private fun CraftRecipeRow(
                 if (questIndicators.isNotEmpty()) {
                     QuestIndicatorIcons(questIndicators)
                 }
+                QueuedIndicator(recipe.skillName, recipe.key)
             }
             val statParts = buildList {
                 recipe.outputCombatStyle?.let { add(GameStrings.skillName(context, it)) }
@@ -568,7 +569,8 @@ internal fun CraftQuantityContent(
             }
         }
         Spacer(Modifier.height(8.dp))
-        QtyQuickButtons(items, maxItems) { setQuantity(it) }
+        // Presets stay 1/60/180 crafts now that the picker counts items (issue #2251).
+        QtyQuickButtons(items, maxItems, presets = listOf(1, 60, 180).map { it * perCraft }) { setQuantity(it) }
         QuestFillRow(state.questFills, items, maxItems, onSet = { setQuantity(it) })
         if (perCraft > 1) {
             Text(

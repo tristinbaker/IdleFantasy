@@ -139,6 +139,7 @@ internal fun PrayerSheet(
                                     if (questIndicators.isNotEmpty()) {
                                         QuestIndicatorIcons(questIndicators)
                                     }
+                                    QueuedIndicator(Skills.PRAYER, key)
                                 }
                                 Text(
                                     text  = stringResource(R.string.skills_xp_each, bone.xpPerBone.toInt()),
