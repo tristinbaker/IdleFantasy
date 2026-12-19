@@ -8,11 +8,11 @@
     <string name="nav_combat">Vecht</string>
     <string name="nav_home">Kamp</string>
     <string name="nav_crafting">Juwelier</string>
-    <string name="nav_quests">Quests</string> <!-- untranslated -->
+    <string name="nav_quests">Queestes</string>
     <string name="nav_profile">Profiel</string>
 
     <!-- ===== Common buttons ===== -->
-    <string name="btn_start">Start</string> <!-- untranslated -->
+    <string name="btn_start">Start</string>
     <string name="btn_start_session">Start Sessie</string>
     <string name="btn_abandon_session">Sessie Afbreken</string>
     <string name="btn_collect_results">Resultaat Verzamelen</string>
@@ -33,7 +33,7 @@
     <string name="btn_clear_all">Alles Wissen</string>
     <string name="btn_inspect">Inspecteren</string>
     <string name="btn_view_drops">Bekijk Drops</string>
-    <string name="btn_start_quest">Start Quest</string> <!-- untranslated -->
+    <string name="btn_start_quest">Start Queeste</string>
     <string name="btn_abandon_quest">Quest Afbreken</string>
     <string name="btn_enter_dungeon">Dungeon Betreden</string>
     <string name="btn_enter_arena">Arena Betreden</string>
@@ -45,27 +45,27 @@
     <string name="btn_save">Opslaan</string>
 
     <!-- ===== Common labels ===== -->
-    <string name="label_level">Level</string> <!-- untranslated -->
-    <string name="label_xp">XP</string> <!-- untranslated -->
+    <string name="label_level">Niveau</string>
+    <string name="label_xp">EP</string>
     <string name="label_coins">Ducaten</string>
-    <string name="label_hp">HP</string> <!-- untranslated -->
+    <string name="label_hp">LP</string>
     <string name="label_attack">Aanval</string>
     <string name="label_strength">Kracht</string>
     <string name="label_defense">Verdediging</string>
     <string name="label_ranged">Afstand</string>
     <string name="label_magic">Magie</string>
     <string name="label_prayer">Gebed</string>
-    <string name="label_hitpoints">Hitpoints</string> <!-- untranslated -->
+    <string name="label_hitpoints">Levenspunten</string>
     <string name="label_inventory">Inventaris</string>
     <string name="label_equipment">Uitrusting</string>
-    <string name="label_combat_equipment">Gear</string> <!-- untranslated -->
+    <string name="label_combat_equipment">Uitrusting</string>
     <string name="label_pets">Huisdieren</string>
     <string name="label_achievements">Prestaties</string>
     <string name="label_locations">Locaties</string>
     <string name="label_bestiary">Bestiarium</string>
     <string name="label_enemies">Vijanden</string>
     <string name="label_bosses">Bazen</string>
-    <string name="label_mainland">Mainland</string> <!-- untranslated -->
+    <string name="label_mainland">Vasteland</string>
     <string name="label_elder">Elder</string> <!-- untranslated -->
     <string name="label_by_location">Op locatie</string>
     <string name="bestiary_not_encountered">Nog niet tegengekomen</string>
@@ -88,7 +88,7 @@
     <string name="label_session_active">Sessie actief</string>
     <string name="label_no_active_session">Geen actieve sessie</string>
     <string name="label_session_complete">Sessie voltooid</string>
-    <string name="home_sessions_complete_title">%1$d Sessions Complete!</string> <!-- untranslated -->
+    <string name="home_sessions_complete_title">%1$d Sessies Voltooid!</string>
     <string name="home_boss_defeated_title">%1$s verslagen!</string>
     <string name="home_boss_defeated_by_title">Verslagen door %1$s.</string>
     <string name="home_dungeon_died_title">%1$s — Je Stierf</string>
@@ -120,7 +120,7 @@
     <string name="label_xp_gained">Verworven XP</string>
     <string name="label_time_elapsed">Tijd verstreken</string>
     <string name="label_items_collected">Verzamelde Items</string>
-    <string name="label_level_ups">Level ups</string> <!-- untranslated -->
+    <string name="label_level_ups">Niveau\'s omhoog</string>
     <string name="label_requirements">Vereisten</string>
     <string name="label_rewards">Beloningen</string>
     <string name="label_your_level">Jouw Level</string>
@@ -152,7 +152,7 @@
     <string name="label_active_spell">Actieve Spreuk</string>
     <string name="label_drops">Drops</string> <!-- untranslated -->
     <string name="label_boss">Baas</string>
-    <string name="label_dungeon">Dungeon</string> <!-- untranslated -->
+    <string name="label_dungeon">Kerker</string>
     <string name="label_difficulty">Moeilijkheid</string>
     <string name="label_completed">Voltooid</string>
     <string name="label_in_progress">Bezig</string>
@@ -203,11 +203,11 @@
 
     <!-- ===== Format strings — all use positional args for Weblate ===== -->
     <!-- Translator note: %1$d = level number, %2$s = formatted XP string -->
-    <string name="format_level_xp">Level %1$d — %2$s XP</string> <!-- untranslated -->
+    <string name="format_level_xp">Niveau %1$d — %2$s EP</string>
     <!-- Translator note: %1$s = formatted XP amount, %2$d = target level number -->
     <string name="format_xp_to_next">%1$s XP naar level %2$d</string>
     <!-- Translator note: %1$s = formatted XP amount remaining to reach the level cap (99) -->
-    <string name="xp_to_99">%1$s XP to 99</string> <!-- untranslated -->
+    <string name="xp_to_99">%1$s EP tot 99</string>
     <!-- Translator note: %1$s = time string (e.g. "42m 10s") -->
     <string name="format_time_remaining">%1$s te gaan</string>
     <!-- Translator note: %1$s = relative time (e.g. "5m ago") -->
@@ -225,9 +225,9 @@
     <!-- Translator note: %1$d = wins, %2$d = losses -->
     <string name="format_arena_record">%1$d gewonnen / %2$d verloren</string>
     <!-- Translator note: %1$s = skill display name, %2$d = level number -->
-    <string name="format_skill_level">%1$s: Level %2$d</string> <!-- untranslated -->
+    <string name="format_skill_level">%1$s: Niveau %2$d</string>
     <!-- Translator note: %1$d = boost percentage -->
-    <string name="format_xp_boost_percent">+%1$d%% XP</string> <!-- untranslated -->
+    <string name="format_xp_boost_percent">+%1$d%% EP</string>
     <string name="format_coin_boost_percent">+%1$d%% Ducaten</string>
     <!-- Translator note: %1$s = item/resource name, %2$d = quantity drop amount -->
 
@@ -238,13 +238,13 @@
 
     <!-- ===== Plurals ===== -->
     <plurals name="plural_level_ups">
-        <item quantity="one">%1$d level up</item>
-        <item quantity="other">%1$d level ups</item>
-    </plurals> <!-- untranslated -->
+        <item quantity="one">%1$d niveau omhoog</item>
+        <item quantity="other">%1$d niveau\'s omhoog</item>
+    </plurals>
     <plurals name="plural_items">
-        <item quantity="one">%1$d item</item>
-        <item quantity="other">%1$d items</item>
-    </plurals> <!-- untranslated -->
+        <item quantity="one">%1$d voorwerp</item>
+        <item quantity="other">%1$d voorwerpen</item>
+    </plurals>
     <plurals name="plural_minutes">
         <item quantity="one">%1$d minuut</item>
         <item quantity="other">%1$d minuten</item>
@@ -314,20 +314,20 @@
     <string name="settings_profile_layout_desc">Zijbalk of bovenste tabbladen</string>
     <string name="settings_profile_layout_rail">Balk</string>
     <string name="settings_profile_layout_tabs">Tabbladen</string>
-    <string name="settings_skill_colors">Skill colours</string> <!-- untranslated -->
-    <string name="settings_skill_colors_desc">How skill screens are tinted</string> <!-- untranslated -->
-    <string name="settings_skill_colors_skill">Per skill</string> <!-- untranslated -->
-    <string name="settings_skill_colors_category">By category</string> <!-- untranslated -->
-    <string name="settings_skill_colors_theme">Theme colour</string> <!-- untranslated -->
-    <string name="settings_quest_dots">Quest dots on skills</string> <!-- untranslated -->
-    <string name="settings_quest_dots_desc">Show a gold dot on skills that have an open quest</string> <!-- untranslated -->
-    <string name="settings_monument_touch_indicator">Monument touch indicator</string> <!-- untranslated -->
-    <string name="settings_monument_touch_indicator_desc">Show a dot on the Grand Monument on Home when the daily touch is available</string> <!-- untranslated -->
-    <string name="settings_sieges">Town sieges</string> <!-- untranslated -->
-    <string name="settings_sieges_desc">Warbands attack your town once you build the Palisade. Turn off to stop them; your threat level is kept</string> <!-- untranslated -->
-    <string name="settings_prestige_notifications">Prestige notification badges</string> <!-- untranslated -->
-    <string name="settings_prestige_notifications_desc">Show a notification badge on navigation when a skill is ready to prestige</string> <!-- untranslated -->
-    <string name="label_switch_character">Switch character</string> <!-- untranslated -->
+    <string name="settings_skill_colors">Vaardigheid kleuren</string>
+    <string name="settings_skill_colors_desc">Hoe Vaardigheid schermen gekleurd zijn</string>
+    <string name="settings_skill_colors_skill">Per vaardigheid</string>
+    <string name="settings_skill_colors_category">Per categorie</string>
+    <string name="settings_skill_colors_theme">Thema kleur</string>
+    <string name="settings_quest_dots">Queeste stip op vaardigheid</string>
+    <string name="settings_quest_dots_desc">Toon een gouden stip op vaardigheden die een open queeste hebben</string>
+    <string name="settings_monument_touch_indicator">Monument aanraak indicator</string>
+    <string name="settings_monument_touch_indicator_desc">Toon een stip op het Grote Monument op Kamp wanneer de dagelijkse aanraking beschikbaar is</string>
+    <string name="settings_sieges">Stadsbelegering</string>
+    <string name="settings_sieges_desc">Oorlogsbendes vallen je stad aan eenmaal je de Omheining bouwt. Zet uit om ze te stoppen; je bedreigingsniveau blijft behouden</string>
+    <string name="settings_prestige_notifications">Prestige meldingsstip</string>
+    <string name="settings_prestige_notifications_desc">Toon een meldinggstip op de navigatiebalk waneer een vaardigheid klaar is om Prestige te verhogen</string>
+    <string name="label_switch_character">Wissel Personages</string>
     <string name="settings_daily_reset_time">Daily reset time</string> <!-- untranslated -->
     <string name="settings_daily_reset_time_desc">Local time when dailies, guild dailies, and weeklies roll over. Changing it never grants an extra reset.</string> <!-- untranslated -->
     <string name="settings_daily_reset_time_delay">A new time takes effect after your next reset.</string> <!-- untranslated -->
