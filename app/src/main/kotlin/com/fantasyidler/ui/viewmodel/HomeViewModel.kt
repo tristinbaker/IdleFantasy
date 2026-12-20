@@ -783,11 +783,9 @@ class HomeViewModel @Inject constructor(
         _extra.update { it.copy(isCollecting = true) }
         viewModelScope.launch(Dispatchers.Default) {
           try {
-            // If the latest session timed out but its alarm hasn't fired yet, mark it completed now.
-            val latest = sessionRepo.getActiveSession()
-            if (latest != null && !latest.completed && System.currentTimeMillis() >= latest.endsAt && sessionRepo.hasTrustedClock(latest)) {
-                sessionRepo.markCompleted(latest.sessionId)
-            }
+            // If the latest session is overdue but its alarm hasn't fired yet, finish it the
+            // watchdog's way so the queue catches up from the real end (issue #2263).
+            sessionRepo.completeOverdueSessions(queuedSessionStarter)
 
             val sessions = sessionRepo.getAllCompletedSessions()
             if (sessions.isEmpty()) return@launch
@@ -1537,11 +1535,11 @@ class HomeViewModel @Inject constructor(
 
     fun onSessionExpiredLocally(sessionId: String) {
         viewModelScope.launch {
-            val session = sessionRepo.getSession(sessionId) ?: return@launch
-            if (!session.completed && sessionRepo.hasTrustedClock(session)) {
-                sessionRepo.markCompleted(sessionId)
-                queuedSessionStarter.startNextQueued()
-            }
+            if (sessionRepo.getSession(sessionId)?.completed != false) return@launch
+            // Fires at endsAt, which for a boss is the time limit, not the kill. Starting the
+            // next session here unbackdated threw away every fight a chain owed for the time
+            // the app was closed, so hand off to the watchdog's catch-up (issue #2263).
+            sessionRepo.completeOverdueSessions(queuedSessionStarter)
         }
     }
 
@@ -1630,7 +1628,7 @@ class HomeViewModel @Inject constructor(
                     ?: EquipSlot.WEAPON_ATK
             } else null
             val xpQueueMult = predictionXpMult(flags.ironman, session.isElderSession, (if (flags.xpBoostExpiresAt > System.currentTimeMillis()) 2.0 else 1.0) * ChurchRepository.xpMultiplier(flags, blessingPrayerCapeMult(player, flags, gameData), gameData.blessings))
-            val rawXpGain = frames.sumOf { it.xpGain }
+            val rawXpGain = frames.sumOf { it.xpGain.toLong() }
             // The original fight/run count isn't stored on the session itself, only in the
             // repeat-chain flags set when it was first started -- carry it forward so
             // repeating a 100-fight boss session queues 100 more, not just 1 (issue #1188).

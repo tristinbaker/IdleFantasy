@@ -1,3 +1,8 @@
+v2.3.8
+• Runecrafting no longer freezes or crashes with very large amounts of rune essence
+• Boss chains and queued sessions no longer lose time when you open the app after a long time away
+• Inn worker crafting pages now scroll, so Add to Queue is reachable on smaller screens
+
 v2.3.7
 • Queueing a Slayer task with no food now shows the same no-food warning as the Combat screen
 • Enchanting scroll cards now show quest icons like every other skill

@@ -6,8 +6,8 @@ Only the latest release of Idle Fantasy receives security updates.
 
 | Version     | Supported          |
 |-------------|--------------------|
-| 2.3.6   | :white_check_mark: |
-| < 2.3.6 | :x:                |
+| 2.3.7   | :white_check_mark: |
+| < 2.3.7 | :x:                |
 
 ## Reporting a Vulnerability
 

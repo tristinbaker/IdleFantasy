@@ -44,6 +44,38 @@ class RuneYieldTest {
         assertEquals(20, RuneYield.craftsFor(1_000, 0L, 5.0, ashBonus = 0, maxCrafts = 20))
     }
 
+    @Test fun matchesTheOneEssenceAtATimeLoop() {
+        fun slowYield(crafts: Int, startXp: Long, xpPerRune: Double, ashBonus: Int): RuneYield.Yield {
+            var xp = startXp
+            var runes = 0L
+            repeat(crafts) {
+                val mult = RuneYield.levelMultiplier(XpTable.levelForXp(xp)) + ashBonus
+                runes += mult
+                xp += (xpPerRune * mult).toInt()
+            }
+            return RuneYield.Yield(runes, xp - startXp)
+        }
+        for (startLevel in listOf(1, 49, 50, 74, 75, 99)) {
+            val xp = XpTable.xpForLevel(startLevel)
+            for (ash in listOf(0, 3, 7)) for (crafts in listOf(1, 59, 1_000, 200_000)) {
+                assertEquals(slowYield(crafts, xp, 5.0, ash), RuneYield.yieldFor(crafts, xp, 5.0, ash))
+            }
+        }
+    }
+
+    @Test fun tensOfMillionsOfEssenceStayFast() {
+        // Issue #2268: 30M essence froze the Runecrafting sheet.
+        val essence = 30_000_000
+        val start = System.nanoTime()
+        val maxRunes = RuneYield.runesFor(essence, 0L, 20.0, RuneYield.ashBonus("redwood_ashes"))
+        val crafts = RuneYield.craftsFor(maxRunes, 0L, 20.0, RuneYield.ashBonus("redwood_ashes"), essence)
+        val y = RuneYield.yieldFor(essence, 0L, 20.0, RuneYield.ashBonus("redwood_ashes"))
+        assertTrue(System.nanoTime() - start < 1_000_000_000L)
+        assertEquals(essence, crafts)
+        assertEquals(maxRunes.toLong(), y.runes)
+        assertTrue(y.xp > Int.MAX_VALUE)
+    }
+
     @Test fun batchRecipesRoundUpToWholeCrafts() {
         assertEquals(1, craftsForItems(1, 15))
         assertEquals(1, craftsForItems(15, 15))

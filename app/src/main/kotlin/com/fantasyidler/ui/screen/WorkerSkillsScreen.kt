@@ -42,6 +42,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import com.fantasyidler.ui.screen.skills.LocalSkillSheetInfo
+import com.fantasyidler.ui.screen.skills.rememberTapFriendlyFlingBehavior
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.verticalScroll
 import com.fantasyidler.ui.screen.skills.SkillSheetInfo
 import com.fantasyidler.ui.screen.skills.SkillSheetHeader
 import com.fantasyidler.ui.screen.skills.SkillCard
@@ -814,9 +817,13 @@ private fun WorkerCraftQuantityContent(
         textValue = quantity.toString()
     }
 
+    // Scrolls like the player crafting sheet: Herblore's ash list pushed Add to Queue off
+    // short screens with no way to reach it (issue #2266).
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .verticalScroll(rememberScrollState(), flingBehavior = rememberTapFriendlyFlingBehavior())
+            .imePadding()
             .padding(horizontal = 24.dp)
             .padding(bottom = 40.dp),
     ) {

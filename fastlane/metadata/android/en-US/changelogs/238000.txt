@@ -1,0 +1,3 @@
+• Runecrafting no longer freezes or crashes with very large amounts of rune essence
+• Boss chains and queued sessions no longer lose time when you open the app after a long time away
+• Inn worker crafting pages now scroll, so Add to Queue is reachable on smaller screens

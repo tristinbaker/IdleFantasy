@@ -27,6 +27,7 @@ import com.fantasyidler.simulator.SkillSimulator
 import com.fantasyidler.simulator.ThievingSimulator
 import com.fantasyidler.simulator.TowerScaling
 import com.fantasyidler.simulator.XpTable
+import com.fantasyidler.simulator.RuneYield
 import com.fantasyidler.ui.screen.UNLOCK_TOLERANCE
 import com.fantasyidler.ui.viewmodel.combatLevelFrom
 import com.fantasyidler.util.toolEfficiency
@@ -722,20 +723,10 @@ class QueuedSessionStarter @Inject constructor(
                     for (bucket in 0 until frameCount) {
                         val itemsInBucket = ((bucket.toLong() + 1) * qty / frameCount - bucket.toLong() * qty / frameCount).toInt()
                         val levelBefore = XpTable.levelForXp(xp)
-                        var bucketGain = 0
-                        var bucketRunes = 0
-                        repeat(itemsInBucket) {
-                            val level = XpTable.levelForXp(xp)
-                            val multiplier = when {
-                                level >= 75 -> 3
-                                level >= 50 -> 2
-                                else         -> 1
-                            } + ashBonus
-                            val gain = (runeData.xpPerRune * multiplier).toInt()
-                            xp += gain
-                            bucketGain += gain
-                            bucketRunes += multiplier
-                        }
+                        val bucketYield = RuneYield.yieldFor(itemsInBucket, xp, runeData.xpPerRune, ashBonus)
+                        val bucketGain = bucketYield.xp.toInt()
+                        val bucketRunes = bucketYield.runes.toInt()
+                        xp += bucketYield.xp
                         val levelAfter = XpTable.levelForXp(xp)
                         list.add(SessionFrame(
                             minute      = bucket + 1,
