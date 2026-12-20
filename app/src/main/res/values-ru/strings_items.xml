@@ -466,7 +466,7 @@
 
     <!-- Junk items -->
     <string name="item_bread_name">Хлеб</string>
-    <string name="item_leather_name">Перо</string>
+    <string name="item_leather_name">Кожа</string>
     <string name="item_flour_name">Мука</string>
     <string name="item_cooked_trout_name">Приготовленная форель</string>
     <string name="item_thread_name">Нить</string>
