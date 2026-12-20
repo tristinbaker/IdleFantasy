@@ -1445,27 +1445,27 @@
     <string name="item_celestial_boots_desc">A celestial robe piece woven from shadow silk and blood runes.</string> <!-- untranslated -->
     <!-- Pet treats (2.1.0) -->
     <string name="item_carrot_treat_name">Carrot Treat</string> <!-- untranslated -->
-    <string name="item_carrot_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 15% of its HP and make it Well Fed (+3% attack and defense) for its next battle.</string> <!-- untranslated -->
-    <string name="item_pumpkin_treat_name">Pumpkin Treat</string> <!-- untranslated -->
-    <string name="item_pumpkin_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 25% of its HP and make it Well Fed (+5% attack and defense) for its next battle.</string> <!-- untranslated -->
-    <string name="item_strawberry_treat_name">Strawberry Treat</string> <!-- untranslated -->
-    <string name="item_strawberry_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 35% of its HP and make it Well Fed (+7% attack and defense) for its next battle.</string> <!-- untranslated -->
-    <string name="item_dragon_fruit_treat_name">Dragon Fruit Treat</string> <!-- untranslated -->
-    <string name="item_dragon_fruit_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 45% of its HP and make it Well Fed (+10% attack and defense) for its next battle.</string> <!-- untranslated -->
-    <string name="item_starfruit_treat_name">Starfruit Treat</string> <!-- untranslated -->
-    <string name="item_starfruit_treat_desc" formatted="false">A cooked pet treat. Feed it to a pet at the Pet Arena to heal 60% of its HP and make it Well Fed (+15% attack and defense) for its next battle.</string> <!-- untranslated -->
-    <string name="item_minor_enchant_scroll_name">Minor Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_minor_enchant_scroll_desc">A faintly glowing scroll. Spend it on the Enchanting screen to roll a weak enchant on a piece of gear.</string> <!-- untranslated -->
-    <string name="item_lesser_enchant_scroll_name">Lesser Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_lesser_enchant_scroll_desc">A green-inked scroll. Spend it on the Enchanting screen to roll a modest enchant on a piece of gear.</string> <!-- untranslated -->
-    <string name="item_greater_enchant_scroll_name">Greater Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_greater_enchant_scroll_desc">A scroll that hums when held. Spend it on the Enchanting screen to roll a solid enchant on a piece of gear.</string> <!-- untranslated -->
-    <string name="item_grand_enchant_scroll_name">Grand Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_grand_enchant_scroll_desc">A violet scroll heavy with power. Spend it on the Enchanting screen to roll a strong enchant on a piece of gear.</string> <!-- untranslated -->
-    <string name="item_mythic_enchant_scroll_name">Mythic Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_mythic_enchant_scroll_desc">A scroll that burns without burning. Spend it on the Enchanting screen to roll a powerful enchant on a piece of gear.</string> <!-- untranslated -->
-    <string name="item_legendary_enchant_scroll_name">Legendary Enchantment Scroll</string> <!-- untranslated -->
-    <string name="item_legendary_enchant_scroll_desc">A golden scroll only a master can scribe. Spend it on the Enchanting screen to roll the strongest enchants in the game.</string> <!-- untranslated -->
+    <string name="item_carrot_treat_desc" formatted="false">Готовый корм для питомца. Покормите им питомца на Арене Питомцев чтобы вылечить 15% его HP и получить эффект Хорошо Накормленный (+3% Атк и  Защ) на его следующую битву.</string>
+    <string name="item_pumpkin_treat_name">Тыквенный корм</string>
+    <string name="item_pumpkin_treat_desc" formatted="false">Готовый корм для питомца. Покормите им питомца на Арене Питомцев чтобы вылечить 25% его HP и получить эффект Хорошо Накормленный (+5% Атк и  Защ) на его следующую битву.</string>
+    <string name="item_strawberry_treat_name">Клубничный корм</string>
+    <string name="item_strawberry_treat_desc" formatted="false">Готовый корм для питомца. Покормите им питомца на Арене Питомцев чтобы вылечить 35% его HP и получить эффект Хорошо Накормленный (+7% Атк и  Защ) на его следующую битву.</string>
+    <string name="item_dragon_fruit_treat_name">Корм из питахайи</string>
+    <string name="item_dragon_fruit_treat_desc" formatted="false">Готовый корм для питомца. Покормите им питомца на Арене Питомцев чтобы вылечить 45% его HP и получить эффект Хорошо Накормленный (+10% Атк и  Защ) на его следующую битву.</string>
+    <string name="item_starfruit_treat_name">Корм из карамболы</string>
+    <string name="item_starfruit_treat_desc" formatted="false">Готовый корм для питомца. Покормите им питомца на Арене Питомцев чтобы вылечить 60% его HP и получить эффект Хорошо Накормленный (+15% Атк и  Защ) на его следующую битву.</string>
+    <string name="item_minor_enchant_scroll_name">Слабый свиток зачарования</string>
+    <string name="item_minor_enchant_scroll_desc">Тускло светящийся свиток. Потратьте его на экране зачарования, чтобы наложить случайные слабые чары на предмет снаряжения.</string>
+    <string name="item_lesser_enchant_scroll_name">Малый свиток зачарования</string>
+    <string name="item_lesser_enchant_scroll_desc">Свиток с зелеными чернилами. Потратьте его на экране зачарования, чтобы наложить случайные умеренные чары на предмет снаряжения.</string>
+    <string name="item_greater_enchant_scroll_name">Большой свиток зачарования</string>
+    <string name="item_greater_enchant_scroll_desc">Свиток, гудящий в руках. Потратьте его на экране зачарования, чтобы наложить случайные добротные чары на предмет снаряжения.</string>
+    <string name="item_grand_enchant_scroll_name">Великий свиток зачарования</string>
+    <string name="item_grand_enchant_scroll_desc">Фиолетовый свиток, тяжелый от заключенной в нем мощи. Потратьте его на экране зачарования, чтобы наложить случайные сильные чары на предмет снаряжения.</string>
+    <string name="item_mythic_enchant_scroll_name">Мифический свиток зачарования</string>
+    <string name="item_mythic_enchant_scroll_desc">Свиток, горящий без огня. Потратьте его на экране зачарования, чтобы наложить случайные могучие чары на предмет снаряжения.</string>
+    <string name="item_legendary_enchant_scroll_name">Легендарный свиток зачарования</string>
+    <string name="item_legendary_enchant_scroll_desc">Золотой свиток, написанный мастером. Потратьте его на экране зачарования, чтобы наложить случайные сильнейшие чары на предмет снаряжения.</string>
     <string name="item_enchanting_cape_name">Enchanting Cape</string> <!-- untranslated -->
     <string name="item_enchanting_cape_desc" formatted="false">Awarded for reaching level 99 Enchanting. Grants 10% more scrolls per session.</string> <!-- untranslated -->
     <string name="item_enchanting_guild_cape_name">Enchanters Guild Cape</string> <!-- untranslated -->
