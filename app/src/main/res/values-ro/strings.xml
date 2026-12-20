@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_skills">Abilități</string>
+    <string name="nav_combat">Lupte</string>
+    <string name="nav_home">Acasă</string>
+    <string name="nav_crafting">Meșteșuguri</string>
+    <string name="nav_quests">Aventuri</string>
+    <string name="nav_profile">Profil</string>
+    <string name="btn_start_session">Start sesiune</string>
+    <string name="btn_abandon_session">Abandon sesiune</string>
+    <string name="btn_collect_results">Adună produsele</string>
+    <string name="btn_cancel">Anulează</string>
+    <string name="btn_craft">Meșteșugește</string>
+    <string name="btn_confirm">Confirmă</string>
+    <string name="btn_abandon">Abandonează</string>
+    <string name="btn_repeat_action">Repetă acțiunea</string>
+    <string name="btn_collect">Adună Recompensele</string>
+    <string name="label_crafting_skills">Abilități meșteșugărie</string>
+    <string name="label_items_collected">Articole adunate</string>
+    <string name="label_skills">Abilități</string>
+    <string name="onboarding_welcome_body">Pornește o sesiune pentru abilități și urmărește cum personajul tău progresează. Sesiunile rulează timp de o oră, chiar și când aplicația este închisă.</string>
+    <string name="onboarding_first_session_hint">Atinge orice abilitate pentru a începe.</string>
+    <string name="label_no_session_hint">Mergi la Abilități sau Luptă pentru a începe antrenamentul.</string>
+    <string name="settings_skill_colors">Culori abilități</string>
+    <string name="settings_skill_colors_desc">Care sunt nuanțele ecranelor de abilități</string>
+    <string name="settings_skill_colors_skill">Per abilitate</string>
+    <string name="settings_quest_dots">Puncte de misuni pe abilități</string>
+    <string name="settings_quest_dots_desc">Indică un punct auriu pe abilitățile cu misiuni deschise</string>
+    <string name="settings_prestige_notifications_desc">Arată o notificare insignă pe navigare când o abilitate e gata pentru prestigiu</string>
+    <string name="settings_notify_skills">Abilități și luptă</string>
+    <string name="settings_reset_desc">Șterge toate abilitățile, obiectele, misiunile și monedele</string>
+    <string name="reset_confirm1_body">Acțiunea va șterge toată experiența abilităților, obiectele, monedele și evoluția misiunilor. Nu se va putea reveni!</string>
+    <string name="home_xp_boost_active">2× experiență toate abilitățile - %1$s</string>
+    <string name="onboarding_sessions_desc">Atinge orice abilitate și începe o sesiune de antrenament. Sesiunile rulează în fundal, chiar și cu aplicația închisă. Revino ca să strângi prada și experiența.</string>
+    <string name="onboarding_quests_desc">Termină misiuni pentru recompense de experiență. În timpul antrenamentului de abilități, pot fi câștigate animale de companie rare care furnizează bonusuri de experiență permanente.</string>
+    <string name="onboarding_welcome_desc">Un RPG cu inactivitate inspirat de MMORPG-uri clasice. Antrenează abilități, luptă în temnițe și crează echipament. Totul offline, fără cont, fără reclame.</string>
+    <string name="inn_desc">Angajează un lucrător ca să antreneze abilități pentru tine, sau să cumpere mâncare din meniul zilnic. Lucrătorii nu sunt luați în considerare pentru misiuni.</string>
+    <string name="inn_slot2_header">Lucrător calificat</string>
+    <string name="achievement_skill_99_desc">Maximizează orice abilitate la nivel 99</string>
+    <string name="achievement_all_99_desc">Maximizează toate abilitățile la nivel 99</string>
+    <string name="worker_skills_title_nav">Abilități lucrători</string>
+    <string name="guild_hall_intro">Breslele te recompensează pentru activități pe care deja le faci. Termină misiuni și solicitări zilnice pentru a câștiga materiale pentru toate abilitățile, monede și experiență. Astfel eroii specializați pot accesa resurse ale unor abilități pe care nu le antrenează.</string>
+    <string name="guild_go_to_skill">Mergi la abilitate</string>
+    <string name="slayer_lamp_pick_skill">Alege o abilitate</string>
+    <string name="slayer_lamp_small_desc">+10,000 XP la orice abilitate</string>
+    <string name="slayer_lamp_large_desc">+50,000 XP la orice abilitate</string>
+    <string name="prestige_skill_tree">Ramuri abilități</string>
+    <string name="prestige_confirm_message_xp">Nivelul %1$s va fi resetat la 1, dar vei câștiga un bonus permanent +%2$d%% XP pentru această abilitate.</string>
+    <string name="achievement_prestige_first_desc">Pune prestigiu oricărei abilități pentru prima dată</string>
+    <string name="achievement_prestige_tree_one_desc">Cumpără toate îmbunătățirile pentru ramurile de prestigiu ale unei abilități</string>
+    <string name="achievement_prestige_all_1_desc">Pune prestigiu tuturor abilităților măcar o dată</string>
+    <string name="achievement_prestige_all_3_desc">Atinge prestigiu 3 la toate abilitățile</string>
+    <string name="town_cape_rack_no_bonus">"Upgrade to passively apply owned skill/guild cape yield and XP bonuses\n"</string>
+    <plurals name="plural_collect_sessions">
+        <item quantity="one">Adună %1$d Session\'s Rewards</item>
+        <item quantity="other">Adună %1$d Sessions\' Rewards</item>
+    </plurals>
+</resources>
