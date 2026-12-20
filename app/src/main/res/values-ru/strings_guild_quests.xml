@@ -68,9 +68,9 @@
     <string name="quest_firemaking_guild_4_name">Клёновый пожар</string>
     <string name="quest_firemaking_guild_5_name">Тисовый огонь</string>
     <string name="quest_firemaking_guild_6_name">Магический костёр</string>
-    <string name="quest_firemaking_guild_7_name">Краснодревный костёр</string>
+    <string name="quest_firemaking_guild_7_name">Секвойный костёр</string>
     <string name="quest_firemaking_guild_8_name">Древний огонь</string>
-    <string name="quest_firemaking_guild_9_name">Наследие красного дерева</string>
+    <string name="quest_firemaking_guild_9_name">Наследие секвойи</string>
     <string name="quest_fishing_guild_1_name">Улов креветок</string>
     <string name="quest_fishing_guild_10_name">Мастер-рыболов</string>
     <string name="quest_fishing_guild_2_name">Забег форели</string>
@@ -198,9 +198,9 @@
     <string name="quest_woodcutting_guild_4_name">Клёновый заказ</string>
     <string name="quest_woodcutting_guild_5_name">Тисовая добыча</string>
     <string name="quest_woodcutting_guild_6_name">Магический лес</string>
-    <string name="quest_woodcutting_guild_7_name">Запас красного дерева</string>
+    <string name="quest_woodcutting_guild_7_name">Запас секвойи</string>
     <string name="quest_woodcutting_guild_8_name">Древесина древних</string>
-    <string name="quest_woodcutting_guild_9_name">Наследие красного дерева</string>
+    <string name="quest_woodcutting_guild_9_name">Наследие секвойи</string>
 
     <!-- Guild daily quest names -->
     <string name="quest_agility_daily_1a_name">Утренний бег</string>
@@ -346,8 +346,8 @@
     <string name="quest_firemaking_daily_4e_name">Магический всплеск</string>
     <string name="quest_firemaking_daily_4f_name">Дополнительный тисовый пожар</string>
     <string name="quest_firemaking_daily_4g_name">Дополнительный ивовый костёр</string>
-    <string name="quest_firemaking_daily_7a_name">Костёр из красного дерева</string>
-    <string name="quest_firemaking_daily_7b_name">Запас красного дерева</string>
+    <string name="quest_firemaking_daily_7a_name">Костёр из секвойи</string>
+    <string name="quest_firemaking_daily_7b_name">Запас секвойи</string>
     <string name="quest_firemaking_daily_7c_name">Древний огонь</string>
     <string name="quest_firemaking_daily_7d_name">Вечное пламя</string>
     <string name="quest_firemaking_daily_7e_name">Великий костёр</string>
@@ -636,9 +636,9 @@
     <string name="quest_woodcutting_daily_4f_name">Дополнительная партия клёна</string>
     <string name="quest_woodcutting_daily_4g_name">Дополнительный забег за тисом</string>
     <string name="quest_woodcutting_daily_7a_name">Магическая добыча</string>
-    <string name="quest_woodcutting_daily_7b_name">Забег красного дерева</string>
+    <string name="quest_woodcutting_daily_7b_name">Забег секвойи</string>
     <string name="quest_woodcutting_daily_7c_name">Древесина древних</string>
-    <string name="quest_woodcutting_daily_7d_name">Запас красного дерева</string>
+    <string name="quest_woodcutting_daily_7d_name">Запас секвойи</string>
     <string name="quest_woodcutting_daily_7e_name">Мастерский лес</string>
     <string name="quest_woodcutting_daily_7f_name">Дополнительная добыча волшебных брёвен</string>
     <string name="quest_woodcutting_daily_7g_name">Дополнительный забег за секвойей</string>
