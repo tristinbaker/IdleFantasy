@@ -1266,9 +1266,16 @@ Builds:
     gradle:
       - yes
 
+  - versionName: '2.3.8'
+    versionCode: 238000
+    commit: 2a74b4541c6e525deb2d512f3746e63c2eb94cd0
+    subdir: app
+    gradle:
+      - yes
+
 AllowedAPKSigningKeys: 99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 2.3.7
-CurrentVersionCode: 237000
+CurrentVersion: 2.3.8
+CurrentVersionCode: 238000
