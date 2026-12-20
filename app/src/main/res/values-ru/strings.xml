@@ -346,7 +346,7 @@
     <string name="label_switch_character">Сменить персонажа</string>
     <string name="settings_daily_reset_time">Время обновления</string>
     <string name="settings_daily_reset_time_desc">Местное время, в которое будет происходить обновление ежедневных заданий, ежедневные задания гильдий и еженедельные задания. Его изменение не приводит к дополнительному сбросу.</string>
-    <string name="settings_daily_reset_time_delay">A new time takes effect after your next reset.</string> <!-- untranslated -->
+    <string name="settings_daily_reset_time_delay">Новое время начнёт действовать после следующего сброса.</string>
     <string name="recent_activity_altar">%1$s ×%2$d у алтаря</string>
     <string name="settings_swipe_tabs">Переключайтесь между вкладками</string>
     <string name="settings_swipe_tabs_desc">Проведите пальцем влево или вправо, чтобы переключиться между вкладками. Отключите эту функцию, если вкладки переключаются случайно, например, при нажатии кнопок на пульте от телевизора.</string>
@@ -567,7 +567,7 @@
     <string name="cloud_sync_btn_show">Показать</string>
     <string name="cloud_sync_pair_title">Код сопряжения</string>
     <string name="cloud_sync_pair_body">На другом устройстве откройте «Настройки», «Синхронизация в облаке», «Связать с синхронизированным устройством» и введите этот код. Он действует однократно и теряет силу через 10 минут.</string>
-    <string name="cloud_sync_pair_failed">Couldn\'t get a pairing code. Check your connection and try again.</string> <!-- untranslated -->
+    <string name="cloud_sync_pair_failed">Не удалось получить код сопряжения. Проверьте своё соединение и попробуйте ещё раз.</string>
     <string name="cloud_sync_key">Ключ восстановления</string>
     <string name="cloud_sync_key_desc">Links any device to these saves, even if your other devices are lost</string> <!-- untranslated -->
     <string name="cloud_sync_key_body">Write this down and keep it private. Anyone with it can load and overwrite these saves.</string> <!-- untranslated -->
@@ -884,7 +884,7 @@
     <string name="crafting_increase">Увеличить</string>
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (есть %2$d)</string>
-    <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
+    <string name="crafting_craft_count">Делает: %1$d</string>
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">В инвентаре: ×%1$d</string>
     <string name="crafting_quest_targets">Цели задания</string>
@@ -941,7 +941,7 @@
     <string name="appearance_hair_color">Цвет волос</string>
     <string name="appearance_beard">Борода</string>
     <string name="appearance_beard_color">Цвет бороды</string>
-    <string name="appearance_show_crown">Show crown</string> <!-- untranslated -->
+    <string name="appearance_show_crown">Показать корону</string>
     <string name="appearance_save">Сохранить внешность</string>
 
     <!-- ===== OnboardingScreen ===== -->
@@ -955,7 +955,7 @@
 
     <!-- Quantity picker quick buttons -->
     <string name="qty_max">Макс.</string>
-    <string name="queued_indicator_desc">Queued</string> <!-- untranslated -->
+    <string name="queued_indicator_desc">В очереди</string>
     <string name="queued_indicator_desc_many">Queued %1$d times</string> <!-- untranslated -->
 
     <!-- ===== Inn / Worker ===== -->
@@ -1469,8 +1469,8 @@
     <string name="slayer_kills_remaining">%1$d / %2$d убийств</string>
     <string name="slayer_get_task">Получить задание</string>
     <string name="slayer_skip_task">Пропустить (30 очков)</string>
-    <string name="hold_to_skip">Hold to skip</string> <!-- untranslated -->
-    <string name="hold_to_claim">Hold to claim</string> <!-- untranslated -->
+    <string name="hold_to_skip">Удерживайте чтобы пропустить</string>
+    <string name="hold_to_claim">Удерживайте чтобы захватить</string>
     <string name="slayer_no_task">Нет активного задания. Нажмите «Получить задание».</string>
     <string name="slayer_task_stuck">Этот враг обитает только в подземелье Экспедиций, которое вы ещё не открыли. Переназначьте бесплатно.</string>
     <string name="slayer_reroll_free">Переназначить (бесплатно)</string>
@@ -1563,11 +1563,11 @@
     <string name="farming_hoe_confirm_body">В течение 3 дней вы не сможете ничего посадить. Уже посаженные культуры продолжают расти, и их по-прежнему можно собирать.</string>
     <string name="farming_hoe_in_progress">Вскапывание участка %1$d</string>
     <string name="farming_hoe_stop">Стоп</string>
-    <string name="farming_hoe_stop_title">Stop hoeing?</string> <!-- untranslated -->
+    <string name="farming_hoe_stop_title">Прекратить пропалывать?</string>
     <string name="farming_hoe_stop_body">Progress on this plot is lost, and you can plant again right away.</string> <!-- untranslated -->
     <string name="farming_planting_paused">Planting paused while you hoe a new plot</string> <!-- untranslated -->
-    <string name="notif_plot_hoed_title">New plot ready!</string> <!-- untranslated -->
-    <string name="notif_plot_hoed_body">Your new farming plot is hoed and ready to plant.</string> <!-- untranslated -->
+    <string name="notif_plot_hoed_title">Новый участок готов!</string>
+    <string name="notif_plot_hoed_body">Ваш новый садовый участок вскопан и готов к посадке.</string>
     <string name="notif_pet_arena_paused_title">Арена питомцев остановлена</string>
     <string name="notif_pet_arena_paused_body">Ваш следующий бой не может начаться — как правило, потому что вашей команде нужен отдых. Откройте Арену питомцев, чтобы продолжить.</string>
     <string name="trade_route_local_market_name">Местный рынок</string>
@@ -1630,7 +1630,7 @@
     <string name="crafting_tier_wyvernhide">Шкура виверны</string>
     <string name="crafting_tier_wool">Шерсть</string>
     <string name="crafting_tier_apprentice">Ученик</string>
-    <string name="crafting_tier_silk">Silk</string> <!-- untranslated -->
+    <string name="crafting_tier_silk">Шёлк</string>
     <string name="crafting_tier_mystic">Мистик</string>
     <string name="crafting_tier_warlock">Маг</string>
     <string name="crafting_tier_arcane">Arcane</string> <!-- untranslated -->
@@ -1665,7 +1665,7 @@
 
     <!-- Construction skill -->
     <string name="skill_construction_name">Строительство</string>
-    <string name="skill_enchanting_name">Enchanting</string> <!-- untranslated -->
+    <string name="skill_enchanting_name">Зачарование</string>
     <string name="skill_enchanting_desc">Создавайте свитки зачарования из рун и бревен, а затем используйте их для зачарования оружия, доспехов и инструментов. Добавьте драгоценный камень к зачарованию, чтобы получить лучший результат.</string>
     <string name="skill_construction_desc">Собирайте мебель из досок и гвоздей для получения опыта. Высокие уровни позволяют улучшать здания города для получения постоянных бонусов.</string>
 
@@ -1984,9 +1984,9 @@
     <string name="title_siege_lord_protector_name">Лорд защитник</string>
     <string name="title_siege_lord_protector_requirement">Защитите городские стены от угрозы со стороны отряда из 90 воинов</string>
     <string name="title_tower_skybound_name">Skybound</string> <!-- untranslated -->
-    <string name="title_tower_skybound_requirement">Reach floor 500 of the Infinite Tower</string> <!-- untranslated -->
-    <string name="title_tower_sovereign_name">Sovereign of the Spire</string> <!-- untranslated -->
-    <string name="title_tower_sovereign_requirement">Reach floor 1,000 of the Infinite Tower</string> <!-- untranslated -->
+    <string name="title_tower_skybound_requirement">Достигните 500 этажа Бесконечной Башни</string>
+    <string name="title_tower_sovereign_name">Владыка Шпиля</string>
+    <string name="title_tower_sovereign_requirement">Достигните 1000 этажа Бесконечной Башни</string>
     <string name="pet_arena_rest_note">Раны сохраняются от сеанса к сеансу. Домашние питомцы восстанавливают все очки здоровья в течение 2 часов, либо можно накормить их приготовленным лакомством, чтобы сразу вылечить их и обеспечить им статус «Сытый» (бонус к атаке и защите) к следующему бою.</string>
     <string name="pet_arena_resting">Полное восстановление в %1$s</string>
     <string name="pet_arena_knocked_out">Выведен из строя: восстановится через %1$s или дайте ему лакомство</string>
@@ -2129,7 +2129,7 @@
     <string name="pet_battle_log_title">Лог сражения</string>
     <!-- Town Sieges (2.2.0) -->
     <string name="siege_title">Осада города</string>
-    <string name="siege_town_card">Defenses</string> <!-- untranslated -->
+    <string name="siege_town_card">Оборонительные сооружения</string>
     <string name="siege_threat_line">Лакомство %1$d</string>
     <string name="siege_tab_siege">Осада</string>
     <string name="siege_tab_defenses">Укрепления</string>
@@ -2151,39 +2151,39 @@
     <string name="siege_over_title">Осада закончилась</string>
     <string name="siege_collect">Собрать</string>
     <string name="siege_watch">Смотреть</string>
-    <string name="siege_watch_end">Watch the end</string> <!-- untranslated -->
+    <string name="siege_watch_end">Посмотреть концовку</string>
     <string name="siege_open">Открыть</string>
     <string name="siege_prepare">Подготовить</string>
     <string name="siege_home_warlord">Полководец</string>
     <string name="siege_underway">%1$s у стен!</string>
-    <string name="siege_ends_in">Ends in %1$s</string> <!-- untranslated -->
+    <string name="siege_ends_in">Заканчивается через %1$s</string>
     <string name="siege_warband_line">Угроза %1$d: %2$d волн примерно по %3$d</string>
     <string name="siege_warlord_leads">Под руководством %1$s</string>
     <string name="siege_weak_point">Weakest against %1$s</string> <!-- untranslated -->
-    <string name="siege_weak_melee">melee</string> <!-- untranslated -->
-    <string name="siege_weak_ranged">arrows</string> <!-- untranslated -->
-    <string name="siege_weak_magic">magic</string> <!-- untranslated -->
+    <string name="siege_weak_melee">ближний бой</string>
+    <string name="siege_weak_ranged">стрелы</string>
+    <string name="siege_weak_magic">магия</string>
     <string name="siege_paused_isle">The warband waits while you\'re on Elder Isle.</string> <!-- untranslated -->
-    <string name="siege_arrives_in">Reaches the walls in %1$s</string> <!-- untranslated -->
-    <string name="siege_meet_now">Meet them at the walls now</string> <!-- untranslated -->
-    <string name="siege_off_note">Sieges are off.</string> <!-- untranslated -->
-    <string name="siege_no_warband_note">No warband in sight. The next one is sighted at the daily reset.</string> <!-- untranslated -->
+    <string name="siege_arrives_in">Будет у стен через %1$s</string>
+    <string name="siege_meet_now">Встретить у стен сейчас</string>
+    <string name="siege_off_note">Осады отключены.</string>
+    <string name="siege_no_warband_note">Банды не видно. Следующая появится после ежедневного сброса.</string>
     <string name="siege_mainland_only">You can only defend the town from the mainland.</string> <!-- untranslated -->
-    <string name="siege_already_running">A siege is already under way.</string> <!-- untranslated -->
-    <string name="siege_no_warband">No warband is coming yet.</string> <!-- untranslated -->
-    <string name="siege_supply_arrows">Archer Tower arrows</string> <!-- untranslated -->
-    <string name="siege_supply_runes">Mage Tower runes</string> <!-- untranslated -->
-    <string name="siege_supply_logs">Oil Cauldron logs</string> <!-- untranslated -->
-    <string name="siege_supply_spikes">Spike traps</string> <!-- untranslated -->
-    <string name="siege_supply_food">Garrison food</string> <!-- untranslated -->
-    <string name="siege_supply_repair">Wall repairs</string> <!-- untranslated -->
-    <string name="siege_supply_needs_archer">Build the Archer Tower to fire arrows.</string> <!-- untranslated -->
-    <string name="siege_supply_needs_mage">Build the Mage Tower to cast spells.</string> <!-- untranslated -->
-    <string name="siege_supply_needs_cauldron">Build the Oil Cauldron to pour boiling oil.</string> <!-- untranslated -->
-    <string name="siege_supply_needs_pit">Build the Spike Pit to set traps.</string> <!-- untranslated -->
-    <string name="siege_supply_best">Best available</string> <!-- untranslated -->
-    <string name="siege_supply_none">None</string> <!-- untranslated -->
-    <string name="siege_supply_will_use">Stocks %2$s %1$s for the next siege</string> <!-- untranslated -->
+    <string name="siege_already_running">Осада уже идёт.</string>
+    <string name="siege_no_warband">Пока банда не идёт.</string>
+    <string name="siege_supply_arrows">Стрелы башни лучника</string>
+    <string name="siege_supply_runes">Руны башни мага</string>
+    <string name="siege_supply_logs">Брёвна для котла с маслом</string>
+    <string name="siege_supply_spikes">Шипастые ловушки</string>
+    <string name="siege_supply_food">Еда гарнизона</string>
+    <string name="siege_supply_repair">Ремонт стен</string>
+    <string name="siege_supply_needs_archer">Постройте башню лучника чтобы выпускать стрелы.</string>
+    <string name="siege_supply_needs_mage">Постройте башню мага чтобы читать заклинания.</string>
+    <string name="siege_supply_needs_cauldron">Постройте котёл с маслом чтобы обливать врагов кипящим маслом.</string>
+    <string name="siege_supply_needs_pit">Постройте шипастую яму чтобы ставить ловушки.</string>
+    <string name="siege_supply_best">Лучший доступный</string>
+    <string name="siege_supply_none">Нет</string>
+    <string name="siege_supply_will_use">Запасает %2$s %1$s для следующей осады</string>
     <string name="siege_supply_nothing">Nothing to use</string> <!-- untranslated -->
     <string name="siege_defenses_header">Siege Defenses</string> <!-- untranslated -->
     <string name="siege_defenses_builder_desc">Optional. The Palisade starts town sieges; see the Defenses card in town.</string> <!-- untranslated -->
@@ -3266,22 +3266,22 @@
     <string name="enchant_fuse_all">Fuse all (%1$s)</string> <!-- untranslated -->
     <string name="enchant_fused">Made %1$d × %2$s</string> <!-- untranslated -->
     <string name="enchant_fuse_locked">Reach level %1$d to fuse into %2$s scrolls.</string> <!-- untranslated -->
-    <string name="enchant_tier_minor">Minor</string> <!-- untranslated -->
-    <string name="enchant_tier_lesser">Lesser</string> <!-- untranslated -->
-    <string name="enchant_tier_greater">Greater</string> <!-- untranslated -->
-    <string name="enchant_tier_grand">Grand</string> <!-- untranslated -->
-    <string name="enchant_tier_mythic">Mythic</string> <!-- untranslated -->
-    <string name="enchant_tier_legendary">Legendary</string> <!-- untranslated -->
+    <string name="enchant_tier_minor">Слабый</string>
+    <string name="enchant_tier_lesser">Малый</string>
+    <string name="enchant_tier_greater">Большой</string>
+    <string name="enchant_tier_grand">Великий</string>
+    <string name="enchant_tier_mythic">Мифический</string>
+    <string name="enchant_tier_legendary">Легендарный</string>
 
     <!-- Petpedia (2.3.0) -->
-    <string name="label_petpedia">Petpedia</string> <!-- untranslated -->
+    <string name="label_petpedia">О питомцах</string>
     <string name="petpedia_region_mainland">Материк</string>
     <string name="petpedia_number">#%1$02d</string> <!-- untranslated -->
     <string name="petpedia_subtitle">%1$s • %2$s</string> <!-- untranslated -->
     <string name="petpedia_entry">Entry</string> <!-- untranslated -->
-    <string name="petpedia_entry_locked">Find this pet to read its entry.</string> <!-- untranslated -->
-    <string name="petpedia_where_to_find">Where to Find</string> <!-- untranslated -->
-    <string name="petpedia_bonus">Bonus</string> <!-- untranslated -->
+    <string name="petpedia_entry_locked">Найдите этого питомца чтобы прочитать о нём.</string>
+    <string name="petpedia_where_to_find">Где найти</string>
+    <string name="petpedia_bonus">Бонус</string>
     <string name="petpedia_base_stats">Base Stats</string> <!-- untranslated -->
     <string name="petpedia_evolutions">Evolutions</string> <!-- untranslated -->
     <string name="petpedia_unknown">\?\?\?</string> <!-- untranslated -->
@@ -3692,9 +3692,9 @@
     <string name="seasonal_bounty_frost_sharks_name">Land sharks beneath the ice floes</string> <!-- untranslated -->
     <string name="seasonal_bounty_frost_sharks_hint">Fish Raw Shark (Fishing)</string> <!-- untranslated -->
     <string name="seasonal_bounty_frost_potatoes_name">Dig up potatoes for the winter larder</string> <!-- untranslated -->
-    <string name="seasonal_bounty_frost_potatoes_hint">Grow Potatoes (Farming)</string> <!-- untranslated -->
+    <string name="seasonal_bounty_frost_potatoes_hint">Вырастить картофель (Фермерство)</string>
     <string name="seasonal_bounty_frost_steel_name">Smelt steel for sled runners</string> <!-- untranslated -->
-    <string name="seasonal_bounty_frost_steel_hint">Smithing</string> <!-- untranslated -->
+    <string name="seasonal_bounty_frost_steel_hint">Кузнечное дело</string>
     <string name="seasonal_bounty_frost_arrows_name">Fletch Adamant arrows for the wall watch</string> <!-- untranslated -->
     <string name="seasonal_bounty_frost_arrows_hint">Fletching</string> <!-- untranslated -->
     <string name="seasonal_bounty_frost_ranging_name">Brew Ranging Potions for the wall archers</string> <!-- untranslated -->
