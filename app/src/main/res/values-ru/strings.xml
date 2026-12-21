@@ -1633,7 +1633,7 @@
     <string name="crafting_tier_silk">Шёлк</string>
     <string name="crafting_tier_mystic">Мистик</string>
     <string name="crafting_tier_warlock">Маг</string>
-    <string name="crafting_tier_arcane">Arcane</string> <!-- untranslated -->
+    <string name="crafting_tier_arcane">Чародейство</string>
     <string name="crafting_tier_celestial">Небесный</string>
 
     <!-- Bone Altar -->
@@ -2130,7 +2130,7 @@
     <!-- Town Sieges (2.2.0) -->
     <string name="siege_title">Осада города</string>
     <string name="siege_town_card">Защита</string>
-    <string name="siege_threat_line">Лакомство %1$d</string>
+    <string name="siege_threat_line">Угроза %1$d</string>
     <string name="siege_tab_siege">Осада</string>
     <string name="siege_tab_defenses">Укрепления</string>
     <string name="siege_tab_history">История</string>
@@ -3696,18 +3696,18 @@
     <string name="seasonal_bounty_frost_steel_name">Расплавить сталь для полозьев саней</string>
     <string name="seasonal_bounty_frost_steel_hint">Ковка</string>
     <string name="seasonal_bounty_frost_arrows_name">Fletch Adamant arrows for the wall watch</string> <!-- untranslated -->
-    <string name="seasonal_bounty_frost_arrows_hint">Fletching</string> <!-- untranslated -->
+    <string name="seasonal_bounty_frost_arrows_hint">Лучное дело</string>
     <string name="seasonal_bounty_frost_ranging_name">Brew Ranging Potions for the wall archers</string> <!-- untranslated -->
-    <string name="seasonal_bounty_frost_ranging_hint">Herblore</string> <!-- untranslated -->
+    <string name="seasonal_bounty_frost_ranging_hint">Травничество</string>
     <string name="seasonal_bounty_frost_water_runes_name">Craft Water Runes to bind the ice</string> <!-- untranslated -->
-    <string name="seasonal_bounty_frost_water_runes_hint">Runecrafting</string> <!-- untranslated -->
+    <string name="seasonal_bounty_frost_water_runes_hint">Руноделие</string>
     <string name="seasonal_bounty_frost_sapphires_name">Craft sapphire rings for the frost wardens</string> <!-- untranslated -->
     <string name="seasonal_bounty_frost_sapphires_hint">Crafting</string> <!-- untranslated -->
-    <string name="seasonal_bounty_frost_stew_name">Cook salmon for the long night</string> <!-- untranslated -->
-    <string name="seasonal_bounty_frost_stew_hint">Cooking</string> <!-- untranslated -->
-    <string name="seasonal_bounty_frost_sprites_name">Scatter the Frost Sprites</string> <!-- untranslated -->
-    <string name="seasonal_bounty_frost_sprites_hint">Only found in The Rimewaste</string> <!-- untranslated -->
-    <string name="seasonal_bounty_frost_wolves_name">Drive off the Snow Wolves</string> <!-- untranslated -->
+    <string name="seasonal_bounty_frost_stew_name">Приготовьте лосося долгой ночи</string>
+    <string name="seasonal_bounty_frost_stew_hint">Кулинария</string>
+    <string name="seasonal_bounty_frost_sprites_name">Разгоните Морозных Духов</string>
+    <string name="seasonal_bounty_frost_sprites_hint">Можно найти только в Rimewaste</string>
+    <string name="seasonal_bounty_frost_wolves_name">Прогоните Снежных Волков</string>
     <string name="seasonal_bounty_frost_wolves_hint">Only found in The Rimewaste</string> <!-- untranslated -->
     <string name="seasonal_bounty_frost_trolls_name">Smash the Ice Trolls</string> <!-- untranslated -->
     <string name="seasonal_bounty_frost_trolls_hint">Only found in The Rimewaste</string> <!-- untranslated -->
@@ -3724,15 +3724,15 @@
     <string name="seasonal_bounty_bloom_cabbages_name">Plant cabbages for the spring market</string> <!-- untranslated -->
     <string name="seasonal_bounty_bloom_cabbages_hint">Grow Cabbages (Farming)</string> <!-- untranslated -->
     <string name="seasonal_bounty_bloom_strawberries_name">Grow strawberries for the Bloomtide fair</string> <!-- untranslated -->
-    <string name="seasonal_bounty_bloom_strawberries_hint">Grow Strawberries (Farming)</string> <!-- untranslated -->
-    <string name="seasonal_bounty_bloom_oaks_name">Chop oak for the maypole</string> <!-- untranslated -->
-    <string name="seasonal_bounty_bloom_oaks_hint">Chop Oak Logs (Woodcutting)</string> <!-- untranslated -->
+    <string name="seasonal_bounty_bloom_strawberries_hint">Вырастите клубнику (Фермерство)</string>
+    <string name="seasonal_bounty_bloom_oaks_name">Нарубите дуба для ярмарочного шеста</string>
+    <string name="seasonal_bounty_bloom_oaks_hint">Сделайте Дубовых Брёвен (Рубка леса)</string>
     <string name="seasonal_bounty_bloom_maples_name">Chop maple for the festival stalls</string> <!-- untranslated -->
     <string name="seasonal_bounty_bloom_maples_hint">Chop Maple Logs (Woodcutting)</string> <!-- untranslated -->
     <string name="seasonal_bounty_bloom_salmon_name">Catch salmon running upstream</string> <!-- untranslated -->
-    <string name="seasonal_bounty_bloom_salmon_hint">Fish Raw Salmon (Fishing)</string> <!-- untranslated -->
+    <string name="seasonal_bounty_bloom_salmon_hint">Наловие сырого лосося (Рыбалка)</string>
     <string name="seasonal_bounty_bloom_lobsters_name">Trap lobsters for the spring feast</string> <!-- untranslated -->
-    <string name="seasonal_bounty_bloom_lobsters_hint">Fish Raw Lobster (Fishing)</string> <!-- untranslated -->
+    <string name="seasonal_bounty_bloom_lobsters_hint">Наловие сырого лобстера (Рыбалка)</string>
     <string name="seasonal_bounty_bloom_silver_name">Добудьте серебро для праздничных колоколов</string>
     <string name="seasonal_bounty_bloom_silver_hint">Добудьте серебренную руду (Добыча руды)</string>
     <string name="seasonal_bounty_bloom_magic_brews_name">Приготовьте волшебные зелья для хранителей рощи</string>
