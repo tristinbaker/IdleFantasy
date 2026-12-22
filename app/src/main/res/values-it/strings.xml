@@ -3326,24 +3326,24 @@
     <string name="pet_coin_drake_lore">It bites every coin to check it is real. Its scales jingle softly whenever a bargain is near.</string> <!-- untranslated -->
     <string name="pet_timber_sprite_lore">It measures everything twice and complains about crooked beams. Hammers ring sweeter when it is watching.</string> <!-- untranslated -->
     <string name="pet_juggling_imp_lore">It keeps at least three things in the air at all times, often yours. It claims it has never dropped one.</string> <!-- untranslated -->
-    <string name="pet_tower_pet_lore">It stood watch on the hundredth floor for longer than anyone remembers. It only follows climbers who make it that far.</string> <!-- untranslated -->
+    <string name="pet_tower_pet_lore">Fa la guardia al centesimo piano della Torre da tempo immemore. Segue solo chi riesce a spingersi così in alto.</string>
     <string name="pet_solstice_sprite_lore">It burns brightest at noon on the longest day of the year. In winter it dims to a sleepy glow and steals blankets.</string> <!-- untranslated -->
     <string name="pet_lantern_wisp_lore">Its carved grin changes with its mood. On autumn nights it whispers riddles and laughs at its own answers.</string> <!-- untranslated -->
     <string name="pet_grave_sprout_lore">It only blooms by moonlight. Gravediggers leave it a drop of water as thanks for keeping the restless quiet.</string> <!-- untranslated -->
     <string name="pet_golden_goose_lore">It honks once for every thousand coins counted. It has never laid a golden egg, though it strongly implies otherwise.</string> <!-- untranslated -->
     <string name="pet_tidal_sprite_lore">It rises and falls with the tide, even far from the sea. Shells gather in its wake like little offerings.</string> <!-- untranslated -->
-    <string name="pet_grove_fawn_lore">The runes in its fur glow when the old trees speak. It steps so lightly that moss never bends beneath it.</string> <!-- untranslated -->
+    <string name="pet_grove_fawn_lore">Le rune nella sua pelliccia brillano quando gli alberi antichi parlano. Il suo passo è così leggero da non disturbare neanche il muschio.</string>
     <string name="pet_magma_salamander_lore">It bathes in lava pools and finds ordinary water rude. Set it on a cold stone and the stone starts to glow.</string> <!-- untranslated -->
     <string name="pet_abyss_wisp_lore">It hums at a pitch only deep sea creatures can hear. Light bends around it as if it were always underwater.</string> <!-- untranslated -->
     <string name="pet_ancient_turtle_lore">It moves slowly because it has already seen everything. Scholars think it watched the isle\'s seal being carved.</string> <!-- untranslated -->
-    <string name="pet_cinder_hawk_lore">Its feathers burn without ever burning away. When it dives, it leaves a streak of sparks across the sky.</string> <!-- untranslated -->
+    <string name="pet_cinder_hawk_lore">Le sue piume bruciano senza mai consumarsi. Quando scende in picchiata, lascia una striscia di scintille nel cielo.</string>
     <string name="pet_deepwater_serpent_lore">It tightens around your wrist when danger is near. It dreams of trenches deeper than any map has charted.</string> <!-- untranslated -->
     <string name="pet_elder_familiar_lore">It still waits by the door for a master who will never return. Sometimes it looks at you the same way.</string> <!-- untranslated -->
     <string name="pet_sunbird_chick_lore">It chirps loudest at sunrise and will not sleep while a fire still burns. Its down is warm enough to toast bread.</string> <!-- untranslated -->
     <string name="pet_frost_wyrmling_lore">Its breath frosts windows in perfect snowflake patterns. In summer it sulks and naps inside ice chests.</string> <!-- untranslated -->
     <string name="pet_snowhare_lore">Its ears twitch at the faintest crack of ice. In a blizzard, only its pink nose gives it away.</string> <!-- untranslated -->
-    <string name="pet_petal_sprite_lore">It leaves a trail of petals that never wilt. It hates thorns, despite where it came from.</string> <!-- untranslated -->
-    <string name="pet_bumblebee_lore">It visits a thousand flowers a day and remembers every one. Its buzz changes key when it finds a rare herb.</string> <!-- untranslated -->
+    <string name="pet_petal_sprite_lore">Si lascia dietro una scia di petali sempiterni. Odia le spine, nonostante le sue origini.</string>
+    <string name="pet_bumblebee_lore">Visita mille fiori al giorno e se li ricorda sempre tutti. Il suo ronzio cambia tono quando trova un\'erba rara.</string>
     <string name="pet_aether_hatchling_lore">Its shell held the last spark of the First Beast. The stars seem to drift a little closer while it sleeps.</string> <!-- untranslated -->
     <string name="pet_warhound_lore">It still flinches at war horns but never runs. It sleeps across your doorway with one ear always open.</string> <!-- untranslated -->
 
@@ -3826,7 +3826,7 @@
     <string name="prestige_effect_enchant_refund_pct">%1$d%% chance that keeping your old enchant gives the scroll back.</string> <!-- untranslated -->
     <string name="prestige_effect_enchant_strength_pct">Enchants you roll are %1$d%% stronger.</string> <!-- untranslated -->
     <string name="prestige_effect_enchant_extra_line">Items with a Legendary enchant can take a second enchant line.</string> <!-- untranslated -->
-    <string name="title_master_enchanter_name">Master Enchanter</string> <!-- untranslated -->
+    <string name="title_master_enchanter_name">Mastro Incantatore</string>
     <string name="title_master_enchanter_requirement">Complete all Enchanting quests</string> <!-- untranslated -->
     <string name="achievement_enchant_first_name">Scintilla di Magia</string>
     <string name="achievement_enchant_first_desc">Enchant a piece of gear</string> <!-- untranslated -->
@@ -3838,7 +3838,7 @@
     <string name="achievement_enchant_legendary_desc">Hold a Legendary enchant</string> <!-- untranslated -->
     <string name="achievement_enchant_second_line_name">Doppia Benedizione</string>
     <string name="achievement_enchant_second_line_desc">Give an item a second enchant line</string> <!-- untranslated -->
-    <string name="achievement_enchant_99_name">Grand Enchanter</string> <!-- untranslated -->
+    <string name="achievement_enchant_99_name">Grande Incantatore</string>
     <string name="achievement_enchant_99_desc">Reach level 99 Enchanting</string> <!-- untranslated -->
     <string name="enchant_target_line">Roll onto</string> <!-- untranslated -->
     <string name="enchant_line_n">Linea %1$d</string>
