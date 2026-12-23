@@ -430,7 +430,7 @@ The fields are to be filled out as follows:
         document.getElementById('sim-sec-chance').value = "false"; // Default: false
 
         // Reset food input (using mixed format)
-        document.getElementById('sim-food-input').value = "beef:50, shark:20, 34:100";
+        document.getElementById('sim-food-input').value = "beef:50, shark:40, 34:100";
     }
     // -----------------------
 
