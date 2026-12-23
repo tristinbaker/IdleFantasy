@@ -223,6 +223,7 @@ def add_player_guides():
     # Create generators
     guide_to_generator: dict[str, tuple[str, Callable[[str], str]]] = {}
     for gid, (gtitle, author, last_updated, images, page_links, related_pages, custom_generator) in guides.items():
+        print(f"--- STARTING GENERATOR SETUP FOR GUIDE: {gid} ---")
         if custom_generator:
             gen = lambda i=gid: custom_generator(get_template(f"guides/{i}"))
         else:
@@ -242,6 +243,7 @@ def add_player_guides():
             )
 
         guide_to_generator[gid] = gtitle, lambda i=gid, t=gtitle, a=author, ut=last_updated, r=frozenset(related_pages), g=gen: _gen_guide(i, t, a, ut, r, g)
+        print(f"--- FINISHED GENERATOR SETUP FOR GUIDE: {gid} ---")
     # Add guides to page directory
     PAGE_DIRECTORY.update({f"guide_{k}": PageInfo(t, f"guide_{k}.md", f) for k, (t, f) in guide_to_generator.items()})
     # Add guides to page hierarchy
@@ -2715,6 +2717,7 @@ def _equip_line(key: str, stats: list[tuple[str, str]]) -> str:
 
 
 def gen_guide_the_infinite_tower(guide: str) -> str:
+    print("!!! EXECUTION COUNT: THE INFINITE TOWER STARTED !!!") # ADD THIS LINE
     equip = load("equipment.json")
     assert isinstance(equip, dict)
     d = [("defense_bonus", "Defence")]
@@ -2769,6 +2772,7 @@ def gen_guide_the_infinite_tower(guide: str) -> str:
     
 # This function was written with the help of Gemma-4-E4B-it
 def gen_guide_tower_odds_sim(guide: str) -> str:
+    print("!!! EXECUTION COUNT: THE TOWER SIMULATOR STARTED !!!") # ADD THIS LINE
     cooking_data = load("recipes/cooking.json")           # Bring in food entries
     enemies_data = load("enemies.json")                   # Bring in enemy stats
     food_map_placeholder = "{FOOD_MAP}"          # Placeholder in md file
@@ -2834,15 +2838,24 @@ def gen_guide_tower_odds_sim(guide: str) -> str:
             
     # Replace the food map placeholder with the food map
     parts = guide.split(food_map_placeholder, 1)
-    before_placeholder  = parts[0]
-    after_placeholder   = parts[1]
-    guide = before_placeholder + food_map + after_placeholder
+    # === DEBUG CODE FOR FOODMAP ===
+    print("\n=== DEBUG: Food Map Split ===")
+    print(f"Parts length: {len(parts)}")
+    if len(parts) > 0:
+        print(f"Part 0 content (Start of Guide): '{parts[0][:100]}...'") # Print first 100 chars
+    if len(parts) > 1:
+        print(f"Part 1 content (Rest of Guide): '{parts[1][:100]}...'") # Print first 100 chars
+    print("=============================\n")
+    # ===============================
+    #before_placeholder  = parts[0]
+    #after_placeholder   = parts[1]
+    #guide = before_placeholder + food_map + after_placeholder
     
     # Replace the enemies data placeholder with the enemies data
-    parts = guide.split(enemies_placeholder, 1)
-    before_placeholder  = parts[0]
-    after_placeholder   = parts[1]    
-    guide = before_placeholder + enemies_string + after_placeholder
+    #parts = guide.split(enemies_placeholder, 1)
+    #before_placeholder  = parts[0]
+    #after_placeholder   = parts[1]    
+    #guide = before_placeholder + enemies_string + after_placeholder
 
     # Can simply return the updated guide string, the rest of the formatting is handled by other functions        
     return guide
