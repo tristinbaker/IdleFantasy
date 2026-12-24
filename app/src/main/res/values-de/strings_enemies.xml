@@ -245,7 +245,7 @@
     <string name="dungeon_hard_ancient_temple_name">Antiker Tempel (Schwer)</string>
     <string name="dungeon_hard_ancient_temple_desc">Schutzsiegel, die jeden Fehlschlag bestrafen.</string>
     <string name="enemy_hard_rampaging_bull_name">Tobender Bulle</string>
-    <string name="enemy_hard_feral_boar_name">Wildes Wildschwein</string>
+    <string name="enemy_hard_feral_boar_name">Wilder Eber</string>
     <string name="enemy_hard_blink_imp_name">Flimmer-Imp</string>
     <string name="enemy_hard_hexcaller_imp_name">Fluchrufer-Imp</string>
     <string name="enemy_hard_goblin_cutthroat_name">Goblin-Meuchelmörder</string>
