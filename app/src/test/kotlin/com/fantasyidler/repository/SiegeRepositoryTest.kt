@@ -99,6 +99,16 @@ class SiegeRepositoryTest {
     }
 
     @Test
+    fun `best available runes skips a type that cannot pay for one cast`() {
+        val flags = PlayerFlags(townBuildingTiers = mapOf(SiegeRepository.WALLS to 1, SiegeRepository.MAGE_TOWER to 1))
+        val warband = SiegeWarband("goblin_raiders", 1, sightedAt = 0L, arrivesAt = hour, seed = 5L)
+        val setup = siegeRepo.buildSetup(warband, flags, mapOf("blood_rune" to 3, "fire_rune" to 100), mapOf("magic" to 99), emptyList(), now = 0L)
+        assertEquals("fire_rune", setup.runes?.item)
+        assertEquals(100, setup.runes?.count)
+        assertEquals("fire_wave", setup.spell)
+    }
+
+    @Test
     fun `a warband that arrived while away is fought from when it got there`() = runBlocking {
         val arrived = System.currentTimeMillis() - 2 * hour
         seed { it.copy(siegeLastSightedDay = 1L, siegeWarband = SiegeWarband("goblin_raiders", 1, sightedAt = arrived - 8 * hour, arrivesAt = arrived, seed = 5L)) }

@@ -308,8 +308,8 @@ class SiegeRepository @Inject constructor(
         val arrows = archer?.let { pick(loadout.arrows, ArrowStats.STRENGTH_BONUS, inventory) }
             ?.let { supply(it, ArrowStats.STRENGTH_BONUS.getValue(it), cap = archer.supplyCap) }
         val spells = spellsByRune(magic)
-        val rune = mage?.let { pick(loadout.runes, spells.mapValues { it.value.second }, inventory, minOwned = 1) }
-            ?.takeIf { (inventory[it] ?: 0) >= spells.getValue(it).third }
+        val castable = inventory.filter { (rune, owned) -> owned >= (spells[rune]?.third ?: 1) }
+        val rune = mage?.let { pick(loadout.runes, spells.mapValues { it.value.second }, castable) }
         val runes = rune?.let { r -> spells.getValue(r).let { (_, hit, cost) -> supply(r, hit, cost, cap = mage.supplyCap) } }
         val logKey = cauldron?.let { c -> pick(loadout.logs, burnableLogs(level(Skills.FIREMAKING)), inventory, minOwned = c.logsPerPour) }
         val logs = logKey?.let { supply(it, data.cauldronLogs.getValue(it), cauldron.logsPerPour, cap = cauldron.supplyCap) }
