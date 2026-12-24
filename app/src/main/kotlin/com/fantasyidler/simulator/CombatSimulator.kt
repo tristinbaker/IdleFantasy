@@ -200,6 +200,8 @@ object CombatSimulator {
             val frameDoubleHitTicks = mutableListOf<Int>()
 
             for (tick in 0 until ticksPerFrame) {
+                // Melee's first roll, before Second Chance and Double Hit; -1 for other styles.
+                var firstSwingDmg = -1
                 // Player attacks (ranged is capped by arrow supply)
                 var pDmg = when (combatStyle) {
                     "ranged" -> {
@@ -223,9 +225,11 @@ object CombatSimulator {
                         } else 0
                     }
                     else -> {
-                        var dmg = if (rnd.nextDouble() < playerHitChance) rnd.nextInt(0, playerMaxHit + 1)
+                        val firstHit = rnd.nextDouble() < playerHitChance
+                        var dmg = if (firstHit) rnd.nextInt(0, playerMaxHit + 1)
                                   else if (secondChance && rnd.nextDouble() < playerHitChance) rnd.nextInt(0, playerMaxHit + 1)
                                   else 0
+                        firstSwingDmg = if (firstHit) dmg else 0
                         // Double Hit only strikes a still-living enemy (no overkill carry).
                         if (doubleHitChance > 0 && enemyHp - dmg > 0 &&
                             rnd.nextDouble() < doubleHitChance && rnd.nextDouble() < playerHitChance
@@ -241,10 +245,14 @@ object CombatSimulator {
                     if (affixType == DungeonAffix.HEXFIRE && pDmg > 0 && playerFamily != "magic" &&
                         rnd.nextDouble() < affix.magnitude) pDmg = 0
                     if (affixType == DungeonAffix.HELLFORGED && affix.immuneStyle == playerFamily) pDmg = 0
-                    // Warded: a miss lets the ward strike back for a share of the enemy's max hit,
-                    // scaled by attack speed so faster weapons (more swings, more misses) pay the
-                    // same per second; only accuracy matters.
-                    if (affixType == DungeonAffix.WARDED && pDmg == 0) {
+                    // Warded: a miss or a glancing blow (under WARDED_GLANCE of max hit) lets the
+                    // ward strike back for a share of the enemy's max hit, scaled by attack speed
+                    // so faster weapons pay the same per second. Rolls are uniform, so the glance
+                    // share is equal for every style and accuracy gaps between styles stay small.
+                    // Melee is judged on its first swing: Second Chance and Double Hit don't
+                    // dodge the ward.
+                    val wardedSwing = if (firstSwingDmg >= 0) firstSwingDmg else pDmg
+                    if (affixType == DungeonAffix.WARDED && wardedSwing < playerMaxHit * WARDED_GLANCE) {
                         reflected = (enemyMaxHit * affix.magnitude * speed / BASE_ATTACK_SPEED_SEC).roundToInt()
                     }
                 }
@@ -924,6 +932,7 @@ object CombatSimulator {
     const val TICKS_PER_FRAME = 25
 
     /** Default/enemy attack speed in seconds; player weapons may attack faster via their attackSpeed field. */
+    const val WARDED_GLANCE = 0.25
     const val BASE_ATTACK_SPEED_SEC = 2.4
 
     /** Full raid party size (player + MercenaryRepository.MAX_PARTY mercenaries); raid bosses scale up against smaller parties. */

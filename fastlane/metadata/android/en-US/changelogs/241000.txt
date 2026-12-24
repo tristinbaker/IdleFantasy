@@ -1,0 +1,9 @@
+• Trials and Awakened bosses retuned against fully enchanted, Tempered endgame gear; they were far too easy
+• Ranged and magic now gain more damage from Empowered enchants and Tempering, so all three styles keep pace at the top end
+• Elven and Dragonbone Longbows gain defense to make up for having no shield
+• Awakened Void Reaver is stronger, and the Awakened Dragonbone Longbow's defense is lower
+• Warded now also strikes back on glancing blows, and Second Chance no longer dodges it
+• Untouchable now allows 120 stolen items instead of 130
+• The Armory now shows where to get the Dragonbone Longbow and the Awakened items
+• You can swipe between the Trials tabs
+• Fights and dungeons queued from the Combat tab now show the same time and XP as ones repeated from Home

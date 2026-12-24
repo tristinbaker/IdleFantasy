@@ -72,10 +72,10 @@ object HiddenAchievements {
 
     /** By a Thread: an Awakened win finished under this share of max HP. */
     const val BY_A_THREAD_HP_FRACTION = 0.05
-    /** Iron Stomach: a Hard clear eating at most this much food (Tempered III clears eat ~210 to 300). */
+    /** Iron Stomach: a Hard clear eating at most this much food (maxed Tempered III clears eat ~205 to 300). */
     const val IRON_STOMACH_MAX_FOOD = 225
-    /** Untouchable: a Hard Bandit Camp clear losing at most this many items (Tempered III runs lose ~126 or more). */
-    const val UNTOUCHABLE_MAX_STEALS = 130
+    /** Untouchable: a Hard Bandit Camp clear losing at most this many items (maxed Tempered III runs lose ~112 or more). */
+    const val UNTOUCHABLE_MAX_STEALS = 120
 
     const val PET_HATER_SESSIONS      = 100L
     const val BONE_DRY_KILLS          = 500L

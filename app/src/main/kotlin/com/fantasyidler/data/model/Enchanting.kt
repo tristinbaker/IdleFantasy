@@ -235,8 +235,31 @@ object Enchanting {
     }
 
     /** [item] with its own bonuses raised by [lines]. Equipment-dependent effects (Vitality, Conservation, Wisdom) don't touch item stats. */
-    fun applyToItem(item: EquipmentData, lines: List<EnchantLine>): EquipmentData {
+    /**
+     * How much harder the endgame %-upgrades (the Legendary-only Empowered line, and Tempering)
+     * push ranged strength and magic damage than melee strength. Melee max hit grows with the
+     * square of its gear strength, ranged strength is a small share next to the arrow's, and
+     * magic damage adds flat to the spell's base hit, so the same % made maxed melee about twice
+     * as strong as maxed ranged or magic. Only Empowered and Tempering are scaled, so unenchanted
+     * gear and every other enchant line behave exactly as before (2.4.1 balance).
+     */
+    const val EMPOWERED_RANGED_DAMAGE_SCALE = 4.4
+    const val EMPOWERED_MAGIC_DAMAGE_SCALE = 9.0
+    /** The same, for Tempering's +10% per tier (tuned separately: it stacks with enchants). */
+    const val TEMPER_RANGED_DAMAGE_SCALE = 0.46
+    const val TEMPER_MAGIC_DAMAGE_SCALE = 2.63
+
+    /** [f] (e.g. 1.25 for +25%) as it applies to ranged strength or magic damage. */
+    fun scaledDamageMult(f: Double, scale: Double): Double = 1.0 + (f - 1.0) * scale
+
+    fun applyToItem(
+        item: EquipmentData,
+        lines: List<EnchantLine>,
+        rangedScale: Double = EMPOWERED_RANGED_DAMAGE_SCALE,
+        magicScale: Double = EMPOWERED_MAGIC_DAMAGE_SCALE,
+    ): EquipmentData {
         var atk = 1.0; var str = 1.0; var def = 1.0; var eff = 1.0; var cape = 1.0
+        var empowered = 0.0
         for (line in lines) {
             val m = line.value / 100.0
             when (EnchantEffect.forKey(line.effect)) {
@@ -244,7 +267,7 @@ object Enchanting {
                 EnchantEffect.POWER      -> str += m
                 EnchantEffect.DEFENSE    -> def += m
                 EnchantEffect.EFFICIENCY -> eff += m
-                EnchantEffect.EMPOWERED  -> { atk += m; str += m; def += m; eff += m; cape += m }
+                EnchantEffect.EMPOWERED  -> { atk += m; str += m; def += m; eff += m; cape += m; empowered += m }
                 else                     -> Unit
             }
         }
@@ -257,8 +280,8 @@ object Enchanting {
             rangedAttackBonus     = item.rangedAttackBonus.xn(atk),
             magicAttackBonus      = item.magicAttackBonus.xn(atk),
             strengthBonus         = item.strengthBonus.x(str),
-            rangedStrengthBonus   = item.rangedStrengthBonus.xn(str),
-            magicDamageBonus      = item.magicDamageBonus.xn(str),
+            rangedStrengthBonus   = item.rangedStrengthBonus.xn(str + empowered * (rangedScale - 1.0)),
+            magicDamageBonus      = item.magicDamageBonus.xn(str + empowered * (magicScale - 1.0)),
             defenseBonus          = item.defenseBonus.x(def),
             miningEfficiency      = item.miningEfficiency.xf(eff),
             woodcuttingEfficiency = item.woodcuttingEfficiency.xf(eff),

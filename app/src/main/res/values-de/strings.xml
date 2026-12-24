@@ -2636,6 +2636,8 @@
     <!-- Translator note: %1$s = skill name, e.g. "Reach level 99 in Mining" -->
     <string name="armory_source_skill_cape">Erreiche Stufe 99 in %1$s</string>
     <string name="armory_source_siege_guardian">Töte den Leerenherold während einer Stadtbelagerung</string>
+    <!-- Translator note: %1$s = base item name, %2$s = Core item name -->
+    <string name="armory_source_awakened">Erwecke %1$s in den Prüfungen mit %2$s.</string>
 
     <!-- Session / queue messages (issue #596) -->
     <string name="skill_no_logs">Keine Holzscheite im Inventar</string>
@@ -3877,7 +3879,7 @@
     <string name="hard_affix_hellforged_name">Höllengeschmiedet</string>
     <string name="hard_affix_hellforged_desc">Ein Kampfstil verursacht keinen Schaden. Welcher das ist, wechselt täglich.</string>
     <string name="hard_affix_warded_name">Schutzsiegel</string>
-    <string name="hard_affix_warded_desc">Bei jedem Fehlschlag schlägt das Schutzsiegel zurück. Präzision ist alles.</string>
+    <string name="hard_affix_warded_desc">Bei Fehlschlägen und Streiftreffern schlägt das Schutzsiegel zurück. Lande saubere Treffer.</string>
     <string name="trials_title">Prüfungen</string>
     <string name="trials_entry_card_desc">Schwerer Modus: Die Verliese der Hauptgeschichte als Herausforderung für das Endspiel mit aufsteigenden Stufen.</string>
     <string name="trials_intro">Erklimme 12 Stufen. Ein Durchlauf gilt als bestanden, wenn du überlebst und die erforderliche Anzahl an Gegnern besiegst. 30 bestandene Durchläufe bringen dir das Eroberermal der jeweiligen Stufe ein und schalten die nächste Stufe frei.</string>
@@ -4038,7 +4040,7 @@
     <string name="achievement_hidden_by_a_thread_name">Am seidenen Faden</string>
     <string name="achievement_hidden_by_a_thread_desc">Gewinne einen Kampf gegen einen erweckten Boss mit weniger als 5% deiner LP.</string>
     <string name="achievement_hidden_untouchable_name">Unantastbar</string>
-    <string name="achievement_hidden_untouchable_desc">Bestehe das schwere Banditenlager und verliere höchstens 130 Gegenstände durch Taschendiebstahl.</string>
+    <string name="achievement_hidden_untouchable_desc">Bestehe das schwere Banditenlager und verliere höchstens 120 Gegenstände durch Taschendiebstahl.</string>
     <string name="achievement_hidden_rest_in_pieces_name">Ruhe in Einzelteilen</string>
     <string name="achievement_hidden_rest_in_pieces_desc">Bestehe die schwere Gruft der Untoten, ohne dass ein Gegner erneut aufersteht.</string>
     <string name="achievement_hidden_iron_stomach_name">Eiserner Magen</string>

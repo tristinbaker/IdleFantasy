@@ -868,7 +868,7 @@
     "description": "A tall elven warbow of layered redwood. Only elven hands know the fletching.",
     "attack_bonus": 0,
     "strength_bonus": 0,
-    "defense_bonus": 0,
+    "defense_bonus": 225,
     "ranged_attack_bonus": 100,
     "requirements": {
       "ranged": 85
@@ -6149,7 +6149,7 @@
     "description": "",
     "attack_bonus": 0,
     "strength_bonus": 0,
-    "defense_bonus": 0,
+    "defense_bonus": 225,
     "ranged_attack_bonus": 115,
     "ranged_strength_bonus": 90,
     "requirements": {
@@ -6166,7 +6166,7 @@
     "description": "",
     "attack_bonus": 0,
     "strength_bonus": 0,
-    "defense_bonus": 0,
+    "defense_bonus": 250,
     "ranged_attack_bonus": 144,
     "ranged_strength_bonus": 113,
     "requirements": {
@@ -6240,8 +6240,8 @@
     "slot": "weapon",
     "combat_style": "strength",
     "description": "",
-    "attack_bonus": 150,
-    "strength_bonus": 163,
+    "attack_bonus": 162,
+    "strength_bonus": 176,
     "defense_bonus": 0,
     "requirements": {
       "attack": 90,

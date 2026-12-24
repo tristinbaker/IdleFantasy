@@ -12,7 +12,7 @@ Hard enemies give about 25% more combat XP than the hardest story dungeons and d
 
 ## Tempering
 
-A Whetstone raises one weapon or combat armor piece's own bonuses by {temper_pct}% per tier, up to Tempered III (+{temper_max_pct}%). Each tier needs its own stone, so the ladder is how you climb: Cinder Whetstones come from rungs 1 to 4, Forgefire from 5 to 8 and Starsteel from 9 to 12. Tempering always succeeds. It applies underneath {enchanting_link}, so enchant percentages multiply the Tempered stats. Heirloom gear, Elder gear, tools and the Ancient Signet can't be Tempered. Tempered III pieces get one gem socket.
+A Whetstone raises one weapon or combat armor piece's own bonuses by {temper_pct}% per tier, up to Tempered III (+{temper_max_pct}%). Each tier needs its own stone, so the ladder is how you climb: Cinder Whetstones come from rungs 1 to 4, Forgefire from 5 to 8 and Starsteel from 9 to 12. Tempering always succeeds. It applies underneath {enchanting_link}, so enchant percentages multiply the Tempered stats. Ranged strength and magic damage Temper at their own rates to keep the styles even: Tempered III adds about +14% ranged strength and about +79% magic damage, while every other bonus gets the full +{temper_max_pct}%. Heirloom gear, Elder gear, tools and the Ancient Signet can't be Tempered. Tempered III pieces get one gem socket.
 
 {temper_table}
 

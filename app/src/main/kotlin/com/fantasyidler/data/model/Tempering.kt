@@ -28,18 +28,23 @@ object Tempering {
     fun multiplier(tier: Int): Double = 1.0 + PCT_PER_TIER * tier.coerceIn(0, MAX_TIER) / 100.0
 
     /** [item] with its combat bonuses raised for [tier]. */
-    fun applyToItem(item: EquipmentData, tier: Int): EquipmentData {
+    fun applyToItem(
+        item: EquipmentData,
+        tier: Int,
+        rangedScale: Double = Enchanting.TEMPER_RANGED_DAMAGE_SCALE,
+        magicScale: Double = Enchanting.TEMPER_MAGIC_DAMAGE_SCALE,
+    ): EquipmentData {
         if (tier <= 0) return item
         val f = multiplier(tier)
         fun Int.x() = (this * f).roundToInt()
-        fun Int?.xn() = this?.let { (it * f).roundToInt() }
+        fun Int?.xn(m: Double = f) = this?.let { (it * m).roundToInt() }
         return item.copy(
             attackBonus         = item.attackBonus.x(),
             rangedAttackBonus   = item.rangedAttackBonus.xn(),
             magicAttackBonus    = item.magicAttackBonus.xn(),
             strengthBonus       = item.strengthBonus.x(),
-            rangedStrengthBonus = item.rangedStrengthBonus.xn(),
-            magicDamageBonus    = item.magicDamageBonus.xn(),
+            rangedStrengthBonus = item.rangedStrengthBonus.xn(Enchanting.scaledDamageMult(f, rangedScale)),
+            magicDamageBonus    = item.magicDamageBonus.xn(Enchanting.scaledDamageMult(f, magicScale)),
             defenseBonus        = item.defenseBonus.x(),
         )
     }

@@ -6,13 +6,13 @@
     "description": "",
     "combat_level_required": 50,
     "duration_minutes": 45,
-    "hp": 44066,
+    "hp": 211400,
     "combat_stats": {
       "attack_level": 150,
       "strength_level": 108,
       "defense_level": 50,
-      "attack_bonus": 1900,
-      "strength_bonus": 161
+      "attack_bonus": 2900,
+      "strength_bonus": 162
     },
     "defensive_stats": {
       "attack_defense": 120,
@@ -85,13 +85,13 @@
     "description": "",
     "combat_level_required": 70,
     "duration_minutes": 60,
-    "hp": 43842,
+    "hp": 223167,
     "combat_stats": {
       "attack_level": 150,
-      "strength_level": 223,
+      "strength_level": 214,
       "defense_level": 70,
-      "attack_bonus": 1900,
-      "strength_bonus": 209
+      "attack_bonus": 2900,
+      "strength_bonus": 200
     },
     "defensive_stats": {
       "attack_defense": 140,
@@ -161,13 +161,13 @@
     "description": "",
     "combat_level_required": 90,
     "duration_minutes": 90,
-    "hp": 47727,
+    "hp": 244180,
     "combat_stats": {
       "attack_level": 150,
-      "strength_level": 265,
+      "strength_level": 257,
       "defense_level": 80,
-      "attack_bonus": 1900,
-      "strength_bonus": 176
+      "attack_bonus": 2900,
+      "strength_bonus": 171
     },
     "defensive_stats": {
       "attack_defense": 160,
@@ -247,13 +247,13 @@
     "description": "",
     "combat_level_required": 100,
     "duration_minutes": 90,
-    "hp": 45648,
+    "hp": 224828,
     "combat_stats": {
       "attack_level": 150,
-      "strength_level": 115,
+      "strength_level": 113,
       "defense_level": 85,
-      "attack_bonus": 1900,
-      "strength_bonus": 158
+      "attack_bonus": 2900,
+      "strength_bonus": 156
     },
     "defensive_stats": {
       "attack_defense": 220,
@@ -314,12 +314,12 @@
     "description": "",
     "combat_level_required": 100,
     "duration_minutes": 120,
-    "hp": 41207,
+    "hp": 115226,
     "combat_stats": {
       "attack_level": 150,
       "strength_level": 119,
       "defense_level": 100,
-      "attack_bonus": 1900,
+      "attack_bonus": 2900,
       "strength_bonus": 102
     },
     "defensive_stats": {
@@ -391,13 +391,13 @@
     "description": "",
     "combat_level_required": 110,
     "duration_minutes": 150,
-    "hp": 38703,
+    "hp": 136201,
     "combat_stats": {
       "attack_level": 150,
-      "strength_level": 81,
+      "strength_level": 77,
       "defense_level": 115,
-      "attack_bonus": 1900,
-      "strength_bonus": 96
+      "attack_bonus": 2900,
+      "strength_bonus": 92
     },
     "defensive_stats": {
       "attack_defense": 260,

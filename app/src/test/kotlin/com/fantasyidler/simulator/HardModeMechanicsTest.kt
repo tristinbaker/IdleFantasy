@@ -142,6 +142,15 @@ class HardModeMechanicsTest {
         assertTrue("$warded vs $base", warded > base)
     }
 
+    @Test fun `warded also strikes back on glancing blows, so perfect accuracy doesn't dodge it`() {
+        val affix = DungeonAffix(DungeonAffix.WARDED, magnitude = 1.0)
+        for (style in listOf("strength", "magic")) {
+            val base = total(null, style, atk = 5000, f = enemyDamage)
+            val warded = total(affix, style, atk = 5000, f = enemyDamage)
+            assertTrue("$style $warded vs $base", warded > base)
+        }
+    }
+
     // ------------------------------------------------------------------
     // Awakened bosses
     // ------------------------------------------------------------------

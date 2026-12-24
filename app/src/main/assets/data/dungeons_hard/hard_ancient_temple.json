@@ -30,7 +30,7 @@
   ],
   "affix": {
     "type": "warded",
-    "magnitude": 1.0
+    "magnitude": 0.25
   },
-  "clear_kills": 247
+  "clear_kills": 514
 }

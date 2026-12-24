@@ -33,6 +33,16 @@ class TemperingTest {
         assertEquals(Tempering.applyToItem(plate, 3), Tempering.applyToItem(plate, 9))
     }
 
+    @Test fun `ranged and magic damage Temper at their own scales`() {
+        val bow = equipment.getValue("elven_longbow")
+        val staff = equipment.getValue("trident_of_the_seas")
+        val rangedMult = Enchanting.scaledDamageMult(1.3, Enchanting.TEMPER_RANGED_DAMAGE_SCALE)
+        val magicMult = Enchanting.scaledDamageMult(1.3, Enchanting.TEMPER_MAGIC_DAMAGE_SCALE)
+        assertEquals((bow.rangedStrengthBonus!! * rangedMult).roundToInt(), Tempering.applyToItem(bow, 3).rangedStrengthBonus)
+        assertEquals((bow.rangedAttackBonus!! * 1.3).roundToInt(), Tempering.applyToItem(bow, 3).rangedAttackBonus)
+        assertEquals((staff.magicDamageBonus!! * magicMult).roundToInt(), Tempering.applyToItem(staff, 3).magicDamageBonus)
+    }
+
     @Test fun `applyAll ignores items that can't be Tempered`() {
         val out = Tempering.applyAll(equipment, mapOf("heirloom_blade" to 3, "guardian_platebody" to 2, "no_such_item" to 1))
         assertSame(equipment.getValue("heirloom_blade"), out.getValue("heirloom_blade"))

@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fantasyidler.R
 import com.fantasyidler.data.json.EquipmentData
+import com.fantasyidler.data.model.HardMode
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.repository.CarnivalRepository
@@ -70,6 +71,12 @@ class ArmoryViewModel @Inject constructor(
     private val _sort   = MutableStateFlow(ArmorySort.DEFAULT)
 
     private val sourceMap: Map<String, String> by lazy { buildSourceMap() }
+    // Last resort before "Unknown source": the item's own description string, which usually
+    // says where it comes from.
+    private val itemDescriptions: Map<String, String> by lazy {
+        val ctx = context.withAppLocale()
+        gameData.equipment.keys.mapNotNull { key -> GameStrings.itemDesc(ctx, key).takeIf { it.isNotBlank() }?.let { key to it } }.toMap()
+    }
 
     // Locale collation over translated names, not the English displayName (issue #1685).
     // Resolved and sorted once per ViewModel: doing this inside the combine lambda froze
@@ -111,7 +118,7 @@ class ArmoryViewModel @Inject constructor(
                     key    = key,
                     item   = item,
                     owned  = (inventory[key] ?: 0) > 0 || key in equippedValues || key in flags.seenItemKeys,
-                    source = sourceMap[key] ?: item.description.takeIf { it.isNotBlank() } ?: "Unknown source",
+                    source = sourceMap[key] ?: item.description.takeIf { it.isNotBlank() } ?: itemDescriptions[key] ?: "Unknown source",
                 )
             }
 
@@ -208,6 +215,18 @@ class ArmoryViewModel @Inject constructor(
             boss.commonLoot.items.keys.forEach { key ->
                 if (key !in map) map[key] = context.withAppLocale().getString(R.string.armory_source_drop, GameStrings.bossName(context, boss.id))
             }
+        }
+        // Awakened bosses aren't in gameData.bosses, so their drops (the Dragonbone Longbow)
+        // and the Core awakenings need their own sources.
+        gameData.awakenedBosses.forEach { (_, boss) ->
+            boss.rareDrops.forEach { drop ->
+                if (drop.item !in map) map[drop.item] = context.withAppLocale().getString(R.string.armory_source_drop_chance, GameStrings.bossName(context, boss.id), formatChancePct(drop.chance))
+            }
+        }
+        HardMode.AWAKENED.forEach { aw ->
+            if (aw.awakenedItem !in map) map[aw.awakenedItem] = context.withAppLocale().getString(
+                R.string.armory_source_awakened, GameStrings.itemName(context, aw.baseItem), GameStrings.itemName(context, aw.core),
+            )
         }
         gameData.dungeons.forEach { (_, dungeon) ->
             dungeon.rareDrops.forEach { drop ->
