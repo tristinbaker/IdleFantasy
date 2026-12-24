@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trials (Hard Mode) — Idle Fantasy Wiki</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+  <script data-goatcounter="https://idlefantasy.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (function() {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+    <a class="site-title" href="index.html">
+      <span class="site-icon">&#9876;&#65039;</span>
+      Idle Fantasy Wiki
+    </a>
+    <span class="site-tagline">Community reference for all skills, combat, and crafting</span>
+    <div id="search" class="search">
+      <input id="search-input" class="search-input" type="search" placeholder="Search…"
+             autocomplete="off" spellcheck="false" aria-label="Search the wiki">
+      <ul id="search-results" class="search-results" hidden></ul>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+  </header>
+
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Wiki navigation">
+      <ul>
+<li><a href="Home.html">Home</a></li>
+<li class="nav-section"><span class="nav-label">Contributing</span><ul>
+<li><a href="getting_started_game.html">Getting Started - Game Contributions</a></li>
+<li><a href="getting_started_wiki.html">Getting Started - Wiki Contributions</a></li>
+<li><a href="wiki_page_types.html">Types of Wiki Pages</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Skills</span><ul>
+<li><a href="Skills.html">Skills</a></li>
+<li><a href="QuestIcons.html">Quest Icons</a></li>
+<li class="nav-section"><span class="nav-label">Gathering</span><ul>
+<li><a href="Mining.html">Mining</a></li>
+<li><a href="Fishing.html">Fishing</a></li>
+<li><a href="Woodcutting.html">Woodcutting</a></li>
+<li><a href="Farming.html">Farming</a></li>
+<li><a href="Thieving.html">Thieving</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Crafting</span><ul>
+<li><a href="Smithing.html">Smithing</a></li>
+<li><a href="Cooking.html">Cooking</a></li>
+<li><a href="Fletching.html">Fletching</a></li>
+<li><a href="Crafting.html">Crafting</a></li>
+<li><a href="Firemaking.html">Firemaking</a></li>
+<li><a href="Runecrafting.html">Runecrafting</a></li>
+<li><a href="Herblore.html">Herblore</a></li>
+<li><a href="Construction.html">Construction</a></li>
+<li><a href="Enchanting.html">Enchanting</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Support</span><ul>
+<li><a href="Prayer.html">Prayer</a></li>
+<li><a href="Mercantile.html">Mercantile</a></li>
+<li><a href="Agility.html">Agility</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="Slayer.html">Slayer</a></li>
+</ul></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Inventory</span><ul>
+<li><a href="Equipment.html">Equipment</a></li>
+<li><a href="Heirlooms.html">Heirlooms</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="CombatBasics.html">Combat Basics</a></li>
+<li><a href="Combat.html">Combat</a></li>
+<li><a href="Bosses.html">Bosses</a></li>
+<li><a href="Dungeons.html">Dungeons</a></li>
+<li><a href="Enemies.html">Enemies</a></li>
+<li><a href="Spells.html">Spells</a></li>
+<li><a href="Mercenaries.html">Mercenary Camp</a></li>
+<li><a href="Trials.html" class="active">Trials (Hard Mode)</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Town</span><ul>
+<li><a href="Shop.html">Shop</a></li>
+<li><a href="Workers.html">Workers</a></li>
+<li><a href="Guilds.html">Guilds</a></li>
+<li><a href="Buildings.html">Buildings</a></li>
+<li><a href="Carnival.html">Carnival</a></li>
+<li><a href="Sieges.html">Town Sieges</a></li>
+<li><a href="Housing.html">Housing</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Elder Isle</span><ul>
+<li><a href="ElderIsleOverview.html">Overview</a></li>
+<li><a href="ElderSkills.html">Elder Skills</a></li>
+<li><a href="SigilStones.html">Sigil Stones</a></li>
+<li><a href="ElderArmor.html">Elder Armor Set</a></li>
+<li><a href="ElderStory.html">Story & Lore</a></li>
+<li><a href="ElderDungeons.html">Isle Dungeons & Bosses</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Miscellaneous</span><ul>
+<li><a href="Expeditions.html">Expeditions</a></li>
+<li><a href="Pets.html">Pets</a></li>
+<li><a href="PetArena.html">Pet Arena</a></li>
+<li><a href="Quests.html">Quests</a></li>
+<li><a href="MainStory.html">Main Story</a></li>
+<li><a href="Titles.html">Titles</a></li>
+<li><a href="Achievements.html">Achievements</a></li>
+<li><a href="SeasonalEvents.html">Seasonal Events</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Guides</span><ul>
+<li><a href="how_to_make_guides.html">How to add strategy guides to the wiki</a></li>
+<li><a href="guide_the_infinite_tower.html">The Infinite Tower</a></li>
+</ul></li>
+</ul>
+    </nav>
+
+    <main class="content">
+      <h1 id="trials-hard-mode">Trials (Hard Mode)</h1>
+<p>The Trials are Hard Mode: the twelve <a href="MainStory.html#">main story</a> dungeons rescaled into an endgame ladder, a Tempering system that pushes gear past its normal limits, and Awakened versions of six bosses. Open them from the <strong>Trials</strong> row on the Combat tab, under the Infinite Tower. Everything is open from the start, but the enemies are built for fully maxed, enchanted characters wearing Guardian armor.</p>
+<h2 id="the-ladder">The ladder</h2>
+<p>Rung 1 is always open. Each later rung opens once you earn the previous rung's <strong>Conqueror's Mark</strong>, which takes 30 clears. A run only counts as a clear when you <strong>survive the whole session and reach the rung's kill target</strong>. Each rung has one rule (an affix) that favors a different stat or combat style, so expect to keep melee, ranged and magic loadouts. Hellforged changes which style deals no damage every day; the Trials screen shows today's.</p>
+<p>Hard enemies give about 25% more combat XP than the hardest story dungeons and drop coins, dragon bones and arrows. Whetstones and gems only drop on a clear.</p>
+<table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Dungeon</th>
+<th>Affix</th>
+<th>What it does</th>
+<th>Kill target</th>
+<th>Clear drops</th>
+</tr>
+</thead>
+<tbody>
+<tr id="1">
+<td>1</td>
+<td>Farm</td>
+<td>Stampede</td>
+<td>Enemies come in pairs, so every attack turn brings two hits.</td>
+<td>390</td>
+<td>Cinder Whetstone (10%), Ruby (50%), Diamond (15%)</td>
+</tr>
+<tr id="2">
+<td>2</td>
+<td>Imp Cavern</td>
+<td>Hexfire</td>
+<td>Imps blink away from half of all melee and ranged hits. Magic always lands.</td>
+<td>85</td>
+<td>Cinder Whetstone (10%), Ruby (50%), Diamond (15%)</td>
+</tr>
+<tr id="3">
+<td>3</td>
+<td>Goblin Cave</td>
+<td>Ambush</td>
+<td>Each enemy's first 3 attacks deal double damage.</td>
+<td>252</td>
+<td>Cinder Whetstone (10%), Ruby (50%), Diamond (15%)</td>
+</tr>
+<tr id="4">
+<td>4</td>
+<td>Spider Den</td>
+<td>Venom</td>
+<td>Food heals half as much.</td>
+<td>251</td>
+<td>Cinder Whetstone (10%), Ruby (50%), Diamond (15%)</td>
+</tr>
+<tr id="5">
+<td>5</td>
+<td>Bandit Camp</td>
+<td>Cutpurse</td>
+<td>Each hit you take can steal an item from that minute's loot.</td>
+<td>180</td>
+<td>Forgefire Whetstone (8%), Ruby (40%), Diamond (30%)</td>
+</tr>
+<tr id="6">
+<td>6</td>
+<td>Undead Crypt</td>
+<td>Restless</td>
+<td>Enemies rise again once unless the killing blow was magic or a big overkill.</td>
+<td>127</td>
+<td>Forgefire Whetstone (8%), Ruby (40%), Diamond (30%)</td>
+</tr>
+<tr id="7">
+<td>7</td>
+<td>Fortress Ruins</td>
+<td>Shield Wall</td>
+<td>Enemies have huge melee defense. Arrows and spells get through.</td>
+<td>157</td>
+<td>Forgefire Whetstone (8%), Ruby (40%), Diamond (30%)</td>
+</tr>
+<tr id="8">
+<td>8</td>
+<td>Orc Stronghold</td>
+<td>Bloodrage</td>
+<td>Enemies hit harder as their health drops. Finish them fast.</td>
+<td>202</td>
+<td>Forgefire Whetstone (8%), Ruby (40%), Diamond (30%)</td>
+</tr>
+<tr id="9">
+<td>9</td>
+<td>Volcanic Depths</td>
+<td>Scorched Ground</td>
+<td>The ground burns you constantly. Max HP and good food matter.</td>
+<td>285</td>
+<td>Starsteel Whetstone (6%), Ruby (30%), Diamond (50%)</td>
+</tr>
+<tr id="10">
+<td>10</td>
+<td>Dragon's Lair</td>
+<td>Dragonfire</td>
+<td>Every 6th enemy attack is a breath that hits for 2.5 times as much. Eat early.</td>
+<td>257</td>
+<td>Starsteel Whetstone (6%), Ruby (30%), Diamond (50%)</td>
+</tr>
+<tr id="11">
+<td>11</td>
+<td>Infernal Stronghold</td>
+<td>Hellforged</td>
+<td>One combat style deals no damage. It changes every day.</td>
+<td>192</td>
+<td>Starsteel Whetstone (6%), Ruby (30%), Diamond (50%)</td>
+</tr>
+<tr id="12">
+<td>12</td>
+<td>Ancient Temple</td>
+<td>Warded</td>
+<td>Every miss lets the ward strike you. Accuracy is everything.</td>
+<td>247</td>
+<td>Starsteel Whetstone (6%), Ruby (30%), Diamond (50%)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tempering">Tempering</h2>
+<p>A Whetstone raises one weapon or combat armor piece's own bonuses by 10% per tier, up to Tempered III (+30%). Each tier needs its own stone, so the ladder is how you climb: Cinder Whetstones come from rungs 1 to 4, Forgefire from 5 to 8 and Starsteel from 9 to 12. Tempering always succeeds. It applies underneath <a href="Enchanting.html#">Enchanting</a>, so enchant percentages multiply the Tempered stats. Heirloom gear, Elder gear, tools and the Ancient Signet can't be Tempered. Tempered III pieces get one gem socket.</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Whetstone</th>
+<th>Found in</th>
+<th>Item bonuses</th>
+</tr>
+</thead>
+<tbody>
+<tr id="tempered_i">
+<td>Tempered I</td>
+<td>Cinder Whetstone</td>
+<td>Rungs 1 to 4</td>
+<td>+10%</td>
+</tr>
+<tr id="tempered_ii">
+<td>Tempered II</td>
+<td>Forgefire Whetstone</td>
+<td>Rungs 5 to 8</td>
+<td>+20%</td>
+</tr>
+<tr id="tempered_iii">
+<td>Tempered III</td>
+<td>Starsteel Whetstone</td>
+<td>Rungs 9 to 12</td>
+<td>+30%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="awakened-bosses">Awakened bosses</h2>
+<p>Every normal kill of these six bosses drops that boss's <strong>Effigy</strong>. Burning an Effigy wakes the Awakened boss for one fight, win or lose (repeat chains spend one per fight). Each Awakened boss is weak to one style, which deals 2.5x damage to it, and fights with mechanics normal bosses don't have. Untempered gear doesn't stand a chance.</p>
+<table>
+<thead>
+<tr>
+<th>Boss</th>
+<th>Weak to</th>
+<th>Mechanics</th>
+<th>HP</th>
+<th>Costs</th>
+<th>Drops</th>
+</tr>
+</thead>
+<tbody>
+<tr id="awakened_king_black_dragon">
+<td>Awakened King Black Dragon</td>
+<td>Ranged</td>
+<td>Crushing blow every 8 attacks that can't be dodged; resists melee below 50% hp</td>
+<td>44,066</td>
+<td>Dragon Effigy</td>
+<td>Wyrm Core (1/400), Ammolite (1/300), Dragonbone Longbow (1/200)</td>
+</tr>
+<tr id="awakened_demon_lord">
+<td>Awakened Demon Lord</td>
+<td>Magic</td>
+<td>Enrages from minute 10; minions every 3 min heal it until killed</td>
+<td>43,842</td>
+<td>Demon Effigy</td>
+<td>Hellfire Core (1/400), Jade (1/300)</td>
+</tr>
+<tr id="awakened_kraken">
+<td>Awakened Kraken</td>
+<td>Ranged</td>
+<td>Resists melee below 66% hp; resists magic below 33% hp</td>
+<td>47,727</td>
+<td>Kraken Effigy</td>
+<td>Abyssal Core (1/400), Abyssal Pearl (1/300)</td>
+</tr>
+<tr id="awakened_vault_guardian">
+<td>Awakened Vault Guardian</td>
+<td>Magic</td>
+<td>Crushing blow every 10 attacks that can't be dodged; resists melee below 50% hp</td>
+<td>45,648</td>
+<td>Vault Effigy</td>
+<td>Gilded Core (1/400), Opal (1/300)</td>
+</tr>
+<tr id="awakened_gothic_ember">
+<td>Awakened Gothic Ember</td>
+<td>None</td>
+<td>Enrages from minute 8; crushing blow every 6 attacks that can't be dodged</td>
+<td>41,207</td>
+<td>Ember Effigy</td>
+<td>Ember Core (1/400), Sunstone (1/300)</td>
+</tr>
+<tr id="awakened_void_sovereign">
+<td>Awakened Void Sovereign</td>
+<td>None</td>
+<td>Enrages from minute 12; minions every 4 min heal it until killed; crushing blow every 7 attacks that can't be dodged; resists ranged below 66% hp; resists magic below 33% hp</td>
+<td>38,703</td>
+<td>Void Effigy</td>
+<td>Void Core (1/400), Tanzanite (1/300), Nullwing pet (1/1,000)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cores-and-awakened-items">Cores and Awakened items</h2>
+<p>Each Awakened boss drops its own Core. A Core plus that boss's unique crafts the Awakened item on the Trials screen; if you're wearing the unique, the Awakened one takes its slot. Enchants and Tempers on the old item don't carry over. Awakened items can be Tempered and enchanted.</p>
+<table>
+<thead>
+<tr>
+<th>Awakened item</th>
+<th>Crafted from</th>
+<th>Base stats</th>
+<th>Awakened stats</th>
+</tr>
+</thead>
+<tbody>
+<tr id="awakened_dragonbone_longbow">
+<td>Awakened Dragonbone Longbow</td>
+<td>Wyrm Core + Dragonbone Longbow</td>
+<td>Rng atk 115, Rng str 90</td>
+<td>Rng atk 144, Rng str 113</td>
+</tr>
+<tr id="awakened_amulet_of_fury">
+<td>Awakened Amulet of Fury</td>
+<td>Hellfire Core + Amulet Of Fury</td>
+<td>Atk 12, Str 12, Def 12, Rng atk 10, Rng str 4, Mag atk 10, Mag dmg 4</td>
+<td>Atk 18, Str 18, Def 18, Rng atk 15, Rng str 6, Mag atk 15, Mag dmg 6</td>
+</tr>
+<tr id="awakened_trident_of_the_seas">
+<td>Awakened Trident of the Seas</td>
+<td>Abyssal Core + Trident Of The Seas</td>
+<td>Atk 55, Def 15, Mag atk 88, Mag dmg 25</td>
+<td>Atk 69, Def 19, Mag atk 110, Mag dmg 31</td>
+</tr>
+<tr id="awakened_gilded_platebody">
+<td>Awakened Gilded Platebody</td>
+<td>Gilded Core + Gilded Platebody</td>
+<td>Def 95</td>
+<td>Def 143</td>
+</tr>
+<tr id="awakened_flaming_whip">
+<td>Awakened Flaming Whip</td>
+<td>Ember Core + Gothic Ember's Flaming Whip</td>
+<td>Atk 85, Str 95</td>
+<td>Atk 106, Str 119</td>
+</tr>
+<tr id="awakened_void_reaver">
+<td>Awakened Void Reaver</td>
+<td>Void Core + Void Reaver</td>
+<td>Atk 120, Str 130</td>
+<td>Atk 150, Str 163</td>
+</tr>
+</tbody>
+</table>
+<h2 id="boss-gems">Boss gems</h2>
+<p>Each Awakened boss also drops a gem. Socket gems into Tempered III gear from the Tempering tab; swapping or removing a gem gives the old one back. Gem bonuses are flat and are added after enchants.</p>
+<table>
+<thead>
+<tr>
+<th>Gem</th>
+<th>Dropped by</th>
+<th>Bonus in a socket</th>
+</tr>
+</thead>
+<tbody>
+<tr id="ammolite">
+<td>Ammolite</td>
+<td>Awakened King Black Dragon</td>
+<td>+6 ranged strength</td>
+</tr>
+<tr id="jade">
+<td>Jade</td>
+<td>Awakened Demon Lord</td>
+<td>+6 attack</td>
+</tr>
+<tr id="abyssal_pearl">
+<td>Abyssal Pearl</td>
+<td>Awakened Kraken</td>
+<td>+3 magic damage</td>
+</tr>
+<tr id="opal">
+<td>Opal</td>
+<td>Awakened Vault Guardian</td>
+<td>+2 Hitpoints levels (armor only)</td>
+</tr>
+<tr id="sunstone">
+<td>Sunstone</td>
+<td>Awakened Gothic Ember</td>
+<td>+6 strength</td>
+</tr>
+<tr id="tanzanite">
+<td>Tanzanite</td>
+<td>Awakened Void Sovereign</td>
+<td>+15 defence</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nullwing">Nullwing</h2>
+<p>The Awakened Void Sovereign has a 1/1,000 chance per win to drop <strong>Nullwing</strong>, a mythic <a href="PetArena.html#">Pet Arena</a> pet with the best base stats in the arena. Owning it makes your own sessions 1 minute shorter, growing to 2 minutes as it levels in the arena. It doesn't apply to ironmen, hired workers or Elder Isle sessions.</p>
+<h2 id="achievements-and-titles">Achievements and titles</h2>
+<p>Clearing the ladder earns the <strong>Unbroken</strong> title and defeating all six Awakened bosses earns <strong>Awakened Godslayer</strong>. See <a href="Achievements.html#">Achievements</a> and <a href="Titles.html#">Titles</a>.</p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>All data is auto-generated from game files and stays up to date with the latest release.</span>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy/issues" target="_blank" rel="noopener">Report an issue</a>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="assets/search-index.js"></script>
+  <script>
+    (function() {
+      // ---- Dark mode ----
+      var themeBtn = document.getElementById('theme-toggle');
+      function updateThemeIcon() {
+        themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      }
+      updateThemeIcon();
+      themeBtn.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateThemeIcon();
+      });
+
+      // ---- Hamburger nav ----
+      var navToggle = document.getElementById('nav-toggle');
+      var sidebar   = document.getElementById('sidebar');
+      var backdrop  = document.getElementById('nav-backdrop');
+      function openNav() {
+        sidebar.classList.add('open');
+        backdrop.classList.add('visible');
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeNav() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('visible');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      navToggle.addEventListener('click', function() {
+        sidebar.classList.contains('open') ? closeNav() : openNav();
+      });
+      backdrop.addEventListener('click', closeNav);
+      sidebar.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A') closeNav();
+      });
+
+      // ---- Search ----
+      var searchBox     = document.getElementById('search');
+      var searchInput   = document.getElementById('search-input');
+      var searchResults = document.getElementById('search-results');
+      var searchIndex   = window.WIKI_SEARCH_INDEX || [];
+      var MAX_RESULTS   = 10;
+      var selected      = -1;
+
+      function hideResults() {
+        searchResults.hidden = true;
+        searchResults.innerHTML = '';
+        selected = -1;
+      }
+
+      // Lower score = better match. -1 = no match.
+      function scoreEntry(entry, query) {
+        var name = entry.n.toLowerCase();
+        if (name === query) return 0;
+        if (name.lastIndexOf(query, 0) === 0) return 1;
+        if (name.indexOf(' ' + query) !== -1) return 2;
+        if (name.indexOf(query) !== -1) return 3;
+        return -1;
+      }
+
+      function updateSelection() {
+        var items = searchResults.children;
+        for (var i = 0; i < items.length; i++)
+          items[i].classList.toggle('selected', i === selected);
+        if (selected >= 0 && items[selected])
+          items[selected].scrollIntoView({ block: 'nearest' });
+      }
+
+      function runSearch() {
+        var query = searchInput.value.trim().toLowerCase();
+        if (query.length < 2) { hideResults(); return; }
+        var matches = [];
+        for (var i = 0; i < searchIndex.length; i++) {
+          var s = scoreEntry(searchIndex[i], query);
+          if (s >= 0) matches.push([s, searchIndex[i]]);
+        }
+        matches.sort(function(a, b) {
+          return (a[0] - b[0])                       // better score first
+              || ((b[1].t || 0) - (a[1].t || 0))     // pages before item rows
+              || (a[1].n.length - b[1].n.length)     // shorter names first
+              || a[1].n.localeCompare(b[1].n);
+        });
+        searchResults.innerHTML = '';
+        if (!matches.length) {
+          var empty = document.createElement('li');
+          empty.className = 'search-empty';
+          empty.textContent = 'No results';
+          searchResults.appendChild(empty);
+        }
+        for (var j = 0; j < matches.length && j < MAX_RESULTS; j++) {
+          var entry = matches[j][1];
+          var li = document.createElement('li');
+          var a  = document.createElement('a');
+          a.href = entry.u;
+          var name = document.createElement('span');
+          name.textContent = entry.n;
+          a.appendChild(name);
+          if (entry.p) {
+            var context = document.createElement('span');
+            context.className = 'search-context';
+            context.textContent = entry.p;
+            a.appendChild(context);
+          }
+          li.appendChild(a);
+          searchResults.appendChild(li);
+        }
+        selected = -1;
+        searchResults.hidden = false;
+      }
+
+      searchInput.addEventListener('input', runSearch);
+      searchInput.addEventListener('focus', function() {
+        if (searchInput.value.trim().length >= 2) runSearch();
+      });
+
+      searchInput.addEventListener('keydown', function(e) {
+        var links = searchResults.querySelectorAll('li > a');
+        if (e.key === 'ArrowDown' && links.length) {
+          e.preventDefault();
+          selected = (selected + 1) % links.length;
+          updateSelection();
+        } else if (e.key === 'ArrowUp' && links.length) {
+          e.preventDefault();
+          selected = (selected - 1 + links.length) % links.length;
+          updateSelection();
+        } else if (e.key === 'Enter' && links.length) {
+          e.preventDefault();
+          links[selected >= 0 ? selected : 0].click();
+        } else if (e.key === 'Escape') {
+          hideResults();
+          searchInput.blur();
+        }
+      });
+
+      // Navigating to a row on the current page: hash change alone won't rerun
+      // :target styling reliably in every browser, so just close the dropdown.
+      searchResults.addEventListener('click', function(e) {
+        if (e.target.closest('a')) hideResults();
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!searchBox.contains(e.target)) hideResults();
+      });
+
+      // Press "/" anywhere to focus search
+      document.addEventListener('keydown', function(e) {
+        if (e.key === '/' && document.activeElement !== searchInput &&
+            !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
