@@ -2636,6 +2636,8 @@
     <!-- Translator note: %1$s = skill name, e.g. "Reach level 99 in Mining" -->
     <string name="armory_source_skill_cape">Raggiungi il livello 99 in %1$s</string>
     <string name="armory_source_siege_guardian">Uccidi l\'Alfiere Vacuo durante un assedio</string>
+    <!-- Translator note: %1$s = base item name, %2$s = Core item name -->
+    <string name="armory_source_awakened">Awaken a %1$s with a %2$s in the Trials</string> <!-- untranslated -->
 
     <!-- Session / queue messages (issue #596) -->
     <string name="skill_no_logs">Nessun tronco nell\'inventario</string>
@@ -3877,7 +3879,7 @@
     <string name="hard_affix_hellforged_name">Hellforged</string> <!-- untranslated -->
     <string name="hard_affix_hellforged_desc">One combat style deals no damage. It changes every day.</string> <!-- untranslated -->
     <string name="hard_affix_warded_name">Warded</string> <!-- untranslated -->
-    <string name="hard_affix_warded_desc">Every miss lets the ward strike you. Accuracy is everything.</string> <!-- untranslated -->
+    <string name="hard_affix_warded_desc">Misses and glancing blows let the ward strike you. Land solid hits.</string> <!-- untranslated -->
     <string name="trials_title">Trials</string> <!-- untranslated -->
     <string name="trials_entry_card_desc">Hard Mode: the story dungeons as an endgame ladder.</string> <!-- untranslated -->
     <string name="trials_intro">Climb 12 rungs. A run counts as a clear when you survive and reach the kill target. 30 clears earn a rung\'s Conqueror\'s Mark and open the next one.</string> <!-- untranslated -->
@@ -4038,7 +4040,7 @@
     <string name="achievement_hidden_by_a_thread_name">By a Thread</string> <!-- untranslated -->
     <string name="achievement_hidden_by_a_thread_desc">Win an Awakened fight with less than 5% of your HP left</string> <!-- untranslated -->
     <string name="achievement_hidden_untouchable_name">Untouchable</string> <!-- untranslated -->
-    <string name="achievement_hidden_untouchable_desc">Clear the Hard Bandit Camp losing 130 items or fewer to Cutpurse</string> <!-- untranslated -->
+    <string name="achievement_hidden_untouchable_desc">Clear the Hard Bandit Camp losing 120 items or fewer to Cutpurse</string> <!-- untranslated -->
     <string name="achievement_hidden_rest_in_pieces_name">Rest in Pieces</string> <!-- untranslated -->
     <string name="achievement_hidden_rest_in_pieces_desc">Clear the Hard Undead Crypt without letting any enemy rise again</string> <!-- untranslated -->
     <string name="achievement_hidden_iron_stomach_name">Iron Stomach</string> <!-- untranslated -->

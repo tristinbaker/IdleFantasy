@@ -40,8 +40,6 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -56,6 +54,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
+import kotlinx.coroutines.launch
+import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.pager.HorizontalPager
 import com.fantasyidler.data.json.BossData
 import com.fantasyidler.data.model.AwakenedBoss
 import com.fantasyidler.data.model.HardMode
@@ -83,7 +86,8 @@ fun TrialsScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     val combat by combatVm.uiState.collectAsState()
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    val pagerState = rememberPagerState(pageCount = { 3 })
+    val scope = rememberCoroutineScope()
 
     AppBannerEffect(combat.snackbarMessage, combatVm::snackbarConsumed)
     AppBannerEffect(state.message, viewModel::messageConsumed)
@@ -108,20 +112,16 @@ fun TrialsScreen(
             return@Scaffold
         }
         Column(Modifier.fillMaxSize().padding(padding)) {
-        TabRow(selectedTabIndex = tab) {
-            Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.trials_tab_ladder)) })
-            Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.trials_tab_tempering)) })
-            Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text(stringResource(R.string.trials_tab_awakened)) })
+        TabRow(selectedTabIndex = pagerState.currentPage) {
+            Tab(selected = pagerState.currentPage == 0, onClick = { scope.launch { pagerState.animateScrollToPage(0) } }, text = { Text(stringResource(R.string.trials_tab_ladder)) })
+            Tab(selected = pagerState.currentPage == 1, onClick = { scope.launch { pagerState.animateScrollToPage(1) } }, text = { Text(stringResource(R.string.trials_tab_tempering)) })
+            Tab(selected = pagerState.currentPage == 2, onClick = { scope.launch { pagerState.animateScrollToPage(2) } }, text = { Text(stringResource(R.string.trials_tab_awakened)) })
         }
-        if (tab == 1) {
-            TemperingTab(state = state, onOpen = viewModel::openTemper)
-            return@Column
-        }
-        if (tab == 2) {
-            AwakenedTab(state = state, onFight = { combatVm.selectBoss(it) }, onAwaken = viewModel::awaken)
-            return@Column
-        }
-        LazyColumn(
+        HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+        when (page) {
+        1 -> TemperingTab(state = state, onOpen = viewModel::openTemper)
+        2 -> AwakenedTab(state = state, onFight = { combatVm.selectBoss(it) }, onAwaken = viewModel::awaken)
+        else -> LazyColumn(
             modifier            = Modifier.fillMaxSize(),
             contentPadding      = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -145,6 +145,8 @@ fun TrialsScreen(
             items(state.rungs, key = { it.dungeon.name }) { rung ->
                 TrialsRungCard(rung = rung, onFight = { combatVm.selectDungeon(rung.dungeon) })
             }
+        }
+        }
         }
         }
     }

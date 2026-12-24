@@ -160,13 +160,15 @@ class HardModeTest {
             awakened.values.map { it.awakened!!.weakStyle }.toSet())
     }
 
-    @Test fun `Awakened items are their base item times 1_25 or 1_5 and everything has strings`() {
+    @Test fun `Awakened items are their base item times their multiplier and everything has strings`() {
         for (aw in HardMode.AWAKENED) {
             val base = equipment.getValue(aw.baseItem)
             val up = equipment.getValue(aw.awakenedItem)
-            val mult = if (aw.baseItem == "amulet_of_fury" || aw.baseItem == "gilded_platebody") 1.5 else 1.25
+            val mult = when (aw.baseItem) { "amulet_of_fury", "gilded_platebody" -> 1.5; "void_reaver" -> 1.35; else -> 1.25 }
             assertEquals(aw.awakenedItem, Math.round(base.attackBonus * mult).toInt(), up.attackBonus)
-            assertEquals(aw.awakenedItem, Math.round(base.defenseBonus * mult).toInt(), up.defenseBonus)
+            // The two-handed bow's defense stands in for a shield, so it's set rather than scaled.
+            val def = if (aw.awakenedItem == "awakened_dragonbone_longbow") 250 else Math.round(base.defenseBonus * mult).toInt()
+            assertEquals(aw.awakenedItem, def, up.defenseBonus)
             assertEquals(base.slot, up.slot)
             for (k in listOf(aw.effigy, aw.core, aw.gem, aw.baseItem, aw.awakenedItem)) assertTrue(k, "item_${k}_name" in stringNames)
             assertTrue(aw.awakenedKey, "boss_${aw.awakenedKey}_name" in stringNames)

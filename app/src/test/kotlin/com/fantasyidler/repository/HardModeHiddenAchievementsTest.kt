@@ -27,8 +27,8 @@ class HardModeHiddenAchievementsTest {
     }
 
     @Test fun `Untouchable and Rest in Pieces only count on their own rungs`() {
-        assertTrue(H.UNTOUCHABLE in got(hard(DungeonAffix.CUTPURSE), frame(kills = 100, food = 300, stolen = 130)))
-        assertFalse(H.UNTOUCHABLE in got(hard(DungeonAffix.CUTPURSE), frame(kills = 100, food = 300, stolen = 131)))
+        assertTrue(H.UNTOUCHABLE in got(hard(DungeonAffix.CUTPURSE), frame(kills = 100, food = 300, stolen = H.UNTOUCHABLE_MAX_STEALS)))
+        assertFalse(H.UNTOUCHABLE in got(hard(DungeonAffix.CUTPURSE), frame(kills = 100, food = 300, stolen = H.UNTOUCHABLE_MAX_STEALS + 1)))
         assertFalse(H.UNTOUCHABLE in got(hard(DungeonAffix.VENOM), frame(kills = 100, food = 300)))
         assertTrue(H.REST_IN_PIECES in got(hard(DungeonAffix.RESTLESS), frame(kills = 100, food = 300)))
         assertFalse(H.REST_IN_PIECES in got(hard(DungeonAffix.RESTLESS), frame(kills = 100, food = 300, risen = true)))

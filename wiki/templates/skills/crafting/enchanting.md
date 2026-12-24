@@ -32,7 +32,7 @@ The effect is picked at random from the list for that kind of gear, then the val
 - **Max HP** adds flat max HP while the armor is worn, always in steps of 10.
 - **Ammo saved** only rolls on ranged and magic weapons. It adds to your chance of getting arrows or runes back after a fight.
 - **Efficiency and XP** roll on tools. XP adds to the XP you earn in that tool's skill, and never rolls for ironmen.
-- **Empowered** is Legendary only: about 1 Legendary roll in 4 is Empowered instead of a normal effect, and it raises **every** bonus the item has by {empowered_range}. On a skill cape it also raises the cape's XP bonus, whether you wear it or keep it on the Cape Rack.
+- **Empowered** is Legendary only: about 1 Legendary roll in 4 is Empowered instead of a normal effect, and it raises **every** bonus the item has by {empowered_range}. Ranged strength and magic damage scale harder off Empowered, since those bonuses are small next to melee strength: ranged strength gains about 4.4 times the rolled percentage and magic damage about 9 times, so all three styles keep pace on fully enchanted gear. On a skill cape it also raises the cape's XP bonus, whether you wear it or keep it on the Cape Rack.
 
 ### Quality
 

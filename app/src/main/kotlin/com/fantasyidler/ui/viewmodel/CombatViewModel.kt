@@ -31,6 +31,7 @@ import com.fantasyidler.data.model.SkillSession
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.repository.BoostRepository
 import com.fantasyidler.repository.ChurchRepository
+import com.fantasyidler.repository.predictionXpMult
 import com.fantasyidler.repository.blessingPrayerCapeMult
 import com.fantasyidler.repository.DailyQuestRepository
 import com.fantasyidler.repository.FoodReservation
@@ -672,13 +673,15 @@ class CombatViewModel @Inject constructor(
                     potionKey     = queuedPotionKey,
                     petsJson      = player.pets,
                 )
+                val dungeonXpMult = queueXpMult(player, dungeonFlags)
                 val enqueued = playerRepo.enqueueAction(
                     QueuedAction(
                         skillName           = "combat",
                         activityKey         = dungeonKey,
                         skillDisplayName    = dungeonName,
                         estimatedDurationMs = if (isIsle) SkillSimulator.elderSessionDurationMs(agility) else SkillSimulator.sessionDurationMs(agility, boostRepo.sessionFloorReductionMin(dungeonFlags), townRepo.playerSessionDurationMultiplier(dungeonFlags)),
-                        estimatedXpGain     = previewXp,
+                        estimatedXpGain     = (previewXp * dungeonXpMult).toLong(),
+                        xpBoostMultAtQueue  = dungeonXpMult,
                         equippedSnapshot    = player.equipped,
                         arrowsKey           = _extra.value.selectedArrowKey ?: dungeonFlags.equippedArrows,
                         spellName           = queuedSpell?.name ?: dungeonFlags.activeSpell,
@@ -921,7 +924,6 @@ class CombatViewModel @Inject constructor(
                 // never warned. The sim input below reserves honestly, and a starved
                 // run simply loses and stops the chain.
                 val bossName     = GameStrings.bossName(context, bossKey)
-                val bossMs       = (gameData.combatBoss(bossKey)?.durationMinutes ?: 1) * 60_000L
                 val queuedPlayer = playerRepo.getOrCreatePlayer()
                 val queuedFlags: PlayerFlags          = json.decodeFromString(queuedPlayer.flags)
                 val queuedEquipped: Map<String, String?> = json.decodeFromString(queuedPlayer.equipped)
@@ -935,6 +937,16 @@ class CombatViewModel @Inject constructor(
                 // remembered choice as selected while starting silently ignores it (issue #1186).
                 val bossMainlandLevels: Map<String, Int> = json.decodeFromString(queuedPlayer.skillLevels)
                 val bossQueuedLevels = if (queuedFlags.onElderIsle) bossMainlandLevels.mapValues { queuedFlags.elderSkillLevels[it.key] ?: 1 } else bossMainlandLevels
+                // Same agility-scaled frames as a direct start, so a fight queued here shows the
+                // same time as one re-queued with Repeat.
+                val bossMs = (gameData.combatBoss(bossKey)?.durationMinutes ?: 1) * directBossFrameMs(
+                    isElder           = queuedFlags.onElderIsle,
+                    elderAgility      = queuedFlags.elderSkillLevels[Skills.AGILITY] ?: 1,
+                    mainlandAgility   = bossMainlandLevels[Skills.AGILITY] ?: 1,
+                    floorReductionMin = boostRepo.sessionFloorReductionMin(queuedFlags),
+                    chronosMultiplier = townRepo.playerSessionDurationMultiplier(queuedFlags),
+                )
+                val bossXpMult = queueXpMult(queuedPlayer, queuedFlags)
                 val bossQueuedSpell = resolveSpell(_extra.value.selectedSpell, queuedFlags, bossQueuedLevels[Skills.MAGIC] ?: 1)
                 val bossQueuedWeapon = queuedEquipped[bossWeaponSlot]?.let { gameData.equipment[it] }
                 val bossQueuedPotionKey = _extra.value.selectedPotionKey ?: queuedFlags.activePotionKey?.takeIf { (queuedInventory[it] ?: 0) > 0 }
@@ -954,7 +966,8 @@ class CombatViewModel @Inject constructor(
                         activityKey         = bossKey,
                         skillDisplayName    = bossName,
                         estimatedDurationMs = bossMs,
-                        estimatedXpGain     = bossPreviewXp,
+                        estimatedXpGain     = (bossPreviewXp * bossXpMult).toLong(),
+                        xpBoostMultAtQueue  = bossXpMult,
                         equippedSnapshot    = queuedPlayer.equipped,
                         arrowsKey           = _extra.value.selectedArrowKey ?: queuedFlags.equippedArrows,
                         spellName           = if (bossQueuedWeapon?.combatStyle == "magic" && bossQueuedSpell != null) bossQueuedSpell.name else queuedFlags.activeSpell,
@@ -1413,6 +1426,13 @@ class CombatViewModel @Inject constructor(
     // Food/arrows/runes are treated as unlimited since this never consumes
     // inventory — it's a best-case display estimate, not the real session.
     // ------------------------------------------------------------------
+
+    /** The XP multiplier a queued fight's estimate carries, as Repeat on Home computes it. */
+    private fun queueXpMult(player: Player, flags: PlayerFlags): Double = predictionXpMult(
+        flags.ironman, flags.onElderIsle,
+        (if (flags.xpBoostExpiresAt > System.currentTimeMillis()) 2.0 else 1.0) *
+            ChurchRepository.xpMultiplier(flags, blessingPrayerCapeMult(player, flags, gameData), gameData.blessings),
+    )
 
     private fun estimateBossPreviewXp(
         bossKey: String,
