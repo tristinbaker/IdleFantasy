@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1798124134233
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1798124090090
+      },
+      "versions": {
+        "ce1c72663fa7354dd94af26ea041d39c1edce1c4d78937fe6d9d2ee49a53222a": null,
+        "fd9a20d4fd5577202dfa8e95ac8ac60b80c38570cb2622e018601cee3cfcda70": {
+          "added": 1798124090090,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_241000.apk",
+            "sha256": "fd9a20d4fd5577202dfa8e95ac8ac60b80c38570cb2622e018601cee3cfcda70",
+            "size": 14335506
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.4.1",
+            "versionCode": 241000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Trials and Awakened bosses retuned against fully enchanted, Tempered endgame gear; they were far too easy\n• Ranged and magic now gain more damage from Empowered enchants and Tempering, so all three styles keep pace at the top end\n• Elven and Dragonbone Longbows gain defense to make up for having no shield\n• Awakened Void Reaver is stronger, and the Awakened Dragonbone Longbow's defense is lower\n• Warded now also strikes back on glancing blows, and Second Chance no longer dodges it\n• Untouchabl"
+          }
+        }
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@
       }
     },
     "address": "https://idlefantasy.tristinbaker.xyz/fdroid/repo",
-    "timestamp": 1798076575310,
+    "timestamp": 1798124134233,
     "categories": {
       "Games": {
         "name": {
@@ -31,7 +31,7 @@
           "Games"
         ],
         "issueTracker": "https://github.com/tristinbaker/IdleFantasy/issues",
-        "lastUpdated": 1798076529082,
+        "lastUpdated": 1798124090090,
         "license": "GPL-3.0-only",
         "sourceCode": "https://github.com/tristinbaker/IdleFantasy",
         "screenshots": {
@@ -140,12 +140,12 @@
         "preferredSigner": "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
       },
       "versions": {
-        "ce1c72663fa7354dd94af26ea041d39c1edce1c4d78937fe6d9d2ee49a53222a": {
-          "added": 1798076529082,
+        "fd9a20d4fd5577202dfa8e95ac8ac60b80c38570cb2622e018601cee3cfcda70": {
+          "added": 1798124090090,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_240000.apk",
-            "sha256": "ce1c72663fa7354dd94af26ea041d39c1edce1c4d78937fe6d9d2ee49a53222a",
-            "size": 14334490
+            "name": "/com.tristinbaker.idlefantasy_241000.apk",
+            "sha256": "fd9a20d4fd5577202dfa8e95ac8ac60b80c38570cb2622e018601cee3cfcda70",
+            "size": 14335506
           },
           "manifest": {
             "nativecode": [
@@ -154,8 +154,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.4.0",
-            "versionCode": 240000,
+            "versionName": "2.4.1",
+            "versionCode": 241000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -190,7 +190,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Trials (Hard Mode): the 12 story dungeons rebuilt as an endgame ladder, found under the Tower on the Combat tab\n• Each rung has its own twist, like imps that dodge arrows, enemies that rise again or a style that deals no damage today\n• Clear a rung 30 times (survive and hit the kill target) to earn its Conqueror's Mark and open the next\n• Tempering: Whetstones from the Trials raise a weapon or armor piece's bonuses by up to 30%, and stack with enchants\n• Awakened bosses: burn an Effigy from a "
+            "en-US": "• Trials and Awakened bosses retuned against fully enchanted, Tempered endgame gear; they were far too easy\n• Ranged and magic now gain more damage from Empowered enchants and Tempering, so all three styles keep pace at the top end\n• Elven and Dragonbone Longbows gain defense to make up for having no shield\n• Awakened Void Reaver is stronger, and the Awakened Dragonbone Longbow's defense is lower\n• Warded now also strikes back on glancing blows, and Second Chance no longer dodges it\n• Untouchabl"
           }
         },
         "df60f1f69dd5a3a1d2fff1cedbcd74ee8f43705dc76cf676f7ee9a8cceaa7a33": {
