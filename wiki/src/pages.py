@@ -1483,6 +1483,9 @@ def gen_expedition(entry: dict) -> str:
     requires_str = f"\n**Requires:** {link(req)} unlocked first" if req else ""
     unlock = entry.get("unlock_dungeon")
     unlock_str = f"\n**Unlocks:** {link(unlock)}" if unlock else ""
+    ncpf = entry.get("note_chance_per_frame", 0)
+    num_frames = 60
+    drop_rate = 100 * (1 - (1 - ncpf) ** num_frames)
     return get_template("miscellaneous/expedition").format(
         name=expedition_name(entry["name"]),
         skill=link(entry["skill"]),
@@ -1494,6 +1497,7 @@ def gen_expedition(entry: dict) -> str:
         drop_table=table(["Level", "Possible Drops"], drop_rows),
         notes_list=notes,
         note_threshold=entry.get("note_threshold", 5),
+        drop_rate=f"{drop_rate:.1f}%",
     )
 
 

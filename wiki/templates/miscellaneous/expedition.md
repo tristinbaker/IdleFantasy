@@ -17,6 +17,6 @@ Drops scale with your skill level within the expedition.
 
 ## Lore Notes
 
-Lore notes are uncovered gradually over multiple expedition sessions. Collect all {note_threshold} to unlock the dungeon they reveal.
+Lore notes are uncovered gradually over multiple expedition sessions (drop rate ~{drop_rate} per session). Collect all {note_threshold} to unlock the dungeon they reveal.
 
 {notes_list}
