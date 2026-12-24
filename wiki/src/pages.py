@@ -228,7 +228,7 @@ def add_player_guides(): # This function was rewritten based on the original by 
                 LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: a custom generator was specified but couldn't be found in pages.py. Check the docs")
                 continue
             
-            # Pre-validation check for custom generators (Matching original logic)
+            # Pre-validation check for custom generators
             if images or page_links:
                 LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: Must remove images, page_links, or table_of_contents config options when using a custom generator")
                 continue
@@ -250,7 +250,6 @@ def add_player_guides(): # This function was rewritten based on the original by 
     def create_standard_guide_generator(gid, t, a, ut, rel_pages, images, page_links, g):
         """Factory for standard guides. Creates a fully bound function."""
         
-        # NOTE: g is now assumed to be the final string content, not a function.
         guide_content_string = g 
         
         def _gen_guide(i, t, a, ut, rel_pages, guide_content):
@@ -266,7 +265,6 @@ def add_player_guides(): # This function was rewritten based on the original by 
                 guide_howto=link("how_to_make_player_guides")
             )
 
-        # FIX: The generator function must now use the pre-calculated content string.
         def generator_function() -> str:
             return _gen_guide(i=gid, t=t, a=a, ut=ut, rel_pages=frozenset(rel_pages), guide_content=guide_content_string)
         
@@ -286,7 +284,7 @@ def add_player_guides(): # This function was rewritten based on the original by 
             return func(raw_content)
         return wrapper
         
-    # --- Execution Loop (Matching original flow) ---
+    # --- Execution Loop ---
     for gid, (gtitle, author, last_updated, images, page_links, related_pages, custom_generator) in guides.items():
         
         if custom_generator:
@@ -295,7 +293,6 @@ def add_player_guides(): # This function was rewritten based on the original by 
             guide_to_generator[gid] = gtitle, wrapper_func
         else:
             # Case 2: Standard Generator
-            # NOTE: We assume _gen_guide_content now returns the string content, not a callable.
             core_gen_func = _gen_guide_content(gid, frozenset(images), frozenset(page_links))
             gen_func = create_standard_guide_generator(
                 gid, gtitle, author, last_updated, related_pages, images, page_links, core_gen_func
