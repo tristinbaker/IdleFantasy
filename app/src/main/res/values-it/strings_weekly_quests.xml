@@ -61,7 +61,7 @@
     <string name="quest_weekly_farmer_desc">Raccogli 30 colture questa settimana.</string>
     <string name="quest_weekly_guild_supporter_name">Sostenitore della Gilda</string>
     <string name="quest_weekly_guild_supporter_desc">Completa 20 richieste giornaliere della gilda questa settimana.</string>
-    <string name="quest_weekly_scribe_minor_name">Ink and Ink Again</string> <!-- untranslated -->
+    <string name="quest_weekly_scribe_minor_name">Inchiostro e Ancora Inchiostro</string>
     <string name="quest_weekly_scribe_minor_desc">Scribe 100 Minor Enchantment Scrolls this week.</string> <!-- untranslated -->
     <string name="quest_weekly_scribe_mythic_name">Pagine Infuocate</string>
     <string name="quest_weekly_scribe_mythic_desc">Scribe 50 Mythic Enchantment Scrolls this week.</string> <!-- untranslated -->
