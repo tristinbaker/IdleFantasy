@@ -1,0 +1,1194 @@
+{
+  "hard_rampaging_bull": {
+    "name": "hard_rampaging_bull",
+    "display_name": "hard_rampaging_bull",
+    "hp": 84,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 888,
+      "strength_bonus": 35
+    },
+    "defensive_stats": {
+      "attack_defense": 76,
+      "strength_defense": 76,
+      "ranged_defense": 76,
+      "magic_defense": 76
+    },
+    "xp_drops": {
+      "combat": 546
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 210,
+        "quantity_max": 420
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 5,
+        "quantity_max": 10
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_feral_boar": {
+    "name": "hard_feral_boar",
+    "display_name": "hard_feral_boar",
+    "hp": 96,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1021,
+      "strength_bonus": 40
+    },
+    "defensive_stats": {
+      "attack_defense": 88,
+      "strength_defense": 88,
+      "ranged_defense": 88,
+      "magic_defense": 88
+    },
+    "xp_drops": {
+      "combat": 624
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 240,
+        "quantity_max": 480
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 5,
+        "quantity_max": 10
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_blink_imp": {
+    "name": "hard_blink_imp",
+    "display_name": "hard_blink_imp",
+    "hp": 215,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1367,
+      "strength_bonus": 54
+    },
+    "defensive_stats": {
+      "attack_defense": 117,
+      "strength_defense": 117,
+      "ranged_defense": 117,
+      "magic_defense": 117
+    },
+    "xp_drops": {
+      "combat": 1398
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 538,
+        "quantity_max": 1075
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 5,
+        "quantity_max": 10
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_hexcaller_imp": {
+    "name": "hard_hexcaller_imp",
+    "display_name": "hard_hexcaller_imp",
+    "hp": 247,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1572,
+      "strength_bonus": 62
+    },
+    "defensive_stats": {
+      "attack_defense": 135,
+      "strength_defense": 135,
+      "ranged_defense": 135,
+      "magic_defense": 135
+    },
+    "xp_drops": {
+      "combat": 1606
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 618,
+        "quantity_max": 1235
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 5,
+        "quantity_max": 10
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_goblin_cutthroat": {
+    "name": "hard_goblin_cutthroat",
+    "display_name": "hard_goblin_cutthroat",
+    "hp": 150,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 955,
+      "strength_bonus": 37
+    },
+    "defensive_stats": {
+      "attack_defense": 82,
+      "strength_defense": 82,
+      "ranged_defense": 82,
+      "magic_defense": 82
+    },
+    "xp_drops": {
+      "combat": 975
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 375,
+        "quantity_max": 750
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 5,
+        "quantity_max": 10
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_goblin_ambusher": {
+    "name": "hard_goblin_ambusher",
+    "display_name": "hard_goblin_ambusher",
+    "hp": 172,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1098,
+      "strength_bonus": 43
+    },
+    "defensive_stats": {
+      "attack_defense": 94,
+      "strength_defense": 94,
+      "ranged_defense": 94,
+      "magic_defense": 94
+    },
+    "xp_drops": {
+      "combat": 1118
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 430,
+        "quantity_max": 860
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 5,
+        "quantity_max": 10
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_venomweaver": {
+    "name": "hard_venomweaver",
+    "display_name": "hard_venomweaver",
+    "hp": 155,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 986,
+      "strength_bonus": 39
+    },
+    "defensive_stats": {
+      "attack_defense": 85,
+      "strength_defense": 85,
+      "ranged_defense": 85,
+      "magic_defense": 85
+    },
+    "xp_drops": {
+      "combat": 1008
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 388,
+        "quantity_max": 775
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 5,
+        "quantity_max": 10
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_broodmother": {
+    "name": "hard_broodmother",
+    "display_name": "hard_broodmother",
+    "hp": 178,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1134,
+      "strength_bonus": 45
+    },
+    "defensive_stats": {
+      "attack_defense": 97,
+      "strength_defense": 97,
+      "ranged_defense": 97,
+      "magic_defense": 97
+    },
+    "xp_drops": {
+      "combat": 1157
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 445,
+        "quantity_max": 890
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 5,
+        "quantity_max": 10
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_bandit_pickpocket": {
+    "name": "hard_bandit_pickpocket",
+    "display_name": "hard_bandit_pickpocket",
+    "hp": 220,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1401,
+      "strength_bonus": 55
+    },
+    "defensive_stats": {
+      "attack_defense": 120,
+      "strength_defense": 120,
+      "ranged_defense": 120,
+      "magic_defense": 120
+    },
+    "xp_drops": {
+      "combat": 1430
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 550,
+        "quantity_max": 1100
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 8,
+        "quantity_max": 15
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_bandit_captain": {
+    "name": "hard_bandit_captain",
+    "display_name": "hard_bandit_captain",
+    "hp": 253,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1611,
+      "strength_bonus": 63
+    },
+    "defensive_stats": {
+      "attack_defense": 138,
+      "strength_defense": 138,
+      "ranged_defense": 138,
+      "magic_defense": 138
+    },
+    "xp_drops": {
+      "combat": 1644
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 632,
+        "quantity_max": 1265
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 8,
+        "quantity_max": 15
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_restless_wight": {
+    "name": "hard_restless_wight",
+    "display_name": "hard_restless_wight",
+    "hp": 224,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1428,
+      "strength_bonus": 56
+    },
+    "defensive_stats": {
+      "attack_defense": 122,
+      "strength_defense": 122,
+      "ranged_defense": 122,
+      "magic_defense": 122
+    },
+    "xp_drops": {
+      "combat": 1456
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 560,
+        "quantity_max": 1120
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 8,
+        "quantity_max": 15
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_grave_knight": {
+    "name": "hard_grave_knight",
+    "display_name": "hard_grave_knight",
+    "hp": 258,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1642,
+      "strength_bonus": 65
+    },
+    "defensive_stats": {
+      "attack_defense": 141,
+      "strength_defense": 141,
+      "ranged_defense": 141,
+      "magic_defense": 141
+    },
+    "xp_drops": {
+      "combat": 1677
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 645,
+        "quantity_max": 1290
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 8,
+        "quantity_max": 15
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_restless_wight_risen": {
+    "name": "hard_restless_wight_risen",
+    "display_name": "hard_restless_wight_risen",
+    "hp": 112,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1428,
+      "strength_bonus": 56
+    },
+    "defensive_stats": {
+      "attack_defense": 122,
+      "strength_defense": 122,
+      "ranged_defense": 122,
+      "magic_defense": 122
+    },
+    "xp_drops": {
+      "combat": 1456
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 560,
+        "quantity_max": 1120
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 8,
+        "quantity_max": 15
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_grave_knight_risen": {
+    "name": "hard_grave_knight_risen",
+    "display_name": "hard_grave_knight_risen",
+    "hp": 129,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1642,
+      "strength_bonus": 65
+    },
+    "defensive_stats": {
+      "attack_defense": 141,
+      "strength_defense": 141,
+      "ranged_defense": 141,
+      "magic_defense": 141
+    },
+    "xp_drops": {
+      "combat": 1677
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 645,
+        "quantity_max": 1290
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 8,
+        "quantity_max": 15
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_shieldwall_sentinel": {
+    "name": "hard_shieldwall_sentinel",
+    "display_name": "hard_shieldwall_sentinel",
+    "hp": 227,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1447,
+      "strength_bonus": 57
+    },
+    "defensive_stats": {
+      "attack_defense": 372,
+      "strength_defense": 372,
+      "ranged_defense": 124,
+      "magic_defense": 124
+    },
+    "xp_drops": {
+      "combat": 1476
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 568,
+        "quantity_max": 1135
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 8,
+        "quantity_max": 15
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_bastion_knight": {
+    "name": "hard_bastion_knight",
+    "display_name": "hard_bastion_knight",
+    "hp": 262,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1664,
+      "strength_bonus": 65
+    },
+    "defensive_stats": {
+      "attack_defense": 429,
+      "strength_defense": 429,
+      "ranged_defense": 143,
+      "magic_defense": 143
+    },
+    "xp_drops": {
+      "combat": 1703
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 655,
+        "quantity_max": 1310
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 8,
+        "quantity_max": 15
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_bloodrage_berserker": {
+    "name": "hard_bloodrage_berserker",
+    "display_name": "hard_bloodrage_berserker",
+    "hp": 207,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1317,
+      "strength_bonus": 52
+    },
+    "defensive_stats": {
+      "attack_defense": 113,
+      "strength_defense": 113,
+      "ranged_defense": 113,
+      "magic_defense": 113
+    },
+    "xp_drops": {
+      "combat": 1346
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 518,
+        "quantity_max": 1035
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 8,
+        "quantity_max": 15
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_orc_warchief": {
+    "name": "hard_orc_warchief",
+    "display_name": "hard_orc_warchief",
+    "hp": 238,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1515,
+      "strength_bonus": 59
+    },
+    "defensive_stats": {
+      "attack_defense": 130,
+      "strength_defense": 130,
+      "ranged_defense": 130,
+      "magic_defense": 130
+    },
+    "xp_drops": {
+      "combat": 1547
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 595,
+        "quantity_max": 1190
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 8,
+        "quantity_max": 15
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_magma_brute": {
+    "name": "hard_magma_brute",
+    "display_name": "hard_magma_brute",
+    "hp": 151,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 964,
+      "strength_bonus": 38
+    },
+    "defensive_stats": {
+      "attack_defense": 83,
+      "strength_defense": 83,
+      "ranged_defense": 83,
+      "magic_defense": 83
+    },
+    "xp_drops": {
+      "combat": 982
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 378,
+        "quantity_max": 755
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "wyrmfang_arrow",
+        "chance": 0.1,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_cinder_fiend": {
+    "name": "hard_cinder_fiend",
+    "display_name": "hard_cinder_fiend",
+    "hp": 174,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1109,
+      "strength_bonus": 44
+    },
+    "defensive_stats": {
+      "attack_defense": 95,
+      "strength_defense": 95,
+      "ranged_defense": 95,
+      "magic_defense": 95
+    },
+    "xp_drops": {
+      "combat": 1131
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 435,
+        "quantity_max": 870
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "wyrmfang_arrow",
+        "chance": 0.1,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_ashen_drake": {
+    "name": "hard_ashen_drake",
+    "display_name": "hard_ashen_drake",
+    "hp": 175,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1111,
+      "strength_bonus": 44
+    },
+    "defensive_stats": {
+      "attack_defense": 95,
+      "strength_defense": 95,
+      "ranged_defense": 95,
+      "magic_defense": 95
+    },
+    "xp_drops": {
+      "combat": 1138
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 438,
+        "quantity_max": 875
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "wyrmfang_arrow",
+        "chance": 0.1,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_wyrm_matriarch": {
+    "name": "hard_wyrm_matriarch",
+    "display_name": "hard_wyrm_matriarch",
+    "hp": 201,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1278,
+      "strength_bonus": 50
+    },
+    "defensive_stats": {
+      "attack_defense": 110,
+      "strength_defense": 110,
+      "ranged_defense": 110,
+      "magic_defense": 110
+    },
+    "xp_drops": {
+      "combat": 1306
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 502,
+        "quantity_max": 1005
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "wyrmfang_arrow",
+        "chance": 0.1,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_hellforged_knight": {
+    "name": "hard_hellforged_knight",
+    "display_name": "hard_hellforged_knight",
+    "hp": 236,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1502,
+      "strength_bonus": 59
+    },
+    "defensive_stats": {
+      "attack_defense": 129,
+      "strength_defense": 129,
+      "ranged_defense": 129,
+      "magic_defense": 129
+    },
+    "xp_drops": {
+      "combat": 1534
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 590,
+        "quantity_max": 1180
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "wyrmfang_arrow",
+        "chance": 0.1,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_pit_fiend": {
+    "name": "hard_pit_fiend",
+    "display_name": "hard_pit_fiend",
+    "hp": 271,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1728,
+      "strength_bonus": 68
+    },
+    "defensive_stats": {
+      "attack_defense": 148,
+      "strength_defense": 148,
+      "ranged_defense": 148,
+      "magic_defense": 148
+    },
+    "xp_drops": {
+      "combat": 1762
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 678,
+        "quantity_max": 1355
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "wyrmfang_arrow",
+        "chance": 0.1,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_warded_guardian": {
+    "name": "hard_warded_guardian",
+    "display_name": "hard_warded_guardian",
+    "hp": 179,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1140,
+      "strength_bonus": 45
+    },
+    "defensive_stats": {
+      "attack_defense": 98,
+      "strength_defense": 98,
+      "ranged_defense": 98,
+      "magic_defense": 98
+    },
+    "xp_drops": {
+      "combat": 1164
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 448,
+        "quantity_max": 895
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "wyrmfang_arrow",
+        "chance": 0.1,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  },
+  "hard_temple_arcanist": {
+    "name": "hard_temple_arcanist",
+    "display_name": "hard_temple_arcanist",
+    "hp": 206,
+    "combat_stats": {
+      "attack_level": 85,
+      "strength_level": 75,
+      "defense_level": 85,
+      "attack_bonus": 1311,
+      "strength_bonus": 51
+    },
+    "defensive_stats": {
+      "attack_defense": 112,
+      "strength_defense": 112,
+      "ranged_defense": 112,
+      "magic_defense": 112
+    },
+    "xp_drops": {
+      "combat": 1339
+    },
+    "drop_table": [
+      {
+        "item": "coins",
+        "chance": 0.9,
+        "quantity_min": 515,
+        "quantity_max": 1030
+      },
+      {
+        "item": "runite_arrow",
+        "chance": 0.25,
+        "quantity_min": 10,
+        "quantity_max": 20
+      },
+      {
+        "item": "wyrmfang_arrow",
+        "chance": 0.1,
+        "quantity_min": 3,
+        "quantity_max": 8
+      }
+    ],
+    "always_drops": [
+      {
+        "item": "dragon_bone",
+        "quantity": 1
+      }
+    ],
+    "tags": [
+      "hard_mode"
+    ]
+  }
+}

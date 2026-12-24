@@ -225,6 +225,12 @@ sealed class Screen(
         icon     = Icons.Filled.Star,
     )
 
+    object Trials : Screen(
+        route    = "trials",
+        labelRes = R.string.trials_title,
+        icon     = Icons.Filled.Star,
+    )
+
     object SeasonalEvent : Screen(
         route    = "seasonal_event",
         labelRes = R.string.seasonal_event_title,

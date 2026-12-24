@@ -6,15 +6,22 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fantasyidler.data.db.AppDatabase
 import com.fantasyidler.data.model.FarmingPatch
+import com.fantasyidler.data.model.FeatureState
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerExport
 import com.fantasyidler.data.model.PlayerFlags
+import com.fantasyidler.data.model.Tempering
 import com.fantasyidler.data.model.QuestProgress
 import com.fantasyidler.data.model.SkillSession
 import com.fantasyidler.data.model.SkillSessionExport
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.encodeToString
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -32,6 +39,7 @@ class SaveRoundTripTest {
     private lateinit var context: Context
     private lateinit var db: AppDatabase
     private lateinit var json: Json
+    private lateinit var gameData: GameDataRepository
     private lateinit var playerRepo: PlayerRepository
     private lateinit var sessionRepo: SessionRepository
     private lateinit var saveSlotRepo: SaveSlotRepository
@@ -43,7 +51,7 @@ class SaveRoundTripTest {
             .allowMainThreadQueries()
             .build()
         json = Json { ignoreUnknownKeys = true }
-        val gameData = GameDataRepository(context, json)
+        gameData = GameDataRepository(context, json)
         val dailyQuestRepo = DailyQuestRepository(gameData)
         val weeklyQuestRepo = WeeklyQuestRepository(gameData)
         val boostRepo = BoostRepository(gameData)
@@ -242,5 +250,193 @@ class SaveRoundTripTest {
         assertEquals(expected.isWorkerSession, actual.isWorkerSession)
         assertEquals(expected.efficiencyMultiplier, actual.efficiencyMultiplier)
         assertEquals(expected.workerSlot, actual.workerSlot)
+    }
+
+    // ------------------------------------------------------------------
+    // Player.featureState (per-feature state that replaced growing PlayerFlags)
+    // ------------------------------------------------------------------
+
+    private val demoSerializer = MapSerializer(String.serializer(), Int.serializer())
+
+    private suspend fun writeDemoFeature(value: Map<String, Int>) {
+        assertTrue(playerRepo.updateFeature("demo", demoSerializer, emptyMap()) { value })
+    }
+
+    private suspend fun demoFeature(): Map<String, Int> = playerRepo.getFeature("demo", demoSerializer, emptyMap())
+
+    /** The export JSON with feature_state removed, as an app version from before it would write it. */
+    private fun withoutFeatureState(exported: String): String {
+        val root = json.parseToJsonElement(exported).jsonObject
+        return json.encodeToString(JsonObject.serializer(), JsonObject(root - "feature_state"))
+    }
+
+    @Test
+    fun `feature state survives export, wipe and import`() = runBlocking {
+        seedCharacter(System.currentTimeMillis())
+        writeDemoFeature(mapOf("clears" to 7))
+        val exported = saveSlotRepo.exportFullSave()
+
+        playerRepo.resetProgression()
+        assertEquals(FeatureState.EMPTY, playerRepo.getOrCreatePlayer().featureState)
+
+        saveSlotRepo.importFullSave(exported, freezeSessionTimers = true)
+        assertEquals(mapOf("clears" to 7), demoFeature())
+    }
+
+    @Test
+    fun `a save from before feature state imports with it empty`() = runBlocking {
+        seedCharacter(System.currentTimeMillis())
+        val legacy = withoutFeatureState(saveSlotRepo.exportFullSave())
+        writeDemoFeature(mapOf("clears" to 1))
+
+        saveSlotRepo.importFullSave(legacy, freezeSessionTimers = true)
+        val player = playerRepo.getOrCreatePlayer()
+        assertEquals(FeatureState.EMPTY, player.featureState)
+        assertEquals(777_777L, player.coins)
+    }
+
+    @Test
+    fun `an ironman save signed before feature state existed still verifies`() = runBlocking {
+        playerRepo.resetProgression(ironman = true)
+        val legacy = withoutFeatureState(saveSlotRepo.exportFullSave())
+        assertFalse(saveSlotRepo.importFullSave(legacy, freezeSessionTimers = true))
+        assertTrue(json.decodeFromString<PlayerFlags>(playerRepo.getOrCreatePlayer().flags).ironman)
+    }
+
+    @Test
+    fun `an ironman save with feature state verifies and editing that state demotes it`() = runBlocking {
+        playerRepo.resetProgression(ironman = true)
+        writeDemoFeature(mapOf("clears" to 3))
+        val exported = saveSlotRepo.exportFullSave()
+
+        assertFalse(saveSlotRepo.importFullSave(exported, freezeSessionTimers = true))
+        assertEquals(mapOf("clears" to 3), demoFeature())
+
+        val root = json.parseToJsonElement(exported).jsonObject
+        val tampered = json.encodeToString(JsonObject.serializer(),
+            JsonObject(root + ("feature_state" to JsonPrimitive("{\"demo\":{\"clears\":99}}"))))
+        assertTrue(saveSlotRepo.importFullSave(tampered, freezeSessionTimers = true))
+        assertFalse(json.decodeFromString<PlayerFlags>(playerRepo.getOrCreatePlayer().flags).ironman)
+    }
+
+    @Test
+    fun `feature state follows its character through a slot switch`() = runBlocking {
+        seedCharacter(System.currentTimeMillis())
+        writeDemoFeature(mapOf("clears" to 5))
+
+        saveSlotRepo.switchTo(2)
+        assertEquals(FeatureState.EMPTY, playerRepo.getOrCreatePlayer().featureState)
+        assertFalse(saveSlotRepo.switchTo(1))
+        assertEquals(mapOf("clears" to 5), demoFeature())
+    }
+
+    @Test
+    fun `Hard Mode clears and Marks record through the repository and survive export and import`() = runBlocking {
+        val rung1 = com.fantasyidler.data.model.HardMode.LADDER.first()
+        repeat(com.fantasyidler.data.model.HardMode.MARK_CLEARS) { playerRepo.recordHardRun(rung1, died = false, kills = 100_000) }
+        assertEquals(null, playerRepo.recordHardRun("farm", died = false, kills = 5))
+        val before = playerRepo.getHardModeState()
+        assertTrue(rung1 in before.marks)
+        val exported = saveSlotRepo.exportFullSave()
+        playerRepo.resetProgression()
+        assertTrue(playerRepo.getHardModeState().marks.isEmpty())
+        saveSlotRepo.importFullSave(exported, freezeSessionTimers = true)
+        assertEquals(before, playerRepo.getHardModeState())
+    }
+
+    @Test
+    fun `Tempering spends the right stone, raises live stats, stops at III and survives export`() = runBlocking {
+        val key = "guardian_platebody"
+        val baseDef = gameData.baseEquipment.getValue(key).defenseBonus
+        db.playerDao().upsert(playerRepo.getOrCreatePlayer().copy(inventory = """{"$key":1,"cinder_whetstone":1,"forgefire_whetstone":2}"""))
+        assertEquals(PlayerRepository.TemperResult.NOT_OWNED, playerRepo.temperItem("void_reaver"))
+        assertEquals(PlayerRepository.TemperResult.NOT_TEMPERABLE, playerRepo.temperItem("heirloom_blade"))
+        assertEquals(PlayerRepository.TemperResult.TEMPERED, playerRepo.temperItem(key))
+        assertEquals(PlayerRepository.TemperResult.TEMPERED, playerRepo.temperItem(key))
+        // Tier II -> III needs a Starsteel Whetstone; the spare Forgefire one doesn't count.
+        assertEquals(PlayerRepository.TemperResult.NO_STONE, playerRepo.temperItem(key))
+        assertEquals(2, playerRepo.getHardModeState().tempers[key])
+        val inv: Map<String, Int> = json.decodeFromString(playerRepo.getOrCreatePlayer().inventory)
+        assertEquals(null, inv["cinder_whetstone"])
+        assertEquals(1, inv["forgefire_whetstone"])
+
+        playerRepo.syncEnchantOverlay()
+        assertEquals(kotlin.math.round(baseDef * 1.2).toInt(), gameData.equipment.getValue(key).defenseBonus)
+
+        db.playerDao().upsert(playerRepo.getOrCreatePlayer().copy(inventory = """{"$key":1,"starsteel_whetstone":3}"""))
+        assertEquals(PlayerRepository.TemperResult.TEMPERED, playerRepo.temperItem(key))
+        assertEquals(PlayerRepository.TemperResult.MAXED, playerRepo.temperItem(key))
+
+        val exported = saveSlotRepo.exportFullSave()
+        playerRepo.resetProgression()
+        saveSlotRepo.importFullSave(exported, freezeSessionTimers = true)
+        assertEquals(3, playerRepo.getHardModeState().tempers[key])
+    }
+
+    private suspend fun setInventory(inv: String, equipped: String? = null) {
+        val p = playerRepo.getOrCreatePlayer()
+        db.playerDao().upsert(p.copy(inventory = inv, equipped = equipped ?: p.equipped))
+    }
+    private suspend fun inventory(): Map<String, Int> = json.decodeFromString(playerRepo.getOrCreatePlayer().inventory)
+
+    @Test
+    fun `an Awakened fight costs one Effigy and normal bosses cost nothing`() = runBlocking {
+        setInventory("""{"dragon_effigy":1}""")
+        assertTrue(playerRepo.consumeEffigy("awakened_king_black_dragon"))
+        assertFalse(playerRepo.consumeEffigy("awakened_king_black_dragon"))
+        assertEquals(null, inventory()["dragon_effigy"])
+        assertTrue(playerRepo.consumeEffigy("king_black_dragon"))
+    }
+
+    @Test
+    fun `awakening spends a Core and the unique, and a worn unique becomes the Awakened one`() = runBlocking {
+        val aw = com.fantasyidler.data.model.HardMode.awakenedFor("balrog")!!
+        setInventory("""{"ember_core":1}""", equipped = """{"weapon_atk":"balrog_whip"}""")
+        assertFalse(playerRepo.awakenItem(aw))
+        setInventory("""{"ember_core":1,"balrog_whip":1}""", equipped = """{"weapon_atk":"balrog_whip"}""")
+        assertTrue(playerRepo.awakenItem(aw))
+        assertEquals(mapOf("awakened_balrog_whip" to 1), inventory())
+        assertEquals("awakened_balrog_whip", playerRepo.getEquipped()["weapon_atk"])
+    }
+
+    @Test
+    fun `sockets need Tempered III, swap gems back, and gems reach live stats and HP`() = runBlocking {
+        val key = "guardian_platebody"
+        setInventory("""{"$key":1,"tanzanite":1,"opal":1,"cinder_whetstone":1,"forgefire_whetstone":1,"starsteel_whetstone":1}""",
+            equipped = """{"body":"$key"}""")
+        assertEquals(PlayerRepository.SocketResult.NOT_TEMPERED_III, playerRepo.socketGem(key, "tanzanite"))
+        repeat(3) { assertEquals(PlayerRepository.TemperResult.TEMPERED, playerRepo.temperItem(key)) }
+        assertEquals(PlayerRepository.SocketResult.NO_GEM, playerRepo.socketGem(key, "jade"))
+        assertEquals(PlayerRepository.SocketResult.DONE, playerRepo.socketGem(key, "tanzanite"))
+        playerRepo.syncEnchantOverlay()
+        val tempered = Tempering.applyToItem(gameData.baseEquipment.getValue(key), 3).defenseBonus
+        assertEquals(tempered + 15, gameData.equipment.getValue(key).defenseBonus)
+
+        assertEquals(PlayerRepository.SocketResult.DONE, playerRepo.socketGem(key, "opal"))
+        assertEquals(1, inventory()["tanzanite"])
+        assertEquals(null, inventory()["opal"])
+        playerRepo.syncEnchantOverlay()
+        assertEquals(tempered, gameData.equipment.getValue(key).defenseBonus)
+        assertEquals(2, gameData.activeEnchants.hpLevels)
+
+        assertEquals(PlayerRepository.SocketResult.DONE, playerRepo.socketGem(key, null))
+        assertEquals(1, inventory()["opal"])
+        assertEquals(emptyMap<String, String>(), playerRepo.getHardModeState().sockets)
+    }
+
+    @Test
+    fun `Nullwing shortens player sessions only, and never for ironmen`() = runBlocking {
+        val boostRepo = BoostRepository(gameData)
+        db.playerDao().upsert(playerRepo.getOrCreatePlayer().copy(pets = """[{"id":"nullwing","boost_percent":0}]"""))
+        playerRepo.syncEnchantOverlay()
+        assertEquals(1.0, gameData.petSessionMinutesOff, 1e-9)
+        val flags = playerRepo.getFlags()
+        assertEquals(1.0, boostRepo.sessionFloorReductionMin(flags), 1e-9)
+        assertEquals(0.0, boostRepo.sessionFloorReductionMin(flags, includePets = false), 1e-9)
+        assertEquals(0.0, boostRepo.sessionFloorReductionMin(flags.copy(ironman = true)), 1e-9)
+        // At max agility a 1-minute Nullwing takes a session from 40 to 39 minutes.
+        assertEquals(39 * 60_000L, com.fantasyidler.simulator.SkillSimulator.sessionDurationMs(99, 1.0))
+        assertEquals(28 * 60_000L, com.fantasyidler.simulator.SkillSimulator.sessionDurationMs(99, 12.0))
+        assertEquals(28 * 60_000L, com.fantasyidler.simulator.SkillSimulator.sessionDurationMs(99, 20.0))
     }
 }

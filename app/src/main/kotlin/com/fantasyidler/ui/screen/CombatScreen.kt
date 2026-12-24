@@ -130,6 +130,7 @@ fun CombatScreen(
     initialDungeonKey:  String?            = null,
     initialBossKey:     String?            = null,
     onNavigateToTower:  () -> Unit         = {},
+    onNavigateToTrials: () -> Unit         = {},
     onNavigateToPrestige: (String) -> Unit = {},
 ) {
     val state            by viewModel.uiState.collectAsState()
@@ -240,7 +241,7 @@ fun CombatScreen(
                                 dungeons       = visibleDungeons,
                                 // Raid bosses included: the banner resolves the boss's name,
                                 // emoji, and HP panel from this list.
-                                bosses         = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked) + (if (state.onElderIsle) emptyList() else viewModel.raidBossList()),
+                                bosses         = viewModel.bossList(state.monumentComplete, state.dockBuilt, state.totalLevel, state.onElderIsle, state.hasFullElderSet, state.storyBossUnlocked) + (if (state.onElderIsle) emptyList() else viewModel.raidBossList() + viewModel.awakenedBossList),
                                 hiredMercs     = state.hiredMercs,
                                 enemies        = viewModel.enemyMap,
                                 skillLevels    = state.skillLevels,
@@ -277,6 +278,7 @@ fun CombatScreen(
                                 onDungeon           = viewModel::selectDungeon,
                                 onBoss              = viewModel::selectBoss,
                                 onTower             = onNavigateToTower,
+                                onTrials            = onNavigateToTrials,
                                 onOpenMercCamp      = { showMercCamp = true },
                                 onElderIsle         = state.onElderIsle,
                                 hasFullElderSet     = state.hasFullElderSet,
@@ -289,6 +291,7 @@ fun CombatScreen(
                                 allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
                                 heirloomXp     = invState.heirloomXp,
                                 enchantments   = invState.enchantments,
+                                tempers        = invState.tempers,
                                 context        = context,
                                 totalAttack    = state.totalAttack,
                                 totalStrength  = state.totalStrength,
@@ -383,6 +386,7 @@ fun CombatScreen(
                                 onDungeon           = viewModel::selectDungeon,
                                 onBoss              = viewModel::selectBoss,
                                 onTower             = onNavigateToTower,
+                                onTrials            = onNavigateToTrials,
                                 onOpenMercCamp      = { showMercCamp = true },
                                 onElderIsle         = state.onElderIsle,
                                 hasFullElderSet     = state.hasFullElderSet,
@@ -395,6 +399,7 @@ fun CombatScreen(
                                 allEquipment   = invState.resolvedEquipment(inventoryVm.allEquipment),
                                 heirloomXp     = invState.heirloomXp,
                                 enchantments   = invState.enchantments,
+                                tempers        = invState.tempers,
                                 context        = context,
                                 totalAttack    = state.totalAttack,
                                 totalStrength  = state.totalStrength,
@@ -597,6 +602,7 @@ private fun CombatSelectionList(
     onDungeon: (DungeonData) -> Unit,
     onBoss: (BossData) -> Unit,
     onTower: () -> Unit = {},
+    onTrials: () -> Unit = {},
     onOpenMercCamp: () -> Unit = {},
     onElderIsle: Boolean = false,
     hasFullElderSet: Boolean = false,
@@ -609,6 +615,7 @@ private fun CombatSelectionList(
         // dungeons + boss chain and doesn't participate in tower progression.
         if (!onElderIsle) {
             item { TowerEntryRow(bestFloor = towerBestFloor, isQueueFull = isQueueFull, onTap = onTower) }
+            item { TrialsEntryRow(onTap = onTrials) }
         }
         items(dungeons) { dungeon ->
             // Lore dungeons need discovery on top of the level gate, not instead of it,
@@ -700,6 +707,7 @@ private fun CombatGearTab(
     enchantments: Map<String, List<EnchantLine>>,
     context: Context,
     totalAttack: Int,
+    tempers: Map<String, Int> = emptyMap(),
     totalStrength: Int,
     totalDefense: Int,
     activeWeaponSlot: String?,
@@ -792,6 +800,7 @@ private fun CombatGearTab(
                 equipment = allEquipment[equipped[weaponSlot]],
                 heirloomXp = heirloomXp,
                 enchants  = equipped[weaponSlot]?.let { enchantments[it] }.orEmpty(),
+                temperTier = equipped[weaponSlot]?.let { tempers[it] } ?: 0,
                 onTap     = { onSlotTap(weaponSlot) },
                 onUnequip = { onUnequip(weaponSlot) },
             )
@@ -830,6 +839,7 @@ private fun CombatGearTab(
                 equipment = allEquipment[equipped[slot]],
                 heirloomXp = heirloomXp,
                 enchants  = equipped[slot]?.let { enchantments[it] }.orEmpty(),
+                temperTier = equipped[slot]?.let { tempers[it] } ?: 0,
                 onTap     = { onSlotTap(slot) },
                 onUnequip = { onUnequip(slot) },
             )
@@ -1238,6 +1248,40 @@ private fun BossRow(
         }
     }
     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+}
+
+/** Combat tab entry into Hard Mode (the Trials ladder). */
+@Composable
+private fun TrialsEntryRow(onTap: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onTap)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier         = Modifier.size(36.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text = "⚔️", style = MaterialTheme.typography.titleLarge)
+        }
+        Spacer(Modifier.width(8.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text       = stringResource(R.string.trials_title),
+                style      = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
+            )
+            Text(
+                text     = stringResource(R.string.trials_entry_card_desc),
+                style    = MaterialTheme.typography.bodySmall,
+                color    = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
 }
 
 @Composable

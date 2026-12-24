@@ -1,0 +1,14 @@
+• Trials (Hard Mode): the 12 story dungeons rebuilt as an endgame ladder, found under the Tower on the Combat tab
+• Each rung has its own twist, like imps that dodge arrows, enemies that rise again or a style that deals no damage today
+• Clear a rung 30 times (survive and hit the kill target) to earn its Conqueror's Mark and open the next
+• Tempering: Whetstones from the Trials raise a weapon or armor piece's bonuses by up to 30%, and stack with enchants
+• Awakened bosses: burn an Effigy from a normal kill to fight a far stronger King Black Dragon, Demon Lord, Kraken, Vault Guardian, Gothic Ember or Void Sovereign
+• Each Awakened boss is weak to one combat style and drops a Core that awakens one of its best items
+• Boss gems: socket them into Tempered III gear for extra stats
+• New gear: the Dragonbone Longbow and Wyrmfang arrows
+• New pet: Nullwing, which makes your sessions up to 2 minutes shorter
+• New titles Unbroken and Awakened Godslayer, 8 Trials achievements and 5 hidden ones
+• The race change warning no longer says your old race's upgrades get refunded; they stay active, as they always have
+• Daily and weekly automatic backups no longer sometimes save twice a few seconds apart around 5am
+• The siege Mage Tower now lasts as long as the Archer Tower; its supply counts spells instead of runes, so pricier spells no longer run dry early
+• Best available for the siege Mage Tower no longer stocks nothing when you hold a few runes of a stronger spell than you can cast

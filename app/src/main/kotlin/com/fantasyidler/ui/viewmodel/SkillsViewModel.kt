@@ -1113,7 +1113,7 @@ class SkillsViewModel @Inject constructor(
     fun snackbarConsumed() = _uiState.update { it.copy(snackbarMessage = null) }
     fun petDialogConsumed() = _uiState.update { it.copy(petFoundName = null) }
 
-    fun bossDurationMinutes(activityKey: String): Int? = gameData.bosses[activityKey]?.durationMinutes
+    fun bossDurationMinutes(activityKey: String): Int? = gameData.combatBoss(activityKey)?.durationMinutes
 
     fun prestigeSkill(skillName: String) {
         viewModelScope.launch {

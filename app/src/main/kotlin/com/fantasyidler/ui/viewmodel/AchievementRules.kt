@@ -5,6 +5,9 @@ import com.fantasyidler.data.json.PrestigeNodeData
 import com.fantasyidler.data.model.EnchantQuality
 import com.fantasyidler.data.model.EnchantTier
 import com.fantasyidler.data.model.EquipSlot
+import com.fantasyidler.data.model.HardMode
+import com.fantasyidler.data.model.HardModeState
+import com.fantasyidler.data.model.Tempering
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.Skills
@@ -24,6 +27,8 @@ class AchievementState(
     val completedQuests: Int,
     val enchantMult: Double,
     val gameData: GameDataRepository,
+    /** Hard Mode progress (from Player.featureState). */
+    val hard: HardModeState = HardModeState(),
 ) {
     val totalLevel by lazy { totalLevelFrom(levels) }
     val combatLevel by lazy { combatLevelFrom(levels) }
@@ -157,7 +162,25 @@ object AchievementRules {
         def("enchant_99",          "Enchanting", R.string.achievement_enchant_99_name,          R.string.achievement_enchant_99_desc,          "📜") { s ->
             (s.levels[Skills.ENCHANTING] ?: 1) >= 99 || (s.prestige[Skills.ENCHANTING] ?: 0) >= 1
         },
+        def("trials_first_mark",  TRIALS_GROUP, R.string.achievement_trials_first_mark_name,  R.string.achievement_trials_first_mark_desc,  "🏅") { it.hard.marks.isNotEmpty() },
+        def("trials_unbroken",    TRIALS_GROUP, R.string.achievement_trials_unbroken_name,    R.string.achievement_trials_unbroken_desc,    "🏆") { it.hard.marks.size >= HardMode.LADDER.size },
+        def("trials_tempered",    TRIALS_GROUP, R.string.achievement_trials_tempered_name,    R.string.achievement_trials_tempered_desc,    "⚒️") { s -> s.hard.tempers.values.any { it >= Tempering.MAX_TIER } },
+        def("trials_forged_anew", TRIALS_GROUP, R.string.achievement_trials_forged_anew_name, R.string.achievement_trials_forged_anew_desc, "🔨") { s ->
+            s.hard.tempers.values.count { it >= Tempering.MAX_TIER } >= TRIALS_FULL_SET
+        },
+        def("trials_awakened",    TRIALS_GROUP, R.string.achievement_trials_awakened_name,    R.string.achievement_trials_awakened_desc,    "🌅") { it.hard.awakened.isNotEmpty() },
+        def("trials_awakened_godslayer", TRIALS_GROUP, R.string.achievement_trials_awakened_godslayer_name, R.string.achievement_trials_awakened_godslayer_desc, "👑") { s ->
+            HardMode.AWAKENED.all { (s.flags.enemyKills[it.awakenedKey] ?: 0) > 0 }
+        },
+        def("trials_voidbreaker", TRIALS_GROUP, R.string.achievement_trials_voidbreaker_name, R.string.achievement_trials_voidbreaker_desc, "🌌") { s ->
+            (s.flags.enemyKills["awakened_void_sovereign"] ?: 0) > 0
+        },
+        def("trials_set_in_stone", TRIALS_GROUP, R.string.achievement_trials_set_in_stone_name, R.string.achievement_trials_set_in_stone_desc, "💎") { it.hard.sockets.size >= TRIALS_FULL_SET },
     )
+
+    const val TRIALS_GROUP = "Trials"
+    /** A full Tempered set: 8 armor slots plus the 4 weapon slots (Signet excluded). */
+    const val TRIALS_FULL_SET = 12
 
     val IDS: Set<String> = ALL.map { it.id }.toSet()
 

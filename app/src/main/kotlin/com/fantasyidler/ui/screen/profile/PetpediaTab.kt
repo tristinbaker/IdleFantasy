@@ -54,6 +54,8 @@ import com.fantasyidler.ui.screen.PetIcon
 import com.fantasyidler.ui.screen.SlotSectionHeader
 import com.fantasyidler.ui.screen.ascensionStars
 import com.fantasyidler.ui.screen.petBoostText
+import com.fantasyidler.ui.screen.SESSION_MINUTES_EFFECT
+import com.fantasyidler.ui.screen.sessionMinutesBoostText
 import com.fantasyidler.ui.screen.rarityName
 import com.fantasyidler.ui.screen.typeName
 import com.fantasyidler.ui.theme.ScaledSheetContent
@@ -234,11 +236,13 @@ private fun PetpediaRow(entry: PetpediaEntry, owned: Boolean, xp: Long, ascensio
         Spacer(Modifier.width(8.dp))
         // The boost the old Pets tab showed: what it gives right now if owned, its base if not.
         Column(horizontalAlignment = Alignment.End) {
+            val shownPercent = if (owned) PetBattle.boostPercent(pet.boostPercent, xp) else pet.boostPercent
             Text(
-                text  = stringResource(
+                text  = if (pet.effectType == SESSION_MINUTES_EFFECT) sessionMinutesBoostText(LocalContext.current, shownPercent)
+                        else stringResource(
                     if (pet.effectType == "coin_boost") R.string.format_coin_boost_percent
                     else R.string.format_xp_boost_percent,
-                    if (owned) PetBattle.boostPercent(pet.boostPercent, xp) else pet.boostPercent,
+                    shownPercent,
                 ),
                 style = MaterialTheme.typography.labelMedium,
                 color = if (owned) MaterialTheme.colorScheme.primary

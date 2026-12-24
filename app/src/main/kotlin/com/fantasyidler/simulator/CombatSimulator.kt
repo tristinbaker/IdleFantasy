@@ -1,6 +1,7 @@
 package com.fantasyidler.simulator
 
 import com.fantasyidler.data.json.BossData
+import com.fantasyidler.data.json.DungeonAffix
 import com.fantasyidler.data.json.DungeonData
 import com.fantasyidler.data.json.EnemyData
 import com.fantasyidler.data.model.SessionFrame
@@ -111,6 +112,16 @@ object CombatSimulator {
 
         val rnd = random
 
+        // Hard Mode affix state. Every affix branch below is skipped (and draws no random
+        // numbers) when the dungeon has no affix, so normal dungeons simulate exactly as before.
+        val affix = dungeon.affix
+        val affixType = affix?.type
+        val playerFamily = DungeonAffix.styleFamily(combatStyle)
+        var enemyAttacksThisFight = 0
+        var enemyAttackCount = 0
+        var revivedThisFight = false
+        var burnCarry = 0.0
+
         for (minute in 1..60) {
             val frameItems     = mutableMapOf<String, Int>()
             val frameXpBySkill = mutableMapOf<String, Long>()
@@ -118,6 +129,7 @@ object CombatSimulator {
             val frameFood   = mutableMapOf<String, Int>()
             val frameArrows = mutableMapOf<String, Int>()
             var frameRunesUsed = 0
+            var frameStolen = 0
 
             var enemyKey = carryoverEnemyKey ?: spawnPool[rnd.nextInt(spawnPool.size)]
             carryoverEnemyKey = null
@@ -180,6 +192,7 @@ object CombatSimulator {
             // --- Tick-by-tick combat loop ---
             val savedCarryoverHp = carryoverEnemyHp.also { carryoverEnemyHp = 0 }
             var enemyHp = if (savedCarryoverHp > 0) savedCarryoverHp else enemy.hp
+            if (savedCarryoverHp <= 0) { enemyAttacksThisFight = 0; revivedThisFight = false }
             var kills = 0
             val framePlayerHits  = mutableListOf<Int>()
             val frameEnemyHits   = mutableListOf<Int>()
@@ -188,7 +201,7 @@ object CombatSimulator {
 
             for (tick in 0 until ticksPerFrame) {
                 // Player attacks (ranged is capped by arrow supply)
-                val pDmg = when (combatStyle) {
+                var pDmg = when (combatStyle) {
                     "ranged" -> {
                         while (arrowsLeft == 0 && arrowTierIdx + 1 < arrowTiers.size) {
                             arrowTierIdx++
@@ -223,8 +236,37 @@ object CombatSimulator {
                         dmg
                     }
                 }
+                var reflected = 0
+                if (affix != null) {
+                    if (affixType == DungeonAffix.HEXFIRE && pDmg > 0 && playerFamily != "magic" &&
+                        rnd.nextDouble() < affix.magnitude) pDmg = 0
+                    if (affixType == DungeonAffix.HELLFORGED && affix.immuneStyle == playerFamily) pDmg = 0
+                    // Warded: a miss lets the ward strike back for a share of the enemy's max hit,
+                    // scaled by attack speed so faster weapons (more swings, more misses) pay the
+                    // same per second; only accuracy matters.
+                    if (affixType == DungeonAffix.WARDED && pDmg == 0) {
+                        reflected = (enemyMaxHit * affix.magnitude * speed / BASE_ATTACK_SPEED_SEC).roundToInt()
+                    }
+                }
                 framePlayerHits += pDmg
                 enemyHp -= pDmg
+                // Restless: the first death of each enemy raises its "_risen" form unless the
+                // blow was magic or overkilled enough. It isn't a kill (no loot or XP); the spawn
+                // chain records the risen form so replays follow it.
+                if (enemyHp <= 0 && affix != null && affix.type == DungeonAffix.RESTLESS && !revivedThisFight &&
+                    playerFamily != "magic" && -enemyHp < enemy.hp * affix.magnitude
+                ) {
+                    val risenKey = enemyKey + "_risen"
+                    val risen = enemies[risenKey]
+                    if (risen != null) {
+                        revivedThisFight = true
+                        enemyKey = risenKey
+                        enemy    = risen
+                        frameSpawnsAfterKills += enemyKey
+                        refreshCombatStats()
+                        enemyHp  = enemy.hp
+                    }
+                }
                 if (enemyHp <= 0) {
                     kills++
                     frameKillsByEnemy[enemyKey] = (frameKillsByEnemy[enemyKey] ?: 0) + 1
@@ -249,6 +291,8 @@ object CombatSimulator {
                     frameSpawnsAfterKills += enemyKey
                     refreshCombatStats()
                     enemyHp  = enemy.hp
+                    enemyAttacksThisFight = 0
+                    revivedThisFight = false
                 }
 
                 // Enemy attacks on a fixed 2.4s cadence, independent of player speed
@@ -256,7 +300,48 @@ object CombatSimulator {
                 var eDmg = 0
                 while (enemyClock >= BASE_ATTACK_SPEED_SEC - 1e-9) {
                     enemyClock -= BASE_ATTACK_SPEED_SEC
-                    if (rnd.nextDouble() < enemyHitChance) eDmg += rnd.nextInt(0, enemyMaxHit + 1)
+                    if (affix == null) {
+                        if (rnd.nextDouble() < enemyHitChance) eDmg += rnd.nextInt(0, enemyMaxHit + 1)
+                        continue
+                    }
+                    repeat(if (affixType == DungeonAffix.STAMPEDE) 2 else 1) {
+                        enemyAttackCount++
+                        enemyAttacksThisFight++
+                        val breath = affixType == DungeonAffix.DRAGONFIRE && affix.period > 0 && enemyAttackCount % affix.period == 0
+                        // Dragonfire's breath still has to land (defense matters); when it does it's
+                        // a fixed big hit, so a late eat threshold risks a one-shot.
+                        if (breath) {
+                            if (rnd.nextDouble() < enemyHitChance) eDmg += (enemyMaxHit * affix.magnitude).roundToInt()
+                        } else if (rnd.nextDouble() < enemyHitChance) {
+                            val maxHit = if (affixType == DungeonAffix.BLOODRAGE) {
+                                val missing = (1.0 - enemyHp.toDouble() / enemy.hp.coerceAtLeast(1)).coerceIn(0.0, 1.0)
+                                (enemyMaxHit * (1.0 + affix.magnitude * missing)).roundToInt()
+                            } else enemyMaxHit
+                            var hit = rnd.nextInt(0, maxHit + 1)
+                            if (affixType == DungeonAffix.AMBUSH && enemyAttacksThisFight <= affix.period) {
+                                hit = (hit * affix.magnitude).roundToInt()
+                            }
+                            if (affixType == DungeonAffix.CUTPURSE && hit > 0 && frameItems.isNotEmpty() &&
+                                rnd.nextDouble() < affix.magnitude
+                            ) {
+                                val stolen = frameItems.keys.elementAt(rnd.nextInt(frameItems.size))
+                                val left = (frameItems[stolen] ?: 0) - 1
+                                if (left > 0) frameItems[stolen] = left else frameItems.remove(stolen)
+                                frameStolen++
+                            }
+                            eDmg += hit
+                        }
+                    }
+                }
+                if (affix != null) {
+                    eDmg += reflected
+                    if (affixType == DungeonAffix.SCORCHED) {
+                        // Burn is per 2.4 s of fight time, so faster weapons don't take more of it.
+                        burnCarry += affix.magnitude * speed / BASE_ATTACK_SPEED_SEC
+                        val burn = burnCarry.toInt()
+                        burnCarry -= burn
+                        eDmg += burn
+                    }
                 }
                 frameEnemyHits += eDmg
                 currentHp      -= eDmg
@@ -276,7 +361,9 @@ object CombatSimulator {
                 while (ate && totalFoodEaten < 300) {
                     ate = false
                     val foodKey = foodOrder.firstOrNull { (foodSupply[it] ?: 0) > 0 } ?: break
-                    val heal = foodHealValues[foodKey] ?: break
+                    val baseHeal = foodHealValues[foodKey] ?: break
+                    val heal = if (affixType == DungeonAffix.VENOM) (baseHeal * (1.0 - affix!!.magnitude)).roundToInt().coerceAtLeast(1)
+                               else baseHeal
                     // The max-HP check stops an enemy that out-hits the player's whole pool from
                     // triggering endless eating at full health (issue #2198).
                     if (currentHp < maxHp && (currentHp <= enemyMaxHit || currentHp <= maxHp * eatThresholdFraction)) {
@@ -325,6 +412,7 @@ object CombatSimulator {
                     maxHp        = maxHp,
                     foodAtStart  = if (frames.isEmpty()) equippedFood else emptyMap(),
                     statsAtStart = if (frames.isEmpty()) statsAtStart else emptyMap(),
+                    stolen       = frameStolen,
                 )
             )
             runningTotal += frameXp
@@ -333,7 +421,10 @@ object CombatSimulator {
         }
 
         // Roll dungeon rare drops once per completed run (not per kill).
-        if (frames.isNotEmpty() && !frames.last().died && dungeon.rareDrops.isNotEmpty()) {
+        // A Hard dungeon's run only counts (and rolls) once it reaches its kill quota.
+        if (frames.isNotEmpty() && !frames.last().died && dungeon.rareDrops.isNotEmpty() &&
+            (dungeon.clearKills <= 0 || frames.sumOf { it.kills } >= dungeon.clearKills)
+        ) {
             val lastFrame = frames.last()
             val rareItems = lastFrame.items.toMutableMap()
             for (rare in dungeon.rareDrops) {
@@ -467,10 +558,11 @@ object CombatSimulator {
         var arrowTierIdx = 0
         var arrowsLeft   = arrowTiers.getOrNull(0)?.second ?: if (combatStyle == "ranged") 0 else Int.MAX_VALUE
         var runesLeft    = availableRunes
-        val playerHitChance = when {
-            effAtk > bossDefence -> 1.0 - bossDefence / (2.0 * effAtk.coerceAtLeast(1))
-            else                 -> effAtk / (2.0 * bossDefence.coerceAtLeast(1))
+        fun hitChanceVs(defence: Int) = when {
+            effAtk > defence -> 1.0 - defence / (2.0 * effAtk.coerceAtLeast(1))
+            else             -> effAtk / (2.0 * defence.coerceAtLeast(1))
         }.coerceIn(0.10, 0.95)
+        var playerHitChance = hitChanceVs(bossDefence)
 
         // Raid-tier enrage: below a full party (player + MercenaryRepository.MAX_PARTY mercs)
         // the boss hits proportionally harder and more often, so a maxed solo player cannot
@@ -541,6 +633,24 @@ object CombatSimulator {
 
         val rnd = random
 
+        // Awakened mechanics. Null on every normal boss, which then fights exactly as before.
+        val mech = boss.awakened
+        val playerFamily = DungeonAffix.styleFamily(combatStyle)
+        var curBossMax = bossMax
+        var addHpLeft = 0
+        var bossAttackCount = 0
+        var phaseMult = 1.0
+        fun refreshPhase() {
+            val phase = mech?.phases
+                ?.filter { currentBossHp.toLong() * 100 <= it.belowHpPct.toLong() * boss.hp }
+                ?.minByOrNull { it.belowHpPct }
+            val mult = if (phase != null && phase.resistStyle == playerFamily) phase.resistMult else 1.0
+            if (mult != phaseMult) {
+                phaseMult = mult
+                playerHitChance = hitChanceVs((bossDefence * mult).roundToInt())
+            }
+        }
+
         outer@ while (frames.size < maxFrames) {
             val pHits       = mutableListOf<Int>()
             val eHits       = mutableListOf<Int>()
@@ -550,9 +660,20 @@ object CombatSimulator {
             val frameFood   = mutableMapOf<String, Int>()
             val frameArrows = mutableMapOf<String, Int>()
             var frameRunesUsed = 0
+            val fAddHits   = mutableListOf<Int>()
+            val fBossHeals = mutableListOf<Int>()
+            if (mech != null) {
+                val minute = frames.size + 1
+                if (mech.enrageMinute > 0 && minute >= mech.enrageMinute) {
+                    curBossMax = (bossMax * (1.0 + mech.enrageStep * (minute - mech.enrageMinute + 1))).roundToInt()
+                }
+                if (mech.addEveryMinutes > 0 && frames.isNotEmpty() && frames.size % mech.addEveryMinutes == 0 && addHpLeft <= 0) {
+                    addHpLeft = mech.addHp
+                }
+            }
 
             for (tick in 0 until ticksPerFrame) {
-                val pDmg = when (combatStyle) {
+                var pDmg = when (combatStyle) {
                     "ranged" -> {
                         while (arrowsLeft == 0 && arrowTierIdx + 1 < arrowTiers.size) {
                             arrowTierIdx++
@@ -585,6 +706,20 @@ object CombatSimulator {
                             pDoubleHitTicks += tick
                         }
                         dmg
+                    }
+                }
+                if (mech != null) {
+                    refreshPhase()
+                    if (mech.weakStyle == playerFamily && pDmg > 0) pDmg = (pDmg * mech.weakMult).roundToInt()
+                    if (mech.addEveryMinutes > 0) {
+                        // A living minion takes the player's hits first; whatever kills it carries to the boss.
+                        val toAdd = minOf(pDmg, addHpLeft)
+                        addHpLeft -= toAdd
+                        pDmg -= toAdd
+                        fAddHits.add(toAdd)
+                        val heal = if (addHpLeft > 0) minOf(mech.addHealPerTick, boss.hp - currentBossHp).coerceAtLeast(0) else 0
+                        currentBossHp += heal
+                        fBossHeals.add(heal)
                     }
                 }
                 currentBossHp -= pDmg
@@ -621,6 +756,8 @@ object CombatSimulator {
                         allyHits       = aHits,
                         alliesDown     = mercHp.count { it <= 0 },
                         allyHpAfter    = mercHp.toList(),
+                        addHits        = fAddHits,
+                        bossHeals      = fBossHeals,
                     ))
                     break@outer
                 }
@@ -632,7 +769,10 @@ object CombatSimulator {
                 while (bossClock >= BASE_ATTACK_SPEED_SEC - 1e-9) {
                     bossClock -= BASE_ATTACK_SPEED_SEC
                     if (mercenaries.isEmpty()) {
-                        if (rnd.nextDouble() < bossHitChance) bDmg += rnd.nextInt(0, bossMax + 1)
+                        bossAttackCount++
+                        if (mech != null && mech.burstEveryAttacks > 0 && bossAttackCount % mech.burstEveryAttacks == 0) {
+                            bDmg += (curBossMax * mech.burstMult).roundToInt()
+                        } else if (rnd.nextDouble() < bossHitChance) bDmg += rnd.nextInt(0, curBossMax + 1)
                     } else {
                         val livingMercs = mercenaries.indices.filter { mercHp[it] > 0 }
                         val target = rnd.nextInt(1 + livingMercs.size)
@@ -668,6 +808,8 @@ object CombatSimulator {
                         allyHits       = aHits,
                         alliesDown     = mercHp.count { it <= 0 },
                         allyHpAfter    = mercHp.toList(),
+                        addHits        = fAddHits,
+                        bossHeals      = fBossHeals,
                     ))
                     break@outer
                 }
@@ -681,7 +823,7 @@ object CombatSimulator {
                     val foodKey = foodOrder.firstOrNull { (foodSupply[it] ?: 0) > 0 } ?: break
                     val heal = foodHealValues[foodKey] ?: break
                     // See simulateDungeon: never eat at full HP (issue #2198).
-                    if (currentHp < maxHp && (currentHp <= bossMax || currentHp <= maxHp * eatThresholdFraction)) {
+                    if (currentHp < maxHp && (currentHp <= curBossMax || currentHp <= maxHp * eatThresholdFraction)) {
                         currentHp            = minOf(maxHp, currentHp + heal)
                         foodSupply[foodKey]  = (foodSupply[foodKey] ?: 0) - 1
                         frameFood[foodKey]   = (frameFood[foodKey] ?: 0) + 1
@@ -707,6 +849,8 @@ object CombatSimulator {
                     allyHits       = aHits,
                     alliesDown     = mercHp.count { it <= 0 },
                     allyHpAfter    = mercHp.toList(),
+                    addHits        = fAddHits,
+                    bossHeals      = fBossHeals,
                 ))
             }
         }
@@ -720,7 +864,7 @@ object CombatSimulator {
             }
             val partyHpLeft = currentHp + mercHp.filter { it > 0 }.sum()
             val playerDps = (playerMax / 2.0) * playerHitChance / speed + mercDps
-            val bossDps   = (bossMax / 2.0) * bossHitChance / BASE_ATTACK_SPEED_SEC
+            val bossDps   = (curBossMax / 2.0) * bossHitChance / BASE_ATTACK_SPEED_SEC
             won = timeoutWon(currentBossHp, partyHpLeft, playerDps, bossDps)
             val stub = SessionFrame(
                 minute = frames.size, xpGain = 0, xpBefore = 0L, xpAfter = 0L,

@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.fantasyidler.BuildConfig
 import com.fantasyidler.R
+import com.fantasyidler.data.model.HardMode
 import com.fantasyidler.data.json.BossData
 import com.fantasyidler.data.json.DungeonData
 import com.fantasyidler.data.json.EnemyData
@@ -137,8 +138,10 @@ internal fun CombatSessionBanner(
         if (floor != null) TowerScaling.scaledEnemies(floor, enemies) else enemies
     }
     val sessionBoss = bosses.firstOrNull { it.id == session.activityKey }
-    val dungeonName = dungeons.firstOrNull { it.name == session.activityKey }
-        ?.let { GameStrings.dungeonName(context, it.name) }
+    // Hard Mode rungs aren't in the normal dungeon list; their key resolves like any dungeon's.
+    val dungeonName = (dungeons.firstOrNull { it.name == session.activityKey }?.name
+        ?: session.activityKey.takeIf { HardMode.isHard(it) })
+        ?.let { GameStrings.dungeonName(context, it) }
         ?: sessionBoss?.let { GameStrings.bossName(context, it.id) }
         ?: run {
             if (session.skillName == "tower") {
@@ -311,7 +314,10 @@ internal fun CombatSessionBanner(
                         val prevDmg = frames.take(currentFrameIdx).sumOf { it.playerHits.sum() + it.allyHits.sum() }
                         val curDmg = (currentFrame?.playerHits?.take(tickInFrame + 1)?.sum() ?: 0) +
                             (currentFrame?.allyHits?.take(tickInFrame + 1)?.sum() ?: 0)
-                        (currentBoss.hp - prevDmg - curDmg).coerceAtLeast(0)
+                        // Awakened minions heal the boss; their healing is recorded per tick.
+                        val healed = frames.take(currentFrameIdx).sumOf { it.bossHeals.sum() } +
+                            (currentFrame?.bossHeals?.take(tickInFrame + 1)?.sum() ?: 0)
+                        (currentBoss.hp - prevDmg - curDmg + healed).coerceIn(0, currentBoss.hp)
                     }
                     currentEnemy != null -> replayState?.enemyHp ?: currentEnemy.hp
                     else -> currentEnemy?.hp ?: 0
@@ -323,6 +329,7 @@ internal fun CombatSessionBanner(
                 val combatLog = remember(currentFrameIdx, halfTickInFrame) {
                     buildList<CombatLogEntry> {
                         fun nameOf(key: String) = enemyDisplayName(key)
+                        val minionName = context.getString(R.string.awakened_minion)
                         fun fullHpOf(key: String) = if (!isBoss) enemies[key]?.hp ?: Int.MAX_VALUE else Int.MAX_VALUE
                         var key = ""
                         var hp = 0
@@ -337,12 +344,17 @@ internal fun CombatSessionBanner(
                             var killIdx = 0
                             val lastTick = if (i < currentFrameIdx) maxOf(f.playerHits.size, f.enemyHits.size) - 1 else tickInFrame
                             for (t in 0..lastTick) {
-                                f.playerHits.getOrNull(t)?.let { dmg ->
+                                // Awakened minions take hits before the boss; show those as minion hits.
+                                f.addHits.getOrNull(t)?.takeIf { it > 0 }
+                                    ?.let { add(CombatLogEntry(true, it, minionName)) }
+                                f.playerHits.getOrNull(t)?.takeIf { it > 0 || f.addHits.getOrNull(t).let { a -> a == null || a == 0 } }?.let { dmg ->
                                     add(CombatLogEntry(true, dmg, eName, doubleHit = t in f.doubleHitTicks))
                                     hp -= dmg
                                     if (hp <= 0) {
-                                        add(CombatLogEntry(false, 0, eName, isKill = true))
-                                        key = f.spawnsAfterKills.getOrNull(killIdx) ?: key
+                                        // A Restless enemy rising again isn't a kill.
+                                        val next = f.spawnsAfterKills.getOrNull(killIdx)
+                                        if (next != key + RISEN_SUFFIX) add(CombatLogEntry(false, 0, eName, isKill = true))
+                                        key = next ?: key
                                         killIdx++
                                         hp = fullHpOf(key)
                                         eName = nameOf(key)
@@ -780,6 +792,9 @@ internal fun CombatSessionBanner(
     }
 }
 
+/** Restless enemies rise again as this key suffix (see CombatSimulator). */
+private const val RISEN_SUFFIX = "_risen"
+
 /** Tick-exact dungeon replay result: the enemy under attack, its remaining HP, and this frame's per-type kills. */
 private data class FrameReplayState(
     val enemyKey: String,
@@ -825,8 +840,10 @@ private fun replayFrameAt(
     for (dmg in frame.playerHits.take(tickInFrame + 1)) {
         hp -= dmg
         if (hp <= 0) {
-            kills[key] = (kills[key] ?: 0) + 1
-            resetTo(frame.spawnsAfterKills.getOrNull(killIdx) ?: key)
+            val next = frame.spawnsAfterKills.getOrNull(killIdx)
+            // A Restless enemy rising again isn't a kill (the simulator doesn't count it either).
+            if (next != key + RISEN_SUFFIX) kills[key] = (kills[key] ?: 0) + 1
+            resetTo(next ?: key)
             killIdx++
         }
     }

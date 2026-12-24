@@ -43,5 +43,10 @@ object HiddenAchievementCatalog {
         HiddenAchievementDefinition(H.FESTIVAL_GOER,    R.string.achievement_hidden_festival_goer_name,       R.string.achievement_hidden_festival_goer_desc,       "🎪"),
         HiddenAchievementDefinition(H.DEVOTED,          R.string.achievement_hidden_devoted_name,             R.string.achievement_hidden_devoted_desc,             "📅"),
         HiddenAchievementDefinition(H.ELDER_OBSESSION,  R.string.achievement_hidden_elder_obsession_name,     R.string.achievement_hidden_elder_obsession_desc,     "🐉"),
+        HiddenAchievementDefinition(H.POETIC_JUSTICE,   R.string.achievement_hidden_poetic_justice_name,      R.string.achievement_hidden_poetic_justice_desc,      "⚖️"),
+        HiddenAchievementDefinition(H.BY_A_THREAD,      R.string.achievement_hidden_by_a_thread_name,         R.string.achievement_hidden_by_a_thread_desc,         "🧵"),
+        HiddenAchievementDefinition(H.UNTOUCHABLE,      R.string.achievement_hidden_untouchable_name,         R.string.achievement_hidden_untouchable_desc,         "🫥"),
+        HiddenAchievementDefinition(H.REST_IN_PIECES,   R.string.achievement_hidden_rest_in_pieces_name,      R.string.achievement_hidden_rest_in_pieces_desc,      "🪦"),
+        HiddenAchievementDefinition(H.IRON_STOMACH,     R.string.achievement_hidden_iron_stomach_name,        R.string.achievement_hidden_iron_stomach_desc,        "🍽️"),
     )
 }

@@ -17,10 +17,7 @@ import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.HeirloomStats
 import kotlinx.serialization.json.Json
 
-internal val PREVIEW_ARROW_TIERS = listOf(
-    "runite_arrow", "adamantite_arrow", "mithril_arrow",
-    "steel_arrow", "iron_arrow", "bronze_arrow",
-)
+internal val PREVIEW_ARROW_TIERS = ArrowStats.TIERS_BEST_FIRST
 
 internal val PREVIEW_ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 
@@ -44,7 +41,7 @@ internal fun estimateDungeonPreviewXp(
     petsJson: String,
 ): Long {
     val equipMap = HeirloomStats.resolveAll(gameData.equipment, levels, flags.heirloomXp)
-    val dungeon = gameData.dungeons[dungeonKey] ?: return 0L
+    val dungeon = gameData.combatDungeon(dungeonKey) ?: return 0L
     val weapon  = equipped[weaponSlot]?.let { equipMap[it] }
     val combatStyle = when (weapon?.combatStyle) {
         "ranged"   -> "ranged"
@@ -88,7 +85,7 @@ internal fun estimateDungeonPreviewXp(
 
     val result = CombatSimulator.simulateDungeon(
         dungeon             = dungeon,
-        enemies             = gameData.enemies,
+        enemies             = gameData.combatEnemies,
         playerAttack        = (levels[Skills.ATTACK]    ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, levels[Skills.ATTACK] ?: 1),
         playerStrength      = (levels[Skills.STRENGTH]  ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, levels[Skills.STRENGTH] ?: 1),
         playerDefence       = (levels[Skills.DEFENSE]   ?: 1) + totalDefenseBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, levels[Skills.DEFENSE] ?: 1),

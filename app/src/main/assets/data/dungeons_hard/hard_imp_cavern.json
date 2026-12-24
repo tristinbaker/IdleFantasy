@@ -1,0 +1,36 @@
+{
+  "name": "hard_imp_cavern",
+  "display_name": "hard_imp_cavern",
+  "description": "",
+  "recommended_level": 86,
+  "encounter_rate": 0.5,
+  "enemy_spawns": [
+    {
+      "enemy": "hard_blink_imp",
+      "weight": 3
+    },
+    {
+      "enemy": "hard_hexcaller_imp",
+      "weight": 2
+    }
+  ],
+  "rare_drops": [
+    {
+      "item": "cinder_whetstone",
+      "chance": 0.1
+    },
+    {
+      "item": "ruby",
+      "chance": 0.5
+    },
+    {
+      "item": "diamond",
+      "chance": 0.15
+    }
+  ],
+  "affix": {
+    "type": "hexfire",
+    "magnitude": 0.5
+  },
+  "clear_kills": 85
+}

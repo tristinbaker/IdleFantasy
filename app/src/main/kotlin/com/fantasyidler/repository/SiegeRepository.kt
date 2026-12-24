@@ -308,9 +308,11 @@ class SiegeRepository @Inject constructor(
         val arrows = archer?.let { pick(loadout.arrows, ArrowStats.STRENGTH_BONUS, inventory) }
             ?.let { supply(it, ArrowStats.STRENGTH_BONUS.getValue(it), cap = archer.supplyCap) }
         val spells = spellsByRune(magic)
-        val rune = mage?.let { pick(loadout.runes, spells.mapValues { it.value.second }, inventory, minOwned = 1) }
-            ?.takeIf { (inventory[it] ?: 0) >= spells.getValue(it).third }
-        val runes = rune?.let { r -> spells.getValue(r).let { (_, hit, cost) -> supply(r, hit, cost, cap = mage.supplyCap) } }
+        // Only runes with at least one cast's worth count, so Best available falls back to the next
+        // best spell instead of picking a rune the player holds too few of to cast (issue #2278).
+        val castable = spells.filter { (rune, s) -> (inventory[rune] ?: 0) >= s.third }
+        val rune = mage?.let { pick(loadout.runes, castable.mapValues { it.value.second }, inventory, minOwned = 1) }
+        val runes = rune?.let { r -> spells.getValue(r).let { (_, hit, cost) -> supply(r, hit, cost, cap = mage.supplyCap * cost) } }
         val logKey = cauldron?.let { c -> pick(loadout.logs, burnableLogs(level(Skills.FIREMAKING)), inventory, minOwned = c.logsPerPour) }
         val logs = logKey?.let { supply(it, data.cauldronLogs.getValue(it), cauldron.logsPerPour, cap = cauldron.supplyCap) }
         val food = pick(loadout.food, gameData.foodHealValues, inventory)

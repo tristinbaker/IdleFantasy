@@ -53,8 +53,17 @@ import com.fantasyidler.util.formatCoins
 import com.fantasyidler.util.formatXp
 import kotlinx.coroutines.delay
 
+/** Nullwing's effect: its boost percent is minutes x 100 off each player session. */
+internal const val SESSION_MINUTES_EFFECT = "session_minutes"
+
+/** "-1.5 min per session" for a session-minutes pet at [percent] (100 = 1 minute). */
+internal fun sessionMinutesBoostText(context: android.content.Context, percent: Int): String =
+    context.getString(R.string.format_session_minutes_boost,
+        String.format(java.util.Locale.US, "%.1f", percent / 100.0).removeSuffix(".0"))
+
 /** "+12% XP (Mining)": a pet's skill boost at [percent]. */
 internal fun petBoostText(context: android.content.Context, data: PetData, percent: Int): String {
+    if (data.effectType == SESSION_MINUTES_EFFECT) return sessionMinutesBoostText(context, percent)
     val boost = context.getString(if (data.effectType == "coin_boost") R.string.format_coin_boost_percent else R.string.format_xp_boost_percent, percent)
     val scope = when (data.boostedSkill) {
         "all"   -> context.getString(R.string.bonus_all_skills)

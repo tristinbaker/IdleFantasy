@@ -67,6 +67,13 @@ val MIGRATION_8_9 = object : Migration(8, 9) {
     }
 }
 
+/** Per-feature player state ([FeatureState]), so new features stop growing PlayerFlags. */
+val MIGRATION_9_10 = object : Migration(9, 10) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE players ADD COLUMN feature_state TEXT NOT NULL DEFAULT '{}'")
+    }
+}
+
 @Database(
     entities = [
         Player::class,
@@ -77,7 +84,7 @@ val MIGRATION_8_9 = object : Migration(8, 9) {
         ArenaRecord::class,
         CustomTheme::class,
     ],
-    version = 9,
+    version = 10,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {

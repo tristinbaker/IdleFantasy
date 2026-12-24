@@ -40,6 +40,9 @@ import com.fantasyidler.data.json.EnchantingRecipe
 import com.fantasyidler.data.model.ActiveEnchantBonuses
 import com.fantasyidler.data.model.EnchantLine
 import com.fantasyidler.data.model.Enchanting
+import com.fantasyidler.data.model.Tempering
+import com.fantasyidler.data.model.HardMode
+import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.json.HouseTilesData
 import com.fantasyidler.data.json.SeasonalEventData
 import com.fantasyidler.data.json.ThemeData
@@ -91,6 +94,15 @@ class GameDataRepository @Inject constructor(
         asset("data/enemies.json")
     }
 
+    /** Hard Mode enemies (assets/data/enemies_hard.json). Kept out of [enemies] so the
+     *  Bestiary, quests and every enemy listing stay as they are. */
+    val hardEnemies: Map<String, EnemyData> by lazy {
+        asset("data/enemies_hard.json")
+    }
+
+    /** Every enemy a combat session can fight, for simulations and replays by key. */
+    val combatEnemies: Map<String, EnemyData> by lazy { enemies + hardEnemies }
+
     /** Maps each enemy key to the dungeon display names it appears in. */
     val enemyLocations: Map<String, List<String>> by lazy {
         val map = mutableMapOf<String, MutableList<String>>()
@@ -114,6 +126,21 @@ class GameDataRepository @Inject constructor(
                 data.name to data
             }
     }
+
+    /** Hard Mode dungeons (assets/data/dungeons_hard/), keyed by name. Kept out of [dungeons]
+     *  so normal dungeon lists, workers and achievements never see them. */
+    val hardDungeons: Map<String, DungeonData> by lazy {
+        context.assets.list("data/dungeons_hard")
+            .orEmpty()
+            .filter { it.endsWith(".json") }
+            .associate { filename ->
+                val data = asset<DungeonData>("data/dungeons_hard/$filename")
+                data.name to data
+            }
+    }
+
+    /** A normal or Hard dungeon by key, for starting, simulating and collecting sessions. */
+    fun combatDungeon(key: String): DungeonData? = dungeons[key] ?: hardDungeons[key]
 
     /** All skilling dungeon files in assets/data/skilling_dungeons/, keyed by dungeon name. */
     val skillingDungeons: Map<String, SkillingDungeonData> by lazy {
@@ -199,6 +226,15 @@ class GameDataRepository @Inject constructor(
         asset("data/raid_bosses.json")
     }
 
+    /** Hard Mode Awakened bosses (raid_bosses_awakened.json). Kept out of [bosses] so boss
+     *  lists, quests and Godslayer stay as they are. */
+    val awakenedBosses: Map<String, BossData> by lazy {
+        asset("data/raid_bosses_awakened.json")
+    }
+
+    /** A normal or Awakened boss by key, for starting, simulating and collecting fights. */
+    fun combatBoss(key: String): BossData? = bosses[key] ?: awakenedBosses[key]
+
     val mercenaries: List<MercenaryData> by lazy {
         asset("data/mercenaries.json")
     }
@@ -239,12 +275,33 @@ class GameDataRepository @Inject constructor(
     @Volatile var activeEnchants: ActiveEnchantBonuses = ActiveEnchantBonuses()
         private set
 
-    /** Rebuilds [equipment] and [activeEnchants] when the save's enchants or worn gear change. */
-    fun syncEnchants(enchantments: Map<String, List<EnchantLine>>, equipped: Map<String, String?>) {
-        val key = 31 * enchantments.hashCode() + equipped.hashCode()
-        if (key == enchantSyncKey && (enchantments.isEmpty() || enchantedEquipment != null)) return
-        enchantedEquipment = if (enchantments.isEmpty()) null else Enchanting.applyAll(baseEquipment, enchantments)
+    /** Minutes Nullwing takes off the active save's player sessions (0 when not owned). */
+    @Volatile var petSessionMinutesOff: Double = 0.0
+
+    /**
+     * Rebuilds [equipment] and [activeEnchants] when the save's enchants, Tempers or worn gear
+     * change. Tempers apply first, so enchant percentages multiply the Tempered stats.
+     */
+    fun syncEnchants(
+        enchantments: Map<String, List<EnchantLine>>,
+        equipped: Map<String, String?>,
+        tempers: Map<String, Int> = emptyMap(),
+        sockets: Map<String, String> = emptyMap(),
+    ) {
+        val key = 31 * (31 * (31 * enchantments.hashCode() + tempers.hashCode()) + sockets.hashCode()) + equipped.hashCode()
+        val modified = enchantments.isNotEmpty() || tempers.isNotEmpty() || sockets.isNotEmpty()
+        if (key == enchantSyncKey && (!modified || enchantedEquipment != null)) return
+        // Base, then Tempering, then enchants (which multiply the Tempered stats), then flat gems.
+        enchantedEquipment = if (!modified) null else {
+            val enchanted = Enchanting.applyAll(Tempering.applyAll(baseEquipment, tempers), enchantments)
+            if (sockets.isEmpty()) enchanted
+            else enchanted + sockets.mapNotNull { (item, gem) -> enchanted[item]?.let { item to HardMode.withGem(it, gem) } }
+        }
+        // Opal's HP counts in worn armor, the same slots Vitality enchants count in.
+        val opalHp = equipped.filterKeys { it in EquipSlot.ARMOR_SLOTS }.values.filterNotNull().distinct()
+            .sumOf { item -> sockets[item]?.let(HardMode::gem)?.takeIf { it.stat == "hp" }?.amount ?: 0 }
         activeEnchants = Enchanting.activeBonuses(equipped, enchantments, baseEquipment)
+            .let { if (opalHp > 0) it.copy(hpLevels = it.hpLevels + opalHp) else it }
         enchantSyncKey = key
     }
     
@@ -451,6 +508,7 @@ class GameDataRepository @Inject constructor(
             addAll(marketplace.values.flatMap { it.items.keys })
             // All elder materials
             addAll(itemsJson["elder_materials"].orEmpty())
+            addAll(itemsJson["hard_mode_materials"].orEmpty())
             // Main story keepsakes are never junk
             addAll(MainStory.KEEPSAKES)
         }

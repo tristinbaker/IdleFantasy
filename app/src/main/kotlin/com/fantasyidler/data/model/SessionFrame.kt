@@ -99,4 +99,10 @@ data class SessionFrame(
     @SerialName("siege_setup") val siegeSetup: SiegeSimulator.Setup? = null,
     /** Town siege only, last frame: how it ended, the victory chest and the supplies spent. */
     @SerialName("siege_outcome") val siegeOutcome: SiegeSimulator.Outcome? = null,
+    /** Awakened boss only, per tick: player damage that went to a minion instead of the boss. */
+    @SerialName("add_hits") val addHits: List<Int> = emptyList(),
+    /** Awakened boss only, per tick: HP a living minion healed the boss. */
+    @SerialName("boss_heals") val bossHeals: List<Int> = emptyList(),
+    /** Hard Mode Cutpurse only: items stolen from this minute's loot. */
+    @SerialName("stolen") val stolen: Int = 0,
 )

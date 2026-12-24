@@ -1,0 +1,35 @@
+{
+  "name": "hard_fortress_ruins",
+  "display_name": "hard_fortress_ruins",
+  "description": "",
+  "recommended_level": 93,
+  "encounter_rate": 0.5,
+  "enemy_spawns": [
+    {
+      "enemy": "hard_shieldwall_sentinel",
+      "weight": 3
+    },
+    {
+      "enemy": "hard_bastion_knight",
+      "weight": 2
+    }
+  ],
+  "rare_drops": [
+    {
+      "item": "forgefire_whetstone",
+      "chance": 0.08
+    },
+    {
+      "item": "ruby",
+      "chance": 0.4
+    },
+    {
+      "item": "diamond",
+      "chance": 0.3
+    }
+  ],
+  "affix": {
+    "type": "shield_wall"
+  },
+  "clear_kills": 157
+}

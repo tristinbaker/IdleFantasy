@@ -1,0 +1,36 @@
+{
+  "name": "hard_spider_den",
+  "display_name": "hard_spider_den",
+  "description": "",
+  "recommended_level": 89,
+  "encounter_rate": 0.5,
+  "enemy_spawns": [
+    {
+      "enemy": "hard_venomweaver",
+      "weight": 3
+    },
+    {
+      "enemy": "hard_broodmother",
+      "weight": 2
+    }
+  ],
+  "rare_drops": [
+    {
+      "item": "cinder_whetstone",
+      "chance": 0.1
+    },
+    {
+      "item": "ruby",
+      "chance": 0.5
+    },
+    {
+      "item": "diamond",
+      "chance": 0.15
+    }
+  ],
+  "affix": {
+    "type": "venom",
+    "magnitude": 0.5
+  },
+  "clear_kills": 251
+}

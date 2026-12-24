@@ -826,12 +826,14 @@ data class PlayerExport(
     val flags: String,
     val pets: String,
     val coins: Long,
+    /** Raw [Player.featureState] JSON. Absent in saves from before it existed, so defaults to empty. */
+    @SerialName("feature_state") val featureState: String = FeatureState.EMPTY,
     val questProgress: List<QuestProgress> = emptyList(),
     val farmingPatches: List<FarmingPatch> = emptyList(),
     val sessions: List<SkillSessionExport> = emptyList(),
     @SerialName("exported_at") val exportedAt: Long = 0L,
     /**
-     * HMAC over the seven core player fields, written on every export. Only enforced when the
+     * HMAC over the seven core player fields (plus featureState when non-empty), written on every export. Only enforced when the
      * save claims ironman: an edited or unsigned ironman save imports fine but loses its
      * ironman status. Deterrence only — the key ships in this open-source app.
      */

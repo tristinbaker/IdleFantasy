@@ -507,5 +507,20 @@
     "base_attack": 60,
     "base_defense": 58,
     "base_hp": 70
+  },
+  "nullwing": {
+    "id": "nullwing",
+    "display_name": "Nullwing",
+    "emoji": "🐉",
+    "description": "",
+    "source": "",
+    "effect_type": "session_minutes",
+    "boosted_skill": "none",
+    "boost_percent": 100,
+    "battle_type": "magic",
+    "rarity": "mythic",
+    "base_attack": 80,
+    "base_defense": 78,
+    "base_hp": 78
   }
 }

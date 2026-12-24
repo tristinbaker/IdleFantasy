@@ -6138,5 +6138,114 @@
     "cape_skill": "enchanting",
     "cape_bonus": 0.05,
     "requirements": {}
+  },
+  "dragonbone_longbow": {
+    "name": "dragonbone_longbow",
+    "display_name": "Dragonbone Longbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 1.8,
+    "description": "",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 115,
+    "ranged_strength_bonus": 90,
+    "requirements": {
+      "ranged": 90
+    }
+  },
+  "awakened_dragonbone_longbow": {
+    "name": "awakened_dragonbone_longbow",
+    "display_name": "Awakened Dragonbone Longbow",
+    "slot": "weapon",
+    "combat_style": "ranged",
+    "two_handed": true,
+    "attack_speed": 1.8,
+    "description": "",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 0,
+    "ranged_attack_bonus": 144,
+    "ranged_strength_bonus": 113,
+    "requirements": {
+      "ranged": 90
+    }
+  },
+  "awakened_amulet_of_fury": {
+    "name": "awakened_amulet_of_fury",
+    "display_name": "Awakened Amulet of Fury",
+    "slot": "necklace",
+    "combat_style": null,
+    "description": "",
+    "attack_bonus": 18,
+    "strength_bonus": 18,
+    "defense_bonus": 18,
+    "ranged_attack_bonus": 15,
+    "ranged_strength_bonus": 6,
+    "magic_attack_bonus": 15,
+    "magic_damage_bonus": 6,
+    "requirements": {
+      "attack": 60,
+      "defense": 50
+    }
+  },
+  "awakened_trident_of_the_seas": {
+    "name": "awakened_trident_of_the_seas",
+    "display_name": "Awakened Trident of the Seas",
+    "slot": "weapon",
+    "combat_style": "magic",
+    "attack_speed": 1.5,
+    "description": "",
+    "attack_bonus": 69,
+    "strength_bonus": 0,
+    "defense_bonus": 19,
+    "magic_attack_bonus": 110,
+    "magic_damage_bonus": 31,
+    "requirements": {
+      "magic": 85
+    }
+  },
+  "awakened_gilded_platebody": {
+    "name": "awakened_gilded_platebody",
+    "display_name": "Awakened Gilded Platebody",
+    "slot": "body",
+    "combat_style": null,
+    "description": "",
+    "attack_bonus": 0,
+    "strength_bonus": 0,
+    "defense_bonus": 143,
+    "requirements": {
+      "defense": 60
+    }
+  },
+  "awakened_balrog_whip": {
+    "name": "awakened_balrog_whip",
+    "display_name": "Awakened Flaming Whip",
+    "slot": "weapon",
+    "combat_style": "attack",
+    "description": "",
+    "attack_bonus": 106,
+    "strength_bonus": 119,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 80,
+      "strength": 80
+    }
+  },
+  "awakened_void_reaver": {
+    "name": "awakened_void_reaver",
+    "display_name": "Awakened Void Reaver",
+    "slot": "weapon",
+    "combat_style": "strength",
+    "description": "",
+    "attack_bonus": 150,
+    "strength_bonus": 163,
+    "defense_bonus": 0,
+    "requirements": {
+      "attack": 90,
+      "strength": 90
+    }
   }
 }

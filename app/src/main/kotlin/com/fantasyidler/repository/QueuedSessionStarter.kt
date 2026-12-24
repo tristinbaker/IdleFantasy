@@ -11,6 +11,7 @@ import com.fantasyidler.data.json.CookingRecipe
 import com.fantasyidler.data.json.DungeonData
 import com.fantasyidler.data.json.EnemyData
 import com.fantasyidler.data.json.SpellData
+import com.fantasyidler.data.model.HardMode
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerFlags
@@ -326,7 +327,7 @@ class QueuedSessionStarter @Inject constructor(
             Skills.CRAFTING, Skills.HERBLORE, Skills.FIREMAKING,
             Skills.RUNECRAFTING, Skills.PRAYER, Skills.CONSTRUCTION -> action.qty.toLong() * perItem
             Skills.ENCHANTING -> action.qty.toLong() * perItem * Enchanting.SCRIBE_MINUTES_PER_SCROLL
-            "boss" -> gameData.bosses[action.activityKey]
+            "boss" -> gameData.combatBoss(action.activityKey)
                           ?.durationMinutes?.let { it * (base / 60L) } ?: base
             Skills.MERCANTILE -> action.estimatedDurationMs.takeIf { it > 0 } ?: base
             else -> base
@@ -897,7 +898,13 @@ class QueuedSessionStarter @Inject constructor(
             }
             "boss" -> {
                 val bossKey = action.activityKey
-                val boss    = gameData.bosses[bossKey] ?: return
+                val boss    = gameData.combatBoss(bossKey) ?: return
+                // Awakened fights spend an Effigy per start (repeat chains included); out of
+                // them, the chain stops here.
+                if (!playerRepo.consumeEffigyUnlocked(bossKey)) {
+                    playerRepo.clearActiveBossRepeatUnlocked()
+                    return
+                }
                 // Gear reads live at start so armor changes made while queued apply (issue
                 // #1430); only the entry's explicit combat picks (weapon slot, spell,
                 // arrows, potion) are honored from queue time.
@@ -1018,7 +1025,8 @@ class QueuedSessionStarter @Inject constructor(
             }
             "combat" -> {
                 val dungeonKey = action.activityKey
-                val dungeon    = gameData.dungeons[dungeonKey] ?: return
+                val dungeon    = gameData.combatDungeon(dungeonKey)
+                    ?.let { HardMode.forStart(it, playerRepo.gameDay(flags.dailyResetHour)) } ?: return
                 // Live gear at start, same as the boss branch (issue #1430).
                 val combatEquipped: Map<String, String?> = equipped
                 val combatArrowKey  = action.arrowsKey ?: flags.equippedArrows
@@ -1062,7 +1070,7 @@ class QueuedSessionStarter @Inject constructor(
                                 val combatLevels = combatLevelsFor(isElder, levels, flags.elderSkillLevels)
                                 val result = CombatSimulator.simulateDungeon(
                     dungeon             = dungeon,
-                    enemies             = gameData.enemies,
+                    enemies             = gameData.combatEnemies,
                     playerAttack        = (combatLevels[Skills.ATTACK]   ?: 1) + boostRepo.combatStatBonus(Skills.ATTACK, flags, combatLevels[Skills.ATTACK] ?: 1) + (combatPotBonuses["attack"]   ?: 0),
                     playerStrength      = (combatLevels[Skills.STRENGTH] ?: 1) + boostRepo.combatStatBonus(Skills.STRENGTH, flags, combatLevels[Skills.STRENGTH] ?: 1) + (combatPotBonuses["strength"] ?: 0),
                     playerDefence       = (combatLevels[Skills.DEFENSE]  ?: 1) + totalDefBonus + boostRepo.combatStatBonus(Skills.DEFENSE, flags, combatLevels[Skills.DEFENSE] ?: 1) + (combatPotBonuses["defense"] ?: 0),
@@ -1345,10 +1353,7 @@ class QueuedSessionStarter @Inject constructor(
     private fun scaledTowerEnemies(floor: Int): Map<String, EnemyData> =
         TowerScaling.scaledEnemies(floor, gameData.enemies)
 
-    private val ARROW_TIERS = listOf(
-        "runite_arrow", "adamantite_arrow", "mithril_arrow",
-        "steel_arrow", "iron_arrow", "bronze_arrow",
-    )
+    private val ARROW_TIERS = ArrowStats.TIERS_BEST_FIRST
 
     private val ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 }

@@ -9,5 +9,13 @@ object ArrowStats {
         "mithril_arrow"    to 22,
         "adamantite_arrow" to 31,
         "runite_arrow"     to 49,
+        // Hard Mode drop only (rungs 9 to 12); can't be fletched.
+        "wyrmfang_arrow"   to 66,
+    )
+
+    /** Every arrow tier, strongest first: the order loadouts fall back through. */
+    val TIERS_BEST_FIRST: List<String> = listOf(
+        "wyrmfang_arrow", "runite_arrow", "adamantite_arrow", "mithril_arrow",
+        "steel_arrow", "iron_arrow", "bronze_arrow",
     )
 }

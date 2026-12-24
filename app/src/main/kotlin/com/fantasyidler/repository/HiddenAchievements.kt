@@ -1,5 +1,6 @@
 package com.fantasyidler.repository
 
+import com.fantasyidler.data.json.DungeonAffix
 import com.fantasyidler.data.model.MainStory
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.SessionFrame
@@ -49,6 +50,12 @@ object HiddenAchievements {
     const val FESTIVAL_GOER    = "festival_goer"
     const val DEVOTED          = "devoted"
     const val ELDER_OBSESSION  = "elder_obsession"
+    // Hard Mode (Trials).
+    const val POETIC_JUSTICE   = "poetic_justice"
+    const val BY_A_THREAD      = "by_a_thread"
+    const val UNTOUCHABLE      = "untouchable"
+    const val REST_IN_PIECES   = "rest_in_pieces"
+    const val IRON_STOMACH     = "iron_stomach"
 
     /** Display order. */
     val ALL: List<String> = listOf(
@@ -60,7 +67,15 @@ object HiddenAchievements {
         CORPSE, SPEEDRUN,
         BUYERS_REMORSE, INDECISIVE, JUNK_DEALER,
         FESTIVAL_GOER, DEVOTED, ELDER_OBSESSION,
+        POETIC_JUSTICE, BY_A_THREAD, UNTOUCHABLE, REST_IN_PIECES, IRON_STOMACH,
     )
+
+    /** By a Thread: an Awakened win finished under this share of max HP. */
+    const val BY_A_THREAD_HP_FRACTION = 0.05
+    /** Iron Stomach: a Hard clear eating at most this much food (Tempered III clears eat ~210 to 300). */
+    const val IRON_STOMACH_MAX_FOOD = 225
+    /** Untouchable: a Hard Bandit Camp clear losing at most this many items (Tempered III runs lose ~126 or more). */
+    const val UNTOUCHABLE_MAX_STEALS = 130
 
     const val PET_HATER_SESSIONS      = 100L
     const val BONE_DRY_KILLS          = 500L
@@ -200,6 +215,12 @@ object HiddenAchievements {
         val bossPetId: String? = null,
         val dungeonRecommendedLevel: Int = 0,
         val dungeonSafeZone: Boolean = false,
+        /** Hard Mode rung: the kill quota a run needs to count as a clear (0 = not a Hard rung). */
+        val hardClearKills: Int = 0,
+        /** Hard Mode rung's affix type, if any. */
+        val hardAffix: String? = null,
+        /** Awakened boss: the Awakened item its Core makes (for Poetic Justice). */
+        val awakenedItem: String? = null,
     )
 
     /** A collected session: deaths, dungeon and boss challenges, and pet dry streaks. */
@@ -216,9 +237,23 @@ object HiddenAchievements {
                 info.dungeonRecommendedLevel >= NAKED_MIN_LEVEL && !info.dungeonSafeZone
             ) f = unlock(f, NAKED, now)
 
+            // Hard Mode clears: survived and reached the rung's kill quota.
+            if (info.skillName == "combat" && info.hardClearKills > 0 && !died && frames.sumOf { it.kills } >= info.hardClearKills) {
+                if (frames.sumOf { it.foodConsumed.values.sum() } <= IRON_STOMACH_MAX_FOOD) f = unlock(f, IRON_STOMACH, now)
+                if (info.hardAffix == DungeonAffix.CUTPURSE && frames.sumOf { it.stolen } <= UNTOUCHABLE_MAX_STEALS) f = unlock(f, UNTOUCHABLE, now)
+                if (info.hardAffix == DungeonAffix.RESTLESS && frames.none { fr -> fr.spawnsAfterKills.any { it.endsWith("_risen") } }) {
+                    f = unlock(f, REST_IN_PIECES, now)
+                }
+            }
+
             if (info.skillName == "boss") {
                 // Same win rule as HomeViewModel.collectBossSession.
                 val won = frames.any { it.kills > 0 || it.killsByEnemy.isNotEmpty() }
+                if (won && info.awakenedItem != null) {
+                    if (gear != null && info.awakenedItem in gear.values) f = unlock(f, POETIC_JUSTICE, now)
+                    val last = frames.last()
+                    if (last.maxHp > 0 && last.hpAfter > 0 && last.hpAfter < last.maxHp * BY_A_THREAD_HP_FRACTION) f = unlock(f, BY_A_THREAD, now)
+                }
                 if (won && info.activityKey == MainStory.KURZUL_BOSS && gear != null &&
                     gear.values.all { it.startsWith("bronze_") } && frames.none { it.allyHpAfter.isNotEmpty() }
                 ) f = unlock(f, BRONZE_AGE, now)

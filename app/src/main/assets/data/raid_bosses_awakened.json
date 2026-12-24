@@ -1,0 +1,485 @@
+{
+  "awakened_king_black_dragon": {
+    "id": "awakened_king_black_dragon",
+    "display_name": "Awakened King Black Dragon",
+    "emoji": "🐉",
+    "description": "",
+    "combat_level_required": 50,
+    "duration_minutes": 45,
+    "hp": 44066,
+    "combat_stats": {
+      "attack_level": 150,
+      "strength_level": 108,
+      "defense_level": 50,
+      "attack_bonus": 1900,
+      "strength_bonus": 161
+    },
+    "defensive_stats": {
+      "attack_defense": 120,
+      "strength_defense": 120,
+      "ranged_defense": 60,
+      "magic_defense": 160
+    },
+    "xp_rewards": {
+      "attack": 1250,
+      "strength": 1250,
+      "defense": 1250,
+      "hitpoints": 1000,
+      "magic": 625,
+      "ranged": 625
+    },
+    "common_loot": {
+      "coins_min": 12500,
+      "coins_max": 25000,
+      "items": {
+        "dragon_bone": {
+          "min": 30,
+          "max": 50
+        },
+        "coal": {
+          "min": 100,
+          "max": 200
+        },
+        "mithril_ore": {
+          "min": 50,
+          "max": 100
+        },
+        "adamantite_ore": {
+          "min": 20,
+          "max": 40
+        }
+      }
+    },
+    "rare_drops": [
+      {
+        "item": "wyrm_core",
+        "chance": 0.0025
+      },
+      {
+        "item": "ammolite",
+        "chance": 0.0033333333333333335
+      },
+      {
+        "item": "dragonbone_longbow",
+        "chance": 0.005
+      }
+    ],
+    "awakened": {
+      "burst_every_attacks": 8,
+      "burst_mult": 2.5,
+      "phases": [
+        {
+          "below_hp_pct": 50,
+          "resist_style": "melee",
+          "resist_mult": 1.5
+        }
+      ],
+      "weak_style": "ranged",
+      "weak_mult": 2.5
+    }
+  },
+  "awakened_demon_lord": {
+    "id": "awakened_demon_lord",
+    "display_name": "Awakened Demon Lord",
+    "emoji": "😈",
+    "description": "",
+    "combat_level_required": 70,
+    "duration_minutes": 60,
+    "hp": 43842,
+    "combat_stats": {
+      "attack_level": 150,
+      "strength_level": 223,
+      "defense_level": 70,
+      "attack_bonus": 1900,
+      "strength_bonus": 209
+    },
+    "defensive_stats": {
+      "attack_defense": 140,
+      "strength_defense": 140,
+      "ranged_defense": 140,
+      "magic_defense": 100
+    },
+    "xp_rewards": {
+      "attack": 2500,
+      "strength": 2500,
+      "defense": 2500,
+      "hitpoints": 1875,
+      "magic": 3125,
+      "ranged": 1250,
+      "prayer": 1875
+    },
+    "common_loot": {
+      "coins_min": 25000,
+      "coins_max": 50000,
+      "items": {
+        "giant_bones": {
+          "min": 20,
+          "max": 40
+        },
+        "coal": {
+          "min": 150,
+          "max": 300
+        },
+        "adamantite_ore": {
+          "min": 80,
+          "max": 150
+        },
+        "runite_ore": {
+          "min": 30,
+          "max": 60
+        },
+        "fire_rune": {
+          "min": 100,
+          "max": 200
+        }
+      }
+    },
+    "rare_drops": [
+      {
+        "item": "hellfire_core",
+        "chance": 0.0025
+      },
+      {
+        "item": "jade",
+        "chance": 0.0033333333333333335
+      }
+    ],
+    "awakened": {
+      "add_every_minutes": 3,
+      "add_hp": 1500,
+      "add_heal_per_tick": 40,
+      "enrage_minute": 10,
+      "enrage_step": 0.2,
+      "weak_style": "magic",
+      "weak_mult": 2.5
+    }
+  },
+  "awakened_kraken": {
+    "id": "awakened_kraken",
+    "display_name": "Awakened Kraken",
+    "emoji": "🦑",
+    "description": "",
+    "combat_level_required": 90,
+    "duration_minutes": 90,
+    "hp": 47727,
+    "combat_stats": {
+      "attack_level": 150,
+      "strength_level": 265,
+      "defense_level": 80,
+      "attack_bonus": 1900,
+      "strength_bonus": 176
+    },
+    "defensive_stats": {
+      "attack_defense": 160,
+      "strength_defense": 160,
+      "ranged_defense": 200,
+      "magic_defense": 80
+    },
+    "xp_rewards": {
+      "attack": 5000,
+      "strength": 5000,
+      "defense": 5000,
+      "hitpoints": 3750,
+      "magic": 6250,
+      "ranged": 2500
+    },
+    "common_loot": {
+      "coins_min": 62500,
+      "coins_max": 125000,
+      "items": {
+        "raw_shark": {
+          "min": 100,
+          "max": 200
+        },
+        "dragon_bone": {
+          "min": 50,
+          "max": 100
+        },
+        "coal": {
+          "min": 200,
+          "max": 400
+        },
+        "runite_ore": {
+          "min": 100,
+          "max": 200
+        },
+        "platinum_ore": {
+          "min": 50,
+          "max": 100
+        },
+        "water_rune": {
+          "min": 200,
+          "max": 400
+        }
+      }
+    },
+    "rare_drops": [
+      {
+        "item": "abyssal_core",
+        "chance": 0.0025
+      },
+      {
+        "item": "abyssal_pearl",
+        "chance": 0.0033333333333333335
+      }
+    ],
+    "awakened": {
+      "phases": [
+        {
+          "below_hp_pct": 66,
+          "resist_style": "melee",
+          "resist_mult": 2.0
+        },
+        {
+          "below_hp_pct": 33,
+          "resist_style": "magic",
+          "resist_mult": 2.0
+        }
+      ],
+      "weak_style": "ranged",
+      "weak_mult": 2.5
+    }
+  },
+  "awakened_the_vault_guardian": {
+    "id": "awakened_the_vault_guardian",
+    "display_name": "Awakened Vault Guardian",
+    "emoji": "🏆",
+    "description": "",
+    "combat_level_required": 100,
+    "duration_minutes": 90,
+    "hp": 45648,
+    "combat_stats": {
+      "attack_level": 150,
+      "strength_level": 115,
+      "defense_level": 85,
+      "attack_bonus": 1900,
+      "strength_bonus": 158
+    },
+    "defensive_stats": {
+      "attack_defense": 220,
+      "strength_defense": 220,
+      "ranged_defense": 160,
+      "magic_defense": 260
+    },
+    "xp_rewards": {
+      "attack": 2750,
+      "strength": 2750,
+      "defense": 2750,
+      "hitpoints": 2125,
+      "magic": 1375,
+      "ranged": 1375
+    },
+    "common_loot": {
+      "coins_min": 62500,
+      "coins_max": 125000,
+      "items": {
+        "runite_bar": {
+          "min": 5,
+          "max": 10
+        },
+        "diamond": {
+          "min": 2,
+          "max": 4
+        }
+      }
+    },
+    "rare_drops": [
+      {
+        "item": "gilded_core",
+        "chance": 0.0025
+      },
+      {
+        "item": "opal",
+        "chance": 0.0033333333333333335
+      }
+    ],
+    "awakened": {
+      "burst_every_attacks": 10,
+      "burst_mult": 2.0,
+      "phases": [
+        {
+          "below_hp_pct": 50,
+          "resist_style": "melee",
+          "resist_mult": 2.0
+        }
+      ],
+      "weak_style": "magic",
+      "weak_mult": 2.5
+    }
+  },
+  "awakened_balrog": {
+    "id": "awakened_balrog",
+    "display_name": "Awakened Gothic Ember",
+    "emoji": "🔥",
+    "description": "",
+    "combat_level_required": 100,
+    "duration_minutes": 120,
+    "hp": 41207,
+    "combat_stats": {
+      "attack_level": 150,
+      "strength_level": 119,
+      "defense_level": 100,
+      "attack_bonus": 1900,
+      "strength_bonus": 102
+    },
+    "defensive_stats": {
+      "attack_defense": 180,
+      "strength_defense": 180,
+      "ranged_defense": 140,
+      "magic_defense": 120
+    },
+    "xp_rewards": {
+      "attack": 12500,
+      "strength": 12500,
+      "defense": 12500,
+      "hitpoints": 10000,
+      "magic": 15000,
+      "ranged": 6250,
+      "prayer": 6250
+    },
+    "common_loot": {
+      "coins_min": 125000,
+      "coins_max": 312500,
+      "items": {
+        "dragon_bone": {
+          "min": 100,
+          "max": 200
+        },
+        "coal": {
+          "min": 500,
+          "max": 1000
+        },
+        "runite_ore": {
+          "min": 200,
+          "max": 400
+        },
+        "platinum_ore": {
+          "min": 100,
+          "max": 200
+        },
+        "fire_rune": {
+          "min": 500,
+          "max": 1000
+        },
+        "ancient_treasure": {
+          "min": 5,
+          "max": 10
+        }
+      }
+    },
+    "rare_drops": [
+      {
+        "item": "ember_core",
+        "chance": 0.0025
+      },
+      {
+        "item": "sunstone",
+        "chance": 0.0033333333333333335
+      }
+    ],
+    "awakened": {
+      "enrage_minute": 8,
+      "enrage_step": 0.25,
+      "burst_every_attacks": 6,
+      "burst_mult": 2.0
+    }
+  },
+  "awakened_void_sovereign": {
+    "id": "awakened_void_sovereign",
+    "display_name": "Awakened Void Sovereign",
+    "emoji": "🌑",
+    "description": "",
+    "combat_level_required": 110,
+    "duration_minutes": 150,
+    "hp": 38703,
+    "combat_stats": {
+      "attack_level": 150,
+      "strength_level": 81,
+      "defense_level": 115,
+      "attack_bonus": 1900,
+      "strength_bonus": 96
+    },
+    "defensive_stats": {
+      "attack_defense": 260,
+      "strength_defense": 240,
+      "ranged_defense": 220,
+      "magic_defense": 300
+    },
+    "xp_rewards": {
+      "attack": 18750,
+      "strength": 18750,
+      "defense": 18750,
+      "hitpoints": 15000,
+      "magic": 22500,
+      "ranged": 10000,
+      "prayer": 10000
+    },
+    "common_loot": {
+      "coins_min": 250000,
+      "coins_max": 625000,
+      "items": {
+        "dragon_bone": {
+          "min": 150,
+          "max": 300
+        },
+        "platinum_ore": {
+          "min": 200,
+          "max": 400
+        },
+        "runite_ore": {
+          "min": 300,
+          "max": 600
+        },
+        "blood_rune": {
+          "min": 500,
+          "max": 1000
+        },
+        "death_rune": {
+          "min": 500,
+          "max": 1000
+        },
+        "ancient_treasure": {
+          "min": 10,
+          "max": 20
+        }
+      }
+    },
+    "rare_drops": [
+      {
+        "item": "void_core",
+        "chance": 0.0025
+      },
+      {
+        "item": "tanzanite",
+        "chance": 0.0033333333333333335
+      }
+    ],
+    "awakened": {
+      "add_every_minutes": 4,
+      "add_hp": 2500,
+      "add_heal_per_tick": 60,
+      "enrage_minute": 12,
+      "enrage_step": 0.25,
+      "burst_every_attacks": 7,
+      "burst_mult": 3.0,
+      "phases": [
+        {
+          "below_hp_pct": 66,
+          "resist_style": "ranged",
+          "resist_mult": 1.75
+        },
+        {
+          "below_hp_pct": 33,
+          "resist_style": "magic",
+          "resist_mult": 1.75
+        }
+      ]
+    },
+    "pet": {
+      "id": "nullwing",
+      "display_name": "Nullwing",
+      "emoji": "🐉",
+      "chance": 0.001
+    }
+  }
+}

@@ -192,7 +192,8 @@
     "steel_arrow",
     "mithril_arrow",
     "adamantite_arrow",
-    "runite_arrow"
+    "runite_arrow",
+    "wyrmfang_arrow"
   ],
   "arrow_components": [
     "arrow_shaft",
@@ -283,5 +284,29 @@
     "elder_diamond",
     "elder_topaz",
     "elder_amethyst"
+  ],
+  "hard_mode_materials": [
+    "cinder_whetstone",
+    "forgefire_whetstone",
+    "starsteel_whetstone",
+    "wyrmfang_arrow",
+    "dragon_effigy",
+    "wyrm_core",
+    "ammolite",
+    "demon_effigy",
+    "hellfire_core",
+    "jade",
+    "kraken_effigy",
+    "abyssal_core",
+    "vault_effigy",
+    "gilded_core",
+    "opal",
+    "balrog_effigy",
+    "ember_core",
+    "sunstone",
+    "void_effigy",
+    "void_core",
+    "tanzanite",
+    "abyssal_pearl"
   ]
 }

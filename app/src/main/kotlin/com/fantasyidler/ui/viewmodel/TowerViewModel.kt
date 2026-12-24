@@ -139,10 +139,7 @@ class TowerViewModel @Inject constructor(
     companion object {
         /** Floors between death-recovery checkpoints — see the playerDied branch in collectSession(). */
         const val TOWER_CHECKPOINT_INTERVAL = 25
-        private val ARROW_TIERS = listOf(
-            "runite_arrow", "adamantite_arrow", "mithril_arrow",
-            "steel_arrow", "iron_arrow", "bronze_arrow",
-        )
+        private val ARROW_TIERS = ArrowStats.TIERS_BEST_FIRST
         private val ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 
 

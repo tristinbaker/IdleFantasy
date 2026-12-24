@@ -19,6 +19,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import com.fantasyidler.simulator.SiegeSimulator
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
@@ -228,5 +229,36 @@ class SiegeRepositoryTest {
         assertTrue(poolHasSiege)
         val off = weekly.selectFiveQuests(levels, 6, siegesActive = false)
         assertTrue(off.none { id -> gameData.weeklyQuestPool.first { it.id == id }.type == SiegeRepository.SKILL_NAME })
+    }
+
+    @Test
+    fun `the Mage Tower stocks casts, so pricier spells reserve more runes and last as long`() {
+        val faction = gameData.siege.factions.first().id
+        val warband = com.fantasyidler.data.model.SiegeWarband(faction, threat = 10, sightedAt = 0L, arrivesAt = 0L)
+        val tier3 = PlayerFlags(townBuildingTiers = mapOf(SiegeRepository.WALLS to 1, SiegeRepository.MAGE_TOWER to 3))
+        val casts = gameData.siege.mageTower[2].supplyCap
+        fun runesFor(rune: String, magic: Int): SiegeSimulator.Supply? = siegeRepo.buildSetup(
+            warband, tier3.copy(siegeLoadout = com.fantasyidler.data.model.SiegeLoadout(runes = rune)),
+            inventory = mapOf(rune to 100_000), levels = mapOf("magic" to magic), pets = emptyList(), now = 0L,
+        ).runes
+        val wave = runesFor("blood_rune", 99)!!
+        assertEquals(4, wave.cost)
+        assertEquals(casts * wave.cost, wave.count)
+        val strike = runesFor("air_rune", 99)!!
+        assertEquals(casts * strike.cost, strike.count)
+    }
+
+    @Test
+    fun `Best available skips runes too few to cast and falls back to the next best spell`() {
+        val faction = gameData.siege.factions.first().id
+        val warband = com.fantasyidler.data.model.SiegeWarband(faction, threat = 10, sightedAt = 0L, arrivesAt = 0L)
+        val flags = PlayerFlags(townBuildingTiers = mapOf(SiegeRepository.WALLS to 1, SiegeRepository.MAGE_TOWER to 1))
+        // At Magic 75 Chaos Wave (4 runes a cast) is the strongest spell, but 2 chaos runes can't pay for one.
+        val inventory = mapOf("chaos_rune" to 2, "death_rune" to 184, "fire_rune" to 10_504)
+        val best = siegeRepo.buildSetup(warband, flags, inventory, mapOf("magic" to 75), emptyList(), 0L).runes
+        assertEquals("death_rune", best?.item)
+        val chosen = siegeRepo.buildSetup(warband, flags.copy(siegeLoadout = com.fantasyidler.data.model.SiegeLoadout(runes = "chaos_rune")),
+            inventory, mapOf("magic" to 75), emptyList(), 0L).runes
+        assertEquals(null, chosen)
     }
 }

@@ -58,6 +58,7 @@ import com.fantasyidler.ui.screen.PetBattleScreen
 import com.fantasyidler.ui.screen.SiegeBattleScreen
 import com.fantasyidler.ui.screen.SiegeScreen
 import com.fantasyidler.ui.screen.TowerScreen
+import com.fantasyidler.ui.screen.TrialsScreen
 import com.fantasyidler.ui.screen.ChurchScreen
 import com.fantasyidler.ui.screen.MonumentScreen
 import com.fantasyidler.ui.screen.BuilderScreen
@@ -153,7 +154,7 @@ fun AppNavigation(
     val tabSubScreens: Map<String, Set<String>> = mapOf(
         "home"   to setOf("shop", "settings", "inn", Screen.WorkerSkills.route, "guild_hall", "guild_detail/{guild}", "church", "slayer", "carnival", Screen.SeasonalEvent.route, Screen.Skills.openSkillRoute, Screen.Enchanting.route, Screen.Combat.startWithTab(CombatTabName.DUNGEONS)),
         "skills" to setOf("farming", "mercantile", Screen.Slayer.route, Screen.Enchanting.route, Screen.BoneAltar.route, Screen.PrestigeDetail.route),
-        "combat" to setOf(Screen.Tower.route),
+        "combat" to setOf(Screen.Tower.route, Screen.Trials.route),
         "profile" to setOf(Screen.Combat.startWithTab(CombatTabName.GEAR), Screen.PrestigeDetail.route),
         "quests" to setOf(Screen.Skills.openSkillRoute, Screen.Slayer.route, Screen.Enchanting.route, Screen.Combat.route),
     )
@@ -508,6 +509,11 @@ fun AppNavigation(
                     onBack = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
                 )
             }
+            paneComposable(Screen.Trials.route) { entry ->
+                TrialsScreen(
+                    onBack = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                )
+            }
             paneComposable(Screen.SeasonalEvent.route) { entry ->
                 SeasonalEventScreen(
                     onBack               = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
@@ -568,6 +574,7 @@ private fun BoundCombatScreen(
         initialDungeonKey = initialDungeonKey,
         initialBossKey = initialBossKey,
         onNavigateToTower    = { navController.navigate(Screen.Tower.route) },
+        onNavigateToTrials   = { navController.navigate(Screen.Trials.route) },
         onNavigateToPrestige = { skill -> navController.navigate(Screen.PrestigeDetail.createRoute(skill)) },
     )
 }
