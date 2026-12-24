@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1798076575310
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1798076529082
+      },
+      "versions": {
+        "c170d77b83cbe64555bd84102ddccb8262bceec29157f78f28f7e65c2065a989": null,
+        "ce1c72663fa7354dd94af26ea041d39c1edce1c4d78937fe6d9d2ee49a53222a": {
+          "added": 1798076529082,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_240000.apk",
+            "sha256": "ce1c72663fa7354dd94af26ea041d39c1edce1c4d78937fe6d9d2ee49a53222a",
+            "size": 14334490
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.4.0",
+            "versionCode": 240000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Trials (Hard Mode): the 12 story dungeons rebuilt as an endgame ladder, found under the Tower on the Combat tab\n• Each rung has its own twist, like imps that dodge arrows, enemies that rise again or a style that deals no damage today\n• Clear a rung 30 times (survive and hit the kill target) to earn its Conqueror's Mark and open the next\n• Tempering: Whetstones from the Trials raise a weapon or armor piece's bonuses by up to 30%, and stack with enchants\n• Awakened bosses: burn an Effigy from a "
+          }
+        }
+      }
+    }
+  }
+}

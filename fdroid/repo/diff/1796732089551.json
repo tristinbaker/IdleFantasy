@@ -1,23 +1,23 @@
 {
   "repo": {
-    "timestamp": 1797767392780
+    "timestamp": 1798076575310
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1797767346785,
+        "lastUpdated": 1798076529082,
         "description": {
           "en-US": "Idle Fantasy is a free and open source offline idle RPG inspired by classic MMORPGs. Train skills, fight in dungeons, craft gear, and complete quests. No internet connection, account, or ads required.\n\n<b>Features</b>\n\n• <b>23 trainable skills</b>: Mining, Fishing, Woodcutting, Farming, Thieving, Smithing, Cooking, Fletching, Crafting, Firemaking, Runecrafting, Herblore, Construction, Prayer, Mercantile, Agility, Slayer, Attack, Strength, Defense, Ranged, Magic, and Hitpoints\n\n• <b>Session-based training</b>: Start a session and close the app. Come back up to an hour later to collect your loot and XP. Agility reduces session time.\n\n• <b>37 dungeons</b>: Fight solo bosses and enemies to earn combat XP, coins, and rare drops. Equip weapons and armour to deal more damage.\n\n• <b>Crafting system</b>: Smelt bars, cook fish, fletch bows and arrows, craft jewellery. Consume gathered materials and earn XP and items.\n\n• <b>Prayer</b>: Bury bones collected from combat to earn Prayer XP.\n\n• <b>Equipment system</b>: Equip weapons, armour, tools, and jewellery to boost stats and skill efficiency.\n\n• <b>Quest system</b>: 195 quests spanning all skills. Earn XP rewards on completion.\n\n• <b>Pet system</b>: Rare pets can drop while training skills. Each pet provides a permanent XP boost to their linked skill.\n\n• <b>Achievements</b>: Track milestones across levelling, combat, quests, and collections.\n\n• <b>NPC Shop</b>: Buy supplies and sell your gathered resources for coins.\n\n• <b>No ads. No accounts. No internet required.</b> Your save data stays on your device.\n\n• <b>Translations</b>: Partial and full translations available for 24 languages.\n\nIdle Fantasy is free software released under the GPL-3.0 licence. Source code is available on the project repository.\n\n<b>Get updates faster</b>\n\nAdd the official Idle Fantasy repository to F-Droid to receive updates as soon as they are released, instead of waiting for the main F-Droid index to catch up.\n\n1. Open F-Droid and go to Settings → Repositories\n2. Tap + and paste: https://idlefantasy.tristinbaker.xyz/fdroid/repo\n3. Search for Idle Fantasy, open the app page, and under Repositories set Idle Fantasy as the preferred source.\n"
         }
       },
       "versions": {
         "9aa8070a15be7413d3ea4a958e99d4c61a291fda037b659c1b890870fa546537": null,
-        "c170d77b83cbe64555bd84102ddccb8262bceec29157f78f28f7e65c2065a989": {
-          "added": 1797767346785,
+        "ce1c72663fa7354dd94af26ea041d39c1edce1c4d78937fe6d9d2ee49a53222a": {
+          "added": 1798076529082,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_238000.apk",
-            "sha256": "c170d77b83cbe64555bd84102ddccb8262bceec29157f78f28f7e65c2065a989",
-            "size": 14094079
+            "name": "/com.tristinbaker.idlefantasy_240000.apk",
+            "sha256": "ce1c72663fa7354dd94af26ea041d39c1edce1c4d78937fe6d9d2ee49a53222a",
+            "size": 14334490
           },
           "manifest": {
             "nativecode": [
@@ -26,8 +26,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.3.8",
-            "versionCode": 238000,
+            "versionName": "2.4.0",
+            "versionCode": 240000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -62,7 +62,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Runecrafting no longer freezes or crashes with very large amounts of rune essence\n• Boss chains and queued sessions no longer lose time when you open the app after a long time away\n• Inn worker crafting pages now scroll, so Add to Queue is reachable on smaller screens\n"
+            "en-US": "• Trials (Hard Mode): the 12 story dungeons rebuilt as an endgame ladder, found under the Tower on the Combat tab\n• Each rung has its own twist, like imps that dodge arrows, enemies that rise again or a style that deals no damage today\n• Clear a rung 30 times (survive and hit the kill target) to earn its Conqueror's Mark and open the next\n• Tempering: Whetstones from the Trials raise a weapon or armor piece's bonuses by up to 30%, and stack with enchants\n• Awakened bosses: burn an Effigy from a "
           }
         }
       }
