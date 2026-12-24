@@ -1,0 +1,36 @@
+{
+  "name": "hard_undead_crypt",
+  "display_name": "hard_undead_crypt",
+  "description": "",
+  "recommended_level": 91,
+  "encounter_rate": 0.5,
+  "enemy_spawns": [
+    {
+      "enemy": "hard_restless_wight",
+      "weight": 3
+    },
+    {
+      "enemy": "hard_grave_knight",
+      "weight": 2
+    }
+  ],
+  "rare_drops": [
+    {
+      "item": "forgefire_whetstone",
+      "chance": 0.08
+    },
+    {
+      "item": "ruby",
+      "chance": 0.4
+    },
+    {
+      "item": "diamond",
+      "chance": 0.3
+    }
+  ],
+  "affix": {
+    "type": "restless",
+    "magnitude": 0.25
+  },
+  "clear_kills": 127
+}

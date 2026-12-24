@@ -364,17 +364,17 @@
     {
       "attacks": 1,
       "accuracy_bonus": 10,
-      "supply_cap": 300
+      "supply_cap": 250
     },
     {
       "attacks": 2,
       "accuracy_bonus": 20,
-      "supply_cap": 700
+      "supply_cap": 500
     },
     {
       "attacks": 3,
       "accuracy_bonus": 30,
-      "supply_cap": 1300
+      "supply_cap": 900
     }
   ],
   "oil_cauldron": [

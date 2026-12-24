@@ -107,6 +107,7 @@ def add_static_pages():
             ("enemies", PageInfo("Enemies", "Enemies.md", gen_enemies)),
             ("spells", PageInfo("Spells", "Spells.md", gen_spells)),
             ("mercenaries", PageInfo("Mercenary Camp", "Mercenaries.md", gen_mercenaries)),
+            ("trials", PageInfo("Trials (Hard Mode)", "Trials.md", gen_trials)),
         ]],
         ["Town", False, [
             ("shop", PageInfo("Shop", "Shop.md", gen_shop)),
@@ -2005,9 +2006,11 @@ _ACHIEVEMENT_GROUPS = {
               ("tower_floor_250", "👑"), ("tower_all_milestones", "🌟")],
     "Enchanting": [("enchant_first", "✨"), ("enchant_perfect", "💫"), ("enchant_full_armor", "🛡️"), ("enchant_legendary", "🌟"),
                    ("enchant_second_line", "🔱"), ("enchant_99", "📜")],
+    "Trials": [("trials_first_mark", "🏅"), ("trials_unbroken", "🏆"), ("trials_tempered", "⚒️"), ("trials_forged_anew", "🔨"),
+               ("trials_awakened", "🌅"), ("trials_awakened_godslayer", "👑"), ("trials_voidbreaker", "🌌"), ("trials_set_in_stone", "💎")],
 }
 # Mirrored from HiddenAchievements.ALL
-_HIDDEN_ACHIEVEMENT_COUNT = 30
+_HIDDEN_ACHIEVEMENT_COUNT = 35
 
 
 def gen_achievements() -> str:
@@ -2334,7 +2337,7 @@ def gen_sieges() -> str:
                 return STRINGS.get_string("siege_defense_spike_pit", siege["spike_pit"][tier - 1]["traps"])
             case "siege_mage_tower":
                 t = siege["mage_tower"][tier - 1]
-                return STRINGS.get_string("siege_defense_mage_tower", t["attacks"], t["accuracy_bonus"]) + f", {t['supply_cap']:,} runes per siege"
+                return STRINGS.get_string("siege_defense_mage_tower", t["attacks"], t["accuracy_bonus"]) + f", {t['supply_cap']:,} spells per siege"
         return ""
 
     defense_order = ["siege_walls", "siege_barracks", "siege_archer_tower", "siege_oil_cauldron", "siege_spike_pit", "siege_mage_tower"]
@@ -2585,6 +2588,8 @@ def gen_titles() -> str:
             "arena_champion", "first_beast_slayer",
             "siege_watchman", "siege_warden", "siege_bulwark", "siege_lord_protector",
             "tower_skybound", "tower_sovereign",
+            # Mirrored from HardMode.TITLE_UNBROKEN / TITLE_AWAKENED_GODSLAYER
+            "unbroken", "awakened_godslayer",
         ]],
     ]
     other_table = table(["Title", "Requirement"], other_rows)
@@ -2593,6 +2598,97 @@ def gen_titles() -> str:
         skill_table=skill_table,
         guild_table=guild_table,
         other_table=other_table,
+    )
+
+
+# Mirrored from data/model/HardMode.kt and Tempering.kt
+_HARD_LADDER = ["farm", "imp_cavern", "goblin_cave", "spider_den", "bandit_camp", "undead_crypt", "fortress_ruins",
+                "orc_stronghold", "volcanic_depths", "dragon_lair", "infernal_stronghold", "ancient_temple"]
+_HARD_MARK_CLEARS = 30
+_TEMPER_PCT, _TEMPER_MAX_TIER = 10, 3
+_TEMPER_STONES = ["cinder_whetstone", "forgefire_whetstone", "starsteel_whetstone"]
+# boss key, effigy, core, gem, base item, Awakened item, gem bonus text
+_AWAKENED = [
+    ("king_black_dragon", "dragon_effigy", "wyrm_core", "ammolite", "dragonbone_longbow", "awakened_dragonbone_longbow", "+6 ranged strength"),
+    ("demon_lord", "demon_effigy", "hellfire_core", "jade", "amulet_of_fury", "awakened_amulet_of_fury", "+6 attack"),
+    ("kraken", "kraken_effigy", "abyssal_core", "abyssal_pearl", "trident_of_the_seas", "awakened_trident_of_the_seas", "+3 magic damage"),
+    ("the_vault_guardian", "vault_effigy", "gilded_core", "opal", "gilded_platebody", "awakened_gilded_platebody", "+2 Hitpoints levels (armor only)"),
+    ("balrog", "balrog_effigy", "ember_core", "sunstone", "balrog_whip", "awakened_balrog_whip", "+6 strength"),
+    ("void_sovereign", "void_effigy", "void_core", "tanzanite", "void_reaver", "awakened_void_reaver", "+15 defence"),
+]
+
+
+def _chance(c: float) -> str:
+    return f"1/{round(1 / c):,}" if c < 0.05 else f"{round(c * 100)}%"
+
+
+def gen_trials() -> str:
+    awakened = load("raid_bosses_awakened.json")
+    equip = load("equipment.json")
+    assert isinstance(awakened, dict) and isinstance(equip, dict)
+
+    ladder_rows = []
+    for i, key in enumerate(_HARD_LADDER):
+        d = load(f"dungeons_hard/hard_{key}.json")
+        assert isinstance(d, dict)
+        affix = d["affix"]["type"]
+        drops = ", ".join(f"{item_name(r['item'])} ({_chance(r['chance'])})" for r in d["rare_drops"])
+        ladder_rows.append([str(i + 1), dungeon_name(key), STRINGS.get_string(f"hard_affix_{affix}_name"),
+                            STRINGS.get_string(f"hard_affix_{affix}_desc"), f"{d['clear_kills']:,}", drops])
+    ladder_table = table(["Rung", "Dungeon", "Affix", "What it does", "Kill target", "Clear drops"], ladder_rows)
+
+    temper_rows = [[f"Tempered {'I' * t if t < 4 else t}", item_name(_TEMPER_STONES[t - 1]), f"Rungs {4 * t - 3} to {4 * t}", f"+{_TEMPER_PCT * t}%"]
+                   for t in range(1, _TEMPER_MAX_TIER + 1)]
+    temper_table = table(["Tier", "Whetstone", "Found in", "Item bonuses"], temper_rows)
+
+    def mechanics(m: dict) -> str:
+        parts = []
+        if m.get("enrage_minute"): parts.append(f"enrages from minute {m['enrage_minute']}")
+        if m.get("add_every_minutes"): parts.append(f"minions every {m['add_every_minutes']} min heal it until killed")
+        if m.get("burst_every_attacks"): parts.append(f"crushing blow every {m['burst_every_attacks']} attacks that can't be dodged")
+        for ph in m.get("phases", []): parts.append(f"resists {ph['resist_style']} below {ph['below_hp_pct']}% HP")
+        return "; ".join(parts).capitalize()
+
+    boss_rows = []
+    for key, effigy, core, gem, *_ in _AWAKENED:
+        b = awakened[f"awakened_{key}"]
+        m = b["awakened"]
+        drops = ", ".join(f"{item_name(r['item'])} ({_chance(r['chance'])})" for r in b["rare_drops"])
+        if b.get("pet"): drops += f", {b['pet']['display_name']} pet ({_chance(b['pet']['chance'])})"
+        boss_rows.append([boss_name(f"awakened_{key}"), (m.get("weak_style") or "none").capitalize(), mechanics(m),
+                          f"{b['hp']:,}", item_name(effigy), drops])
+    boss_table = table(["Boss", "Weak to", "Mechanics", "HP", "Costs", "Drops"], boss_rows)
+
+    stats = [("attack_bonus", "Atk"), ("strength_bonus", "Str"), ("defense_bonus", "Def"), ("ranged_attack_bonus", "Rng atk"),
+             ("ranged_strength_bonus", "Rng str"), ("magic_attack_bonus", "Mag atk"), ("magic_damage_bonus", "Mag dmg")]
+
+    def stat_text(item: dict) -> str:
+        return ", ".join(f"{label} {item[k]}" for k, label in stats if item.get(k))
+
+    item_rows = [[item_name(up), f"{item_name(core)} + {item_name(base)}", stat_text(equip[base]), stat_text(equip[up])]
+                 for key, _, core, _, base, up, _ in _AWAKENED]
+    item_table = table(["Awakened item", "Crafted from", "Base stats", "Awakened stats"], item_rows)
+
+    gem_rows = [[item_name(gem), boss_name(f"awakened_{key}"), bonus] for key, _, _, gem, _, _, bonus in _AWAKENED]
+    gem_table = table(["Gem", "Dropped by", "Bonus in a socket"], gem_rows)
+
+    pet = awakened["awakened_void_sovereign"]["pet"]
+    return get_template("combat/trials").format(
+        main_story_link=link("main_story", "main story"),
+        mark_clears=_HARD_MARK_CLEARS,
+        ladder_table=ladder_table,
+        temper_pct=_TEMPER_PCT,
+        temper_max_pct=_TEMPER_PCT * _TEMPER_MAX_TIER,
+        enchanting_link=link("enchanting"),
+        temper_table=temper_table,
+        weak_mult=awakened["awakened_king_black_dragon"]["awakened"]["weak_mult"],
+        boss_table=boss_table,
+        item_table=item_table,
+        gem_table=gem_table,
+        nullwing_chance=_chance(pet["chance"]),
+        pet_arena_link=link("pet_arena"),
+        achievements_link=link("achievements"),
+        titles_link=link("titles"),
     )
 
 

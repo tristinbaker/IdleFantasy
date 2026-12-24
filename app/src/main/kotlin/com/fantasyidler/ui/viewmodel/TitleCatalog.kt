@@ -1,5 +1,6 @@
 package com.fantasyidler.ui.viewmodel
 
+import com.fantasyidler.data.model.HardMode
 import com.fantasyidler.repository.PetArenaRepository
 import com.fantasyidler.R
 import com.fantasyidler.data.model.MainStory
@@ -28,6 +29,8 @@ object TitleCatalog {
         TitleDefinition("flamekeeper",       R.string.title_flamekeeper_name,       R.string.title_flamekeeper_requirement),
         TitleDefinition("slayer",            R.string.title_slayer_name,            R.string.title_slayer_requirement),
         TitleDefinition("godslayer",         R.string.title_godslayer_name,         R.string.title_godslayer_requirement),
+        TitleDefinition(HardMode.TITLE_UNBROKEN, R.string.title_unbroken_name, R.string.title_unbroken_requirement),
+        TitleDefinition(HardMode.TITLE_AWAKENED_GODSLAYER, R.string.title_awakened_godslayer_name, R.string.title_awakened_godslayer_requirement),
         TitleDefinition("patron_of_the_realm", R.string.title_patron_of_the_realm_name, R.string.title_patron_of_the_realm_requirement),
         TitleDefinition("warlord",           R.string.title_warlord_name,           R.string.title_warlord_requirement),
         TitleDefinition("marksman",          R.string.title_marksman_name,          R.string.title_marksman_requirement),

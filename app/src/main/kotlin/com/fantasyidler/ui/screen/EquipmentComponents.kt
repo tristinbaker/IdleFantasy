@@ -48,6 +48,19 @@ import com.fantasyidler.util.GameStrings
 // Equipment tab
 // ---------------------------------------------------------------------------
 
+/** "⚒ Tempered II" line for gear rows and the Tempering tab. */
+@Composable
+internal fun TemperBadge(tier: Int) {
+    Text(
+        text       = stringResource(R.string.temper_badge, temperTierNumeral(tier)),
+        style      = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.SemiBold,
+        color      = MaterialTheme.colorScheme.tertiary,
+    )
+}
+
+internal fun temperTierNumeral(tier: Int): String = when (tier) { 1 -> "I"; 2 -> "II"; 3 -> "III"; else -> "" }
+
 @Composable
 internal fun EquipmentTab(
     equipped: Map<String, String?>,
@@ -158,6 +171,7 @@ internal fun EquipSlotRow(
     equipment: EquipmentData? = null,
     heirloomXp: Map<String, Long>? = null,
     enchants: List<EnchantLine> = emptyList(),
+    temperTier: Int = 0,
     onTap: () -> Unit,
     onUnequip: () -> Unit,
 ) {
@@ -196,6 +210,7 @@ internal fun EquipSlotRow(
                         )
                     }
                 }
+                if (temperTier > 0) TemperBadge(temperTier)
                 enchants.forEach { enchant ->
                     Text(
                         text       = "✦ ${enchant.text()}",

@@ -382,7 +382,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     arrowStrengthBonuses = ARROW_STRENGTH_BONUS,
                     spellMaxHit         = (spell?.maxHit ?: 0) + totalMagicDmgBonus,
                     agilityLevel        = agilityLevel,
-                    floorReductionMin     = boostRepo.sessionFloorReductionMin(flags),
+                    floorReductionMin     = boostRepo.sessionFloorReductionMin(flags, includePets = false),
                     petBoostPct         = 0,
                     equippedFood        = availableFood,
                     foodHealValues      = boostRepo.boostedFoodHeal(flags, gameData.foodHealValues),
@@ -463,10 +463,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
         ))
     }
 
-    private val ARROW_TIERS = listOf(
-        "runite_arrow", "adamantite_arrow", "mithril_arrow",
-        "steel_arrow", "iron_arrow", "bronze_arrow",
-    )
+    private val ARROW_TIERS = ArrowStats.TIERS_BEST_FIRST
 
     private val ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 }

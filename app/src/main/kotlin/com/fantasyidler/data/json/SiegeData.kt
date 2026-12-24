@@ -77,7 +77,8 @@ data class SiegeTowerTier(
     @SerialName("accuracy_bonus") val accuracyBonus: Int,
     /** Archer Tower only: added to the arrow's strength, like gear. */
     @SerialName("strength_bonus") val strengthBonus: Int = 0,
-    /** Most arrows (or runes) the tower stocks for one siege. */
+    /** Most shots the tower fires in one siege: arrows for the Archer Tower, casts for the Mage
+     *  Tower (runes stocked = casts x the spell's rune cost, so pricier spells don't run dry sooner). */
     @SerialName("supply_cap") val supplyCap: Int = Int.MAX_VALUE,
 )
 

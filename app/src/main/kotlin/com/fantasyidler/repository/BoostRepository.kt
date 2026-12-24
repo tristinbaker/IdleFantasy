@@ -72,8 +72,14 @@ class BoostRepository @Inject constructor(
             (effectTotal(skill, flags, PrestigeBoosts.PER_LEVEL_BONUS) * level).roundToInt()
 
     /** Minutes shaved off the level-99 session floor (agility Endurance nodes). */
-    fun sessionFloorReductionMin(flags: PlayerFlags): Double =
-        effectTotal(Skills.AGILITY, flags, PrestigeBoosts.SESSION_FLOOR_MIN)
+    /**
+     * Minutes off the session floor: the Agility prestige floor nodes, plus Nullwing's minutes
+     * for the player's own sessions ([includePets] false for hired workers). Ironmen never get
+     * Nullwing, like every pet boost but the Aether Hatchling's.
+     */
+    fun sessionFloorReductionMin(flags: PlayerFlags, includePets: Boolean = true): Double =
+        effectTotal(Skills.AGILITY, flags, PrestigeBoosts.SESSION_FLOOR_MIN) +
+            if (includePets && !flags.ironman) gameData.petSessionMinutesOff else 0.0
 
     /** Cape-bonus scaling per skill for [resolveCapeMultiplier] call sites. */
     fun capeScalingBySkill(flags: PlayerFlags): Map<String, Int> =

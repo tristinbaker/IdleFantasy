@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import java.util.Calendar
@@ -117,7 +118,13 @@ class PlayerRepository @Inject constructor(
             // Empty enchant maps aren't encoded, so most saves skip the full flags decode.
             val enchantments = if ("\"enchantments\"" in player.flags)
                 json.decodeFromString<PlayerFlags>(player.flags).enchantments else emptyMap()
-            gameData.syncEnchants(enchantments, json.decodeFromString(player.equipped))
+            val hard = if ("\"tempers\"" in player.featureState || "\"sockets\"" in player.featureState)
+                readFeature(player, FeatureKeys.HARD_MODE, HardModeState.serializer(), HardModeState()) else HardModeState()
+            gameData.syncEnchants(enchantments, json.decodeFromString(player.equipped), hard.tempers, hard.sockets)
+            gameData.petSessionMinutesOff = if ("\"nullwing\"" in player.pets)
+                json.decodeFromString<List<OwnedPet>>(player.pets).firstOrNull { it.id == HardMode.NULLWING }
+                    ?.let { PetBattle.boostPercent(100, it.xp) / 100.0 } ?: 0.0
+                else 0.0
         } catch (_: Exception) { }
     }
 
@@ -257,6 +264,120 @@ class PlayerRepository @Inject constructor(
 
     suspend fun getOwnedPets(): List<OwnedPet> =
         json.decodeFromString(getOrCreatePlayer().pets)
+
+    suspend fun getHardModeState(): HardModeState =
+        getFeature(FeatureKeys.HARD_MODE, HardModeState.serializer(), HardModeState())
+
+    /** Why [temperItem] did or didn't Temper. */
+    enum class TemperResult { TEMPERED, NOT_TEMPERABLE, NOT_OWNED, MAXED, NO_STONE, UNREADABLE }
+
+    /**
+     * Spends the next tier's Whetstone to raise [itemKey] one Tempering tier. The stone and the
+     * new tier are written in one row update, so neither can land without the other.
+     */
+    suspend fun temperItem(itemKey: String): TemperResult = playerMutex.withLock {
+        val item = gameData.baseEquipment[itemKey]
+        if (item == null || !Tempering.canTemper(item)) return@withLock TemperResult.NOT_TEMPERABLE
+        val player = getOrCreatePlayer()
+        val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
+        if ((inventory[itemKey] ?: 0) <= 0) return@withLock TemperResult.NOT_OWNED
+        val state = readFeature(player, FeatureKeys.HARD_MODE, HardModeState.serializer(), HardModeState())
+        val tier = state.tempers[itemKey] ?: 0
+        val stone = Tempering.stoneForNext(tier) ?: return@withLock TemperResult.MAXED
+        val stones = inventory[stone] ?: 0
+        if (stones <= 0) return@withLock TemperResult.NO_STONE
+        val features = FeatureState.update(json, player.featureState, FeatureKeys.HARD_MODE, HardModeState.serializer(), HardModeState()) {
+            it.copy(tempers = it.tempers + (itemKey to tier + 1))
+        } ?: return@withLock TemperResult.UNREADABLE
+        if (stones == 1) inventory.remove(stone) else inventory[stone] = stones - 1
+        playerDao.upsert(player.copy(inventory = json.encode<Map<String, Int>>(inventory), featureState = features))
+        TemperResult.TEMPERED
+    }
+
+    /**
+     * Spends one Effigy to start [awakenedKey]'s fight (win or lose). False when the player has
+     * none; a non-Awakened boss always passes.
+     */
+    internal suspend fun consumeEffigyUnlocked(awakenedKey: String): Boolean {
+        val effigy = HardMode.awakenedByKey(awakenedKey)?.effigy ?: return true
+        val player = getOrCreatePlayer()
+        val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
+        val have = inventory[effigy] ?: 0
+        if (have <= 0) return false
+        if (have == 1) inventory.remove(effigy) else inventory[effigy] = have - 1
+        playerDao.upsert(player.copy(inventory = json.encode<Map<String, Int>>(inventory)))
+        return true
+    }
+
+    suspend fun consumeEffigy(awakenedKey: String): Boolean = playerMutex.withLock { consumeEffigyUnlocked(awakenedKey) }
+
+    /** Crafts [boss]'s Awakened item from one Core and the boss's unique. False if either is missing. */
+    suspend fun awakenItem(boss: AwakenedBoss): Boolean = playerMutex.withLock {
+        val player = getOrCreatePlayer()
+        val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
+        if ((inventory[boss.core] ?: 0) <= 0 || (inventory[boss.baseItem] ?: 0) <= 0) return@withLock false
+        for (k in listOf(boss.core, boss.baseItem)) {
+            val left = (inventory[k] ?: 0) - 1
+            if (left > 0) inventory[k] = left else inventory.remove(k)
+        }
+        inventory[boss.awakenedItem] = (inventory[boss.awakenedItem] ?: 0) + 1
+        // A worn base item would point at gear that's gone; the Awakened one takes its slot.
+        val equipped: MutableMap<String, String?> = json.decodeFromString(player.equipped)
+        val stillOwned = (inventory[boss.baseItem] ?: 0) > 0
+        if (!stillOwned) equipped.replaceAll { _, v -> if (v == boss.baseItem) boss.awakenedItem else v }
+        val features = FeatureState.update(json, player.featureState, FeatureKeys.HARD_MODE, HardModeState.serializer(), HardModeState()) {
+            it.copy(awakened = it.awakened + boss.awakenedItem)
+        } ?: player.featureState
+        playerDao.upsert(player.copy(
+            inventory    = json.encode<Map<String, Int>>(inventory),
+            equipped     = json.encode<Map<String, String?>>(equipped),
+            featureState = features,
+        ))
+        true
+    }
+
+    /** Why [socketGem] did or didn't change the socket. */
+    enum class SocketResult { DONE, NOT_TEMPERED_III, NO_GEM, UNREADABLE }
+
+    /**
+     * Puts [gemKey] in [itemKey]'s socket (Tempered III only), returning any gem already there
+     * to the inventory. A null [gemKey] just takes the current gem out.
+     */
+    suspend fun socketGem(itemKey: String, gemKey: String?): SocketResult = playerMutex.withLock {
+        val player = getOrCreatePlayer()
+        val state = readFeature(player, FeatureKeys.HARD_MODE, HardModeState.serializer(), HardModeState())
+        if ((state.tempers[itemKey] ?: 0) < Tempering.MAX_TIER) return@withLock SocketResult.NOT_TEMPERED_III
+        val inventory: MutableMap<String, Int> = json.decodeFromString(player.inventory)
+        if (gemKey != null && (HardMode.gem(gemKey) == null || (inventory[gemKey] ?: 0) <= 0)) return@withLock SocketResult.NO_GEM
+        val old = state.sockets[itemKey]
+        val features = FeatureState.update(json, player.featureState, FeatureKeys.HARD_MODE, HardModeState.serializer(), HardModeState()) {
+            it.copy(sockets = if (gemKey == null) it.sockets - itemKey else it.sockets + (itemKey to gemKey))
+        } ?: return@withLock SocketResult.UNREADABLE
+        if (old != null) inventory[old] = (inventory[old] ?: 0) + 1
+        if (gemKey != null) {
+            val left = (inventory[gemKey] ?: 0) - 1
+            if (left > 0) inventory[gemKey] = left else inventory.remove(gemKey)
+        }
+        playerDao.upsert(player.copy(inventory = json.encode<Map<String, Int>>(inventory), featureState = features))
+        SocketResult.DONE
+    }
+
+    /** Records one collected Hard Mode run (clears, Marks); null for a non-Hard dungeon. */
+    suspend fun recordHardRun(dungeonKey: String, died: Boolean, kills: Int): HardMode.RunResult? {
+        val dungeon = gameData.hardDungeons[dungeonKey] ?: return null
+        var result: HardMode.RunResult? = null
+        updateFeature(FeatureKeys.HARD_MODE, HardModeState.serializer(), HardModeState()) { state ->
+            HardMode.record(state, dungeon, died, kills).let { (updated, r) -> result = r; updated }
+        }
+        return result
+    }
+
+    /** One feature's state from [Player.featureState]; [default] when absent or unreadable. */
+    fun <T> readFeature(player: Player, key: String, serializer: KSerializer<T>, default: T): T =
+        FeatureState.read(json, player.featureState, key, serializer, default)
+
+    suspend fun <T> getFeature(key: String, serializer: KSerializer<T>, default: T): T =
+        readFeature(getOrCreatePlayer(), key, serializer, default)
 
     // ------------------------------------------------------------------
     // Write operations
@@ -839,6 +960,19 @@ class PlayerRepository @Inject constructor(
     }
 
     suspend fun <T> withLock(block: suspend () -> T): T = playerMutex.withLock { block() }
+
+    /** Rewrites one feature's state. False when the stored state can't be decoded (left as is). */
+    suspend fun <T> updateFeature(key: String, serializer: KSerializer<T>, default: T, transform: (T) -> T): Boolean =
+        playerMutex.withLock { updateFeatureUnlocked(key, serializer, default, transform) }
+
+    internal suspend fun <T> updateFeatureUnlocked(key: String, serializer: KSerializer<T>, default: T, transform: (T) -> T): Boolean {
+        val player = getOrCreatePlayer()
+        val updated = FeatureState.update(json, player.featureState, key, serializer, default, transform) ?: return false
+        if (updated != player.featureState && playerDao.updateFeatureState(updated) == 0) {
+            playerDao.upsert(player.copy(featureState = updated))
+        }
+        return true
+    }
 
     internal suspend fun updateFlagsUnlocked(flags: PlayerFlags) {
         // Single-column update: replacing the whole row rewrote every JSON blob and made
@@ -1852,8 +1986,8 @@ class PlayerRepository @Inject constructor(
     /** Feeds one collected session into the hidden achievement counters (deaths, dry streaks, ...). */
     suspend fun recordHiddenSessionStats(session: SkillSession, frames: List<SessionFrame>) {
         val skill = session.skillName
-        val boss = if (skill == "boss") gameData.bosses[session.activityKey] else null
-        val dungeon = if (skill == "combat") gameData.dungeons[session.activityKey] else null
+        val boss = if (skill == "boss") gameData.combatBoss(session.activityKey) else null
+        val dungeon = if (skill == "combat") gameData.combatDungeon(session.activityKey) else null
         // Cooking's pet is raid-only and farming rolls per harvest, so neither rolls per minute.
         val skillPetId = if (skill in Skills.ALL && skill != Skills.COOKING && skill != Skills.FARMING)
             gameData.pets.values.firstOrNull { it.boostedSkill == skill }?.id else null
@@ -1865,6 +1999,9 @@ class PlayerRepository @Inject constructor(
             bossPetId               = boss?.pet?.id,
             dungeonRecommendedLevel = dungeon?.recommendedLevel ?: 0,
             dungeonSafeZone         = dungeon?.safeZone ?: false,
+            hardClearKills          = dungeon?.clearKills ?: 0,
+            hardAffix               = dungeon?.affix?.type,
+            awakenedItem            = HardMode.awakenedByKey(session.activityKey)?.awakenedItem,
         )
         updateFlagsAtomically { HiddenAchievements.onSessionCollected(it, info, frames) }
     }
@@ -2085,6 +2222,7 @@ class PlayerRepository @Inject constructor(
             flags          = player.flags,
             pets           = player.pets,
             coins          = player.coins,
+            featureState   = player.featureState,
             questProgress  = questProgressDao.getAllProgress(),
             farmingPatches = farmingPatchDao.getAllPatches(),
             sessions       = sessions,
@@ -2130,6 +2268,7 @@ class PlayerRepository @Inject constructor(
                     flags       = export.flags,
                     pets        = export.pets,
                     coins       = export.coins,
+                    featureState = export.featureState,
                 )
             )
             questProgressDao.deleteAll()
@@ -2144,13 +2283,15 @@ class PlayerRepository @Inject constructor(
      * HMAC-SHA256 over the seven core player fields, joined by newlines. The raw JSON strings
      * round-trip byte-for-byte through export parsing, and later PlayerExport schema additions
      * don't affect the canonical form, so old signed saves stay valid across app versions.
+     * featureState joins the canonical form only when non-empty, so every save signed before
+     * it existed (always empty) keeps the same signature.
      * Deterrence against hand-editing only: the key is public in this open-source app.
      */
     private fun saveSignature(export: PlayerExport): String {
-        val canonical = listOf(
+        val canonical = (listOf(
             export.skillLevels, export.skillXp, export.inventory,
             export.equipped, export.flags, export.pets, export.coins.toString(),
-        ).joinToString("\n")
+        ) + listOfNotNull(export.featureState.takeUnless { FeatureState.isEmpty(it) })).joinToString("\n")
         val mac = javax.crypto.Mac.getInstance("HmacSHA256")
         mac.init(javax.crypto.spec.SecretKeySpec(SAVE_SIG_KEY.toByteArray(), "HmacSHA256"))
         return mac.doFinal(canonical.toByteArray()).joinToString("") { "%02x".format(it) }

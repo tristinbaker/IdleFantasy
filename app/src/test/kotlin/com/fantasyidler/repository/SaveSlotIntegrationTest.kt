@@ -12,6 +12,7 @@ import com.fantasyidler.data.model.QuestProgress
 import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.data.model.SkillSession
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -239,7 +240,9 @@ class SaveSlotIntegrationTest {
         writeSlotFile(2, tampered)
         seedCharacterA(System.currentTimeMillis())
 
-        val first = async { withTimeout(5000) { saveSlotRepo.switchEvents.first() } }
+        // Subscribe before switching: switchEvents keeps no replay, and a plain async only
+        // queues the collector, so a fast switch could emit before anyone listened.
+        val first = async(start = CoroutineStart.UNDISPATCHED) { withTimeout(5000) { saveSlotRepo.switchEvents.first() } }
         val demoted = saveSlotRepo.switchTo(2)
 
         assertTrue(demoted)

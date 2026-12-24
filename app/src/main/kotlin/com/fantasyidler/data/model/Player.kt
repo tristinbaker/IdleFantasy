@@ -42,4 +42,9 @@ data class Player(
 
     @ColumnInfo(name = "coins")
     val coins: Long = 0L,
+
+    /** JSON object: feature key ([FeatureKeys]) -> that feature's own state. All new player
+     *  state goes here instead of [PlayerFlags]; read and write it through [FeatureState]. */
+    @ColumnInfo(name = "feature_state", defaultValue = "{}")
+    val featureState: String = FeatureState.EMPTY,
 )

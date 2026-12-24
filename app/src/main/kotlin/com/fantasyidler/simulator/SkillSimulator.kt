@@ -412,9 +412,12 @@ object SkillSimulator {
      *   level 75 → 45 min
      *   level 99 → 40 min
      */
+    const val MAX_FLOOR_REDUCTION_MIN = 12.0
+
     fun sessionDurationMs(agilityLevel: Int, floorReductionMin: Double = 0.0, chronosMultiplier: Float = 1.0f): Long {
         val fraction = (agilityLevel - 1).coerceIn(0, 98) / 98.0
-        val maxReduction = 20.0 + floorReductionMin.coerceIn(0.0, 10.0)
+        // Up to 10 from the Agility prestige floor plus up to 2 from Nullwing.
+        val maxReduction = 20.0 + floorReductionMin.coerceIn(0.0, MAX_FLOOR_REDUCTION_MIN)
         val minutes = (60.0 - maxReduction * fraction) * chronosMultiplier.coerceIn(0.5f, 1.0f)
         // Millisecond precision: rounding to whole minutes swallowed the 2% Chronos Spire
         // reduction entirely at many agility levels (issue #1486).

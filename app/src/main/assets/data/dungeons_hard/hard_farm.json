@@ -1,0 +1,35 @@
+{
+  "name": "hard_farm",
+  "display_name": "hard_farm",
+  "description": "",
+  "recommended_level": 85,
+  "encounter_rate": 0.5,
+  "enemy_spawns": [
+    {
+      "enemy": "hard_rampaging_bull",
+      "weight": 3
+    },
+    {
+      "enemy": "hard_feral_boar",
+      "weight": 2
+    }
+  ],
+  "rare_drops": [
+    {
+      "item": "cinder_whetstone",
+      "chance": 0.1
+    },
+    {
+      "item": "ruby",
+      "chance": 0.5
+    },
+    {
+      "item": "diamond",
+      "chance": 0.15
+    }
+  ],
+  "affix": {
+    "type": "stampede"
+  },
+  "clear_kills": 390
+}

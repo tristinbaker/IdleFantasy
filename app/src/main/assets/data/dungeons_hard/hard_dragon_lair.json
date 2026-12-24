@@ -1,0 +1,37 @@
+{
+  "name": "hard_dragon_lair",
+  "display_name": "hard_dragon_lair",
+  "description": "",
+  "recommended_level": 96,
+  "encounter_rate": 0.5,
+  "enemy_spawns": [
+    {
+      "enemy": "hard_ashen_drake",
+      "weight": 3
+    },
+    {
+      "enemy": "hard_wyrm_matriarch",
+      "weight": 2
+    }
+  ],
+  "rare_drops": [
+    {
+      "item": "starsteel_whetstone",
+      "chance": 0.06
+    },
+    {
+      "item": "ruby",
+      "chance": 0.3
+    },
+    {
+      "item": "diamond",
+      "chance": 0.5
+    }
+  ],
+  "affix": {
+    "type": "dragonfire",
+    "magnitude": 2.5,
+    "period": 6
+  },
+  "clear_kills": 257
+}

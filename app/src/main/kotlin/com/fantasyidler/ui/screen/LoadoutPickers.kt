@@ -39,10 +39,7 @@ import com.fantasyidler.util.toTitleCase
 // a separate sheet, so switching style and editing its loadout happen in place.
 // ---------------------------------------------------------------------------
 
-internal val ARROW_TIERS = listOf(
-    "runite_arrow", "adamantite_arrow", "mithril_arrow",
-    "steel_arrow", "iron_arrow", "bronze_arrow",
-)
+internal val ARROW_TIERS = ArrowStats.TIERS_BEST_FIRST
 
 internal val ARROW_STRENGTH_BONUS = ArrowStats.STRENGTH_BONUS
 

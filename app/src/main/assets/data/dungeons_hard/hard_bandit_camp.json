@@ -1,0 +1,36 @@
+{
+  "name": "hard_bandit_camp",
+  "display_name": "hard_bandit_camp",
+  "description": "",
+  "recommended_level": 90,
+  "encounter_rate": 0.5,
+  "enemy_spawns": [
+    {
+      "enemy": "hard_bandit_pickpocket",
+      "weight": 3
+    },
+    {
+      "enemy": "hard_bandit_captain",
+      "weight": 2
+    }
+  ],
+  "rare_drops": [
+    {
+      "item": "forgefire_whetstone",
+      "chance": 0.08
+    },
+    {
+      "item": "ruby",
+      "chance": 0.4
+    },
+    {
+      "item": "diamond",
+      "chance": 0.3
+    }
+  ],
+  "affix": {
+    "type": "cutpurse",
+    "magnitude": 0.3
+  },
+  "clear_kills": 180
+}

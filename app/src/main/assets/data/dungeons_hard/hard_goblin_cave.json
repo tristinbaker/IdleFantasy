@@ -1,0 +1,37 @@
+{
+  "name": "hard_goblin_cave",
+  "display_name": "hard_goblin_cave",
+  "description": "",
+  "recommended_level": 88,
+  "encounter_rate": 0.5,
+  "enemy_spawns": [
+    {
+      "enemy": "hard_goblin_cutthroat",
+      "weight": 3
+    },
+    {
+      "enemy": "hard_goblin_ambusher",
+      "weight": 2
+    }
+  ],
+  "rare_drops": [
+    {
+      "item": "cinder_whetstone",
+      "chance": 0.1
+    },
+    {
+      "item": "ruby",
+      "chance": 0.5
+    },
+    {
+      "item": "diamond",
+      "chance": 0.15
+    }
+  ],
+  "affix": {
+    "type": "ambush",
+    "magnitude": 2.0,
+    "period": 3
+  },
+  "clear_kills": 252
+}

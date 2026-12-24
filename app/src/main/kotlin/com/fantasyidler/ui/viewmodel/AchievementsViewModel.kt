@@ -68,6 +68,8 @@ class AchievementsViewModel @Inject constructor(
             completedQuests = questProgress.count { it.completed && gameData.quests.keys.contains(it.questId) },
             enchantMult     = boostRepo.enchantStrengthMult(flags),
             gameData        = gameData,
+            hard            = com.fantasyidler.data.model.FeatureState.read(json, player.featureState,
+                com.fantasyidler.data.model.FeatureKeys.HARD_MODE, com.fantasyidler.data.model.HardModeState.serializer(), com.fantasyidler.data.model.HardModeState()),
         )
 
         val groups = linkedMapOf<String, List<Achievement>>()

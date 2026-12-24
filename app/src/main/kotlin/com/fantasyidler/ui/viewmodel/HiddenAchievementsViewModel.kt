@@ -77,6 +77,8 @@ class HiddenAchievementsViewModel @Inject constructor(
                 completedQuests = completedQuests.count { it in gameData.quests },
                 enchantMult     = boostRepo.enchantStrengthMult(flags),
                 gameData        = gameData,
+                hard            = com.fantasyidler.data.model.FeatureState.read(json, player.featureState,
+                    com.fantasyidler.data.model.FeatureKeys.HARD_MODE, com.fantasyidler.data.model.HardModeState.serializer(), com.fantasyidler.data.model.HardModeState()),
             )
         )
         return regular + HiddenAchievements.earnedFromState(
@@ -86,7 +88,8 @@ class HiddenAchievementsViewModel @Inject constructor(
                 equippedItems    = equipped.values.filterNotNull().toSet(),
                 coins            = player.coins,
                 ownedPetIds      = pets.map { it.id }.toSet(),
-                equipmentKeys    = gameData.equipment.keys,
+                // Hard Mode gear is left out so nobody loses Seen It All the day it ships.
+                equipmentKeys    = gameData.equipment.keys - com.fantasyidler.data.model.HardMode.EQUIPMENT_KEYS,
                 titleIds         = titleIds,
                 seasonalSeries   = gameData.seasonalEvents.keys,
             )

@@ -11,6 +11,7 @@ import com.fantasyidler.R
 import com.fantasyidler.data.json.BlessingData
 import com.fantasyidler.data.json.PetData
 import com.fantasyidler.data.json.EquipmentData
+import com.fantasyidler.data.model.HardMode
 import com.fantasyidler.data.model.DungeonRunStats
 import com.fantasyidler.data.model.ElderContent
 import com.fantasyidler.data.model.HiredWorker
@@ -561,7 +562,7 @@ class HomeViewModel @Inject constructor(
                         (flags.activeDungeonRepeatTotal - flags.activeDungeonRepeatIndex).coerceAtLeast(0) * chainBase
                     s.skillName == "boss" && flags.activeBossRepeatSnapshot != null ->
                         (flags.activeBossRepeatTotal - flags.activeBossRepeatIndex).coerceAtLeast(0) *
-                            (gameData.bosses[s.activityKey]?.durationMinutes?.toLong() ?: 60L) * chainPerItem
+                            (gameData.combatBoss(s.activityKey)?.durationMinutes?.toLong() ?: 60L) * chainPerItem
                     else -> 0L
                 }
             } ?: 0L
@@ -765,6 +766,7 @@ class HomeViewModel @Inject constructor(
         var combinedCoins           = 0L
         var anyDied                 = false
         var petFoundName: String?   = null
+        val hardRuns                = mutableListOf<HardMode.RunResult>()
         var bossWon: Boolean?       = null  // set when a session is a boss fight
         var bossCoinsReduced        = false
         val bossLosses              = mutableMapOf<String, Int>() // bossKey -> lost fights
@@ -854,7 +856,7 @@ class HomeViewModel @Inject constructor(
             val rareItemsDisplayNames = mutableSetOf<String>()
             for (session in sessions) {
                 if (session.skillName == "boss") {
-                    val boss = gameData.bosses[session.activityKey]
+                    val boss = gameData.combatBoss(session.activityKey)
                     val bossRareKeys = boss?.rareDrops?.map { it.item }?.toSet() ?: emptySet()
                     val bossPetKey = boss?.pet?.id
                     val combinedBossRareKeys = bossRareKeys + listOfNotNull(bossPetKey)
@@ -863,12 +865,12 @@ class HomeViewModel @Inject constructor(
                     }
                 }
                 if (session.skillName == "combat") {
-                    val dungeon = gameData.dungeons[session.activityKey]
+                    val dungeon = gameData.combatDungeon(session.activityKey)
                     dungeon?.rareDrops?.forEach {
                         rareItemsDisplayNames.add(GameStrings.itemName(context,it.item))
                     }
                     dungeon?.enemySpawns?.forEach { spawn ->
-                        gameData.enemies[spawn.enemy]?.dropTable?.forEach { entry ->
+                        gameData.combatEnemies[spawn.enemy]?.dropTable?.forEach { entry ->
                             if (entry.chance <= 0.005) {
                                 rareItemsDisplayNames.add(GameStrings.itemName(context,entry.item))
                             }
@@ -996,7 +998,8 @@ class HomeViewModel @Inject constructor(
                 coinPetBonus      = coinPetBonus,
                 noteLines        = acc.expeditionNoteLines +
                                      acc.bossLosses.map { (key, count) -> context.withAppLocale().getString(R.string.session_note_boss_defeated_by, GameStrings.bossName(context, key), count) } +
-                                     (if (acc.bossCoinsReduced) listOf(context.withAppLocale().getString(R.string.session_note_boss_coin_cap)) else emptyList()),
+                                     (if (acc.bossCoinsReduced) listOf(context.withAppLocale().getString(R.string.session_note_boss_coin_cap)) else emptyList()) +
+                                     acc.hardRuns.map { hardRunNote(it) },
                 unlockMessage    = acc.expeditionUnlockMessage,
                 rareItems        = rareItemsDisplayNames,
             )
@@ -1013,6 +1016,18 @@ class HomeViewModel @Inject constructor(
           } finally {
             _extra.update { it.copy(isCollecting = false) }
           }
+        }
+    }
+
+    /** One collect-summary line for a Hard Mode run: Mark earned, clear progress, or why it didn't count. */
+    private fun hardRunNote(r: HardMode.RunResult): String {
+        val res = context.withAppLocale()
+        val name = GameStrings.dungeonName(context, r.dungeonKey)
+        return when {
+            r.markEarned -> res.getString(R.string.session_note_hard_mark, name)
+            r.cleared    -> res.getString(R.string.session_note_hard_clear, name, minOf(r.clears, HardMode.MARK_CLEARS), HardMode.MARK_CLEARS)
+            r.died       -> res.getString(R.string.session_note_hard_died, name)
+            else         -> res.getString(R.string.session_note_hard_short, name, r.kills, r.quota)
         }
     }
 
@@ -1174,7 +1189,9 @@ class HomeViewModel @Inject constructor(
             (base * mult).toLong()
         } else 0L
         val pets  = its.filterKeys { it in ctx.petIds }
-        val rawLoot = if (won) its.filterKeys { it !in ctx.petIds } else emptyMap()
+        // A normal win against an Awakened boss's base form also drops that boss's Effigy.
+        val effigy = if (won) HardMode.awakenedFor(session.activityKey)?.effigy else null
+        val rawLoot = if (won) its.filterKeys { it !in ctx.petIds } + listOfNotNull(effigy).associateWith { (its[it] ?: 0) + 1 } else emptyMap()
         val loot    = mutableMapOf<String, Int>()
         val allFoodConsumed   = mutableMapOf<String, Int>()
         val allArrowsConsumed = mutableMapOf<String, Int>()
@@ -1362,6 +1379,7 @@ class HomeViewModel @Inject constructor(
             val pd = gameData.pets[id] ?: continue
             petDropName(pd, qty)?.let { acc.petFoundName = it }
         }
+        playerRepo.recordHardRun(session.activityKey, died, kills.values.sum())?.let { acc.hardRuns += it }
         if (!died) {
             questRepo.recordCombat(
                 dungeonKey         = session.activityKey,
@@ -1543,9 +1561,9 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    fun bossEmoji(activityKey: String): String? = gameData.bosses[activityKey]?.emoji
+    fun bossEmoji(activityKey: String): String? = gameData.combatBoss(activityKey)?.emoji
 
-    fun bossDurationMinutes(activityKey: String): Int? = gameData.bosses[activityKey]?.durationMinutes
+    fun bossDurationMinutes(activityKey: String): Int? = gameData.combatBoss(activityKey)?.durationMinutes
 
     /** Race -> skills with race-locked prestige branches, for the character setup sheet. */
     val raceProficiencies: Map<String, List<String>> by lazy {

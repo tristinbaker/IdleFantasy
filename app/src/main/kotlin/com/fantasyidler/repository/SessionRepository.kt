@@ -192,7 +192,7 @@ class SessionRepository @Inject constructor(
      */
     fun bossFightEndMs(session: SkillSession): Long = try {
         val frames: List<SessionFrame> = json.decodeFromString(session.frames)
-        val durMin     = (gameData.bosses[session.activityKey]?.durationMinutes ?: 60).coerceAtLeast(1)
+        val durMin     = (gameData.combatBoss(session.activityKey)?.durationMinutes ?: 60).coerceAtLeast(1)
         val perFrameMs = ((session.endsAt - session.startedAt) / durMin).coerceAtLeast(1L)
         val offset     = CombatSimulator.bossEndAlarmOffsetMs(frames, durMin, perFrameMs)
         if (offset != null) minOf(session.endsAt, session.startedAt + offset) else session.endsAt

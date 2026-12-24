@@ -79,6 +79,7 @@ internal fun AchievementsTab(
                     "Arena" -> stringResource(R.string.achievement_group_arena)
                     "Sieges" -> stringResource(R.string.achievement_group_sieges)
                     "Enchanting" -> stringResource(R.string.skill_enchanting_name)
+                    "Trials" -> stringResource(R.string.trials_title)
                     else -> group
                 }
                 SlotSectionHeader(groupLabel)
