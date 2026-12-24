@@ -182,8 +182,8 @@ def _gen_guide_content(guide_id: str, images: set[str], page_links: set[str]):
     return content
 
 
-def add_player_guides(): # Rewritten by Gemma-4-E4B-it based on original
-    # --- PHASE 1: Load and Validate Guides ---
+def add_player_guides():
+    # Load player guides
     try:
         with open(TEMPLATES / "guides" / "guides.yml", "r") as f:
             guide_list = yaml.safe_load(f)
@@ -191,62 +191,61 @@ def add_player_guides(): # Rewritten by Gemma-4-E4B-it based on original
         LOGGER.error("guides.yml not found.")
         return
 
+    # No player guides to add
     if not guide_list:
         LOGGER.info("No player guides defined in guides.yml.")
         return
 
-    processed_guides = {}
+    # Retrieve and validate guides
+    guides = {}
     REQUIRED_FIELDS = ["title", "author", "last_updated"]
     
     for gid, guide_data in guide_list.items():
         
-        # 1. Data Retrieval
-        guide_metadata = {
-            "title": guide_data.get("title"),
-            "author": guide_data.get("author"),
-            "last_updated": guide_data.get("last_updated"),
-            "images": guide_data.get("images", []),
-            "page_links": guide_data.get("page_links", []),
-            "related_pages": guide_data.get("related_pages", []),
-            "generator_key": guide_data.get("custom_generator"),
-        }
+        # Data Retrieval
+        g_title = guide_data.get("title")
+        author = guide_data.get("author")
+        last_updated = guide_data.get("last_updated")
+        images = guide_data.get("images") or []
+        page_links = guide_data.get("page_links") or []
+        related_pages = guide_data.get("related_pages") or []
+        custom_generator_key = guide_data.get("custom_generator")
         
-        # 2. Validation Check
-        missing_fields = [field for field in REQUIRED_FIELDS if guide_metadata[field] is None]
+        # Validate data
+        missing_fields = []
+        for field in REQUIRED_FIELDS:
+            if guide_data.get(field) is None:
+                missing_fields.append(field)
+
         if missing_fields:
-            LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`. Missing required fields: {', '.join(missing_fields)}")
+            LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`. The following required fields were missing in guides.yml: {', '.join(missing_fields)}")
             continue
 
-        # 3. Custom Generator Resolution (Binding the function reference)
-        selected_gen_func = None
-        generator_key = guide_metadata["generator_key"]
-        
-        if generator_key:
-            if generator_key not in PLAYER_GUIDE_GENERATORS:
-                LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: Custom generator '{generator_key}' not found.")
+        # Custom Generator Resolution
+        custom_generator_func = None
+        if custom_generator_key:
+            if custom_generator_key not in PLAYER_GUIDE_GENERATORS:
+                LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: a custom generator was specified but couldn't be found in pages.py. Check the docs")
                 continue
             
-            # Pre-validation check for custom generators
-            if guide_metadata["images"] or guide_metadata["page_links"]:
-                LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: Custom generators must not use images or page_links.")
+            # Pre-validation check for custom generators 
+            if images or page_links:
+                LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: Must remove images, page_links, or table_of_contents config options when using a custom generator")
                 continue
+            custom_generator_func = PLAYER_GUIDE_GENERATORS[custom_generator_key]
 
-            selected_gen_func = PLAYER_GUIDE_GENERATORS[generator_key]
-            
-        # 4. File existence check
+        # Check the guide file actually exists
         guide_file_path = GUIDES / f"{gid}.md"
         if not guide_file_path.is_file():
-            LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: Source file was missing.")
+            LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: `{(guide_file_path.relative_to(REPO_ROOT))} ` was missing.")
             continue
             
-        processed_guides[gid] = guide_metadata
-        processed_guides[gid]["generator_func"] = selected_gen_func
+        guides[gid] = g_title, author, last_updated, images, page_links, related_pages, custom_generator_func
 
-
-    # --- PHASE 2: Generator Creation and Binding ---
+    # Create generators
     guide_to_generator: dict[str, tuple[str, Callable[[str], str]]] = {}
     
-    # --- HELPER FACTORIES (Kept for correctness) ---
+    # --- GENERATOR FACTORIES ---
 
     def create_standard_guide_generator(gid, t, a, ut, rel_pages, images, page_links, g):
         """Factory for standard guides. Creates a fully bound function."""
@@ -281,33 +280,25 @@ def add_player_guides(): # Rewritten by Gemma-4-E4B-it based on original
             # Execute the captured generator function with the loaded content
             return func(raw_content)
         return wrapper
-    
-    # --- EXECUTION LOOP (Applying the generators) ---
-    for gid, data in processed_guides.items():
         
-        gtitle = data["title"]
-        author = data["author"]
-        last_updated = data["last_updated"]
-        images = data["images"]
-        page_links = data["page_links"]
-        related_pages = data["related_pages"]
-        selected_gen_func = data["generator_func"]
+    # --- Execution Loop ---
+    for gid, (gtitle, author, last_updated, images, page_links, related_pages, custom_generator) in guides.items():
         
-        if selected_gen_func:
-            # Case 1: Custom Generator (Uses the dedicated closure factory)
-            # We pass the *current* gid to the factory to ensure correct file loading
-            wrapper_func = make_custom_generator_wrapper(gid, selected_gen_func)
+        if custom_generator:
+            # Case 1: Custom Generator
+            wrapper_func = make_custom_generator_wrapper(gid, custom_generator)
             guide_to_generator[gid] = gtitle, wrapper_func
         else:
-            # Case 2: Standard Generator (Uses the bound factory)
+            # Case 2: Standard Generator
             core_gen_func = _gen_guide_content(gid, frozenset(images), frozenset(page_links))
             gen_func = create_standard_guide_generator(
                 gid, gtitle, author, last_updated, related_pages, images, page_links, core_gen_func
             )
             guide_to_generator[gid] = gtitle, gen_func
             
-    # --- PHASE 3: Final Registration ---
+    # Add guides to page directory
     PAGE_DIRECTORY.update({f"guide_{k}": PageInfo(t, f"guide_{k}.md", f) for k, (t, f) in guide_to_generator.items()})
+    # Add guides to page hierarchy
     PAGE_HIERARCHY.merge([["Guides", True, [f"guide_{x}" for x in guide_to_generator.keys()]]])
 
 
