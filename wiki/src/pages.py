@@ -183,53 +183,77 @@ def _gen_guide_content(guide_id: str, images: set[str], page_links: set[str]):
     return content
 
 
-def add_player_guides():
+def add_player_guides(): # This function was rewritten based on the original by Gemma-4-E4B-it
     # Load player guides
-    with open(TEMPLATES / "guides" / "guides.yml", "r") as f:
-        guide_list = yaml.safe_load(f)
+    try:
+        with open(TEMPLATES / "guides" / "guides.yml", "r") as f:
+            guide_list = yaml.safe_load(f)
+    except FileNotFoundError:
+        LOGGER.error("guides.yml not found.")
+        return
+
     # No player guides to add
     if not guide_list:
+        LOGGER.info("No player guides defined in guides.yml.")
         return
+
     # Retrieve and validate guides
     guides = {}
-    for gid, guide in guide_list.items():
-        g_title = guide.get("title")
-        author = guide.get("author")
-        last_updated = guide.get("last_updated")
-        images = guide.get("images") or []
-        page_links = guide.get("page_links") or []
-        related_pages = guide.get("related_pages") or []
+    REQUIRED_FIELDS = ["title", "author", "last_updated"]
+    
+    for gid, guide_data in guide_list.items():
+        
+        # Data Retrieval
+        g_title = guide_data.get("title")
+        author = guide_data.get("author")
+        last_updated = guide_data.get("last_updated")
+        images = guide_data.get("images") or []
+        page_links = guide_data.get("page_links") or []
+        related_pages = guide_data.get("related_pages") or []
+        custom_generator_key = guide_data.get("custom_generator")
+        
         # Validate data
-        required_fields = {"title": g_title, "author": author, "last_updated": last_updated}
-        custom_generator = guide.get("custom_generator")
-        # Ensure all fields are present
-        missing_fields = [label for label, value in required_fields.items() if value is None]
-        if len(missing_fields) > 0:
-            LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`. The following required fields were missing in `guilds.yml`: {",".join(missing_fields)}")
+        missing_fields = []
+        for field in REQUIRED_FIELDS:
+            if guide_data.get(field) is None:
+                missing_fields.append(field)
+
+        if missing_fields:
+            LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`. The following required fields were missing in guides.yml: {', '.join(missing_fields)}")
             continue
-        # Ensure custom generator exists if present
-        if custom_generator:
-            if custom_generator not in PLAYER_GUIDE_GENERATORS:
+
+        # Custom Generator Resolution
+        custom_generator_func = None
+        if custom_generator_key:
+            if custom_generator_key not in PLAYER_GUIDE_GENERATORS:
                 LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: a custom generator was specified but couldn't be found in pages.py. Check the docs")
                 continue
+            
+            # Pre-validation check for custom generators
             if images or page_links:
                 LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: Must remove images, page_links, or table_of_contents config options when using a custom generator")
                 continue
-            custom_generator = PLAYER_GUIDE_GENERATORS[custom_generator]
+            custom_generator_func = PLAYER_GUIDE_GENERATORS[custom_generator_key]
+
         # Check the guide file actually exists
-        if not (GUIDES / f"{gid}.md").is_file():
-            LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: `{(GUIDES / f"{gid}.md").relative_to(REPO_ROOT)}` was missing.`")
+        guide_file_path = GUIDES / f"{gid}.md"
+        if not guide_file_path.is_file():
+            LOGGER.warn_by_id(f"guide:{gid}", f"Skipping guide `{gid}`: `{(guide_file_path.relative_to(REPO_ROOT))} ` was missing.")
             continue
-        guides[gid] = g_title, author, last_updated, images, page_links, related_pages, custom_generator
+            
+        guides[gid] = g_title, author, last_updated, images, page_links, related_pages, custom_generator_func
+
     # Create generators
     guide_to_generator: dict[str, tuple[str, Callable[[str], str]]] = {}
-    for gid, (gtitle, author, last_updated, images, page_links, related_pages, custom_generator) in guides.items():
-        if custom_generator:
-            gen = lambda i=gid: custom_generator(get_template(f"guides/{i}"))
-        else:
-            gen = lambda guide_id=gid, i=frozenset(images), pl=frozenset(page_links): _gen_guide_content(guide_id, i, pl)
+    
+    # --- GENERATOR FACTORIES ---
 
-        def _gen_guide(i, t, a, ut, rel_pages, g):
+    def create_standard_guide_generator(gid, t, a, ut, rel_pages, images, page_links, g):
+        """Factory for standard guides. Creates a fully bound function."""
+        
+        guide_content_string = g 
+        
+        def _gen_guide(i, t, a, ut, rel_pages, guide_content):
             if any(x not in PAGE_DIRECTORY for x in rel_pages):
                 LOGGER.warn_by_id(i, f"Failed to generate guide `{i}: Guide lists page IDs which don't exist")
                 return f"Content failed to generate (Check listed pages in guides.yml)"
@@ -237,16 +261,50 @@ def add_player_guides():
                 guide_title=t,
                 author=a,
                 update_time=ut,
-                guide_content=g(),
+                guide_content=guide_content, # Pass the content string directly
                 related_link_list=f"## Related pages\n\n{"\n".join(f"- {link(page)}" for page in sorted(rel_pages))}" if rel_pages else "",
                 guide_howto=link("how_to_make_player_guides")
             )
 
-        guide_to_generator[gid] = gtitle, lambda i=gid, t=gtitle, a=author, ut=last_updated, r=frozenset(related_pages), g=gen: _gen_guide(i, t, a, ut, r, g)
+        def generator_function() -> str:
+            return _gen_guide(i=gid, t=t, a=a, ut=ut, rel_pages=frozenset(rel_pages), guide_content=guide_content_string)
+        
+        return generator_function
+
+    def make_custom_generator_wrapper(gid_context: str, func: Callable[[str], str]):
+        """Factory for custom guides. Binds both the ID and the function permanently."""
+        def wrapper() -> str:
+            try:
+                # Load the raw content using the captured gid_context
+                with open(GUIDES / f"{gid_context}.md", "r") as f:
+                    raw_content = f.read()
+            except FileNotFoundError:
+                return f"Error: Guide source file '{gid_context}.md' not found."
+
+            # Execute the captured generator function with the loaded content
+            return func(raw_content)
+        return wrapper
+        
+    # --- Execution Loop ---
+    for gid, (gtitle, author, last_updated, images, page_links, related_pages, custom_generator) in guides.items():
+        
+        if custom_generator:
+            # Case 1: Custom Generator
+            wrapper_func = make_custom_generator_wrapper(gid, custom_generator)
+            guide_to_generator[gid] = gtitle, wrapper_func
+        else:
+            # Case 2: Standard Generator
+            core_gen_func = _gen_guide_content(gid, frozenset(images), frozenset(page_links))
+            gen_func = create_standard_guide_generator(
+                gid, gtitle, author, last_updated, related_pages, images, page_links, core_gen_func
+            )
+            guide_to_generator[gid] = gtitle, gen_func
+            
     # Add guides to page directory
     PAGE_DIRECTORY.update({f"guide_{k}": PageInfo(t, f"guide_{k}.md", f) for k, (t, f) in guide_to_generator.items()})
     # Add guides to page hierarchy
     PAGE_HIERARCHY.merge([["Guides", True, [f"guide_{x}" for x in guide_to_generator.keys()]]])
+
 
 
 def add_boss_pages():
@@ -2866,10 +2924,91 @@ def gen_guide_the_infinite_tower(guide: str) -> str:
         combat_basics=link("combat_basics"),
     )
     return content.format(table_of_contents=f"## Table of contents\n\n{gen_table_of_contents(content)}")
+    
+# This function was written with the help of Gemma-4-E4B-it
+def gen_guide_tower_odds_sim(guide: str) -> str:
+    cooking_data = load("recipes/cooking.json")           # Bring in food entries
+    enemies_data = load("enemies.json")                   # Bring in enemy stats
+    food_map_placeholder = "{FOOD_MAP}"          # Placeholder in md file
+    enemies_placeholder  = "{ENEMIES}"          # Placeholder in md file
+
+    # -----------------------------------------------------------------
+    # OPTIMIZATION: Define and use the list of valid tower enemies,
+    # reducing website bandwidth
+    TOWER_ENEMIES = {
+        "goblin", "skeleton", "zombie",
+        "orc_warrior", "dark_wizard", "bandit",
+        "cave_troll", "shadow_beast", "demon",
+        "forge_demon", "shadow_assassin", "abyssal_leech",
+        "void_stalker", "void_guardian", "abyssal_lord",
+        "void_archon", "eternal_sentinel"
+    }
+    
+    # Create the food map in the same format as the original JS
+    food_map_data = {}
+    for food_key, attributes in cooking_data.items():
+        healing_value = attributes.get("healing_value")
+        if healing_value is not None:
+            food_map_data[food_key] = {"heal": healing_value}
+    items = []
+    for key, data in food_map_data.items():
+        items.append(f'"{key}": {{ heal: {data["heal"]} }}')
+    food_map = "{" + ", ".join(items) + "}"
+
+    # Create the enemy data in the same format as the original JS 
+    new_enemies_data = {}
+    def to_camel_case(snake_str):
+        components = snake_str.split('_')
+        return components[0] + ''.join(x.title() for x in components[1:])
+    for enemy_id, data in enemies_data.items():
+        # --- FILTERING LOGIC APPLIED HERE ---
+        if enemy_id not in TOWER_ENEMIES:
+            continue
+        combat_stats = data.get("combat_stats", {})
+        defensive_stats = data.get("defensive_stats", {})
+        transformed_entry = {
+            "hp": data.get("hp"),
+            "combat": {},
+            "defensive": {}
+        }
+        for key, value in combat_stats.items():
+            camel_key = to_camel_case(key)
+            transformed_entry["combat"][camel_key] = value
+        for key, value in defensive_stats.items():
+            camel_key = to_camel_case(key)
+            transformed_entry["defensive"][camel_key] = value
+        new_enemies_data[enemy_id] = transformed_entry
+    entry_strings = []
+    for enemy_id, entry in new_enemies_data.items():
+        combat_str_parts = [f'{k}: {v}' for k, v in entry['combat'].items()]
+        combat_str = "{" + ", ".join(combat_str_parts) + "}"
+        defensive_str_parts = [f'{k}: {v}' for k, v in entry['defensive'].items()]
+        defensive_str = "{" + ", ".join(defensive_str_parts) + "}"
+        enemy_entry_str = (
+            f'"{enemy_id}": {{ hp: {entry["hp"]}, combat: {combat_str}, defensive: {defensive_str} }}'
+        )
+        entry_strings.append(enemy_entry_str)
+    enemies_string = "{" + ", ".join(entry_strings) + "}"
+            
+    # Replace the food map placeholder with the food map
+    parts = guide.split(food_map_placeholder, 1)
+    before_placeholder  = parts[0]
+    after_placeholder   = parts[1]
+    guide = before_placeholder + food_map + after_placeholder
+    
+    # Replace the enemies data placeholder with the enemies data
+    parts = guide.split(enemies_placeholder, 1)
+    before_placeholder  = parts[0]
+    after_placeholder   = parts[1]    
+    guide = before_placeholder + enemies_string + after_placeholder
+
+    # Can simply return the updated guide string, the rest of the formatting is handled by other functions        
+    return guide
 
 
 PLAYER_GUIDE_GENERATORS: dict[str, Callable[[str], str]] = {
     "the_infinite_tower": gen_guide_the_infinite_tower,
+    "tower_odds_sim": gen_guide_tower_odds_sim,
 }
 
 # Example player guides

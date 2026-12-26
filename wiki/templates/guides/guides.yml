@@ -1,5 +1,25 @@
+#  Below is an example of a player guide entry:
+# example_1:
+#   title: example title
+#   author: name of author
+#   last_updated: 2000-01-01
+#   images:
+#     - test_image_1.jpg    (in the md file put {test_image_1}
+#     - test_image_2.png    (in the md file put {test_image_2}
+#   page_links:
+#     - skills              (in the md file put {skills}
+#   related_pages:
+#     - guide_example_1
+#     - equipment
+
 the_infinite_tower:
   title: The Infinite Tower
   author: Michael v
   last_updated: 2026-12-09
   custom_generator: the_infinite_tower
+
+tower_odds_sim:
+  title: Tower Odds Simulator
+  author: adnm9
+  last_updated: 2026-12-23
+  custom_generator: tower_odds_sim
