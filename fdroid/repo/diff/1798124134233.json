@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1798291040587
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1798290986402
+      },
+      "versions": {
+        "fd9a20d4fd5577202dfa8e95ac8ac60b80c38570cb2622e018601cee3cfcda70": null,
+        "393bb50f2ee9edbc8bbda26846bfe24ed05ebcb6efbab18401289c0b0c7e2fbb": {
+          "added": 1798290986402,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_242000.apk",
+            "sha256": "393bb50f2ee9edbc8bbda26846bfe24ed05ebcb6efbab18401289c0b0c7e2fbb",
+            "size": 14444962
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.4.2",
+            "versionCode": 242000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Hired workers can now scribe Enchanting scrolls and run Mercantile trade routes\n• New Blueprints: save production chains and run them for any amount from one queue slot (Skills tab, also for workers)\n• Awakened bosses now appear in the Bestiary with their kill counts and loot\n"
+          }
+        }
+      }
+    }
+  }
+}
