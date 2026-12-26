@@ -668,7 +668,7 @@
     <string name="item_strongmans_sigil_name">Sceau de l\'Homme Fort</string>
     <string name="item_strongmans_sigil_desc">Un lourd anneau de fer gravé du sceau du champion des Hommes Forts. Augmente la Force.</string>
     <string name="item_carnival_cape_name">Cape de Kermesse</string>
-    <string name="item_carnival_cape_desc" formatted="false">Une cape éclatante portée par les champions de la kermesse. Permet d\'obtenir 5 % de tickets supplémentaires lors des sessions de kermesse.</string>
+    <string name="item_carnival_cape_desc" formatted="false">Une cape éclatante portée par les champions de la kermesse. Permet d\'obtenir 5 % de billets supplémentaires lors des sessions de kermesse.</string>
 
     <!-- Herblore potions -->
     <string name="item_attack_brew_name">Bière d\'attaque</string>

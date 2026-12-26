@@ -243,7 +243,7 @@
     <string name="quest_iron_stomach_2_name">Estomac en Fer II</string>
     <string name="quest_iron_stomach_2_objective">Terminer la Crypte des Morts-vivants sans utiliser de nourriture</string>
     <string name="quest_iron_stomach_3_name">Estomac en Fer III</string>
-    <string name="quest_iron_stomach_3_objective">Terminer la Forteresse des Orques sans utiliser de nourriture</string>
+    <string name="quest_iron_stomach_3_objective">Terminer la Forteresse des Orcs sans utiliser de nourriture</string>
     <string name="quest_iron_stomach_4_name">Estomac en Fer IV</string>
     <string name="quest_iron_stomach_4_objective">Terminer la Grotte du dragon sans utiliser de nourriture</string>
 
@@ -412,7 +412,7 @@
 
     <!-- Combat style challenges extended -->
     <string name="quest_melee_warrior_4_name">Guerrier au Corps à Corps IV</string>
-    <string name="quest_melee_warrior_4_objective">Terminer la Forteresse des Orques en utilisant uniquement le corps à corps</string>
+    <string name="quest_melee_warrior_4_objective">Terminer la Forteresse des Orcs en utilisant uniquement le corps à corps</string>
     <string name="quest_melee_warrior_5_name">Guerrier au Corps à Corps V</string>
     <string name="quest_melee_warrior_5_objective">Terminer la Galerie du Dragon en utilisant uniquement le mêlée</string>
     <string name="quest_ranger_elite_4_name">Chasseur d\'Élite IV</string>
