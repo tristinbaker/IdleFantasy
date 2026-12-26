@@ -159,6 +159,15 @@ sealed class Screen(
         icon     = Icons.Filled.Shield,
     )
 
+    object Blueprints : Screen(
+        route    = "blueprints?slot={slot}",
+        labelRes = R.string.blueprints_title,
+        icon     = Icons.Filled.Star,
+    ) {
+        /** [slot] 1 or 2 opens a worker's blueprints; 0 the player's. */
+        fun routeWithSlot(slot: Int = 0) = "blueprints?slot=$slot"
+    }
+
     object Enchanting : Screen(
         route    = "enchanting",
         labelRes = R.string.skill_enchanting_name,

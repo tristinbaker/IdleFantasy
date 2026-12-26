@@ -208,6 +208,7 @@ object GameStrings {
         context.stringByName("seasonal_market_${id}_name") ?: fallback
 
     fun skillEmoji(key: String): String = when (key) {
+        "blueprint"   -> "📐"
         "mining"      -> "⛏️"
         "fishing"     -> "🎣"
         "woodcutting" -> "🪓"

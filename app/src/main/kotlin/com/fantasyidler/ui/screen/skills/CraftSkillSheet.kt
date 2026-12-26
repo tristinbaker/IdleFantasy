@@ -91,6 +91,7 @@ internal fun craftRecipesFor(
         Skills.FLETCHING     -> craftingViewModel.fletchingRecipes
         Skills.HERBLORE      -> craftingViewModel.herbloreRecipes
         Skills.CONSTRUCTION  -> craftingViewModel.constructionRecipes
+        Skills.ENCHANTING    -> craftingViewModel.enchantingRecipes
         else                 -> craftingViewModel.jewelleryRecipes
     }
     .filter { it.key !in craftState.hiddenRecipeKeys }
@@ -122,6 +123,8 @@ internal fun CraftSkillSheet(
     sessionDurationMs: Long,
     context: Context,
     onDismiss: () -> Unit,
+    /** Blueprint editor: tapping a recipe picks it (no materials needed) instead of opening the craft page. */
+    onPick: ((CraftableRecipe) -> Unit)? = null,
 ) {
     val allRecipes: List<CraftableRecipe> = craftRecipesFor(skillName, craftingViewModel, craftState)
 
@@ -165,7 +168,7 @@ internal fun CraftSkillSheet(
     LaunchedEffect(selectedCategory, selectedTier, onlyCraftable, onlyQuests) {
         if (recipeListState.firstVisibleItemIndex >= 1) recipeListState.scrollToItem(1)
     }
-    val selected = craftState.selectedRecipe
+    val selected = craftState.selectedRecipe.takeIf { onPick == null }
 
     if (backStep != null) {
         DisposableEffect(selected) {
@@ -247,8 +250,9 @@ internal fun CraftSkillSheet(
                         recipe     = recipe,
                         craftState = craftState,
                         context    = context,
-                        onTap      = { craftingViewModel.openRecipe(recipe) },
+                        onTap      = { if (onPick != null) onPick(recipe) else craftingViewModel.openRecipe(recipe) },
                         position   = rowPosition(index, recipes.size),
+                        pickMode   = onPick != null,
                     )
                 }
                 item(key = "bottom_spacer") { Spacer(Modifier.height(8.dp)) }
@@ -361,10 +365,12 @@ private fun CraftRecipeRow(
     context: Context,
     onTap: () -> Unit,
     position: com.fantasyidler.ui.components.RowGroupPosition = com.fantasyidler.ui.components.RowGroupPosition.SINGLE,
+    pickMode: Boolean = false,
 ) {
     val meetsLvl = craftState.meetsLevel(recipe)
     val canMake  = craftState.maxCraftable(recipe)
-    val enabled  = meetsLvl && canMake > 0
+    // A blueprint plans ahead: any recipe can be picked, with or without its materials or level.
+    val enabled  = pickMode || (meetsLvl && canMake > 0)
     val dim      = MaterialTheme.colorScheme.onSurfaceVariant
 
     SkillCard(enabled = enabled, onClick = onTap, position = position) {

@@ -7,6 +7,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fantasyidler.data.db.AppDatabase
 import com.fantasyidler.data.model.SessionFrame
+import com.fantasyidler.repository.BlueprintRepository
 import com.fantasyidler.repository.PetArenaRepository
 import com.fantasyidler.repository.SiegeAlarmScheduler
 import com.fantasyidler.repository.SiegeRepository
@@ -100,11 +101,12 @@ class DungeonRuneCollectTest {
         val questRepo = QuestRepository(db.questProgressDao(), gameData)
         val townRepo = TownRepository(gameData, playerRepo, questRepo, boostRepo)
         val mercRepo = MercenaryRepository(playerRepo, gameData)
+        val blueprintRepo = BlueprintRepository(playerRepo, sessionRepo, gameData, boostRepo, townRepo, json)
         val queuedStarter = QueuedSessionStarter(
-            boostRepo, context, playerRepo, sessionRepo, townRepo, gameData, mercRepo, json,
+            boostRepo, context, playerRepo, sessionRepo, townRepo, gameData, mercRepo, blueprintRepo, json,
         ).also { this.queuedStarter = it }
         val workerStarter = WorkerQueuedSessionStarter(
-            boostRepo, playerRepo, sessionRepo, gameData, json,
+            boostRepo, playerRepo, sessionRepo, gameData, blueprintRepo, json,
         ).also { this.workerStarter = it }
         val guildRepo = GuildRepository(
             playerRepo, db.questProgressDao(), gameData, Provider { townRepo },
@@ -126,7 +128,7 @@ class DungeonRuneCollectTest {
         )
         viewModel = HomeViewModel(
             boostRepo, context, playerRepo, sessionRepo, gameData, questRepo, guildRepo,
-            townRepo, queuedStarter, workerStarter, slayerRepo, monumentRepo, seasonalRepo,
+            townRepo, queuedStarter, workerStarter, blueprintRepo, slayerRepo, monumentRepo, seasonalRepo,
             titleRepo, saveSlotRepo, StoryRepository(playerRepo), json,
             PetArenaRepository(playerRepo, sessionRepo, gameData, json),
             SiegeRepository(playerRepo, sessionRepo, gameData, MercenaryRepository(playerRepo, gameData), SiegeAlarmScheduler(context), json),

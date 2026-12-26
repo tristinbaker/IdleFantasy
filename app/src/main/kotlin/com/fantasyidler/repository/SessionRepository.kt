@@ -431,6 +431,12 @@ class SessionRepository @Inject constructor(
 
     suspend fun getSession(sessionId: String): SkillSession? = sessionDao.getSession(sessionId)
 
+    /** Moves a finished session to [slot] (a Blueprint hold slot, or back to its owner's slot). */
+    suspend fun moveCompletedSession(sessionId: String, slot: Int) {
+        cancelAlarm(sessionId)
+        sessionDao.moveCompleted(sessionId, slot)
+    }
+
     suspend fun abandonSession(sessionId: String) {
         cancelAlarm(sessionId)
         sessionDao.delete(sessionId)

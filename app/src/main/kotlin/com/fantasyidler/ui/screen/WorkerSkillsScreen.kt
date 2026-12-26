@@ -90,6 +90,8 @@ import com.fantasyidler.data.model.Skills
 import com.fantasyidler.data.model.WorkerTier
 import com.fantasyidler.ui.screen.skills.AgilitySheet
 import com.fantasyidler.ui.screen.skills.ComingSoonSheet
+import com.fantasyidler.ui.screen.skills.WorkerMercantileSheet
+import com.fantasyidler.data.model.Enchanting
 import com.fantasyidler.ui.screen.skills.FiremakingSheet
 import com.fantasyidler.ui.screen.skills.FishingSheet
 import com.fantasyidler.ui.screen.skills.MiningSheet
@@ -114,6 +116,7 @@ import java.util.Locale
 fun WorkerSkillsScreen(
     initialSlot: Int = 1,
     onBack: () -> Unit = {},
+    onOpenBlueprints: (Int) -> Unit = {},
     viewModel: WorkerSkillsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -219,6 +222,12 @@ fun WorkerSkillsScreen(
                 }
             }
 
+            if (state.currentWorker != null) {
+                item(key = "worker_blueprints") {
+                    BlueprintsEntryRow(onClick = { onOpenBlueprints(state.selectedSlot) }, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                }
+            }
+
             // Gathering skills (no farming, no agility)
             item(key = "header_gathering") { SectionHeader(stringResource(R.string.label_gathering_skills)) }
             val workerGather = Skills.GATHERING.filter { it != Skills.FARMING && it != Skills.AGILITY }
@@ -242,8 +251,7 @@ fun WorkerSkillsScreen(
 
             // Crafting skills
             item(key = "header_crafting") { SectionHeader(stringResource(R.string.label_crafting_skills)) }
-            // Workers can't scribe: Enchanting sessions are the player's own.
-            val workerCraft = Skills.CRAFTING_SKILLS.filter { it != Skills.ENCHANTING }
+            val workerCraft = Skills.CRAFTING_SKILLS
             itemsIndexed(workerCraft, key = { _, it -> "worker_craft_$it" }) { index, key ->
                 SkillRow(
                     position = rowPosition(index, workerCraft.size),
@@ -264,6 +272,15 @@ fun WorkerSkillsScreen(
                     xp       = state.skillXp[Skills.AGILITY] ?: 0L,
                     isActive = state.currentSession?.skillName == Skills.AGILITY && state.currentSession?.completed == false,
                     onClick  = { viewModel.onSkillTapped(Skills.AGILITY) },
+                )
+            }
+            item(key = "worker_support_${Skills.MERCANTILE}") {
+                SkillRow(
+                    skillKey = Skills.MERCANTILE,
+                    level    = state.skillLevels[Skills.MERCANTILE] ?: 1,
+                    xp       = state.skillXp[Skills.MERCANTILE] ?: 0L,
+                    isActive = state.currentSession?.skillName == Skills.MERCANTILE && state.currentSession?.completed == false,
+                    onClick  = { viewModel.onSkillTapped(Skills.MERCANTILE) },
                 )
             }
 
@@ -414,7 +431,13 @@ fun WorkerSkillsScreen(
                         onDismiss  = viewModel::dismissSheet,
                     )
                 }
-                SheetState.Mercantile -> {}
+                SheetState.Mercantile -> WorkerMercantileSheet(
+                    routes      = state.tradeRoutes,
+                    coins       = state.coins,
+                    trips       = state.tradeTrips,
+                    isQueueFull = isQueueFull,
+                    onStart     = viewModel::startTradeRoute,
+                )
                 SheetState.Farming   -> {}
                 is SheetState.Thieving -> ThievingSheet(
                     npcs = sheet.npcs,
@@ -543,6 +566,7 @@ private fun WorkerCraftSkillSheet(
         Skills.FLETCHING     -> viewModel.fletchingRecipes
         Skills.HERBLORE      -> viewModel.herbloreRecipes
         Skills.CONSTRUCTION  -> viewModel.constructionRecipes
+        Skills.ENCHANTING    -> viewModel.enchantingRecipes
         else                 -> viewModel.jewelleryRecipes
     }.filter { it.key !in state.hiddenRecipeKeys }
 
@@ -803,7 +827,7 @@ private fun WorkerCraftQuantityContent(
 ) {
     // Quantity is sheet-local state: pushing it through the ViewModel re-ran the
     // full player-state combine (JSON decodes) on every keystroke (issue #1310).
-    val max      = minOf(state.maxCraftable(recipe), state.maxCraftQty)
+    val max      = minOf(state.maxCraftable(recipe), state.maxCraftQty(recipe))
     // Batch recipes (arrows, nails) count items made, so a goal can be typed straight in.
     val perCraft = recipe.outputQty.coerceAtLeast(1)
     val maxItems = max.coerceAtLeast(1) * perCraft
@@ -922,7 +946,7 @@ private fun WorkerCraftQuantityContent(
         )
         if (state.sessionDurationMs > 0) {
             Text(
-                text     = "~${(qty.toLong() * (state.sessionDurationMs / 60)).formatDurationMs(context)}",
+                text     = "~${(qty.toLong() * (state.sessionDurationMs / 60) * Enchanting.minutesPerCraft(recipe.skillName)).formatDurationMs(context)}",
                 style    = MaterialTheme.typography.bodySmall,
                 color    = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.CenterHorizontally),

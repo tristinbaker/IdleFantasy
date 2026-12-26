@@ -66,6 +66,9 @@ interface SkillSessionDao {
     @Query("UPDATE skill_sessions SET completed = 1 WHERE session_id = :sessionId")
     suspend fun markCompleted(sessionId: String)
 
+    @Query("UPDATE skill_sessions SET worker_slot = :slot, completed = 1 WHERE session_id = :sessionId")
+    suspend fun moveCompleted(sessionId: String, slot: Int)
+
     @Query(
         "UPDATE skill_sessions SET completed = 1 WHERE user_id = 1 AND worker_slot > 0 AND completed = 0 " +
             "AND ends_at <= :now " +

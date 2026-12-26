@@ -88,6 +88,7 @@ import com.fantasyidler.ui.screen.ShopScreen
 import com.fantasyidler.ui.screen.SkillsScreen
 import com.fantasyidler.ui.screen.SlayerScreen
 import com.fantasyidler.ui.screen.skills.EnchantingScreen
+import com.fantasyidler.ui.screen.BlueprintsScreen
 import com.fantasyidler.ui.screen.WorkerSkillsScreen
 import com.fantasyidler.ui.screen.CloudSyncHost
 import com.fantasyidler.ui.viewmodel.HiddenAchievementsViewModel
@@ -406,6 +407,7 @@ fun AppNavigation(
                 WorkerSkillsScreen(
                     initialSlot = initialSlot,
                     onBack      = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                    onOpenBlueprints = { slot -> navController.navigate(Screen.Blueprints.routeWithSlot(slot)) },
                 )
             }
             paneComposable(Screen.PrestigeDetail.route) { entry ->
@@ -451,6 +453,14 @@ fun AppNavigation(
                 EnchantingScreen(
                     onBack = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
                     onNavigateToPrestige = { skill -> navController.navigate(Screen.PrestigeDetail.createRoute(skill)) },
+                )
+            }
+            paneComposable(
+                route     = Screen.Blueprints.route,
+                arguments = listOf(navArgument("slot") { type = NavType.IntType; defaultValue = 0 }),
+            ) { entry ->
+                BlueprintsScreen(
+                    onBack = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
                 )
             }
             paneComposable(Screen.BoneAltar.route) { entry ->

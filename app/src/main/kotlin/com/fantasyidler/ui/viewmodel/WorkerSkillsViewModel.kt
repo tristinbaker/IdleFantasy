@@ -11,6 +11,8 @@ import com.fantasyidler.data.json.OreData
 import com.fantasyidler.data.json.RuneData
 import com.fantasyidler.data.json.TreeData
 import com.fantasyidler.data.json.AgilityCourseData
+import com.fantasyidler.data.json.TradeRouteData
+import com.fantasyidler.data.model.Enchanting
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.HiredWorker
 import com.fantasyidler.data.model.PlayerFlags
@@ -70,12 +72,21 @@ data class WorkerSkillsUiState(
     val sessionAssignedItems2: Map<String, Int> = emptyMap(),
     /** Recipe keys gated behind prestige unlock nodes the player does not own. */
     val hiddenRecipeKeys: Set<String> = emptySet(),
+    val coins: Long = 0L,
+    val tradeRoutes: List<TradeRouteData> = emptyList(),
 ) {
     val currentSession: SkillSession? get() = if (selectedSlot == 2) activeSession2 else activeSession
     val currentWorker: HiredWorker? get() = if (selectedSlot == 2) hiredWorker2 else hiredWorker
     val currentQueue: List<QueuedAction> get() = if (selectedSlot == 2) workerQueue2 else workerQueue
     val currentSessionAssignedItems: Map<String, Int> get() = if (selectedSlot == 2) sessionAssignedItems2 else sessionAssignedItems
     val workerQueueFull: Boolean get() = currentSession != null && !currentSession!!.completed
+
+    /** One worker shift equals this many player trade trips, so cost and payout both scale by it. */
+    val tradeTrips: Float get() = currentWorker?.tier?.combinedGatheringMultiplier ?: 1f
+
+    fun maxCraftQty(recipe: CraftableRecipe): Int =
+        if (maxCraftQty == Int.MAX_VALUE) maxCraftQty
+        else (maxCraftQty / Enchanting.minutesPerCraft(recipe.skillName)).coerceAtLeast(1)
 
     fun maxCraftable(recipe: CraftableRecipe): Int {
         if (recipe.materials.isEmpty()) return 0
@@ -139,6 +150,8 @@ class WorkerSkillsViewModel @Inject constructor(
                 hiddenRecipeKeys      = boostRepo.gatedRecipeKeys - boostRepo.unlockedRecipeKeys(flags),
                 sessionAssignedItems  = sessionAssignedItems(workerData.s1),
                 sessionAssignedItems2 = sessionAssignedItems(workerData.s2),
+                coins                 = player.coins,
+                tradeRoutes           = gameData.tradeRoutes.filter { it.levelRequired <= (levels[Skills.MERCANTILE] ?: 1) },
             )
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WorkerSkillsUiState())
@@ -164,6 +177,21 @@ class WorkerSkillsViewModel @Inject constructor(
     val jewelleryRecipes: List<CraftableRecipe> by lazy { buildCraftingRecipes(gameData) }
     val herbloreRecipes: List<CraftableRecipe> by lazy { buildHerbloreRecipes(gameData) }
     val constructionRecipes: List<CraftableRecipe> by lazy { buildConstructionRecipes(gameData) }
+    val enchantingRecipes: List<CraftableRecipe> by lazy {
+        gameData.enchantingRecipes.map { (key, r) ->
+            CraftableRecipe(
+                key           = key,
+                displayName   = r.displayName,
+                levelRequired = r.levelRequired,
+                materials     = r.materials,
+                outputKey     = key,
+                outputQty     = r.outputQuantity,
+                xpPerItem     = r.xpPerItem,
+                skillName     = Skills.ENCHANTING,
+                category      = "Scroll",
+            )
+        }.sortedBy { it.levelRequired }
+    }
 
     // ------------------------------------------------------------------
     // Activity sheet dispatch
@@ -229,7 +257,9 @@ class WorkerSkillsViewModel @Inject constructor(
             Skills.FLETCHING,
             Skills.CRAFTING,
             Skills.HERBLORE,
-            Skills.CONSTRUCTION -> SheetState.Crafting(skillKey)
+            Skills.CONSTRUCTION,
+            Skills.ENCHANTING -> SheetState.Crafting(skillKey)
+            Skills.MERCANTILE -> SheetState.Mercantile
             Skills.THIEVING -> {
                 val thievingLevel = state.skillLevels[Skills.THIEVING] ?: 1
                 SheetState.Thieving(
@@ -252,6 +282,40 @@ class WorkerSkillsViewModel @Inject constructor(
     fun startFishingSession(fishKey: String)        = enqueueGathering(Skills.FISHING,    "Fishing",    fishKey)
     fun startAgilitySession(courseKey: String)      = enqueueGathering(Skills.AGILITY,    "Agility",    courseKey)
     fun startThievingSession(npcKey: String)        = enqueueGathering(Skills.THIEVING,   "Thieving",   npcKey)
+
+    // ------------------------------------------------------------------
+    // Mercantile (pays the whole shift's trip cost at queue time)
+    // ------------------------------------------------------------------
+
+    fun startTradeRoute(routeId: String) {
+        viewModelScope.launch {
+            val slot  = _uiState.value.selectedSlot
+            val tier  = uiState.value.currentWorker?.tier ?: return@launch
+            val route = gameData.tradeRoutes.firstOrNull { it.id == routeId } ?: return@launch
+            val cost  = workerTradeCost(route, tier.combinedGatheringMultiplier)
+            if (!playerRepo.spendCoins(cost)) {
+                _uiState.update { it.copy(snackbarMessage = context.withAppLocale().getString(R.string.mercantile_not_enough_coins, cost.toString()), sheetSkill = null) }
+                return@launch
+            }
+            val enqueued = playerRepo.enqueueWorkerAction(
+                slot,
+                QueuedAction(
+                    skillName           = Skills.MERCANTILE,
+                    activityKey         = routeId,
+                    skillDisplayName    = "Mercantile",
+                    estimatedDurationMs = tier.durationMs,
+                    coinRefund          = cost,
+                )
+            )
+            if (enqueued) {
+                workerStarter.startNextQueued(slot)
+                _uiState.update { it.copy(sheetSkill = null) }
+            } else {
+                playerRepo.addCoins(cost)
+                _uiState.update { it.copy(snackbarMessage = context.withAppLocale().getString(R.string.worker_already_busy), sheetSkill = null) }
+            }
+        }
+    }
 
     private fun enqueueGathering(skillName: String, displayName: String, activityKey: String) {
         viewModelScope.launch {
@@ -408,7 +472,7 @@ class WorkerSkillsViewModel @Inject constructor(
             val slot      = _uiState.value.selectedSlot
             val tier      = uiState.value.currentWorker?.tier ?: return@launch
             val perItemMs = tier.craftingPerItemMs
-            val qty       = qty.coerceAtMost(tier.maxCraftQty)
+            val qty       = qty.coerceAtMost(uiState.value.maxCraftQty(recipe))
 
             val totalMaterials = recipe.materials.mapValues { (_, v) -> v * qty }
             if (!playerRepo.consumeItems(totalMaterials)) {
@@ -423,7 +487,7 @@ class WorkerSkillsViewModel @Inject constructor(
                     activityKey         = recipe.key,
                     skillDisplayName    = recipe.skillName.replaceFirstChar { it.uppercase() },
                     qty                 = qty,
-                    estimatedDurationMs = qty.toLong() * perItemMs,
+                    estimatedDurationMs = qty.toLong() * perItemMs * Enchanting.minutesPerCraft(recipe.skillName),
                     catalystKey         = ashKey,
                 )
             )

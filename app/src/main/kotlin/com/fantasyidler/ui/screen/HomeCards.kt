@@ -36,6 +36,7 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.fantasyidler.ui.viewmodel.PetArenaHomeUi
 import com.fantasyidler.ui.viewmodel.SiegeHomeUi
+import com.fantasyidler.data.model.Blueprints
 import com.fantasyidler.data.model.RecentSession
 import com.fantasyidler.util.toTitleCase
 import androidx.compose.material3.Icon
@@ -500,6 +501,7 @@ internal fun QueueCard(
                         "combat"      -> labelDungeon    to GameStrings.dungeonName(context, action.activityKey)
                         "boss"        -> labelBoss       to GameStrings.bossName(context, action.activityKey)
                         "farming"     -> action.skillDisplayName to null
+                        Blueprints.QUEUE_SKILL -> stringResource(R.string.blueprints_title) to action.skillDisplayName
                         "tower"       -> stringResource(R.string.tower_title) to stringResource(R.string.tower_floor_label, towerFloorLabels.getOrNull(index) ?: 0)
                         "mercantile"  -> GameStrings.skillName(context, action.skillName) to GameStrings.tradeRouteName(context, action.activityKey)
                         "agility"     -> GameStrings.skillName(context, action.skillName) to GameStrings.agilityCourse(context, action.activityKey)

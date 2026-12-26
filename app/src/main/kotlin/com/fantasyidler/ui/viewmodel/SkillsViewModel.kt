@@ -194,6 +194,7 @@ class SkillsViewModel @Inject constructor(
     private val guildRepo: GuildRepository,
     private val farmingRepo: FarmingRepository,
     private val queuedSessionStarter: QueuedSessionStarter,
+    private val blueprintRepo: com.fantasyidler.repository.BlueprintRepository,
     private val dailyQuestRepo: DailyQuestRepository,
     private val weeklyQuestRepo: WeeklyQuestRepository,
     private val seasonalEventRepo: SeasonalEventRepository,
@@ -1088,6 +1089,11 @@ class SkillsViewModel @Inject constructor(
     fun abandonSession() {
         viewModelScope.launch {
             val session = sessionRepo.getActiveSession() ?: return@launch
+            blueprintRepo.runWithStep(session.sessionId)?.let { run ->
+                blueprintRepo.cancel(run.id)
+                queuedSessionStarter.startNextQueued()
+                return@launch
+            }
             val frames: List<SessionFrame> = json.decodeFromString(session.frames)
             if (session.skillName == Skills.MERCANTILE) {
                 val coinCost = gameData.tradeRoutes.firstOrNull { it.id == session.activityKey }?.coinCost?.toLong() ?: 0L

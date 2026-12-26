@@ -78,7 +78,8 @@ class BestiaryViewModel @Inject constructor(
                 )
             }.sortedBy { it.key }
 
-        val bosses = gameData.bosses
+        // Awakened bosses live in their own file but are bosses all the same: list them with their kills and loot.
+        val bosses = (gameData.bosses + gameData.awakenedBosses)
             .filterNot { (key, _) -> hideElder && key in ELDER_BOSS_KEYS }
             // The story boss stays hidden until the player's story reaches him.
             .filterNot { (key, boss) -> boss.requiresStory && (kills[key] ?: 0) == 0 &&

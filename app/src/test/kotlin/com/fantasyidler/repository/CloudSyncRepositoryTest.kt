@@ -91,7 +91,7 @@ class CloudSyncRepositoryTest {
         val questRepo = QuestRepository(db.questProgressDao(), gameData)
         val townRepo = TownRepository(gameData, playerRepo, questRepo, boostRepo)
         val queuedSessionStarter = QueuedSessionStarter(
-            boostRepo, context, playerRepo, sessionRepo, townRepo, gameData, MercenaryRepository(playerRepo, gameData), json,
+            boostRepo, context, playerRepo, sessionRepo, townRepo, gameData, MercenaryRepository(playerRepo, gameData), BlueprintRepository(playerRepo, sessionRepo, gameData, boostRepo, townRepo, json), json,
         )
         val farmingRepo = FarmingRepository(
             context, db, db.farmingPatchDao(), playerRepo, gameData,
@@ -100,7 +100,7 @@ class CloudSyncRepositoryTest {
         saveSlots = SaveSlotRepository(
             context, playerRepo, sessionRepo, questRepo, farmingRepo,
             GuildRepository(playerRepo, db.questProgressDao(), gameData, Provider { townRepo }),
-            globalStateRepo, queuedSessionStarter, WorkerQueuedSessionStarter(boostRepo, playerRepo, sessionRepo, gameData, json),
+            globalStateRepo, queuedSessionStarter, WorkerQueuedSessionStarter(boostRepo, playerRepo, sessionRepo, gameData, BlueprintRepository(playerRepo, sessionRepo, gameData, boostRepo, townRepo, json), json),
             BackupScheduler(context, sessionRepo, globalStateRepo), buffNotifScheduler, json, PetArenaRepository(playerRepo, sessionRepo, gameData, json),
             SiegeRepository(playerRepo, sessionRepo, gameData, MercenaryRepository(playerRepo, gameData), SiegeAlarmScheduler(context), json),
         )

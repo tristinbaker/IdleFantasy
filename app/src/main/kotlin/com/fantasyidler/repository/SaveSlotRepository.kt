@@ -1,5 +1,6 @@
 package com.fantasyidler.repository
 
+import com.fantasyidler.data.model.Blueprints
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
@@ -115,7 +116,7 @@ class SaveSlotRepository @Inject constructor(
     suspend fun collectSessionExports(): List<SkillSessionExport> = buildList {
         sessionRepo.getActiveSession()?.let { add(it.toExport()) }
         addAll(sessionRepo.getAllCompletedSessions().map { it.toExport() })
-        for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT)) {
+        for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT) + Blueprints.HOLD_SLOTS) {
             sessionRepo.getActiveWorkerSession(slot)?.let { add(it.toExport()) }
             addAll(sessionRepo.getAllCompletedWorkerSessions(slot).map { it.toExport() })
         }
@@ -636,7 +637,7 @@ class SaveSlotRepository @Inject constructor(
             if (!livePlayerMatchesExport(export)) return null
             if (sessionRepo.getActiveSession() != null) return null
             if (sessionRepo.getAllCompletedSessions().isNotEmpty()) return null
-            for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT)) {
+            for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT) + Blueprints.HOLD_SLOTS) {
                 if (sessionRepo.getActiveWorkerSession(slot) != null) return null
                 if (sessionRepo.getAllCompletedWorkerSessions(slot).isNotEmpty()) return null
             }

@@ -1,5 +1,6 @@
 package com.fantasyidler.ui.screen
 
+import com.fantasyidler.data.model.Blueprints
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -906,6 +907,27 @@ fun HomeScreen(
                             )
                         }
                     }
+                }
+            }
+
+            state.blueprintRun?.let { run ->
+                var confirmCancel by remember { mutableStateOf(false) }
+                BlueprintRunCard(
+                    run       = run,
+                    onResume  = { viewModel.resumeBlueprint(run.id) },
+                    onCancel  = { confirmCancel = true },
+                    stepLabel = { step -> viewModel.blueprintStepOutput(step)?.let { GameStrings.itemName(context, it) } },
+                )
+                if (confirmCancel) {
+                    AlertDialog(
+                        onDismissRequest = { confirmCancel = false },
+                        title            = { Text(stringResource(R.string.blueprint_cancel)) },
+                        text             = { Text(stringResource(R.string.blueprint_cancel_confirm, run.name, Blueprints.RUN_COST.formatCoins())) },
+                        confirmButton    = {
+                            TextButton(onClick = { viewModel.cancelBlueprint(run.id); confirmCancel = false }) { Text(stringResource(R.string.blueprint_cancel)) }
+                        },
+                        dismissButton    = { TextButton(onClick = { confirmCancel = false }) { Text(stringResource(R.string.btn_close)) } },
+                    )
                 }
             }
 

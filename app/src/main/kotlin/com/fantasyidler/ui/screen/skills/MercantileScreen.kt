@@ -38,6 +38,7 @@ import com.fantasyidler.ui.viewmodel.MercantileViewModel
 import com.fantasyidler.ui.viewmodel.QuestIndicator
 import com.fantasyidler.util.GameStrings
 import com.fantasyidler.util.formatCoins
+import com.fantasyidler.ui.viewmodel.workerTradeCost
 
 // ---------------------------------------------------------------------------
 // Sheet-mode entry point (used when shown inside a ModalBottomSheet)
@@ -118,6 +119,39 @@ private fun MercantilePerksLine(state: MercantileUiState) {
                 text  = stringResource(R.string.mercantile_perk_guild, state.guildUnlockLevel),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** Route picker for a hired worker: one shift is [trips] player trips, so cost and return scale by it. */
+@Composable
+fun WorkerMercantileSheet(
+    routes: List<TradeRouteData>,
+    coins: Long,
+    trips: Float,
+    isQueueFull: Boolean,
+    onStart: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    LazyColumn(Modifier.fillMaxWidth(), flingBehavior = rememberTapFriendlyFlingBehavior()) {
+        item(key = "header") {
+            SkillSheetHeader(
+                description = GameStrings.skillDesc(context, Skills.MERCANTILE),
+                chips       = listOf(stringResource(R.string.mercantile_coins_label, coins.formatCoins())),
+                skill       = Skills.MERCANTILE,
+            )
+        }
+        item(key = "routes_label") { SkillSectionLabel(stringResource(R.string.mercantile_routes_label)) }
+        items(routes, key = { it.id }) { route ->
+            TradeRouteRow(
+                route          = route.copy(coinCost = workerTradeCost(route, trips).toInt()),
+                playerCoins    = coins,
+                coinReturnMult = trips,
+                isStarting     = false,
+                sessionActive  = true,
+                queueFull      = isQueueFull,
+                onStart        = { onStart(route.id) },
             )
         }
     }

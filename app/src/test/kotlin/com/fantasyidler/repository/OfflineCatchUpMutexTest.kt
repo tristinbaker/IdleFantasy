@@ -64,7 +64,7 @@ class OfflineCatchUpMutexTest {
         val townRepo = TownRepository(gameData, playerRepo, questRepo, boostRepo)
         val mercRepo = MercenaryRepository(playerRepo, gameData)
         starter = QueuedSessionStarter(
-            boostRepo, context, playerRepo, sessionRepo, townRepo, gameData, mercRepo, json,
+            boostRepo, context, playerRepo, sessionRepo, townRepo, gameData, mercRepo, BlueprintRepository(playerRepo, sessionRepo, gameData, boostRepo, townRepo, json), json,
         )
         runBlocking { playerRepo.getOrCreatePlayer() }
     }

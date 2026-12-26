@@ -1,3 +1,8 @@
+v2.4.2
+• Hired workers can now scribe Enchanting scrolls and run Mercantile trade routes
+• New Blueprints: save production chains and run them for any amount from one queue slot (Skills tab, also for workers)
+• Awakened bosses now appear in the Bestiary with their kill counts and loot
+
 v2.4.1
 • Trials and Awakened bosses retuned against fully enchanted, Tempered endgame gear; they were far too easy
 • Ranged and magic now gain more damage from Empowered enchants and Tempering, so all three styles keep pace at the top end

@@ -1,0 +1,3 @@
+• Hired workers can now scribe Enchanting scrolls and run Mercantile trade routes
+• New Blueprints: save production chains and run them for any amount from one queue slot (Skills tab, also for workers)
+• Awakened bosses now appear in the Bestiary with their kill counts and loot

@@ -1002,7 +1002,7 @@ class PlayerRepository @Inject constructor(
     /** Appends an action to the queue. Returns false (no change) if the queue is already full. */
     suspend fun enqueueAction(action: QueuedAction): Boolean = playerMutex.withLock { enqueueActionUnlocked(action) }
 
-    private suspend fun enqueueActionUnlocked(action: QueuedAction): Boolean {
+    internal suspend fun enqueueActionUnlocked(action: QueuedAction): Boolean {
         val flags = getFlags()
         if (flags.sessionQueue.size >= maxQueueSize(flags)) return false
         // Stamp the isle flag at enqueue time so an action queued on isle stays "elder"

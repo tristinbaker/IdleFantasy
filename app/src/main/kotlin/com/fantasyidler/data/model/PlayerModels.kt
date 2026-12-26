@@ -696,6 +696,8 @@ data class QueuedAction(
      */
     @SerialName("is_elder_session") val isElderSession: Boolean = false,
     @SerialName("consumed_materials") val consumedMaterials: Map<String, Int> = emptyMap(),
+    /** Blueprint runs only ([Blueprints.QUEUE_SKILL]): whether the run may draw on the bag. */
+    @SerialName("blueprint_use_stock") val blueprintUseStock: Boolean = false,
 )
 
 // ---------------------------------------------------------------------------

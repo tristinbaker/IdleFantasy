@@ -1,5 +1,6 @@
 package com.fantasyidler.repository
 
+import com.fantasyidler.data.model.Blueprints
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.ContentResolver
@@ -102,7 +103,7 @@ class BackupScheduler @Inject constructor(
             val sessions = buildList {
                 sessionRepo.getActiveSession()?.let { add(it.toExport()) }
                 addAll(sessionRepo.getAllCompletedSessions().map { it.toExport() })
-                for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT)) {
+                for (slot in listOf(1, 2, PetArenaRepository.PET_ARENA_SLOT, SiegeRepository.SIEGE_SLOT) + Blueprints.HOLD_SLOTS) {
                     sessionRepo.getActiveWorkerSession(slot)?.let { add(it.toExport()) }
                     addAll(sessionRepo.getAllCompletedWorkerSessions(slot).map { it.toExport() })
                 }

@@ -236,8 +236,9 @@ fun SkillsScreen(
             return@Scaffold
         }
 
-        // Elder Isle hides the Expeditions tab entirely (mainland-only content). One page instead of two.
-        val pageCount = if (state.onElderIsle) 1 else 2
+        // Elder Isle hides the Expeditions tab entirely (mainland-only content); Blueprints is last on both sides.
+        val pageCount = if (state.onElderIsle) 2 else 3
+        val blueprintsPage = pageCount - 1
         var savedPage by rememberSaveable { mutableIntStateOf(0) }
         val effectiveInitialPage = savedPage.coerceAtMost(pageCount - 1)
         val pagerState = rememberPagerState(initialPage = effectiveInitialPage, pageCount = { pageCount })
@@ -247,7 +248,7 @@ fun SkillsScreen(
         LaunchedEffect(pagerState.currentPage) { savedPage = pagerState.currentPage }
         val scope = rememberCoroutineScope()
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-            if (!state.onElderIsle) {
+            run {
                 TabRow(selectedTabIndex = pagerState.currentPage) {
                     val prestigeReadyCount = if (!state.showPrestigeNotifications) 0
                         else NON_COMBAT_PRESTIGE_SKILLS.count { it in state.prestigeReadySkills }
@@ -263,16 +264,25 @@ fun SkillsScreen(
                             )
                         },
                     )
+                    if (!state.onElderIsle) {
+                        Tab(
+                            selected = pagerState.currentPage == 1,
+                            onClick  = { scope.launch { pagerState.animateScrollToPage(1) } },
+                            text     = { Text(stringResource(R.string.nav_expeditions)) },
+                        )
+                    }
                     Tab(
-                        selected = pagerState.currentPage == 1,
-                        onClick  = { scope.launch { pagerState.animateScrollToPage(1) } },
-                        text     = { Text(stringResource(R.string.nav_expeditions)) },
+                        selected = pagerState.currentPage == blueprintsPage,
+                        onClick  = { scope.launch { pagerState.animateScrollToPage(blueprintsPage) } },
+                        text     = { Text(stringResource(R.string.blueprints_title)) },
                     )
                 }
             }
             val skillsListState = rememberLazyListState()
             HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
-                if (page == 1 && !state.onElderIsle) {
+                if (page == blueprintsPage) {
+                    BlueprintsContent()
+                } else if (page == 1) {
                     ExpeditionsScreen(viewModel = expeditionsViewModel, showTitle = false)
                 } else {
                     SkillsTabContent(

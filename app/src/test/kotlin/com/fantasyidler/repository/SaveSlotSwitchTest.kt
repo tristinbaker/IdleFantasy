@@ -78,10 +78,10 @@ class SaveSlotSwitchTest {
         val townRepo = TownRepository(gameData, playerRepo, questRepo, boostRepo)
         val mercRepo = MercenaryRepository(playerRepo, gameData)
         val queuedSessionStarter = QueuedSessionStarter(
-            boostRepo, context, playerRepo, sessionRepo, townRepo, gameData, mercRepo, json,
+            boostRepo, context, playerRepo, sessionRepo, townRepo, gameData, mercRepo, BlueprintRepository(playerRepo, sessionRepo, gameData, boostRepo, townRepo, json), json,
         )
         starter = queuedSessionStarter
-        val workerStarter = WorkerQueuedSessionStarter(boostRepo, playerRepo, sessionRepo, gameData, json)
+        val workerStarter = WorkerQueuedSessionStarter(boostRepo, playerRepo, sessionRepo, gameData, BlueprintRepository(playerRepo, sessionRepo, gameData, boostRepo, townRepo, json), json)
         val seasonalEventRepo = SeasonalEventRepository(playerRepo, gameData, dailyQuestRepo, context)
         val farmingRepo = FarmingRepository(
             context, db, db.farmingPatchDao(), playerRepo, gameData,

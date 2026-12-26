@@ -1,5 +1,7 @@
 package com.fantasyidler.ui.viewmodel
 
+import com.fantasyidler.data.json.TradeRouteData
+
 import com.fantasyidler.simulator.PetBattle
 import com.fantasyidler.util.withAppLocale
 
@@ -11,6 +13,9 @@ import com.fantasyidler.R
 import com.fantasyidler.data.json.BlessingData
 import com.fantasyidler.data.json.PetData
 import com.fantasyidler.data.json.EquipmentData
+import com.fantasyidler.data.model.BlueprintStep
+import com.fantasyidler.data.model.BlueprintRun
+import com.fantasyidler.data.model.Blueprints
 import com.fantasyidler.data.model.HardMode
 import com.fantasyidler.data.model.DungeonRunStats
 import com.fantasyidler.data.model.ElderContent
@@ -21,6 +26,7 @@ import com.fantasyidler.data.model.QueuedAction
 import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.data.model.SkillSession
 import com.fantasyidler.data.model.Skills
+import com.fantasyidler.repository.BlueprintRepository
 import com.fantasyidler.repository.PetArenaCollectResult
 import com.fantasyidler.repository.PetArenaRepository
 import com.fantasyidler.repository.SiegeCollectResult
@@ -225,6 +231,8 @@ data class SessionSummary(
 
 data class HomeUiState(
     val isLoading: Boolean = true,
+    /** The player's running or paused blueprint run, shown above the session card. */
+    val blueprintRun: BlueprintRun? = null,
     /** True while collectSession() is processing a batch; guards against double-collecting on repeat taps. */
     val isCollecting: Boolean = false,
     val coins: Long = 0L,
@@ -345,6 +353,7 @@ class HomeViewModel @Inject constructor(
     private val townRepo: TownRepository,
     private val queuedSessionStarter: QueuedSessionStarter,
     private val workerStarter: WorkerQueuedSessionStarter,
+    private val blueprintRepo: BlueprintRepository,
     private val slayerRepo: SlayerRepository,
     private val monumentRepo: MonumentRepository,
     private val seasonalEventRepo: SeasonalEventRepository,
@@ -646,6 +655,7 @@ class HomeViewModel @Inject constructor(
             }
             extra.copy(
                 isLoading           = false,
+                blueprintRun        = blueprintRepo.state(player).activeRun(Blueprints.PLAYER_RUN),
                 coins               = player.coins,
                 skillLevels         = levels,
                 skillXp             = homeSkillXp,
@@ -789,7 +799,9 @@ class HomeViewModel @Inject constructor(
             // watchdog's way so the queue catches up from the real end (issue #2263).
             sessionRepo.completeOverdueSessions(queuedSessionStarter)
 
-            val sessions = sessionRepo.getAllCompletedSessions()
+            // A step that ended but isn't banked yet belongs to its run, not this collect.
+            val stepIds = blueprintRepo.activeStepIds()
+            val sessions = sessionRepo.getAllCompletedSessions().filterNot { it.sessionId in stepIds }
             if (sessions.isEmpty()) return@launch
 
             // Refresh guild dailies before recording any session progress so that any
@@ -849,6 +861,8 @@ class HomeViewModel @Inject constructor(
             }
 
             for (session in sessions) sessionRepo.deleteSession(session.sessionId)
+            val blueprintSettled = blueprintRepo.settleCollected(sessions.mapTo(mutableSetOf()) { it.sessionId })
+            acc.combinedItems.dropCounts(blueprintSettled.usedItems)
             queuedSessionStarter.startNextQueued()
             reconcileTowerQueue()
             if (acc.dailyKills.isNotEmpty()) playerRepo.recordDailyKills(acc.dailyKills)
@@ -908,6 +922,7 @@ class HomeViewModel @Inject constructor(
             val last = sessions.last()
 
             val title = when {
+                blueprintSettled.runNames.size == 1 -> context.withAppLocale().getString(R.string.blueprint_complete_title, blueprintSettled.runNames.first())
                 n > 1 -> context.withAppLocale().getString(R.string.home_sessions_complete_title, n)
                 last.sessionId in acc.voidedSessionIds -> context.withAppLocale().getString(R.string.home_session_voided)
                 last.skillName == "boss" -> {
@@ -1698,9 +1713,32 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    fun blueprintStepOutput(step: BlueprintStep): String? =
+        blueprintRepo.specFor(step, uiState.value.skillLevels)?.output
+
+    fun resumeBlueprint(runId: String) {
+        viewModelScope.launch {
+            blueprintRepo.resume(runId)
+            queuedSessionStarter.startNextQueued()
+        }
+    }
+
+    fun cancelBlueprint(runId: String) {
+        viewModelScope.launch {
+            blueprintRepo.cancel(runId)
+            queuedSessionStarter.startNextQueued()
+        }
+    }
+
     fun abandonSession() {
         viewModelScope.launch {
             val session = sessionRepo.getActiveSession() ?: return@launch
+            // A blueprint step's materials belong to its run, which refunds them itself.
+            blueprintRepo.runWithStep(session.sessionId)?.let { run ->
+                blueprintRepo.cancel(run.id)
+                queuedSessionStarter.startNextQueued()
+                return@launch
+            }
             val frames: List<SessionFrame> = json.decodeFromString(session.frames)
             if (session.skillName == Skills.MERCANTILE) {
                 val coinCost = gameData.tradeRoutes.firstOrNull { it.id == session.activityKey }?.coinCost?.toLong() ?: 0L
@@ -1760,8 +1798,12 @@ class HomeViewModel @Inject constructor(
                 }
             }
 
-            val slot1Sessions = sessionRepo.getAllCompletedWorkerSessions(1)
-            val slot2Sessions = sessionRepo.getAllCompletedWorkerSessions(2)
+            // A worker mid-blueprint keeps working: collecting would end the hire before the run does.
+            val blueprintState = blueprintRepo.state()
+            val slot1Sessions = if (blueprintState.activeRun(Blueprints.workerRunKey(1)) != null) emptyList()
+                                else sessionRepo.getAllCompletedWorkerSessions(1)
+            val slot2Sessions = if (blueprintState.activeRun(Blueprints.workerRunKey(2)) != null) emptyList()
+                                else sessionRepo.getAllCompletedWorkerSessions(2)
             val sessions = slot1Sessions + slot2Sessions
             if (sessions.isEmpty()) return@launch
 
@@ -1873,6 +1915,16 @@ class HomeViewModel @Inject constructor(
                         for ((e, k) in kills)            combinedKills[e]         = (combinedKills[e] ?: 0) + k
                         combinedCoins += coins
                     }
+                    Skills.MERCANTILE -> {
+                        val totalXp = (frames.sumOf { it.xpGain.toLong() } * innXpMult).toLong()
+                        val coinReturn = frames.sumOf { (it.items["_coins"] ?: 0).toLong() }
+                        val coins = (coinReturn * mult * boostRepo.coinMultiplier(Skills.MERCANTILE, flags)).toLong()
+                        awardedCapes += playerRepo.applySessionResults(Skills.MERCANTILE, totalXp, emptyMap(), mult, sessionId = session.sessionId)
+                        playerRepo.addCoins(coins)
+                        combinedCoins += coins
+                        val scaledXp = if (mult == 1.0f) totalXp else (totalXp * mult).toLong()
+                        combinedXpBySkill[Skills.MERCANTILE] = (combinedXpBySkill[Skills.MERCANTILE] ?: 0L) + prestigeAdjustedXp(Skills.MERCANTILE, scaledXp, flags)
+                    }
                     "expedition" -> {
                         val dungeonData = gameData.skillingDungeons[session.activityKey]
                         val totalXp = frames.sumOf { it.xpGain.toLong() }
@@ -1922,12 +1974,15 @@ class HomeViewModel @Inject constructor(
             }
 
             for (session in sessions) sessionRepo.deleteSession(session.sessionId)
+            val blueprintSettled = blueprintRepo.settleCollected(sessions.mapTo(mutableSetOf()) { it.sessionId })
+            combinedItems.dropCounts(blueprintSettled.usedItems)
             if (slot1Sessions.isNotEmpty()) playerRepo.clearHiredWorker(1)
             if (slot2Sessions.isNotEmpty()) playerRepo.clearHiredWorker(2)
 
             val n    = sessions.size
             val last = sessions.last()
             val title = when {
+                blueprintSettled.runNames.size == 1 -> context.withAppLocale().getString(R.string.blueprint_complete_title, blueprintSettled.runNames.first())
                 n > 1 -> context.withAppLocale().getString(R.string.worker_sessions_complete_title, n)
                 last.skillName == "boss" -> {
                     val bossName = GameStrings.bossName(context, last.activityKey)
@@ -2001,6 +2056,7 @@ class HomeViewModel @Inject constructor(
 
     fun dismissWorker(slot: Int = 1) {
         viewModelScope.launch {
+            blueprintRepo.state().activeRun(Blueprints.workerRunKey(slot))?.let { blueprintRepo.cancel(it.id) }
             val flags: PlayerFlags = json.decodeFromString(playerRepo.getOrCreatePlayer().flags)
             val worker = if (slot == 2) flags.hiredWorker2 else flags.hiredWorker
 
@@ -2013,12 +2069,17 @@ class HomeViewModel @Inject constructor(
                 if (session.catalystKey != null && session.catalystQty > 0) {
                     playerRepo.addItem(session.catalystKey, session.catalystQty)
                 }
+                if (session.skillName == Skills.MERCANTILE) {
+                    gameData.tradeRoutes.firstOrNull { it.id == session.activityKey }
+                        ?.let { playerRepo.addCoins(workerTradeCost(it, session.efficiencyMultiplier)) }
+                }
                 sessionRepo.abandonSession(session.sessionId)
             }
 
             for (action in worker?.sessionQueue ?: emptyList()) {
                 val refund = workerRefundMaterials(action, gameData)
                 if (refund.isNotEmpty()) playerRepo.addItems(refund)
+                if (action.coinRefund > 0) playerRepo.addCoins(action.coinRefund)
             }
 
             worker?.tier?.hireCost?.let { playerRepo.addCoins(it) }
@@ -2336,6 +2397,18 @@ fun workerRefundMaterials(action: QueuedAction, gameData: GameDataRepository): M
     }
     return merged
 }
+
+/** Removes [used] from a summary's item totals, dropping entries that reach zero. */
+internal fun MutableMap<String, Int>.dropCounts(used: Map<String, Int>) {
+    for ((item, qty) in used) {
+        val left = (this[item] ?: 0) - qty
+        if (left > 0) this[item] = left else remove(item)
+    }
+}
+
+/** Coins a worker pays up front for a trade shift worth [trips] player trips; payouts scale the same way. */
+fun workerTradeCost(route: TradeRouteData, trips: Float): Long =
+    kotlin.math.ceil(route.coinCost * trips.toDouble()).toLong()
 
 /** Returns the fraction of consumed ammo/runes a player recoups: 25% at level 1, 75% at level 99. */
 private fun reclaimChance(level: Int): Double = 0.25 + (level - 1) / 98.0 * 0.50

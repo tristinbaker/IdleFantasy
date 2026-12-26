@@ -54,17 +54,19 @@ class SessionClockTrustTest {
             db,
         )
         sessionRepo = SessionRepository(db.skillSessionDao(), context, json, gameData, db.playerDao(), playerRepo, StoryRepository(playerRepo))
+        val townRepo = TownRepository(gameData, playerRepo, QuestRepository(db.questProgressDao(), gameData), boostRepo)
         starter = QueuedSessionStarter(
             boostRepo,
             context,
             playerRepo,
             sessionRepo,
-            TownRepository(gameData, playerRepo, QuestRepository(db.questProgressDao(), gameData), boostRepo),
+            townRepo,
             gameData,
             MercenaryRepository(playerRepo, gameData),
+            BlueprintRepository(playerRepo, sessionRepo, gameData, boostRepo, townRepo, json),
             json,
         )
-        workerStarter = WorkerQueuedSessionStarter(boostRepo, playerRepo, sessionRepo, gameData, json)
+        workerStarter = WorkerQueuedSessionStarter(boostRepo, playerRepo, sessionRepo, gameData, BlueprintRepository(playerRepo, sessionRepo, gameData, boostRepo, townRepo, json), json)
     }
 
     @After

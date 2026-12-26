@@ -13,6 +13,8 @@ import kotlinx.serialization.json.jsonObject
 object FeatureKeys {
     /** Hard Mode dungeon ladder, Tempering and Awakened bosses. */
     const val HARD_MODE = "hard_mode"
+    /** Saved Blueprints and their runs. */
+    const val BLUEPRINTS = "blueprints"
 }
 
 /**

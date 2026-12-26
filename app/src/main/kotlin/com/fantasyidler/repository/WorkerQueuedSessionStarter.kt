@@ -1,5 +1,9 @@
 package com.fantasyidler.repository
 
+import com.fantasyidler.data.model.Enchanting
+import com.fantasyidler.data.model.WorkerTier
+import com.fantasyidler.data.model.SkillSession
+import com.fantasyidler.data.model.Blueprints
 import com.fantasyidler.data.json.CookingRecipe
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.PlayerFlags
@@ -8,6 +12,7 @@ import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.simulator.ArrowStats
 import com.fantasyidler.simulator.HeirloomStats
+import com.fantasyidler.simulator.MercantileSimulator
 import com.fantasyidler.simulator.CombatSimulator
 import com.fantasyidler.simulator.SkillSimulator
 import com.fantasyidler.simulator.ThievingSimulator
@@ -24,7 +29,7 @@ import javax.inject.Singleton
 
 private val GATHERING_SKILLS = setOf(
     Skills.MINING, Skills.WOODCUTTING, Skills.FISHING,
-    Skills.AGILITY, Skills.THIEVING, "combat", "boss",
+    Skills.AGILITY, Skills.THIEVING, Skills.MERCANTILE, "combat", "boss",
 )
 
 /**
@@ -38,9 +43,34 @@ class WorkerQueuedSessionStarter @Inject constructor(
     private val playerRepo: PlayerRepository,
     private val sessionRepo: SessionRepository,
     private val gameData: GameDataRepository,
+    private val blueprintRepo: BlueprintRepository,
     private val json: Json,
 ) {
     private val mutex = Mutex()
+
+    private suspend fun blueprintSteps(slot: Int): BlueprintStepStarter {
+        val flags = playerRepo.getFlagsUnlocked()
+        val tier = (if (slot == 2) flags.hiredWorker2 else flags.hiredWorker)?.tier
+        return blueprintSteps(slot, tier)
+    }
+
+    private fun blueprintSteps(slot: Int, tier: WorkerTier?) = object : BlueprintStepStarter {
+        override val holdSlot = Blueprints.workerHoldSlot(slot)
+        override val releaseSlot = slot
+        override val followsPlayerLocation = false
+        override fun craftCap(skill: String): Int {
+            val cap = tier?.maxCraftQty ?: Int.MAX_VALUE
+            return if (cap == Int.MAX_VALUE) cap else (cap / Enchanting.minutesPerCraft(skill)).coerceAtLeast(1)
+        }
+        override fun creditMultiplier(session: SkillSession) = session.efficiencyMultiplier
+        override fun craftDurationMs(skill: String, crafts: Int) =
+            crafts.toLong() * (tier?.craftingPerItemMs ?: 60_000L) * Enchanting.minutesPerCraft(skill)
+        override suspend fun start(action: QueuedAction, startedAt: Long): SkillSession? {
+            val before = sessionRepo.getActiveWorkerSession(slot)?.sessionId
+            startQueuedAction(slot, action, startedAt)
+            return sessionRepo.getActiveWorkerSession(slot)?.takeIf { it.sessionId != before }
+        }
+    }
 
     suspend fun startNextQueued(slot: Int = 1): Boolean {
         // Only the two town-worker slots have queues; the Pet Arena slot must never borrow one.
@@ -49,6 +79,9 @@ class WorkerQueuedSessionStarter @Inject constructor(
             mutex.withLock {
                 val current = sessionRepo.getActiveWorkerSession(slot)
                 if (current != null && !current.completed) return@withLock false
+                if (blueprintRepo.advanceUnlocked(Blueprints.workerRunKey(slot), current, blueprintSteps(slot)) == BlueprintAdvance.BLOCKED) {
+                    return@withLock sessionRepo.getActiveWorkerSession(slot)?.completed == false
+                }
                 var next = playerRepo.dequeueNextWorkerActionUnlocked(slot)
                 while (next != null) {
                     try {
@@ -60,6 +93,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                         next?.let { dropped ->
                             val refund = workerRefundMaterials(dropped, gameData)
                             if (refund.isNotEmpty()) playerRepo.addItemsUnlocked(refund)
+                            if (dropped.coinRefund > 0) playerRepo.addCoinsUnlocked(dropped.coinRefund)
                         }
                         next = playerRepo.dequeueNextWorkerActionUnlocked(slot)
                     } catch (_: Exception) {
@@ -72,7 +106,20 @@ class WorkerQueuedSessionStarter @Inject constructor(
         }
     }
 
-    private suspend fun startQueuedAction(slot: Int, action: QueuedAction) {
+    private suspend fun startQueuedAction(slot: Int, action: QueuedAction, startedAt: Long? = null) {
+        if (action.skillName == Blueprints.QUEUE_SKILL) {
+            val started = blueprintRepo.beginRunUnlocked(
+                owner       = Blueprints.workerRunKey(slot),
+                blueprintId = action.activityKey,
+                target      = action.qty,
+                useStock    = action.blueprintUseStock,
+                isElder     = false,
+                startAt     = System.currentTimeMillis(),
+                ctx         = blueprintSteps(slot),
+            )
+            if (!started && action.coinRefund > 0) playerRepo.addCoinsUnlocked(action.coinRefund)
+            return
+        }
         val player    = playerRepo.getOrCreatePlayer()
         val levels:   Map<String, Int>     = json.decodeFromString(player.skillLevels)
         val xpMap:    Map<String, Long>    = json.decodeFromString(player.skillXp)
@@ -125,7 +172,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     petDropChance  = 0.0,
                     gemChanceMult  = boostRepo.bonusRollMultiplier(Skills.MINING, flags),
                 )
-                startSession(slot, action, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.WOODCUTTING -> {
                 val treeKey  = action.activityKey
@@ -139,7 +186,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     petDropKey     = null,
                     petDropChance  = 0.0,
                 )
-                startSession(slot, action, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.FISHING -> {
                 val fishKey  = action.activityKey
@@ -154,7 +201,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     petDropKey     = null,
                     petDropChance  = 0.0,
                 )
-                startSession(slot, action, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.AGILITY -> {
                 val courseKey  = action.activityKey
@@ -166,7 +213,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     petBoostPct    = 0,
                     toolEfficiency = gameData.toolEfficiency(equipped[EquipSlot.GRAPPLING_HOOK], EquipSlot.GRAPPLING_HOOK, courseData.levelRequired, skillLevels = levels, heirloomXp = flags.heirloomXp),
                 )
-                startSession(slot, action, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.FIREMAKING -> {
                 val logKey  = action.activityKey
@@ -175,7 +222,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                 val ashKey  = ashForLog(logKey)
                 val frames  = buildCraftFrames(xpMap[Skills.FIREMAKING] ?: 0L, qty, logData.xpPerLog.toDouble(), 1, ashKey,
                     efficiency = gameData.toolEfficiency(equipped[EquipSlot.TINDERBOX], EquipSlot.TINDERBOX, logData.levelRequired, skillLevels = levels, heirloomXp = flags.heirloomXp))
-                startSession(slot, action, frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.RUNECRAFTING -> {
                 val runeKey  = action.activityKey
@@ -202,7 +249,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                 // Ashes were prepaid at order time; the stored qty is preferred and legacy
                 // actions without it fall back to the order-time cost (issue #2013).
                 val catalystQty = if (action.catalystKey != null) action.catalystQty.takeIf { it > 0 } ?: (qty + 9) / 10 else 0
-                startSession(slot, action, frames, durationMs, efficiencyMultiplier, levelAtStart, action.catalystKey, catalystQty)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart, action.catalystKey, catalystQty)
             }
             Skills.PRAYER -> {
                 val boneKey     = action.activityKey
@@ -221,33 +268,33 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     leveledUp   = XpTable.levelForXp(xpAfter) > XpTable.levelForXp(startXp),
                     kills       = qty,
                 ))
-                startSession(slot, action, frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.SMITHING -> {
                 val r   = gameData.smithingRecipes[action.activityKey] ?: return
                 val qty = action.qty.takeIf { it > 0 } ?: return
                 val frames = buildCraftFrames(xpMap[Skills.SMITHING] ?: 0L, qty, r.xpPerItem, r.outputQuantity, action.activityKey,
                     efficiency = gameData.toolEfficiency(equipped[EquipSlot.HAMMER], EquipSlot.HAMMER, r.levelRequired, skillLevels = levels, heirloomXp = flags.heirloomXp))
-                startSession(slot, action, frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.COOKING -> {
                 val r: CookingRecipe = gameData.cookingRecipes[action.activityKey] ?: return
                 val qty = action.qty.takeIf { it > 0 } ?: return
                 val frames = buildCraftFrames(xpMap[Skills.COOKING] ?: 0L, qty, r.xpPerItem, 1, r.cookedItem,
                     efficiency = gameData.toolEfficiency(equipped[EquipSlot.FRYING_PAN], EquipSlot.FRYING_PAN, r.levelRequired, skillLevels = levels, heirloomXp = flags.heirloomXp))
-                startSession(slot, action, frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.FLETCHING -> {
                 val r   = gameData.fletchingRecipes[action.activityKey] ?: return
                 val qty = action.qty.takeIf { it > 0 } ?: return
                 val frames = buildCraftFrames(xpMap[Skills.FLETCHING] ?: 0L, qty, r.xpPerItem, r.outputQuantity, r.itemName)
-                startSession(slot, action, frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.CRAFTING -> {
                 val r   = gameData.craftingRecipes[action.activityKey] ?: return
                 val qty = action.qty.takeIf { it > 0 } ?: return
                 val frames = buildCraftFrames(xpMap[Skills.CRAFTING] ?: 0L, qty, r.xpPerItem, r.outputQuantity, action.activityKey)
-                startSession(slot, action, frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.HERBLORE -> {
                 val r           = gameData.herbloreRecipes[action.activityKey] ?: return
@@ -257,13 +304,24 @@ class WorkerQueuedSessionStarter @Inject constructor(
                 if (catalystKey != null) playerRepo.consumeItemsUnlocked(mapOf(catalystKey to qty))
                 val frames = buildCraftFrames(xpMap[Skills.HERBLORE] ?: 0L, qty, r.xpPerItem, r.outputQuantity, outputKey)
                 // Record the just-consumed catalyst so dismiss can refund it (issue #2013).
-                startSession(slot, action, frames, durationMs, efficiencyMultiplier, levelAtStart, catalystKey, if (catalystKey != null) qty else 0)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart, catalystKey, if (catalystKey != null) qty else 0)
             }
             Skills.CONSTRUCTION -> {
                 val r   = gameData.constructionRecipes[action.activityKey] ?: return
                 val qty = action.qty.takeIf { it > 0 } ?: return
                 val frames = buildCraftFrames(xpMap[Skills.CONSTRUCTION] ?: 0L, qty, r.xpPerItem, r.outputQuantity, action.activityKey)
-                startSession(slot, action, frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart)
+            }
+            Skills.ENCHANTING -> {
+                val r   = gameData.enchantingRecipes[action.activityKey] ?: return
+                val qty = action.qty.takeIf { it > 0 } ?: return
+                val frames = buildCraftFrames(xpMap[Skills.ENCHANTING] ?: 0L, qty, r.xpPerItem, r.outputQuantity, action.activityKey)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart)
+            }
+            Skills.MERCANTILE -> {
+                val route  = gameData.tradeRoutes.firstOrNull { it.id == action.activityKey } ?: return
+                val result = MercantileSimulator.simulate(route, xpMap[Skills.MERCANTILE] ?: 0L, agilityLevel)
+                startSession(slot, action, startedAt, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             Skills.THIEVING -> {
                 val npcKey  = action.activityKey
@@ -277,7 +335,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     toolEfficiency = gameData.toolEfficiency(equipped[EquipSlot.LOCKPICK], EquipSlot.LOCKPICK, npc.levelRequired, skillLevels = levels, heirloomXp = flags.heirloomXp),
                     successBonus = boostRepo.thievingSuccessBonus(flags),
                 )
-                startSession(slot, action, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             "boss" -> {
                 val bossKey = action.activityKey
@@ -334,7 +392,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     foodEatOrder       = flags.foodEatOrder,
                     blockedRareDrops   = HeirloomStats.ownedHeirloomKeys(gameData.equipment, inventory) + sessionRepo.pendingHeirloomKeys(),
                 )
-                startSession(slot, action, bossFrames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, bossFrames, durationMs, efficiencyMultiplier, levelAtStart)
             }
             "combat" -> {
                 val dungeonKey = action.activityKey
@@ -391,7 +449,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
                     eatThresholdPct     = flags.foodEatThresholdPct,
                     foodEatOrder        = flags.foodEatOrder,
                 )
-                startSession(slot, action, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
+                startSession(slot, action, startedAt, result.frames, durationMs, efficiencyMultiplier, levelAtStart)
             }
         }
     }
@@ -399,6 +457,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
     private suspend fun startSession(
         slot: Int,
         action: QueuedAction,
+        startedAt: Long?,
         frames: List<SessionFrame>,
         durationMs: Long,
         efficiencyMultiplier: Float,
@@ -419,6 +478,7 @@ class WorkerQueuedSessionStarter @Inject constructor(
             playerMutexHeld = true,
             catalystKey = catalystKey,
             catalystQty = catalystQty,
+            startedAt = startedAt,
         )
     }
 

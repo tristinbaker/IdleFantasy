@@ -1,5 +1,7 @@
 package com.fantasyidler.repository
 
+import com.fantasyidler.data.model.SkillSession
+import com.fantasyidler.data.model.Blueprints
 import com.fantasyidler.simulator.CraftPetRolls
 import com.fantasyidler.simulator.ArrowStats
 import com.fantasyidler.simulator.PetBattle
@@ -177,6 +179,7 @@ internal fun queuedQueueEntryDurationMs(
     isleSessionMs: Long,
     mainlandCraftEff: Float = 1.0f,
 ): Long = when {
+    action.skillName == Blueprints.QUEUE_SKILL -> action.estimatedDurationMs
     action.skillName == "boss" -> action.estimatedDurationMs * action.repeatCount
     action.qty > 0 -> {
         val base = if (action.isElderSession) isleSessionMs else mainlandSessionMs
@@ -200,9 +203,24 @@ class QueuedSessionStarter @Inject constructor(
     private val townRepo: TownRepository,
     private val gameData: GameDataRepository,
     private val mercRepo: MercenaryRepository,
+    private val blueprintRepo: BlueprintRepository,
     private val json: Json,
 ) {
     private val mutex = Mutex()
+
+    private val blueprintSteps = object : BlueprintStepStarter {
+        override val holdSlot = Blueprints.PLAYER_HOLD_SLOT
+        override val releaseSlot = 0
+        override fun craftCap(skill: String) = Int.MAX_VALUE
+        override val followsPlayerLocation = true
+        override fun creditMultiplier(session: SkillSession) = 1.0f
+        override fun craftDurationMs(skill: String, crafts: Int) = 0L
+        override suspend fun start(action: QueuedAction, startedAt: Long): SkillSession? {
+            val before = sessionRepo.getActiveSession()?.sessionId
+            startQueuedAction(action, backdateMs = (System.currentTimeMillis() - startedAt).coerceAtLeast(0L))
+            return sessionRepo.getActiveSession()?.takeIf { it.sessionId != before }
+        }
+    }
 
     /**
      * Pops the first item from the queue and starts it as a new session.
@@ -218,6 +236,10 @@ class QueuedSessionStarter @Inject constructor(
             mutex.withLock {
                 val current = sessionRepo.getActiveSession()
                 if (current != null && !current.completed) return@withLock false
+                // An active blueprint run owns the queue until it finishes or is cancelled.
+                if (blueprintRepo.advanceUnlocked(Blueprints.PLAYER_RUN, current, blueprintSteps) == BlueprintAdvance.BLOCKED) {
+                    return@withLock sessionRepo.getActiveSession()?.completed == false
+                }
                 // A boss queued with a fight-count > 1 (CombatViewModel.startBossSession) isn't
                 // re-enqueued as N separate queue entries -- the progress lives in PlayerFlags
                 // (activeBossRepeatIndex/Total/Snapshot) instead, so it survives here even while
@@ -373,6 +395,8 @@ class QueuedSessionStarter @Inject constructor(
         playerRepo.syncEnchantOverlay()
         return playerRepo.playerMutex.withLock {
             mutex.withLock {
+                // Blueprint steps are fast-forwarded by the run itself from its own clock.
+                if (blueprintRepo.state().activeRun(Blueprints.PLAYER_RUN) != null) return@withLock 0L
                 val player = playerRepo.getOrCreatePlayer()
                 val levels: Map<String, Int> = json.decodeFromString(player.skillLevels)
                 val flags: PlayerFlags       = json.decodeFromString(player.flags)
@@ -444,6 +468,7 @@ class QueuedSessionStarter @Inject constructor(
                 while (maxAttempts-- >= 0) {
                     val next = remaining.firstOrNull() ?: break
                     remaining = remaining.drop(1)
+                    if (next.skillName == Blueprints.QUEUE_SKILL) return@withLock 0L
                     val duration = estimateDuration(next, sessionMsForAction(next))
                     if (duration > remainingMs) return@withLock 0L
                     try {
@@ -509,6 +534,20 @@ class QueuedSessionStarter @Inject constructor(
     }
 
     private suspend fun startQueuedAction(action: QueuedAction, offline: Boolean = false, backdateMs: Long = 0L) {
+        if (action.skillName == Blueprints.QUEUE_SKILL) {
+            val started = blueprintRepo.beginRunUnlocked(
+                owner     = Blueprints.PLAYER_RUN,
+                blueprintId = action.activityKey,
+                target    = action.qty,
+                useStock  = action.blueprintUseStock,
+                isElder   = action.isElderSession,
+                startAt   = System.currentTimeMillis() - backdateMs,
+                ctx       = blueprintSteps,
+            )
+            // A blueprint deleted (or a run already active) while this sat in the queue.
+            if (!started && action.coinRefund > 0) playerRepo.addCoinsUnlocked(action.coinRefund)
+            return
+        }
         val player    = playerRepo.getOrCreatePlayer()
         val levels:   Map<String, Int>     = json.decodeFromString(player.skillLevels)
         val xpMap:    Map<String, Long>    = json.decodeFromString(player.skillXp)
