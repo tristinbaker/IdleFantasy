@@ -3667,10 +3667,10 @@
 
     <!-- Race change -->
     <string name="race_change_confirm_title">Volk ändern</string>
-    <string name="item_race_change_token_name">Rassenwechsel-Token</string>
+    <string name="item_race_change_token_name">Volkswechsel-Token</string>
     <string name="item_race_change_token_desc">Wird selten von Endgegnern fallengelassen. Damit kannst du das Volk deines Charakters einmal ändern.</string>
     <!-- Translator note: %1$d = number of tokens owned -->
-    <string name="race_change_pay_token">Rassenwechsel-Token verwenden (%1$d)</string>
+    <string name="race_change_pay_token">Volkswechsel-Token verwenden (%1$d)</string>
     <string name="race_change_pay_coins">10 000 000 Münzen zahlen</string>
     <string name="race_change_cannot_afford">Um dein Volk zu wechseln, benötigst du ein Volkswechsel-Token (seltener Endgegner-Drop) oder 10 000 000 Münzen.</string>
     <string name="race_change_ironman_locked">Ironman-Charaktere können ihr Volk nicht wechseln.</string>
@@ -3679,7 +3679,7 @@
     <string name="ironman_race_permanent_note">Ironman-Charaktere können ihr Volk später nicht ändern. Wähle weise!</string>
     <!-- Translator note: %1$s = comma-separated list of skill names -->
     <string name="race_proficiency_label">Fertigkeitsbäume des Volkes: %1$s</string>
-    <string name="race_proficiency_human">Rassenbonus: eine exklusive EP-Meisterschaftsstufe in jeder Fertigkeit</string>
+    <string name="race_proficiency_human">Volksbonus: eine exklusive EP-Meisterschaftsstufe in jeder Fertigkeit</string>
     <string name="race_change_confirm_message">Dein Volk bestimmt, welche Prestige-Verbesserungen deines Volkes du kaufen kannst. Bereits gekaufte Verbesserungen bleiben auch nach einem Volkswechsel aktiv. Du kannst dein Volk nur einmal alle 24 Stunden wechseln.</string>
     <!-- Heirloom items (raid boss rare drops that level up with use) -->
     <string name="item_heirloom_pickaxe_name">Erbstück-Spitzhacke</string>
