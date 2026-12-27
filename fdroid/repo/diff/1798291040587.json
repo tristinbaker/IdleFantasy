@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1798332391001
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1798332346896
+      },
+      "versions": {
+        "393bb50f2ee9edbc8bbda26846bfe24ed05ebcb6efbab18401289c0b0c7e2fbb": null,
+        "73447bd17d824862cb70a8d5fdf90df16f1a9f5d562bd03700feed5f1e086969": {
+          "added": 1798332346896,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_243000.apk",
+            "sha256": "73447bd17d824862cb70a8d5fdf90df16f1a9f5d562bd03700feed5f1e086969",
+            "size": 14508910
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.4.3",
+            "versionCode": 243000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Blueprints: Runecrafting and Herblore steps can now use an ash\n• Blueprints: the run plan shows a time estimate for each step\n• Blueprints: clearer explanations of how runs and the stock toggle work\n• Blueprints: Mining steps now keep going until enough gems drop for later steps\n• Blueprints: copy a blueprint to a new one, and share or import blueprints as a code\n• Gender choices and the Lore Master's lore fragments can now be translated\n• Siege garrison and battle now show an evolved guard pe"
+          }
+        }
+      }
+    }
+  }
+}
