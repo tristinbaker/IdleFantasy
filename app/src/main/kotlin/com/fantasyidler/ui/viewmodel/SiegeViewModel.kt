@@ -175,7 +175,7 @@ class SiegeViewModel @Inject constructor(
             waveSize      = SiegeSimulator.waveSize(threat),
             session       = session?.let { SiegeSessionUi(it.sessionId, it.startedAt, it.endsAt, it.completed) },
             supplies      = supplies(flags, inventory, levels, preview),
-            garrison      = preview.garrison.map { d -> garrisonUi(ctx, d) },
+            garrison      = preview.garrison.map { d -> garrisonUi(ctx, d, pets) },
             guardPet      = flags.siegeGuardPet?.takeIf { id -> pets.any { it.id == id } },
             pets          = pets.mapNotNull { p ->
                 gameData.pets[p.id]?.let { pd ->
@@ -198,9 +198,9 @@ class SiegeViewModel @Inject constructor(
         viewModelScope.launch { siegeRepo.tick() }
     }
 
-    private fun garrisonUi(ctx: Context, d: SiegeSimulator.Defender): SiegeGarrisonUi = when (d.kind) {
+    private fun garrisonUi(ctx: Context, d: SiegeSimulator.Defender, pets: List<OwnedPet>): SiegeGarrisonUi = when (d.kind) {
         "merc" -> SiegeGarrisonUi(gameData.mercenaries.firstOrNull { it.id == d.id }?.emoji ?: "⚔️", GameStrings.mercName(ctx, d.id), d.kind, d.maxHp)
-        "pet"  -> SiegeGarrisonUi(gameData.pets[d.id]?.emoji ?: "🐾", GameStrings.petName(ctx, d.id), d.kind, d.maxHp)
+        "pet"  -> SiegeGarrisonUi(gameData.pets[d.id]?.emoji ?: "🐾", GameStrings.petStageName(ctx, d.id, ownedPetStage(pets, d.id)), d.kind, d.maxHp)
         else   -> SiegeGarrisonUi("💂", ctx.getString(R.string.siege_guard_name), d.kind, d.maxHp)
     }
 
@@ -317,6 +317,12 @@ class SiegeBattleViewModel @Inject constructor(
 
     private var cachedRewatch: Pair<SiegeSimulator.Setup, SiegeReplay>? = null
 
+    /** Each owned pet's evolution stage, so the battle names an evolved guard pet by its current form. */
+    val petStages: StateFlow<Map<String, Int>> = playerRepo.playerFlow.map { player ->
+        val pets: List<OwnedPet> = player?.let { p -> try { json.decodeFromString<List<OwnedPet>>(p.pets) } catch (_: Exception) { null } }.orEmpty()
+        pets.associate { it.id to PetBattle.stage(PetBattle.level(it.xp)) }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+
     /** The last collected siege, rebuilt from its stored setup (null when there is none). */
     val rewatch: StateFlow<SiegeReplay?> = playerRepo.playerFlow.map { player ->
         val setup = player?.let { p -> try { json.decodeFromString<PlayerFlags>(p.flags) } catch (_: Exception) { null } }?.siegeLastReplay
@@ -359,3 +365,7 @@ class SiegeBattleViewModel @Inject constructor(
 
     fun resultConsumed() { result.value = null }
 }
+
+/** Evolution stage of the owned pet [id] (1 when it isn't owned). */
+internal fun ownedPetStage(pets: List<OwnedPet>, id: String): Int =
+    pets.firstOrNull { it.id == id }?.let { PetBattle.stage(PetBattle.level(it.xp)) } ?: 1

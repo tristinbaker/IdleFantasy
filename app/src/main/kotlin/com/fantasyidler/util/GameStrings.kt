@@ -297,7 +297,7 @@ object GameStrings {
         context.stringByName("settings_theme_${theme}") ?: theme.toTitleCase()
 
     fun genderName(context: Context, gender: String): String =
-        context.stringByName("character_gender_${gender}") ?: gender.toTitleCase()
+        context.stringByName("character_gender_${gender.lowercase()}") ?: gender.toTitleCase()
 
     fun raceName(context: Context, race: String): String =
         context.stringByName("character_race_${race}") ?: race.toTitleCase()

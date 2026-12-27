@@ -1,0 +1,7 @@
+• Blueprints: Runecrafting and Herblore steps can now use an ash
+• Blueprints: the run plan shows a time estimate for each step
+• Blueprints: clearer explanations of how runs and the stock toggle work
+• Blueprints: Mining steps now keep going until enough gems drop for later steps
+• Blueprints: copy a blueprint to a new one, and share or import blueprints as a code
+• Gender choices and the Lore Master's lore fragments can now be translated
+• Siege garrison and battle now show an evolved guard pet's current name

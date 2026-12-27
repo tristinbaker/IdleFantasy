@@ -301,10 +301,12 @@ class WorkerQueuedSessionStarter @Inject constructor(
                 val qty         = action.qty.takeIf { it > 0 } ?: return
                 val catalystKey = action.catalystKey
                 val outputKey   = if (catalystKey != null) "enhanced_${action.activityKey}" else action.activityKey
-                if (catalystKey != null) playerRepo.consumeItemsUnlocked(mapOf(catalystKey to qty))
+                // Blueprint steps arrive with the ash already paid (catalystQty); worker orders pay it here.
+                val ashPaid = if (catalystKey == null) 0 else action.catalystQty.takeIf { it > 0 }
+                    ?: qty.also { playerRepo.consumeItemsUnlocked(mapOf(catalystKey to it)) }
                 val frames = buildCraftFrames(xpMap[Skills.HERBLORE] ?: 0L, qty, r.xpPerItem, r.outputQuantity, outputKey)
                 // Record the just-consumed catalyst so dismiss can refund it (issue #2013).
-                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart, catalystKey, if (catalystKey != null) qty else 0)
+                startSession(slot, action, startedAt, frames, durationMs, efficiencyMultiplier, levelAtStart, catalystKey, ashPaid)
             }
             Skills.CONSTRUCTION -> {
                 val r   = gameData.constructionRecipes[action.activityKey] ?: return

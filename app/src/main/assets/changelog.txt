@@ -1,3 +1,12 @@
+v2.4.3
+• Blueprints: Runecrafting and Herblore steps can now use an ash
+• Blueprints: the run plan shows a time estimate for each step
+• Blueprints: clearer explanations of how runs and the stock toggle work
+• Blueprints: Mining steps now keep going until enough gems drop for later steps
+• Blueprints: copy a blueprint to a new one, and share or import blueprints as a code
+• Gender choices and the Lore Master's lore fragments can now be translated
+• Siege garrison and battle now show an evolved guard pet's current name
+
 v2.4.2
 • Hired workers can now scribe Enchanting scrolls and run Mercantile trade routes
 • New Blueprints: save production chains and run them for any amount from one queue slot (Skills tab, also for workers)

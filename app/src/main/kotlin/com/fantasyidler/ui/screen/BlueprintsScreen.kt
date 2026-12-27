@@ -34,6 +34,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -53,6 +55,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -143,6 +148,8 @@ fun BlueprintsContent(
             onNew     = { editing = viewModel.newDraft() },
             onEdit    = { editing = it },
             onRun     = { running = it },
+            onCopy    = { editing = viewModel.copyOf(it) },
+            onImport  = { editing = it },
             modifier  = modifier,
         )
     }
@@ -193,10 +200,14 @@ private fun BlueprintList(
     onNew: () -> Unit,
     onEdit: (Blueprint) -> Unit,
     onRun: (Blueprint) -> Unit,
+    onCopy: (Blueprint) -> Unit,
+    onImport: (Blueprint) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val clipboard = LocalClipboardManager.current
     var deleting by remember { mutableStateOf<Blueprint?>(null) }
+    var importing by remember { mutableStateOf(false) }
     var cancelling by remember { mutableStateOf<BlueprintRun?>(null) }
 
     LazyColumn(
@@ -250,7 +261,30 @@ private fun BlueprintList(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { onRun(bp) }, enabled = state.hasWorker) { Text(stringResource(R.string.blueprints_run)) }
                         OutlinedButton(onClick = { onEdit(bp) }) { Text(stringResource(R.string.blueprints_edit)) }
-                        TextButton(onClick = { deleting = bp }) { Text(stringResource(R.string.blueprints_delete)) }
+                        var menu by remember { mutableStateOf(false) }
+                        Box {
+                            IconButton(onClick = { menu = true }) {
+                                Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.blueprint_more))
+                            }
+                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                DropdownMenuItem(
+                                    text    = { Text(stringResource(R.string.blueprints_copy)) },
+                                    onClick = { menu = false; onCopy(bp) },
+                                )
+                                DropdownMenuItem(
+                                    text    = { Text(stringResource(R.string.blueprints_share)) },
+                                    onClick = {
+                                        menu = false
+                                        clipboard.setText(AnnotatedString(viewModel.shareCode(bp)))
+                                        viewModel.notifyShared()
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text    = { Text(stringResource(R.string.blueprints_delete)) },
+                                    onClick = { menu = false; deleting = bp },
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -269,6 +303,36 @@ private fun BlueprintList(
                 Text(stringResource(R.string.blueprints_new, Blueprints.CREATE_COST.formatCoins()))
             }
         }
+        item(key = "import") {
+            OutlinedButton(onClick = { importing = true }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.blueprints_import))
+            }
+        }
+    }
+
+    if (importing) {
+        var code by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { importing = false },
+            title            = { Text(stringResource(R.string.blueprints_import)) },
+            text             = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.blueprint_import_hint), style = MaterialTheme.typography.bodySmall)
+                    OutlinedTextField(
+                        value         = code,
+                        onValueChange = { code = it },
+                        maxLines      = 4,
+                        modifier      = Modifier.fillMaxWidth(),
+                    )
+                }
+            },
+            confirmButton    = {
+                TextButton(onClick = {
+                    viewModel.importCode(code)?.let { importing = false; onImport(it) }
+                }, enabled = code.isNotBlank()) { Text(stringResource(R.string.blueprint_import_open)) }
+            },
+            dismissButton    = { TextButton(onClick = { importing = false }) { Text(stringResource(R.string.btn_cancel)) } },
+        )
     }
 
     deleting?.let { bp ->
@@ -392,7 +456,7 @@ private fun BlueprintEditor(
         item(key = "name") {
             OutlinedTextField(
                 value         = draft.name,
-                onValueChange = { onChange(draft.copy(name = it.take(MAX_NAME))) },
+                onValueChange = { onChange(draft.copy(name = it.take(Blueprints.MAX_NAME_LENGTH))) },
                 label         = { Text(stringResource(R.string.blueprint_name_label)) },
                 singleLine    = true,
                 modifier      = Modifier.fillMaxWidth(),
@@ -435,6 +499,28 @@ private fun BlueprintEditor(
                         }
                         IconButton(onClick = { onChange(draft.copy(steps = draft.steps.filterIndexed { i, _ -> i != index })) }) {
                             Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.blueprint_remove_step))
+                        }
+                    }
+                    if (step.skill in Blueprints.CATALYST_SKILLS) {
+                        var ashMenu by remember { mutableStateOf(false) }
+                        Box {
+                            TextButton(onClick = { ashMenu = true }) {
+                                Text(stringResource(
+                                    R.string.blueprint_catalyst_label,
+                                    step.catalyst?.let { GameStrings.itemName(context, it) } ?: stringResource(R.string.catalyst_none),
+                                ))
+                            }
+                            DropdownMenu(expanded = ashMenu, onDismissRequest = { ashMenu = false }) {
+                                (listOf<String?>(null) + Blueprints.ASHES).forEach { ash ->
+                                    DropdownMenuItem(
+                                        text    = { Text(ash?.let { GameStrings.itemName(context, it) } ?: stringResource(R.string.catalyst_none)) },
+                                        onClick = {
+                                            ashMenu = false
+                                            onChange(draft.copy(steps = draft.steps.mapIndexed { i, s -> if (i == index) s.copy(catalyst = ash) else s }))
+                                        },
+                                    )
+                                }
+                            }
                         }
                     }
                     if (viewModel.isIsleStep(step)) {
@@ -665,11 +751,16 @@ private fun BlueprintRunSheet(
                 val skill = GameStrings.skillName(context, step.skill)
                 val units = preview.stepUnits.getOrElse(i) { 0 }
                 val runs = preview.stepRuns.getOrElse(i) { 0 }
+                val time = preview.stepMs.getOrElse(i) { 0L }.formatDurationMs(context)
+                val extras = preview.stepExtras.getOrNull(i).orEmpty()
+                val made = extras.entries.fold(name) { acc, (gem, n) ->
+                    stringResource(R.string.blueprint_plan_and, acc, n, GameStrings.itemName(context, gem))
+                }
                 Text(
                     text  = when {
-                        units == 0                           -> stringResource(R.string.blueprint_run_plan_skip, skill, name)
-                        step.skill in Blueprints.GATHERING_SKILLS -> stringResource(R.string.blueprint_run_plan_gather, skill, units, name, runs)
-                        else                                 -> stringResource(R.string.blueprint_run_plan_craft, skill, units, name, runs)
+                        units == 0 && extras.isEmpty()       -> stringResource(R.string.blueprint_run_plan_skip, skill, name)
+                        step.skill in Blueprints.GATHERING_SKILLS -> stringResource(R.string.blueprint_run_plan_gather, skill, units, made, runs, time)
+                        else                                 -> stringResource(R.string.blueprint_run_plan_craft, skill, units, name, runs, time)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -698,4 +789,3 @@ private fun BlueprintRunSheet(
     }
 }
 
-private const val MAX_NAME = 32

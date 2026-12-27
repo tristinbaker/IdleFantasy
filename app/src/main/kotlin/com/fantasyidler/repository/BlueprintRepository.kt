@@ -18,11 +18,13 @@ import com.fantasyidler.data.model.SkillSession
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.Enchanting
+import com.fantasyidler.simulator.RuneYield
 import com.fantasyidler.simulator.SkillSimulator
 import com.fantasyidler.util.toolEfficiency
 import com.fantasyidler.util.craftDurationEfficiency
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
+import java.util.Base64
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -50,12 +52,23 @@ data class BlueprintPreview(
     val wrongPlace: Boolean,
     /** Units each step will make. */
     val stepUnits: List<Int>,
+    /** Byproducts each step must also turn up (gems from Mining). */
+    val stepExtras: List<Map<String, Int>>,
     /** Sessions (gathering) or crafts (crafting) each step will take. */
     val stepRuns: List<Int>,
+    /** Estimated time of each step. */
+    val stepMs: List<Long>,
     val totalMs: Long,
 )
 
 enum class QueueRunResult { QUEUED, NO_COINS, QUEUE_FULL, INVALID, WRONG_PLACE }
+
+@kotlinx.serialization.Serializable
+private data class SharedBlueprint(
+    val name: String,
+    val steps: List<BlueprintStep> = emptyList(),
+    @kotlinx.serialization.SerialName("from_stock") val fromStock: Set<String> = emptySet(),
+)
 
 /** What a collect gave back to finished runs: items the runs used up, and the runs' names. */
 data class BlueprintSettlement(val usedItems: Map<String, Int>, val runNames: List<String>)
@@ -100,7 +113,7 @@ class BlueprintRepository @Inject constructor(
     /** What [step] makes and needs at [levels], or null if the activity no longer exists. */
     fun specFor(step: BlueprintStep, levels: Map<String, Int>): BlueprintStepSpec? = when (step.skill) {
         Skills.MINING -> gameData.ores[step.activityKey]?.let {
-            BlueprintStepSpec(step.activityKey, emptyMap(), 1, gathering = true, levelRequired = it.levelRequired)
+            BlueprintStepSpec(step.activityKey, emptyMap(), 1, gathering = true, levelRequired = it.levelRequired, byproducts = gameData.gems.keys)
         }
         Skills.WOODCUTTING -> gameData.trees[step.activityKey]?.let {
             BlueprintStepSpec(it.logName, emptyMap(), 1, gathering = true, levelRequired = it.levelRequired)
@@ -121,7 +134,12 @@ class BlueprintRepository @Inject constructor(
             BlueprintStepSpec(step.activityKey, it.materials, it.outputQuantity, gathering = false, levelRequired = it.levelRequired)
         }
         Skills.HERBLORE -> gameData.herbloreRecipes[step.activityKey]?.let {
-            BlueprintStepSpec(step.activityKey, it.materials, it.outputQuantity, gathering = false, levelRequired = it.levelRequired)
+            val ash = step.catalyst?.takeIf { a -> a in Blueprints.ASHES }
+            BlueprintStepSpec(
+                output = if (ash != null) "enhanced_${step.activityKey}" else step.activityKey,
+                inputs = it.materials, outputPerCraft = it.outputQuantity, gathering = false, levelRequired = it.levelRequired,
+                catalyst = ash,
+            )
         }
         Skills.CONSTRUCTION -> gameData.constructionRecipes[step.activityKey]?.let {
             BlueprintStepSpec(step.activityKey, it.materials, it.outputQuantity, gathering = false, levelRequired = it.levelRequired)
@@ -133,9 +151,13 @@ class BlueprintRepository @Inject constructor(
             BlueprintStepSpec(ashForLog(step.activityKey), mapOf(step.activityKey to 1), 1, gathering = false, levelRequired = it.levelRequired)
         }
         Skills.RUNECRAFTING -> gameData.runes[step.activityKey]?.let {
-            val rc = levels[Skills.RUNECRAFTING] ?: 1
-            val perCraft = when { rc >= 75 -> 3; rc >= 50 -> 2; else -> 1 }
-            BlueprintStepSpec(step.activityKey, mapOf("rune_essence" to it.essenceCost), perCraft, gathering = false, levelRequired = it.levelRequired)
+            val ash = step.catalyst?.takeIf { a -> a in Blueprints.ASHES }
+            val perCraft = RuneYield.levelMultiplier(levels[Skills.RUNECRAFTING] ?: 1) + RuneYield.ashBonus(ash)
+            BlueprintStepSpec(
+                output = step.activityKey, inputs = mapOf("rune_essence" to it.essenceCost), outputPerCraft = perCraft,
+                gathering = false, levelRequired = it.levelRequired,
+                catalyst = ash, craftsPerCatalyst = 10,
+            )
         }
         else -> null
     }
@@ -183,6 +205,25 @@ class BlueprintRepository @Inject constructor(
 
     fun newId(): String = UUID.randomUUID().toString()
 
+    /** A copy-pasteable code for [blueprint] (steps, ashes, From Stock items; never ids). */
+    fun shareCode(blueprint: Blueprint): String {
+        val shared = SharedBlueprint(blueprint.name, blueprint.steps, blueprint.fromStock)
+        val raw = json.encodeToString(SharedBlueprint.serializer(), shared).toByteArray(Charsets.UTF_8)
+        return SHARE_PREFIX + Base64.getUrlEncoder().withoutPadding().encodeToString(raw)
+    }
+
+    /** A new, unsaved blueprint from a [shareCode], or null if [code] isn't one. */
+    fun fromShareCode(code: String): Blueprint? = try {
+        val body = code.trim().removePrefix(SHARE_PREFIX).takeIf { code.trim().startsWith(SHARE_PREFIX) } ?: return null
+        val shared = json.decodeFromString(SharedBlueprint.serializer(), String(Base64.getUrlDecoder().decode(body), Charsets.UTF_8))
+        Blueprint(
+            id        = newId(),
+            name      = shared.name.take(Blueprints.MAX_NAME_LENGTH),
+            steps     = shared.steps.filter { it.skill in Blueprints.STEP_SKILLS },
+            fromStock = shared.fromStock,
+        )
+    } catch (_: Exception) { null }
+
     // ------------------------------------------------------------------
     // Planning a run
     // ------------------------------------------------------------------
@@ -198,10 +239,12 @@ class BlueprintRepository @Inject constructor(
         val rawSpecs = specs(blueprint.steps, levels)
         val issues = BlueprintPlanner.validate(rawSpecs, blueprint.fromStock)
         val wrongPlace = blueprint.steps.any { isIsleStep(it) != isElder }
-        if (issues.isNotEmpty() || target <= 0) return BlueprintPreview(issues, wrongPlace, emptyList(), emptyList(), 0L)
+        if (issues.isNotEmpty() || target <= 0) return BlueprintPreview(issues, wrongPlace, emptyList(), emptyList(), emptyList(), emptyList(), 0L)
         val specs = rawSpecs.filterNotNull()
         val inventory: Map<String, Int> = json.decodeFromString(player.inventory)
-        val plan = BlueprintPlanner.plan(specs, target, if (useStock) inventory else null)
+        val full = BlueprintPlanner.planWithExtras(specs, target, if (useStock) inventory else null)
+        val plan = full.units
+        val gemMult = if (isElder) 1.0 else boostRepo.bonusRollMultiplier(Skills.MINING, flags)
         val equipped: Map<String, String?> = json.decodeFromString(player.equipped)
         val tier = workerSlot?.let { (if (it == 2) flags.hiredWorker2 else flags.hiredWorker)?.tier }
         val sessionMs = if (isElder) SkillSimulator.elderSessionDurationMs(flags.elderSkillLevels[Skills.AGILITY] ?: 1)
@@ -211,7 +254,7 @@ class BlueprintRepository @Inject constructor(
                             townRepo.playerSessionDurationMultiplier(flags),
                         )
         val runs = mutableListOf<Int>()
-        var totalMs = 0L
+        val stepMs = mutableListOf<Long>()
         specs.forEachIndexed { i, spec ->
             val step = blueprint.steps[i]
             if (spec.gathering) {
@@ -219,18 +262,23 @@ class BlueprintRepository @Inject constructor(
                 val perSession = SkillSimulator.estimateGatheringQty(eff).let { qty ->
                     if (tier != null) (qty * tier.combinedGatheringMultiplier).roundToInt() else qty
                 }.coerceAtLeast(1)
-                val sessions = (plan[i] + perSession - 1) / perSession
+                // Gems roll per ore, so a session's expected gems are its ore times the drop rate.
+                val gemSessions = full.extras[i].maxOfOrNull { (gem, n) ->
+                    val rate = (gameData.gems[gem]?.dropRate ?: 0.0) * gemMult
+                    if (rate <= 0.0) 0 else kotlin.math.ceil(n / (perSession * rate)).toInt()
+                } ?: 0
+                val sessions = maxOf((plan[i] + perSession - 1) / perSession, gemSessions)
                 runs += sessions
-                totalMs += sessions * (tier?.durationMs ?: sessionMs)
+                stepMs += sessions * (tier?.durationMs ?: sessionMs)
             } else {
                 val crafts = plan[i] / spec.outputPerCraft.coerceAtLeast(1)
                 runs += crafts
                 val perItemMs = tier?.craftingPerItemMs
                     ?: (sessionMs / 60 / (if (isElder) 1.0f else gameData.craftDurationEfficiency(step.skill, step.activityKey, equipped, levels, flags.heirloomXp))).toLong()
-                totalMs += crafts * perItemMs * Enchanting.minutesPerCraft(step.skill)
+                stepMs += crafts * perItemMs * Enchanting.minutesPerCraft(step.skill)
             }
         }
-        return BlueprintPreview(issues, wrongPlace, plan, runs, totalMs)
+        return BlueprintPreview(issues, wrongPlace, plan, full.extras, runs, stepMs, stepMs.sum())
     }
 
     private fun gatheringEfficiency(
@@ -299,7 +347,8 @@ class BlueprintRepository @Inject constructor(
         val specs = specs(blueprint.steps, levelsFor(player, isElder))
         if (specs.any { it == null } || target <= 0) return false
         val inventory: Map<String, Int> = json.decodeFromString(player.inventory)
-        val plan = BlueprintPlanner.plan(specs.filterNotNull(), target, if (useStock) inventory else null)
+        val full = BlueprintPlanner.planWithExtras(specs.filterNotNull(), target, if (useStock) inventory else null)
+        val plan = full.units
         val run = BlueprintRun(
             id          = newId(),
             owner       = owner,
@@ -312,6 +361,8 @@ class BlueprintRepository @Inject constructor(
             isElder     = isElder,
             plan        = plan,
             produced    = List(plan.size) { 0 },
+            extraPlan   = full.extras,
+            extraProduced = List(plan.size) { emptyMap() },
             clockAt     = startAt,
         )
         saveRunUnlocked(run)
@@ -343,7 +394,7 @@ class BlueprintRepository @Inject constructor(
         // Each pass starts, tops up or fast-forwards one step session; offline catch-up can chain many.
         var guard = 5_000
         while (guard-- > 0) {
-            val next = BlueprintPlanner.nextStep(run.plan, run.produced)
+            val next = BlueprintPlanner.nextStep(run.plan, run.produced, 0, run.extraPlan, run.extraProduced)
             if (next == null) {
                 for (id in run.heldSessionIds) sessionRepo.moveCompletedSession(id, ctx.releaseSlot)
                 saveRunUnlocked(run.copy(status = BlueprintRun.STATUS_FINISHED))
@@ -377,9 +428,10 @@ class BlueprintRepository @Inject constructor(
                 val stashTake = mutableMapOf<String, Int>()
                 val bagTake = mutableMapOf<String, Int>()
                 var plan = run.plan
+                var extraPlan = run.extraPlan
                 var toppedUp = false
-                for ((item, perCraft) in spec.inputs) {
-                    val need = perCraft * crafts
+                val earlier = (0 until next).map { specFor(run.steps[it], levelsFor(player, run.isElder)) }
+                for ((item, need) in spec.inputsFor(crafts)) {
                     if (item in run.fromStock) {
                         if ((inventory[item] ?: 0) < need) {
                             saveRunUnlocked(pause(run, BlueprintRun.PAUSE_STOCK, item))
@@ -392,19 +444,27 @@ class BlueprintRepository @Inject constructor(
                     val fromBag = if (run.useStock) minOf(inventory[item] ?: 0, need - fromStash) else 0
                     val short = need - fromStash - fromBag
                     if (short > 0) {
-                        val producer = (0 until next).firstOrNull { specFor(run.steps[it], levelsFor(player, run.isElder))?.output == item }
-                        if (producer == null) {
-                            saveRunUnlocked(pause(run, BlueprintRun.PAUSE_STOCK, item))
-                            return BlueprintAdvance.BLOCKED
+                        val producer = earlier.indexOfFirst { it?.output == item }.takeIf { it >= 0 }
+                        // Gems no step makes outright come from the nearest earlier Mining step.
+                        val dropper = if (producer != null) null
+                                      else earlier.indexOfLast { it != null && item in it.byproducts }.takeIf { it >= 0 }
+                        when {
+                            producer != null -> plan = plan.toMutableList().also { it[producer] = it[producer] + short }
+                            dropper != null  -> extraPlan = List(run.steps.size) { extraPlan.getOrNull(it).orEmpty() }.toMutableList().also {
+                                it[dropper] = it[dropper] + (item to ((it[dropper][item] ?: 0) + short))
+                            }
+                            else -> {
+                                saveRunUnlocked(pause(run, BlueprintRun.PAUSE_STOCK, item))
+                                return BlueprintAdvance.BLOCKED
+                            }
                         }
-                        plan = plan.toMutableList().also { it[producer] = it[producer] + short }
                         toppedUp = true
                     }
                     if (fromStash > 0) stashTake[item] = fromStash
                     if (fromBag > 0) bagTake[item] = fromBag
                 }
                 if (toppedUp) {
-                    run = run.copy(plan = plan)
+                    run = run.copy(plan = plan, extraPlan = extraPlan)
                     continue
                 }
                 if (bagTake.isNotEmpty() && !playerRepo.consumeItemsUnlocked(bagTake)) {
@@ -424,6 +484,9 @@ class BlueprintRepository @Inject constructor(
                     qty                 = crafts,
                     estimatedDurationMs = ctx.craftDurationMs(step.skill, crafts),
                     isElderSession      = run.isElder,
+                    // Paid above with the other inputs; the starters read these instead of charging again.
+                    catalystKey         = spec.catalyst,
+                    catalystQty         = spec.catalyst?.let { spec.inputsFor(crafts)[it] } ?: 0,
                 )
             }
             val startedAt = minOf(run.clockAt, System.currentTimeMillis())
@@ -465,13 +528,20 @@ class BlueprintRepository @Inject constructor(
         // Same rounding collection uses, so the stash never counts more than the bag will get.
         val credited = if (mult == 1.0f) raw else raw.mapValues { (_, v) -> (v * mult).roundToInt().coerceAtLeast(1) }
         val player = playerRepo.getOrCreatePlayer()
-        val output = run.steps.getOrNull(run.stepIndex)?.let { specFor(it, levelsFor(player, run.isElder))?.output }
+        val stepSpec = run.steps.getOrNull(run.stepIndex)?.let { specFor(it, levelsFor(player, run.isElder)) }
+        val output = stepSpec?.output
         val produced = run.produced.toMutableList()
         if (output != null && run.stepIndex in produced.indices) produced[run.stepIndex] += credited[output] ?: 0
+        val extraProduced = List(run.steps.size) { run.extraProduced.getOrNull(it).orEmpty() }.toMutableList()
+        if (stepSpec != null && run.stepIndex in extraProduced.indices) {
+            val got = stepSpec.byproducts.mapNotNull { b -> credited[b]?.let { b to it } }.toMap()
+            extraProduced[run.stepIndex] = extraProduced[run.stepIndex].addCounts(got)
+        }
         sessionRepo.moveCompletedSession(session.sessionId, ctx.holdSlot)
         return run.copy(
             stash            = run.stash.addCounts(credited),
             produced         = produced,
+            extraProduced    = extraProduced,
             stepStashTaken   = emptyMap(),
             stepBagTaken     = emptyMap(),
             currentSessionId = null,
@@ -567,6 +637,9 @@ class BlueprintRepository @Inject constructor(
         state().runs.values.firstOrNull { sessionId in it.heldSessionIds || it.currentSessionId == sessionId }
 
     companion object {
+        /** Versioned so a later format can still read old codes. */
+        const val SHARE_PREFIX = "IFBP1:"
+
         fun releaseSlotFor(owner: String): Int =
             if (owner == Blueprints.PLAYER_RUN) 0 else owner.removePrefix("worker_").toIntOrNull() ?: 0
 

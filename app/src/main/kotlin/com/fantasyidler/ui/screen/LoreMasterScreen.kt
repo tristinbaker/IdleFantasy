@@ -1,5 +1,6 @@
 package com.fantasyidler.ui.screen
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -46,99 +47,99 @@ import com.fantasyidler.R
 import com.fantasyidler.ui.viewmodel.ElderQuestsViewModel
 
 private data class LoreFragment(
-    val title: String,
-    val body: String,
+    @StringRes val title: Int,
+    @StringRes val body: Int,
     /** Quest id gating this fragment; null = always shown. */
     val unlockedByQuest: String?,
-    val unlockHint: String,
+    @StringRes val unlockHint: Int,
 )
 
 private val LORE: List<LoreFragment> = listOf(
     LoreFragment(
-        title           = "Prologue: Rowan's Note",
-        body            = "\"You who sail here, know this. I am the last living student of the Ancient School of the Elders. My tutors are silent stones. What I have learned, I offer to those brave enough to walk the isle. Read gently. Some of what waits below is not meant to be woken.\"",
+        title           = R.string.lore_fragment_prologue_title,
+        body            = R.string.lore_fragment_prologue_body,
         unlockedByQuest = null,
-        unlockHint      = "Given by Rowan upon your first landing.",
+        unlockHint      = R.string.lore_fragment_prologue_hint,
     ),
 
     // Act I fragments
     LoreFragment(
-        title           = "I.a: The Coastline Was Once Kept",
-        body            = "\"The tide pools around the dock aren't natural. They were carved. Someone lined them with stone. The stones are older than any temple I have visited on the mainland, and their edges are precise the way old work rarely is. The isle was inhabited long before it was forgotten.\"",
+        title           = R.string.lore_fragment_act1_first_steps_title,
+        body            = R.string.lore_fragment_act1_first_steps_body,
         unlockedByQuest = "act1_first_steps",
-        unlockHint      = "Rowan writes this after your first clears of the Beach.",
+        unlockHint      = R.string.lore_fragment_act1_first_steps_hint,
     ),
     LoreFragment(
-        title           = "I.b: The Rock Remembers",
-        body            = "\"The mythrite you brought me is not natural ore. Its grain is too even, its colour too consistent. It reads as if it was grown, not formed. My grandmother told me a rhyme: 'the isle grows the isle back, block by patient block.' I never understood it. I am starting to.\"",
+        title           = R.string.lore_fragment_act1_rowans_cache_title,
+        body            = R.string.lore_fragment_act1_rowans_cache_body,
         unlockedByQuest = "act1_rowans_cache",
-        unlockHint      = "Rowan writes after receiving her mythrite cache.",
+        unlockHint      = R.string.lore_fragment_act1_rowans_cache_hint,
     ),
     LoreFragment(
-        title           = "I.c: The Fish Are Old",
-        body            = "\"The tidepool crab you cooked has a taste I remember only from a single fish my grandmother once served. She called it 'a scale off the elder shore.' She would not say more. The isle's food is not just old. It is the same food, in the same shapes, kept somehow.\"",
+        title           = R.string.lore_fragment_act1_first_cooking_title,
+        body            = R.string.lore_fragment_act1_first_cooking_body,
         unlockedByQuest = "act1_first_cooking",
-        unlockHint      = "Rowan's kitchen notes after your cooking run.",
+        unlockHint      = R.string.lore_fragment_act1_first_cooking_hint,
     ),
 
     // Act II fragments
     LoreFragment(
-        title           = "II.a: The Grove Was a Garden",
-        body            = "\"The roots grow in rows. The trees are the same trees, spaced exactly, tended by no one. This grove was a garden, someone's garden, and whoever tended it left the shears where they last rested. They're still sharp.\"",
+        title           = R.string.lore_fragment_act2_cutting_vines_title,
+        body            = R.string.lore_fragment_act2_cutting_vines_body,
         unlockedByQuest = "act2_cutting_vines",
-        unlockHint      = "Rowan's notes after your Forest clears.",
+        unlockHint      = R.string.lore_fragment_act2_cutting_vines_hint,
     ),
     LoreFragment(
-        title           = "II.b: A Ritual for Not Dying",
-        body            = "\"The library's oldest text describes a rite the writers called the Grand Ritual. It promised the practitioner would not die. It does not say the practitioner would live. There is a difference. The text does not go on. I am not sure I want it to.\"",
+        title           = R.string.lore_fragment_act2_library_salvage_title,
+        body            = R.string.lore_fragment_act2_library_salvage_body,
         unlockedByQuest = "act2_library_salvage",
-        unlockHint      = "Recovered once you help Rowan shore up the library.",
+        unlockHint      = R.string.lore_fragment_act2_library_salvage_hint,
     ),
     LoreFragment(
-        title           = "II.c: The Order That Bore the Ritual",
-        body            = "\"They called themselves the Elders. Not as a title of age, but of station: those who came first, and those who would still be here when everyone else was gone. Your Coastal armour matches an illustration on the second wall. The measurements are identical. They wore what you wear now.\"",
+        title           = R.string.lore_fragment_act2_first_armor_title,
+        body            = R.string.lore_fragment_act2_first_armor_body,
         unlockedByQuest = "act2_first_armor",
-        unlockHint      = "Rowan compares your first Coastal set to the library plates.",
+        unlockHint      = R.string.lore_fragment_act2_first_armor_hint,
     ),
 
     // Act III fragments
     LoreFragment(
-        title           = "III.a: The Peak Was Their Altar",
-        body            = "\"The summit is a ring. The ring is a seal. The stones of the ring are not carved. They are named. Each stone is one of the Elders. There are hundreds of stones. That was, I think, once the whole order.\"",
+        title           = R.string.lore_fragment_act3_ascent_title,
+        body            = R.string.lore_fragment_act3_ascent_body,
         unlockedByQuest = "act3_ascent",
-        unlockHint      = "Rowan's map after your Volcano clears.",
+        unlockHint      = R.string.lore_fragment_act3_ascent_hint,
     ),
     LoreFragment(
-        title           = "III.b: The Alloy That Holds",
-        body            = "\"Your Voidsteel and the seal's stones are the same substance. The Elders bound themselves with what they mined here. They literally cast their names into the alloy. This is how you contain something that will not stop wanting to live: you write your own name against its name, and hold.\"",
+        title           = R.string.lore_fragment_act3_voidsteel_study_title,
+        body            = R.string.lore_fragment_act3_voidsteel_study_body,
         unlockedByQuest = "act3_voidsteel_study",
-        unlockHint      = "Rowan compares Voidsteel ore to a shard of the seal.",
+        unlockHint      = R.string.lore_fragment_act3_voidsteel_study_hint,
     ),
     LoreFragment(
-        title           = "III.c: The One Who Would Not Sit Down",
-        body            = "\"Every Elder walked to the ring and lay themselves down as a stone. Every Elder but one. The last of them refused, and so the others bound that one inside the seal instead of joining it. His stone would have been carved 'Merren.' It's the same word my grandmother would sometimes say in her sleep, and never in the day.\"",
+        title           = R.string.lore_fragment_act3_grove_gear_title,
+        body            = R.string.lore_fragment_act3_grove_gear_body,
         unlockedByQuest = "act3_grove_gear",
-        unlockHint      = "Rowan reads to you from the sealing site's ledger.",
+        unlockHint      = R.string.lore_fragment_act3_grove_gear_hint,
     ),
 
     // Act IV fragments
     LoreFragment(
-        title           = "IV.a: The Chamber Is Flooding",
-        body            = "\"The caldera below the peak was dry when the seal was cast. It is now filling with sea. The seal is failing not because someone attacks it from the outside, but because the thing inside it has spent every one of the intervening centuries learning the seal's shape from the inside. When it breaks the seal, it breaks it with the seal's own hands.\"",
+        title           = R.string.lore_fragment_act4_descent_title,
+        body            = R.string.lore_fragment_act4_descent_body,
         unlockedByQuest = "act4_descent",
-        unlockHint      = "Rowan writes this after your descents into the Abyss.",
+        unlockHint      = R.string.lore_fragment_act4_descent_hint,
     ),
     LoreFragment(
-        title           = "IV.b: The Ritual's True Cost",
-        body            = "\"The Grand Ritual did not fail. It worked. The practitioners lived. What it took, in exchange, was everything that made those lives worth living: their names, their kin, their remembered dead. The oldest Elders were the emptiest. The Last Elder is the oldest of them all. He does not remember he was once Merren, or that Merren once had a granddaughter, or that that granddaughter is standing on this isle right now. Rowan wrote none of this down. She said it to me in one breath.\"",
+        title           = R.string.lore_fragment_act4_full_set_title,
+        body            = R.string.lore_fragment_act4_full_set_body,
         unlockedByQuest = "act4_full_set",
-        unlockHint      = "Rowan speaks this once you finish the full Elder set.",
+        unlockHint      = R.string.lore_fragment_act4_full_set_hint,
     ),
     LoreFragment(
-        title           = "IV.c: Epilogue: What You Bring Back",
-        body            = "\"He did not know me. He knew my armour, because he wore it once. He knew the seal, because he made it. When it came apart, when I struck the last of him down, he did what no other Elder did: he remembered. Not my name. Not his. He remembered the taste of the crab I served him at the peak. My grandmother's recipe.\"\n\n\"That was enough. The isle recognises you now. The stones on the peak have one fewer name, and one more. Whatever you build after this is your own story.\"",
+        title           = R.string.lore_fragment_act4_face_last_elder_title,
+        body            = R.string.lore_fragment_act4_face_last_elder_body,
         unlockedByQuest = "act4_face_last_elder",
-        unlockHint      = "Rowan's final letter after the Last Elder falls.",
+        unlockHint      = R.string.lore_fragment_act4_face_last_elder_hint,
     ),
 )
 
@@ -185,13 +186,13 @@ fun LoreMasterScreen(
                     Column(Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text       = "Lore Fragments",
+                                text       = stringResource(R.string.lore_master_fragments),
                                 style      = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 modifier   = Modifier.weight(1f),
                             )
                             Text(
-                                text  = "$discovered / $total",
+                                text  = stringResource(R.string.lore_master_count, discovered, total),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold,
@@ -199,7 +200,7 @@ fun LoreMasterScreen(
                         }
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            text  = "Fragments unlock as you complete quests. Each drop reveals a little more of what the Elder Isle is and what the Last Elder actually was.",
+                            text  = stringResource(R.string.lore_master_intro),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -240,7 +241,7 @@ private fun LoreFragmentCard(fragment: LoreFragment, unlocked: Boolean) {
                 }
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    text       = fragment.title,
+                    text       = stringResource(fragment.title),
                     style      = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color      = if (unlocked) MaterialTheme.colorScheme.onSurface
@@ -250,12 +251,12 @@ private fun LoreFragmentCard(fragment: LoreFragment, unlocked: Boolean) {
             Spacer(Modifier.height(10.dp))
             if (unlocked) {
                 Text(
-                    text  = fragment.body,
+                    text  = stringResource(fragment.body),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             } else {
                 Text(
-                    text  = fragment.unlockHint,
+                    text  = stringResource(fragment.unlockHint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

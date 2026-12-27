@@ -686,7 +686,7 @@ private class SiegeNames(private val context: Context, private val viewModel: Si
         else viewModel.gameData.siege.factions.firstOrNull { f.id in it.enemies }?.emoji ?: "👺"
     fun defender(d: SiegeSimulator.Defender): Pair<String, String> = when (d.kind) {
         "merc" -> (viewModel.gameData.mercenaries.firstOrNull { it.id == d.id }?.emoji ?: "⚔️") to GameStrings.mercName(context, d.id)
-        "pet"  -> (viewModel.gameData.pets[d.id]?.emoji ?: "🐾") to GameStrings.petName(context, d.id)
+        "pet"  -> (viewModel.gameData.pets[d.id]?.emoji ?: "🐾") to GameStrings.petStageName(context, d.id, viewModel.petStages.value[d.id] ?: 1)
         else   -> "💂" to context.getString(R.string.siege_guard_name)
     }
 }

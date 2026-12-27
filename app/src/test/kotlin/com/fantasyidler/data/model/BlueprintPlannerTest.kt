@@ -61,4 +61,41 @@ class BlueprintPlannerTest {
         assertEquals(0, BlueprintPlanner.nextStep(listOf(410, 400, 0), listOf(402, 400, 0)))
         assertNull(BlueprintPlanner.nextStep(listOf(400, 0), listOf(400, 0)))
     }
+
+    @Test
+    fun `ash catalyst is sized and must come from a step or stock`() {
+        val logs   = BlueprintStepSpec("oak_log", emptyMap(), 1, gathering = true, levelRequired = 15)
+        val ashes  = BlueprintStepSpec("oak_ashes", mapOf("oak_log" to 1), 1, gathering = false, levelRequired = 15)
+        val runes  = BlueprintStepSpec(
+            "fire_rune", mapOf("rune_essence" to 1), outputPerCraft = 3, gathering = false, levelRequired = 1,
+            catalyst = "oak_ashes", craftsPerCatalyst = 10,
+        )
+        // 300 runes at 3 per craft = 100 crafts = 100 essence and 10 ashes from 10 logs.
+        assertEquals(listOf(10, 10, 300), BlueprintPlanner.plan(listOf(logs, ashes, runes), 300, stock = null))
+        assertEquals(mapOf("rune_essence" to 101, "oak_ashes" to 11), runes.inputsFor(101))
+        assertTrue(BlueprintPlanner.validate(listOf(runes), setOf("rune_essence"))
+            .contains(BlueprintIssue.MissingInput(0, "oak_ashes")))
+        assertTrue(BlueprintPlanner.validate(listOf(runes), setOf("rune_essence", "oak_ashes")).isEmpty())
+    }
+
+    @Test
+    fun `gems a recipe needs are assigned to the earlier mining step`() {
+        val gems = setOf("sapphire", "ruby")
+        val silverOre = BlueprintStepSpec("silver_ore", emptyMap(), 1, gathering = true, levelRequired = 20, byproducts = gems)
+        val silverBar = BlueprintStepSpec("silver_bar", mapOf("silver_ore" to 1), 1, gathering = false, levelRequired = 20)
+        val ring      = BlueprintStepSpec("silver_sapphire_ring", mapOf("silver_bar" to 1, "sapphire" to 1), 1, gathering = false, levelRequired = 25)
+        val chain = listOf(silverOre, silverBar, ring)
+
+        assertTrue(BlueprintPlanner.validate(chain, emptySet()).isEmpty())
+        val plan = BlueprintPlanner.planWithExtras(chain, target = 10, stock = null)
+        assertEquals(listOf(10, 10, 10), plan.units)
+        assertEquals(mapOf("sapphire" to 10), plan.extras[0])
+
+        val withStock = BlueprintPlanner.planWithExtras(chain, target = 10, stock = mapOf("sapphire" to 4))
+        assertEquals(mapOf("sapphire" to 6), withStock.extras[0])
+
+        // Ore is done but the gems aren't: the mining step keeps going.
+        assertEquals(0, BlueprintPlanner.nextStep(plan.units, listOf(60, 0, 0), 0, plan.extras, listOf(mapOf("sapphire" to 3), emptyMap(), emptyMap())))
+        assertEquals(1, BlueprintPlanner.nextStep(plan.units, listOf(60, 0, 0), 0, plan.extras, listOf(mapOf("sapphire" to 12), emptyMap(), emptyMap())))
+    }
 }

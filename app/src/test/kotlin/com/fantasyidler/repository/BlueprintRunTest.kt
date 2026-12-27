@@ -166,4 +166,21 @@ class BlueprintRunTest {
         assertTrue(!blueprintRepo.save(planks))
         assertTrue(blueprintRepo.state().blueprints.isEmpty())
     }
+
+    @Test
+    fun `share codes round trip into a new unsaved blueprint`() {
+        val withAsh = planks.copy(
+            steps = planks.steps + BlueprintStep(Skills.RUNECRAFTING, "air_rune", catalyst = "oak_ashes"),
+            fromStock = setOf("rune_essence"),
+        )
+        val code = blueprintRepo.shareCode(withAsh)
+        assertTrue(code.startsWith(BlueprintRepository.SHARE_PREFIX))
+        val back = blueprintRepo.fromShareCode(code)!!
+        assertEquals(withAsh.name, back.name)
+        assertEquals(withAsh.steps, back.steps)
+        assertEquals(withAsh.fromStock, back.fromStock)
+        assertTrue(back.id != withAsh.id)
+        assertNull(blueprintRepo.fromShareCode("not a code"))
+        assertNull(blueprintRepo.fromShareCode(BlueprintRepository.SHARE_PREFIX + "%%%"))
+    }
 }

@@ -149,6 +149,22 @@ class BlueprintViewModel @Inject constructor(
         name = context.withAppLocale().getString(R.string.blueprint_name_default, uiState.value.blueprints.size + 1),
     )
 
+    fun shareCode(blueprint: Blueprint): String = blueprintRepo.shareCode(blueprint)
+
+    /** An unsaved blueprint from a pasted share code, or null (with a message) if it isn't one. */
+    fun importCode(code: String): Blueprint? =
+        blueprintRepo.fromShareCode(code).also {
+            if (it == null) snackbar(context.withAppLocale().getString(R.string.blueprint_import_invalid))
+        }
+
+    /** An unsaved duplicate of [blueprint], saved as a new one (and paid for) like any other. */
+    fun copyOf(blueprint: Blueprint): Blueprint = blueprint.copy(
+        id   = blueprintRepo.newId(),
+        name = context.withAppLocale().getString(R.string.blueprint_copy_name, blueprint.name).take(Blueprints.MAX_NAME_LENGTH),
+    )
+
+    fun notifyShared() = snackbar(context.withAppLocale().getString(R.string.blueprint_share_copied))
+
     fun isSaved(id: String): Boolean = uiState.value.blueprints.any { it.id == id }
 
     /** Saves [draft]; calls [onSaved] when it went through. */

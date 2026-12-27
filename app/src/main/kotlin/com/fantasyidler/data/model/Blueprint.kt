@@ -8,6 +8,8 @@ import kotlinx.serialization.Serializable
 data class BlueprintStep(
     val skill: String,
     @SerialName("activity_key") val activityKey: String,
+    /** Ash used as a catalyst (Runecrafting and Herblore steps only); null = none. */
+    val catalyst: String? = null,
 )
 
 /**
@@ -46,6 +48,10 @@ data class BlueprintRun(
     val plan: List<Int> = emptyList(),
     /** Units of its own output each step has made so far, by step index. */
     val produced: List<Int> = emptyList(),
+    /** Byproduct targets by step index (gems a Mining step must also turn up). */
+    @SerialName("extra_plan") val extraPlan: List<Map<String, Int>> = emptyList(),
+    /** Byproducts each step has turned up so far, by step index. */
+    @SerialName("extra_produced") val extraProduced: List<Map<String, Int>> = emptyList(),
     val stash: Map<String, Int> = emptyMap(),
     @SerialName("stash_consumed") val stashConsumed: Map<String, Int> = emptyMap(),
     /** Stash and bag items the running step took, returned if the run is cancelled mid-step. */
@@ -88,6 +94,7 @@ data class BlueprintState(
 
 object Blueprints {
     const val CREATE_COST = 100_000L
+    const val MAX_NAME_LENGTH = 32
     const val RUN_COST    = 50_000L
 
     /** QueuedAction.skillName of a queued run; activityKey is the blueprint id. */
@@ -110,6 +117,10 @@ object Blueprints {
         Skills.CONSTRUCTION, Skills.ENCHANTING, Skills.FIREMAKING, Skills.RUNECRAFTING,
     )
     val STEP_SKILLS = GATHERING_SKILLS + CRAFTING_SKILLS
+
+    /** Ashes a Runecrafting or Herblore step can use, weakest first. */
+    val ASHES = listOf("ashes", "oak_ashes", "willow_ashes", "maple_ashes", "yew_ashes", "magic_ashes", "redwood_ashes")
+    val CATALYST_SKILLS = setOf(Skills.RUNECRAFTING, Skills.HERBLORE)
 }
 
 /** What one step makes and needs, resolved from game data at the player's current levels. */
@@ -120,7 +131,22 @@ data class BlueprintStepSpec(
     val outputPerCraft: Int,
     val gathering: Boolean,
     val levelRequired: Int,
-)
+    /** Catalyst item and how many crafts one unit covers (Runecrafting: 10 essence per ash). */
+    val catalyst: String? = null,
+    val craftsPerCatalyst: Int = 1,
+    /** Chance drops a gathering step also makes (gems from Mining); it repeats until they're in too. */
+    val byproducts: Set<String> = emptySet(),
+) {
+    /** Everything [crafts] crafts use up, catalyst included. */
+    fun inputsFor(crafts: Int): Map<String, Int> {
+        val out = inputs.mapValues { (_, n) -> n * crafts }.toMutableMap()
+        if (catalyst != null && crafts > 0) {
+            val per = craftsPerCatalyst.coerceAtLeast(1)
+            out[catalyst] = (out[catalyst] ?: 0) + (crafts + per - 1) / per
+        }
+        return out
+    }
+}
 
 /** Problems the editor shows; the blueprint can't be saved with any of them. */
 sealed class BlueprintIssue {
@@ -140,22 +166,35 @@ object BlueprintPlanner {
         val made = mutableSetOf<String>()
         specs.forEachIndexed { i, spec ->
             if (spec == null) { issues += BlueprintIssue.UnknownActivity(i); return@forEachIndexed }
-            for (item in spec.inputs.keys) {
+            for (item in spec.inputs.keys + listOfNotNull(spec.catalyst)) {
                 if (item !in made && item !in fromStock) issues += BlueprintIssue.MissingInput(i, item)
             }
             if (!made.add(spec.output)) issues += BlueprintIssue.DuplicateOutput(i, spec.output)
+            made += spec.byproducts
         }
         return issues
     }
+
+    /** Units each step must make, plus byproduct targets per step. */
+    data class Plan(val units: List<Int>, val extras: List<Map<String, Int>>)
 
     /**
      * Units each step must make for [target] final units, worked backwards. With [stock], bag
      * quantities of intermediate items cover part of the need (the final product never counts:
      * the target is what gets made). Crafting steps round up to whole crafts.
      */
-    fun plan(specs: List<BlueprintStepSpec>, target: Int, stock: Map<String, Int>?): List<Int> {
+    fun plan(specs: List<BlueprintStepSpec>, target: Int, stock: Map<String, Int>?): List<Int> =
+        planWithExtras(specs, target, stock).units
+
+    /**
+     * [plan] plus byproducts: a gem no step makes outright is assigned to the nearest earlier
+     * gathering step that can drop it, which then keeps going until enough have turned up.
+     */
+    fun planWithExtras(specs: List<BlueprintStepSpec>, target: Int, stock: Map<String, Int>?): Plan {
         val need = mutableMapOf<String, Long>()
         val plan = MutableList(specs.size) { 0 }
+        val extras = MutableList(specs.size) { emptyMap<String, Int>() }
+        val outputs = specs.map { it.output }.toSet()
         val last = specs.lastIndex
         for (i in last downTo 0) {
             val spec = specs[i]
@@ -164,14 +203,25 @@ object BlueprintPlanner {
             val units = (required - covered).coerceAtLeast(0L)
             if (spec.gathering) {
                 plan[i] = units.clampInt()
+                val mine = mutableMapOf<String, Int>()
+                for (b in spec.byproducts) {
+                    if (b in outputs) continue
+                    val wanted = (need.remove(b) ?: continue) - (stock?.get(b) ?: 0)
+                    if (wanted > 0) mine[b] = wanted.clampInt()
+                }
+                extras[i] = mine
             } else {
                 val per = spec.outputPerCraft.coerceAtLeast(1)
                 val crafts = (units + per - 1) / per
                 plan[i] = (crafts * per).clampInt()
                 for ((item, amount) in spec.inputs) need[item] = (need[item] ?: 0L) + crafts * amount
+                spec.catalyst?.let { ash ->
+                    val per = spec.craftsPerCatalyst.coerceAtLeast(1)
+                    need[ash] = (need[ash] ?: 0L) + (crafts + per - 1) / per
+                }
             }
         }
-        return plan
+        return Plan(plan, extras)
     }
 
     /** Crafts step [spec] still needs to reach [planUnits] after making [producedUnits]. */
@@ -181,9 +231,17 @@ object BlueprintPlanner {
         return (left + per - 1) / per
     }
 
-    /** First step at or after [from] that hasn't reached its plan, or null when all are done. */
-    fun nextStep(plan: List<Int>, produced: List<Int>, from: Int = 0): Int? =
-        (from until plan.size).firstOrNull { (produced.getOrNull(it) ?: 0) < plan[it] }
+    /** First step at or after [from] that hasn't reached its plan (byproducts included), or null when all are done. */
+    fun nextStep(
+        plan: List<Int>,
+        produced: List<Int>,
+        from: Int = 0,
+        extraPlan: List<Map<String, Int>> = emptyList(),
+        extraProduced: List<Map<String, Int>> = emptyList(),
+    ): Int? = (from until plan.size).firstOrNull { i ->
+        (produced.getOrNull(i) ?: 0) < plan[i] ||
+            extraPlan.getOrNull(i).orEmpty().any { (item, n) -> (extraProduced.getOrNull(i)?.get(item) ?: 0) < n }
+    }
 
     private fun Long.clampInt(): Int = coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
 }
