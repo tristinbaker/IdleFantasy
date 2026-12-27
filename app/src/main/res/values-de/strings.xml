@@ -976,7 +976,7 @@
     <string name="character_gender_female">Maid / Weiblich</string>
     <string name="character_gender_other">Andere / Ungewiss</string>
     <string name="character_gender_custom_hint">Beschreibe dein Geschlecht</string>
-    <string name="character_race">Rasse</string>
+    <string name="character_race">Volk</string>
     <string name="character_race_human">Mensch</string>
     <string name="character_race_elf">Elfe</string>
     <string name="character_race_dwarf">Zwerg</string>
@@ -3563,7 +3563,7 @@
     <string name="prestige_node_race_locked_desc">Nur %1$s Charaktere können diese Verbesserung erlernen.</string>
     <string name="prestige_node_prereq_locked">Benötigt die vorherige Stufe dieses Pfades.</string>
     <string name="prestige_node_hidden">Schalte zuerst das vorherige Upgrade frei.</string>
-    <string name="character_race_edit_hint">Rassenänderungen können im Appearance Editor gemacht werden.</string>
+    <string name="character_race_edit_hint">Volksänderungen kannst du im Aussehenseditor vornehmen.</string>
     <string name="prestige_node_not_enough">Nicht genug Punkte</string>
     <!-- Translator note: %1$s = node name -->
     <string name="prestige_node_purchased">%1$s gekauft!</string>
@@ -3666,19 +3666,19 @@
     <string name="prestige_path_hitpoints_race_orc">Dicke Haut</string>
 
     <!-- Race change -->
-    <string name="race_change_confirm_title">Rasse ändern</string>
+    <string name="race_change_confirm_title">Volk ändern</string>
     <string name="item_race_change_token_name">Rassenwechsel-Token</string>
-    <string name="item_race_change_token_desc">Wird selten von Endgegnern fallengelassen. Damit du die Rasse deines Charakters einmal ändern kannst.</string>
+    <string name="item_race_change_token_desc">Wird selten von Endgegnern fallengelassen. Damit kannst du das Volk deines Charakters einmal ändern.</string>
     <!-- Translator note: %1$d = number of tokens owned -->
     <string name="race_change_pay_token">Rassenwechsel-Token verwenden (%1$d)</string>
     <string name="race_change_pay_coins">10 000 000 Münzen zahlen</string>
-    <string name="race_change_cannot_afford">Um die Rasse zu wechseln, benötigst du ein Rassenwechsel-Token (seltener Endgegner-Drop) oder 10 000 000 Münzen.</string>
-    <string name="race_change_ironman_locked">Ironman-Charaktere können ihre Rasse nicht wechseln.</string>
-    <string name="race_change_cooldown_wait">Du kannst deine Rasse erneut in %1$s ändern.</string>
-    <string name="race_change_ironman_once">Als Ironman ist dies die einzige Änderung deiner Rasse. Anschließend ist deine Rasse für immer gesperrt.</string>
-    <string name="ironman_race_permanent_note">Ironman-Charaktere können ihre Rasse später nicht ändern. Wähle weise!</string>
+    <string name="race_change_cannot_afford">Um dein Volk zu wechseln, benötigst du ein Volkswechsel-Token (seltener Endgegner-Drop) oder 10 000 000 Münzen.</string>
+    <string name="race_change_ironman_locked">Ironman-Charaktere können ihr Volk nicht wechseln.</string>
+    <string name="race_change_cooldown_wait">Du kannst dein Volk in %1$s erneut ändern.</string>
+    <string name="race_change_ironman_once">Als Ironman ist dies die einzige Änderung deines Volkes. Anschließend ist dein Volk für immer festgelegt.</string>
+    <string name="ironman_race_permanent_note">Ironman-Charaktere können ihr Volk später nicht ändern. Wähle weise!</string>
     <!-- Translator note: %1$s = comma-separated list of skill names -->
-    <string name="race_proficiency_label">Rassen-Fähigkeitsbäume: %1$s</string>
+    <string name="race_proficiency_label">Fertigkeitsbäume des Volkes: %1$s</string>
     <string name="race_proficiency_human">Rassenbonus: eine exklusive EP-Meisterschaftsstufe in jeder Fertigkeit</string>
     <string name="race_change_confirm_message">Dein Volk bestimmt, welche Prestige-Verbesserungen deines Volkes du kaufen kannst. Bereits gekaufte Verbesserungen bleiben auch nach einem Volkswechsel aktiv. Du kannst dein Volk nur einmal alle 24 Stunden wechseln.</string>
     <!-- Heirloom items (raid boss rare drops that level up with use) -->
