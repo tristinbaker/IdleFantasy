@@ -42,7 +42,7 @@ data class EnchantingUiState(
     val level: Int = 1,
     val ironman: Boolean = false,
     val gear: List<EnchantGearRow> = emptyList(),
-    /** Owned heirloom or Elder pieces, which can't be enchanted. */
+    /** Owned heirloom or Elder pieces, plus the isle signet, which can't be enchanted. */
     val lockedGearCount: Int = 0,
     val scrolls: Map<EnchantTier, Int> = emptyMap(),
     /** Owned catalyst gems, in [Enchanting.GEM_FLOORS] order. */
@@ -91,7 +91,7 @@ class EnchantingViewModel @Inject constructor(
             level           = levels[Skills.ENCHANTING] ?: 1,
             ironman         = flags.ironman,
             gear            = gear,
-            lockedGearCount = owned.count { (_, item) -> Enchanting.category(item) != null && !Enchanting.canEnchant(item) },
+            lockedGearCount = owned.count { (_, item) -> Enchanting.enchantLocked(item) },
             scrolls         = EnchantTier.entries.associateWith { inventory[it.scrollKey] ?: 0 },
             gems            = Enchanting.GEM_FLOORS.keys.associateWith { inventory[it] ?: 0 },
             tierLevels      = EnchantTier.entries.associateWith { gameData.enchantingRecipes[it.scrollKey]?.levelRequired ?: 1 },

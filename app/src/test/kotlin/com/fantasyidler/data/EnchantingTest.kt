@@ -46,6 +46,14 @@ class EnchantingTest {
         assertTrue(Enchanting.canEnchant(whip) && Enchanting.canEnchant(body) && Enchanting.canEnchant(pick))
     }
 
+    @Test fun lockedGearNoteCoversTheSignet() {
+        val signet = EquipmentData(name = "ancient_signet", displayName = "Ancient Signet", slot = EquipSlot.SIGNET)
+        assertFalse(Enchanting.canEnchant(signet))
+        assertTrue(Enchanting.enchantLocked(signet))
+        assertFalse(Enchanting.enchantLocked(whip))
+        assertFalse(Enchanting.enchantLocked(body))
+    }
+
     @Test fun ironmenNeverRollWisdom() {
         val random = Random(7)
         repeat(500) {

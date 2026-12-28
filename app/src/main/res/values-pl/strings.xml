@@ -3320,7 +3320,7 @@
     <string name="enchant_equipped">Equipped</string> <!-- untranslated -->
     <string name="enchant_none">No enchant yet</string> <!-- untranslated -->
     <string name="enchant_empty">You don\'t own any gear that can be enchanted yet.</string> <!-- untranslated -->
-    <string name="enchant_locked_note">Heirloom and Elder gear can\'t be enchanted. Enchanting is how other gear catches up with them.</string> <!-- untranslated -->
+    <string name="enchant_locked_note">Heirloom and Elder gear can\'t be enchanted, and neither can the Ancient Signet. Enchanting is how other gear catches up with them.</string> <!-- untranslated -->
     <string name="enchant_tab_intro">Pick a piece of gear, spend a scroll, then keep whichever enchant you like better.</string> <!-- untranslated -->
     <string name="enchant_current">Current enchant</string> <!-- untranslated -->
     <string name="enchant_choose_scroll">Choose a scroll</string> <!-- untranslated -->
