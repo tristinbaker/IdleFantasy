@@ -3321,7 +3321,7 @@
     <string name="enchant_equipped">Nasazeno</string>
     <string name="enchant_none">Zatím bez očarování</string>
     <string name="enchant_empty">Zatím nevlastníš žádnou výbavu, kterou lze očarovat.</string>
-    <string name="enchant_locked_note">Zděděná a prastará výbava nejde očarovat. Očarování je způsob, jak se jí ostatní výbava vyrovná.</string>
+    <string name="enchant_locked_note">Zděděná a prastará výbava nejde očarovat, stejně tak prastarý signet. Očarování je způsob, jak se jí ostatní výbava vyrovná.</string>
     <string name="enchant_tab_intro">Vyber kus výbavy, použij svitek a pak si ponech očarování, které se ti líbí víc.</string>
     <string name="enchant_current">Současné očarování</string>
     <string name="enchant_choose_scroll">Vyber svitek</string>

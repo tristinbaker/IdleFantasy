@@ -3297,7 +3297,7 @@
     <string name="enchant_equipped">Equipado</string>
     <string name="enchant_none">Aún sin encantamiento</string>
     <string name="enchant_empty">Aún no tienes ningún equipo que se pueda encantar.</string>
-    <string name="enchant_locked_note">El equipo de reliquia y el equipo Elder no se pueden encantar. Encantar es la forma en que el resto del equipo se pone a su altura.</string>
+    <string name="enchant_locked_note">El equipo de reliquia y el equipo Elder no se pueden encantar, y el Sello Ancestral tampoco. Encantar es la forma en que el resto del equipo se pone a su altura.</string>
     <string name="enchant_tab_intro">Elige una pieza de equipo, gasta un pergamino y quédate con el encantamiento que más te guste.</string>
     <string name="enchant_current">Encantamiento actual</string>
     <string name="enchant_choose_scroll">Elige un pergamino</string>

@@ -3300,7 +3300,7 @@
     <string name="enchant_equipped">In uso</string>
     <string name="enchant_none">Nessun incantamento</string>
     <string name="enchant_empty">Non hai oggetti che possono essere incantati.</string>
-    <string name="enchant_locked_note">Oggetti Ancestrali o Cimelio non possono essere incantati. È così che gli altri oggetti possono raggiungerne il livello.</string>
+    <string name="enchant_locked_note">Oggetti Ancestrali o Cimelio non possono essere incantati, e nemmeno l\'Antico Marchio. È così che gli altri oggetti possono raggiungerne il livello.</string>
     <string name="enchant_tab_intro">Scegli un oggetto, una pergamena e seleziona le caratteristiche che preferisci.</string>
     <string name="enchant_current">Incantamento</string>
     <string name="enchant_choose_scroll">Scegli una pergamena</string>

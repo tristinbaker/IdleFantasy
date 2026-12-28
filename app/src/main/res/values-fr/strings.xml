@@ -3305,7 +3305,7 @@ Commencez par l\'onglet Aptitudes. Dirigez-vous vers Extraction ou Bûcheronnage
     <string name="enchant_equipped">Équipé</string>
     <string name="enchant_none">Aucun enchantement pour l\'instant</string>
     <string name="enchant_empty">Vous ne possédez encore aucun équipement pouvant être enchanté.</string>
-    <string name="enchant_locked_note">Les objets ancestraux de famille et l\'équipement d\'Ancien ne peuvent pas être enchantés. L\'enchantement permet aux autres équipements de rivaliser avec eux.</string>
+    <string name="enchant_locked_note">Les objets ancestraux de famille et l\'équipement d\'Ancien ne peuvent pas être enchantés, pas plus que la chevalière ancienne. L\'enchantement permet aux autres équipements de rivaliser avec eux.</string>
     <string name="enchant_tab_intro">Choisissez une pièce d\'équipement, dépensez un parchemin, puis gardez l\'enchantement que vous préférez.</string>
     <string name="enchant_current">Enchantement actuel</string>
     <string name="enchant_choose_scroll">Choisir un parchemin</string>

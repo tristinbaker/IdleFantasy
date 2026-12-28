@@ -175,6 +175,14 @@ object Enchanting {
     fun canEnchant(item: EquipmentData): Boolean =
         item.heirloomSkill == null && !item.name.startsWith("elder_") && category(item) != null
 
+    /**
+     * Owned gear the Enchant tab's locked-gear note covers: heirloom and Elder pieces the tab
+     * shows but can never enchant, plus the isle signet, which the tab never lists at all
+     * because [canEnchant] excludes its slot.
+     */
+    fun enchantLocked(item: EquipmentData): Boolean =
+        (category(item) != null && !canEnchant(item)) || item.slot == EquipSlot.SIGNET
+
     /** Effects [item] can roll at [tier]. Ironmen never roll Wisdom; Conservation needs a ranged or magic weapon. */
     fun pool(item: EquipmentData, ironman: Boolean): List<EnchantEffect> = when (category(item)) {
         EnchantCategory.WEAPON -> buildList {

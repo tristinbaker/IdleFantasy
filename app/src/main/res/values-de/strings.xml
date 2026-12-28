@@ -3300,7 +3300,7 @@
     <string name="enchant_equipped">Ausgerüstet</string>
     <string name="enchant_none">Noch keine Verzauberung</string>
     <string name="enchant_empty">Du besitzt noch keine Ausrüstung, die verzaubert werden kann.</string>
-    <string name="enchant_locked_note">Erbstücke und Ausrüstung der Ältesten lassen sich nicht verzaubern. Mit Verzauberungen kannst du andere Ausrüstung jedoch auf ihr Niveau bringen.</string>
+    <string name="enchant_locked_note">Erbstücke und Ausrüstung der Ältesten lassen sich nicht verzaubern, das Ältestensiegel ebenfalls nicht. Mit Verzauberungen kannst du andere Ausrüstung jedoch auf ihr Niveau bringen.</string>
     <string name="enchant_tab_intro">Wähle ein Ausrüstungsteil aus, verwende eine Schriftrolle und behalte anschließend die Verzauberung, die dir besser gefällt.</string>
     <string name="enchant_current">Aktuelle Verzauberung</string>
     <string name="enchant_choose_scroll">Schriftrolle auswählen</string>
