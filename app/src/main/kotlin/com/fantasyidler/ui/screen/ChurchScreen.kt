@@ -46,6 +46,7 @@ import com.fantasyidler.data.json.BlessingType
 import com.fantasyidler.repository.ChurchRepository
 import com.fantasyidler.ui.viewmodel.ChurchViewModel
 import com.fantasyidler.util.formatDurationMs
+import com.fantasyidler.util.formatMultiplier
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -298,7 +299,7 @@ private fun blessingEffectText(blessing: BlessingData, blessingTimeMs: Long, pra
     val hours = blessingTimeMs / 3_600_000
     val effective = ChurchRepository.effectiveMagnitude(blessing, prayerCapeMult)
     return when (blessing.type) {
-        BlessingType.XP      -> stringResource(R.string.church_effect_xp,   effective, hours)
+        BlessingType.XP      -> stringResource(R.string.church_effect_xp,   effective.toDouble().formatMultiplier(), hours)
         BlessingType.DEFENSE -> stringResource(R.string.church_effect_def,   effective.roundToInt(), hours)
         BlessingType.COINS   -> stringResource(R.string.church_effect_coins, (effective * 100).roundToInt(), hours)
     }

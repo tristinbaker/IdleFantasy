@@ -931,7 +931,7 @@ private fun WorkerCraftQuantityContent(
         QtyQuickButtons(items, maxItems, presets = listOf(1, 60, 180).map { it * perCraft }) { setQuantity(it) }
         if (perCraft > 1) {
             Text(
-                text     = stringResource(R.string.crafting_craft_count, qty),
+                text     = stringResource(R.string.crafting_craft_count_batch, qty * perCraft, qty, perCraft),
                 style    = MaterialTheme.typography.bodySmall,
                 color    = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp),

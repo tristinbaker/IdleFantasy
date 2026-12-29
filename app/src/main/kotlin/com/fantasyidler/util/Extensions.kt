@@ -17,13 +17,16 @@ fun Long.formatXp(): String = when {
     else               -> toString()
 }
 
+/** Multiplier to up to 3 decimals with trailing zeros dropped (1.575 → "1.575", 1.5 → "1.5"); 2 decimals misrounded stacked blessings (#2305). */
+fun Double.formatMultiplier(): String = "%.3f".format(this).trimEnd('0').trimEnd('.', ',')
+
 /** Parenthetical multiplier breakdown for a flat XP grant, e.g. "(50,000 × 2 × 1.28)", or null if no bonus applied. */
 fun xpMultiplierBreakdown(baseXp: Long, boostFactor: Long, blessingMult: Float, prestigeXpPct: Int = 0): String? {
     if (boostFactor <= 1L && blessingMult <= 1f && prestigeXpPct <= 0) return null
     val factors = buildList {
         if (boostFactor > 1L) add("$boostFactor")
-        if (blessingMult > 1f) add("%.2f".format(blessingMult).trimEnd('0').trimEnd('.'))
-        if (prestigeXpPct > 0) add("%.2f".format(1.0 + prestigeXpPct / 100.0).trimEnd('0').trimEnd('.'))
+        if (blessingMult > 1f) add(blessingMult.toDouble().formatMultiplier())
+        if (prestigeXpPct > 0) add((1.0 + prestigeXpPct / 100.0).formatMultiplier())
     }
     return "(${baseXp.formatXp()} × ${factors.joinToString(" × ")})"
 }

@@ -1,6 +1,7 @@
 package com.fantasyidler.repository
 
 import com.fantasyidler.data.model.SkillSession
+import com.fantasyidler.data.model.StyleLoadout
 import com.fantasyidler.data.model.Blueprints
 import com.fantasyidler.simulator.CraftPetRolls
 import com.fantasyidler.simulator.ArrowStats
@@ -947,7 +948,9 @@ class QueuedSessionStarter @Inject constructor(
                 // Gear reads live at start so armor changes made while queued apply (issue
                 // #1430); only the entry's explicit combat picks (weapon slot, spell,
                 // arrows, potion) are honored from queue time.
-                val bossEquipped: Map<String, String?> = equipped
+                val bossEquipped: Map<String, String?> = StyleLoadout.forQueuedEntry(
+                    action.weaponSlot, flags.activeWeaponSlot, equipped, flags.armorLoadouts, inventory, levels, gameData.equipment,
+                )
                 val bossArrowKey  = action.arrowsKey ?: flags.equippedArrows
                 val bossSpellName = action.spellName ?: flags.activeSpell
                 val bossPotionBonuses = if (action.potionKey != null && (inventory[action.potionKey] ?: 0) > 0) {
@@ -1067,7 +1070,9 @@ class QueuedSessionStarter @Inject constructor(
                 val dungeon    = gameData.combatDungeon(dungeonKey)
                     ?.let { HardMode.forStart(it, playerRepo.gameDay(flags.dailyResetHour)) } ?: return
                 // Live gear at start, same as the boss branch (issue #1430).
-                val combatEquipped: Map<String, String?> = equipped
+                val combatEquipped: Map<String, String?> = StyleLoadout.forQueuedEntry(
+                    action.weaponSlot, flags.activeWeaponSlot, equipped, flags.armorLoadouts, inventory, levels, gameData.equipment,
+                )
                 val combatArrowKey  = action.arrowsKey ?: flags.equippedArrows
                 val combatSpellName = action.spellName ?: flags.activeSpell
                 val combatPotBonuses = if (action.potionKey != null && (inventory[action.potionKey] ?: 0) > 0) {
@@ -1159,10 +1164,19 @@ class QueuedSessionStarter @Inject constructor(
                 // collection) so consecutive wins keep incrementing correctly.
                 val floor = (pendingFloor ?: flags.towerCurrentFloor) + 1
                 val dungeon = buildTowerFloorDungeon(floor)
-                val activeWeaponSlot = flags.activeWeaponSlot
+                // Floors queued before #2296 carry no picks and keep the live style.
+                val activeWeaponSlot = action.weaponSlot
+                    ?: flags.activeWeaponSlot
                     ?: EquipSlot.WEAPON_SLOTS.firstOrNull { equipped[it] != null }
                     ?: EquipSlot.WEAPON
-                val weaponKey   = equipped[activeWeaponSlot]
+                val towerEquipped = StyleLoadout.forQueuedEntry(
+                    activeWeaponSlot, flags.activeWeaponSlot, equipped, flags.armorLoadouts, inventory, levels, gameData.equipment,
+                )
+                val towerPotBonuses = if (action.potionKey != null && (inventory[action.potionKey] ?: 0) > 0) {
+                    playerRepo.consumeItemsUnlocked(mapOf(action.potionKey to 1))
+                    boostRepo.boostedPotionEffects(flags, gameData.potionEffects[action.potionKey] ?: emptyMap())
+                } else emptyMap()
+                val weaponKey   = towerEquipped[activeWeaponSlot]
                 val weapon      = weaponKey?.let { equipMap[it] }
                 val combatStyle = when (weapon?.combatStyle) {
                     "ranged"   -> "ranged"
@@ -1170,21 +1184,21 @@ class QueuedSessionStarter @Inject constructor(
                     "strength" -> "strength"
                     else       -> "attack"
                 }
-                val totalAtkBonus = (EquipSlot.ARMOR_SLOTS.mapNotNull { equipMap[equipped[it]] } + listOfNotNull(weapon)).sumOf { eq ->
+                val totalAtkBonus = (EquipSlot.ARMOR_SLOTS.mapNotNull { equipMap[towerEquipped[it]] } + listOfNotNull(weapon)).sumOf { eq ->
                     eq.attackBonus + when (combatStyle) { "ranged" -> eq.rangedAttackBonus ?: 0; "magic" -> eq.magicAttackBonus ?: 0; else -> 0 }
                 }
-                val totalStrBonus     = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.strengthBonus ?: 0 } + (weapon?.strengthBonus ?: 0)
-                val totalDefBonus     = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.defenseBonus  ?: 0 } + (weapon?.defenseBonus  ?: 0)
-                val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.magicDamageBonus ?: 0 } + (weapon?.magicDamageBonus ?: 0) else 0
+                val totalStrBonus     = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[towerEquipped[it]]?.strengthBonus ?: 0 } + (weapon?.strengthBonus ?: 0)
+                val totalDefBonus     = EquipSlot.ARMOR_SLOTS.sumOf { equipMap[towerEquipped[it]]?.defenseBonus  ?: 0 } + (weapon?.defenseBonus  ?: 0)
+                val totalMagicDmgBonus = if (combatStyle == "magic") EquipSlot.ARMOR_SLOTS.sumOf { equipMap[towerEquipped[it]]?.magicDamageBonus ?: 0 } + (weapon?.magicDamageBonus ?: 0) else 0
                 val totalRangedStrBonus = if (combatStyle == "ranged") {
-                    EquipSlot.ARMOR_SLOTS.sumOf { equipMap[equipped[it]]?.rangedStrengthBonus ?: 0 } + (weapon?.rangedStrengthBonus ?: 0)
+                    EquipSlot.ARMOR_SLOTS.sumOf { equipMap[towerEquipped[it]]?.rangedStrengthBonus ?: 0 } + (weapon?.rangedStrengthBonus ?: 0)
                 } else 0
-                val preferredArrow  = flags.equippedArrows?.takeIf { (inventory[it] ?: 0) > 0 }
+                val preferredArrow  = (action.arrowsKey ?: flags.equippedArrows)?.takeIf { (inventory[it] ?: 0) > 0 }
                 val orderedTowerArrowKeys = if (preferredArrow != null)
                     listOf(preferredArrow) + ARROW_TIERS.reversed().filter { it != preferredArrow && (inventory[it] ?: 0) > 0 }
                     else ARROW_TIERS.filter { (inventory[it] ?: 0) > 0 }
                 val availableArrows = orderedTowerArrowKeys.associateWith { inventory[it] ?: 0 }
-                val spell           = gameData.spells[flags.activeSpell]
+                val spell           = gameData.spells[action.spellName ?: flags.activeSpell]
                 val equippedFoodKeys = flags.equippedFood.keys
                 val prevFoodConsumed = sessionRepo.pendingFoodConsumed()
                 val availableFood = FoodReservation.available(inventory, equippedFoodKeys, prevFoodConsumed)
@@ -1202,6 +1216,7 @@ class QueuedSessionStarter @Inject constructor(
                     weaponAttackBonus   = totalAtkBonus,
                     weaponStrengthBonus = totalStrBonus,
                     combatStyle         = combatStyle,
+                    potionBonuses       = towerPotBonuses,
                     playerRanged        = (levels[Skills.RANGED] ?: 1) + boostRepo.combatStatBonus(Skills.RANGED, flags, levels[Skills.RANGED] ?: 1) + flags.towerAttackBonus,
                     playerMagic         = (levels[Skills.MAGIC]  ?: 1) + boostRepo.combatStatBonus(Skills.MAGIC, flags, levels[Skills.MAGIC] ?: 1) + flags.towerAttackBonus,
                     rangedGearStrengthBonus = totalRangedStrBonus,

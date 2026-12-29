@@ -1,6 +1,6 @@
 package com.fantasyidler.ui.screen
 
-import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
+import com.fantasyidler.ui.theme.TabPager
 import android.content.Context
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -279,7 +278,7 @@ fun SkillsScreen(
                 }
             }
             val skillsListState = rememberLazyListState()
-            HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+            TabPager(state = pagerState, modifier = Modifier.weight(1f)) { page ->
                 if (page == blueprintsPage) {
                     BlueprintsContent()
                 } else if (page == 1) {

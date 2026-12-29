@@ -631,6 +631,22 @@ private fun ForetellSection(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // Above the slots so each new foretell doesn't push the button out from under the finger (#2307).
+            if (foretelledTasks.size < maxForetellSlots) {
+                Button(
+                    onClick  = onForetell,
+                    enabled  = hasActiveTask,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.slayer_foretell_btn, nextCostUnits))
+                }
+            } else {
+                Text(
+                    text  = stringResource(R.string.slayer_foretell_queue_full, maxForetellSlots),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             if (foretelledTasks.isEmpty()) {
                 Text(
                     text  = stringResource(R.string.slayer_foretell_queue_empty),
@@ -671,21 +687,6 @@ private fun ForetellSection(
                         }
                     }
                 }
-            }
-            if (foretelledTasks.size < maxForetellSlots) {
-                Button(
-                    onClick  = onForetell,
-                    enabled  = hasActiveTask,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(stringResource(R.string.slayer_foretell_btn, nextCostUnits))
-                }
-            } else {
-                Text(
-                    text  = stringResource(R.string.slayer_foretell_queue_full, maxForetellSlots),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
         }
     }

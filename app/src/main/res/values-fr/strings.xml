@@ -937,6 +937,7 @@
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (en possession : %2$d)</string>
     <string name="crafting_craft_count">Artisanat : %1$d</string>
+    <string name="crafting_craft_count_batch">Makes %1$d (%2$d crafts of %3$d)</string> <!-- untranslated -->
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">Dans l\'inventaire : ×%1$d</string>
     <string name="crafting_quest_targets">Objectifs de quête</string>
@@ -1229,7 +1230,7 @@
     <!-- Golden Goose pet coin share, split from the blessing line (issue #1941). Pending Weblate translation. -->
     <string name="pet_coin_bonus">+%1$s de la part du familier</string>
     <string name="church_blessing_suffix">de la bénédiction</string>
-    <string name="church_effect_xp">×%1$.2f XP pendant %2$d heures</string>
+    <string name="church_effect_xp">×%1$s XP pendant %2$d heures</string>
     <string name="church_effect_def">+%1$d Défense pendant %2$d heures</string>
     <string name="church_effect_coins">+%1$d%% de butin de pièces pendant %2$d heures</string>
     <string name="church_cost_bones">Coûte %1$d os</string>

@@ -952,6 +952,7 @@
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (masz %2$d)</string>
     <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
+    <string name="crafting_craft_count_batch">Makes %1$d (%2$d crafts of %3$d)</string> <!-- untranslated -->
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">W ekwipunku: ×%1$d</string>
     <string name="crafting_quest_targets">Cele zadań</string>
@@ -1244,7 +1245,7 @@
     <!-- Golden Goose pet coin share, split from the blessing line (issue #1941). Pending Weblate translation. -->
     <string name="pet_coin_bonus">+%1$s from pet</string> <!-- untranslated -->
     <string name="church_blessing_suffix">z błogosławieństwa</string>
-    <string name="church_effect_xp">×%1$.2f XP przez %2$d godz.</string>
+    <string name="church_effect_xp">×%1$s XP przez %2$d godz.</string>
     <string name="church_effect_def">+%1$d obrony przez %2$d godz.</string>
     <string name="church_effect_coins">+%1$d%% dropsy z monet przez %2$d godz.</string>
     <string name="church_cost_bones">Koszt: %1$d kości</string>

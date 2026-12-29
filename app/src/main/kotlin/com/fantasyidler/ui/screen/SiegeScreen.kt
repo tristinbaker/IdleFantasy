@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -65,7 +64,7 @@ import com.fantasyidler.data.model.SiegeLoadout
 import com.fantasyidler.repository.PlayerRepository
 import com.fantasyidler.repository.SiegeCollectResult
 import com.fantasyidler.repository.SiegeRepository
-import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
+import com.fantasyidler.ui.theme.TabPager
 import com.fantasyidler.ui.viewmodel.SiegeSupplyKind
 import com.fantasyidler.ui.viewmodel.SiegeSupplyUi
 import com.fantasyidler.ui.viewmodel.SiegeUiState
@@ -129,7 +128,7 @@ private fun SiegeTabs(state: SiegeUiState, viewModel: SiegeViewModel, onWatch: (
                     text = { Text(stringResource(res)) })
             }
         }
-        HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize(), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+        TabPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
             when (page) {
                 0    -> SiegeTab(state, viewModel, onWatch, onOpenBuilder)
                 1    -> DefensesTab(state, viewModel)

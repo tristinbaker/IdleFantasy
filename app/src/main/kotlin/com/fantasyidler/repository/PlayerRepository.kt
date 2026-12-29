@@ -1289,33 +1289,7 @@ class PlayerRepository @Inject constructor(
         val inventory: Map<String, Int> = json.decodeFromString(player.inventory)
         val skillLevels: Map<String, Int> = json.decodeFromString(player.skillLevels)
         val currentEquipped: Map<String, String?> = json.decodeFromString(player.equipped)
-        val newEquipped = currentEquipped.toMutableMap()
-
-        // If this style's own weapon is two-handed, SHIELD must come off. Clearing it (not
-        // just skipping the restore) matters: the previous style's shield is still in
-        // newEquipped, so it would show equipped alongside the 2H weapon and the snapshot
-        // below would record it into this style's loadout (issue #1601).
-        val weaponSlotForStyle = EquipSlot.WEAPON_SLOTS.firstOrNull { EquipSlot.combatStyleForSlot(it) == style }
-        val twoHanded = equipment[currentEquipped[weaponSlotForStyle]]?.twoHanded == true
-        if (twoHanded) newEquipped[EquipSlot.SHIELD] = null
-
-        val loadout = flags.armorLoadouts[style]
-        if (!loadout.isNullOrEmpty()) {
-            for (slot in EquipSlot.ARMOR_SLOTS) {
-                if (!loadout.containsKey(slot)) continue
-                if (slot == EquipSlot.SHIELD && twoHanded) continue
-                val configuredKey = loadout[slot]
-                if (configuredKey == null) {
-                    newEquipped[slot] = null
-                } else {
-                    val item = equipment[configuredKey]
-                    val owned = (inventory[configuredKey] ?: 0) > 0
-                    val levelOk = item != null && item.requirements.all { (skill, lvl) -> (skillLevels[skill] ?: 1) >= lvl }
-                    if (item != null && owned && levelOk) newEquipped[slot] = configuredKey
-                    // else: skip -- leave whatever's currently there
-                }
-            }
-        }
+        val newEquipped = StyleLoadout.equippedFor(style, currentEquipped, flags.armorLoadouts, inventory, skillLevels, equipment)
         if (newEquipped != currentEquipped) updateEquippedUnlocked(newEquipped)
 
         var newFlags = flags

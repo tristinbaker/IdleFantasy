@@ -1,6 +1,6 @@
 package com.fantasyidler.ui.screen.profile
 
-import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
+import com.fantasyidler.ui.theme.TabPager
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,7 +35,6 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -451,7 +450,7 @@ private fun TabsLayout(
                 )
             }
         }
-        HorizontalPager(state = pagerState, modifier = Modifier.weight(1f).fillMaxSize(), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+        TabPager(state = pagerState, modifier = Modifier.weight(1f).fillMaxSize()) { page ->
             content(page)
         }
     }

@@ -954,6 +954,7 @@
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (есть %2$d)</string>
     <string name="crafting_craft_count">Создадите: %1$d</string>
+    <string name="crafting_craft_count_batch">Makes %1$d (%2$d crafts of %3$d)</string> <!-- untranslated -->
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">В инвентаре: ×%1$d</string>
     <string name="crafting_quest_targets">Цели задания</string>
@@ -1246,7 +1247,7 @@
     <!-- Golden Goose pet coin share, split from the blessing line (issue #1941). Pending Weblate translation. -->
     <string name="pet_coin_bonus">+%1$s от питомца</string>
     <string name="church_blessing_suffix">от благословения</string>
-    <string name="church_effect_xp">×%1$.2f опыта на %2$d ч.</string>
+    <string name="church_effect_xp">×%1$s опыта на %2$d ч.</string>
     <string name="church_effect_def">+%1$d защиты на %2$d ч.</string>
     <string name="church_effect_coins">+%1$d%% монет с добычи на %2$d ч.</string>
     <string name="church_cost_bones">Стоимость: %1$d костей</string>

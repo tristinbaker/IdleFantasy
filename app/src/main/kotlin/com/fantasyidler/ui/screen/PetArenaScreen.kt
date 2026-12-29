@@ -24,9 +24,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -78,7 +78,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
 import com.fantasyidler.repository.PetArenaRepository
 import com.fantasyidler.simulator.PetBattle
-import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
+import com.fantasyidler.ui.theme.TabPager
 import com.fantasyidler.ui.viewmodel.ArenaActiveUi
 import com.fantasyidler.ui.viewmodel.ArenaPetUi
 import com.fantasyidler.ui.viewmodel.ArenaQueuedUi
@@ -190,7 +190,7 @@ private fun ArenaTabs(state: PetArenaUiState, viewModel: PetArenaViewModel, onWa
             Tab(selected = pagerState.currentPage == 2, onClick = { scope.launch { pagerState.animateScrollToPage(2) } },
                 text = { Text(stringResource(R.string.pet_arena_tab_treats)) })
         }
-        HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize(), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+        TabPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
             when (page) {
                 0    -> BattleTab(state, viewModel, onWatch)
                 1    -> PetsTab(state, viewModel)
@@ -555,15 +555,16 @@ private fun PetsTab(state: PetArenaUiState, viewModel: PetArenaViewModel) {
         }
         items(state.pets, key = { it.id }) { pet ->
             PetCard(pet, viewModel.petData, now, onClick = { details = pet.id }) {
-                Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (pet.onTeam) OutlinedButton(onClick = { viewModel.toggleTeam(pet.id) }) { Text(stringResource(R.string.pet_arena_remove_from_team)) }
-                    else Button(onClick = { viewModel.toggleTeam(pet.id) }) { Text(stringResource(R.string.pet_arena_add_to_team)) }
+                // Capped so long translated labels wrap instead of starving the pet's info column.
+                Column(Modifier.widthIn(max = 140.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (pet.onTeam) OutlinedButton(onClick = { viewModel.toggleTeam(pet.id) }) { Text(stringResource(R.string.pet_arena_remove_from_team), textAlign = TextAlign.Center) }
+                    else Button(onClick = { viewModel.toggleTeam(pet.id) }) { Text(stringResource(R.string.pet_arena_add_to_team), textAlign = TextAlign.Center) }
                     if (state.ultimate?.unlocked == true) {
                         TextButton(onClick = { viewModel.toggleChallenge(pet.id) }) {
-                            Text(stringResource(if (pet.onChallenge) R.string.pet_arena_challenge_remove else R.string.pet_arena_challenge_add))
+                            Text(stringResource(if (pet.onChallenge) R.string.pet_arena_challenge_remove else R.string.pet_arena_challenge_add), textAlign = TextAlign.Center)
                         }
                     }
-                    TextButton(onClick = { feeding = pet }) { Text(stringResource(R.string.pet_arena_feed)) }
+                    TextButton(onClick = { feeding = pet }) { Text(stringResource(R.string.pet_arena_feed), textAlign = TextAlign.Center) }
                 }
             }
         }

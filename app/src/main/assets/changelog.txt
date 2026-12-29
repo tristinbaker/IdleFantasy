@@ -1,3 +1,16 @@
+v2.4.4
+• Pet Arena pet cards no longer squeeze the pet name into a thin column in languages with long button labels
+• XP blessing multipliers now show 3 decimals so the Church and session summary agree (e.g. ×1.575)
+• Batch crafts like arrows now show how many items a craft makes, e.g. "Makes 900 (60 crafts of 15)"
+• Slayer Foretell button now sits above the foretold tasks so it no longer moves after each tap
+• The Enchant tab now explains that the Ancient Signet can't be enchanted (thanks dsribalaji)
+• Tabs no longer bounce between pages on TV when a button or field gets remote focus
+• Blueprint run sheet now scrolls, so the Start button is reachable on Blueprints with many steps
+• German translations completed (thanks fulmeek)
+• French translations expanded (thanks widowild1)
+• Queued fights use the armor of the style they were queued with, even if you switch styles before they start
+• Queued Infinite Tower floors now use your chosen potion and combat picks
+
 v2.4.3
 • Blueprints: Runecrafting and Herblore steps can now use an ash
 • Blueprints: the run plan shows a time estimate for each step

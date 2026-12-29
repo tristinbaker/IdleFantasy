@@ -936,6 +936,7 @@
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d個必要 (所持数: %2$d)</string>
     <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
+    <string name="crafting_craft_count_batch">Makes %1$d (%2$d crafts of %3$d)</string> <!-- untranslated -->
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">インベントリ所持数: ×%1$d</string>
     <string name="crafting_quest_targets">クエスト対象</string>
@@ -1228,7 +1229,7 @@
     <!-- Golden Goose pet coin share, split from the blessing line (issue #1941). Pending Weblate translation. -->
     <string name="pet_coin_bonus">+%1$s from pet</string> <!-- untranslated -->
     <string name="church_blessing_suffix">祝福より</string>
-    <string name="church_effect_xp">%2$d 時間の間、経験値 ×%1$.2f</string>
+    <string name="church_effect_xp">%2$d 時間の間、経験値 ×%1$s</string>
     <string name="church_effect_def">%2$d 時間の間、防御 +%1$d</string>
     <string name="church_effect_coins">%2$d 時間の間、コインのドロップ率 +%1$d%%</string>
     <string name="church_cost_bones">コスト: 骨 %1$d 個</string>

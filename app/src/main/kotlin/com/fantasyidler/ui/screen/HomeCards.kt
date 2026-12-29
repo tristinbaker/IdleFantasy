@@ -103,6 +103,7 @@ import com.fantasyidler.ui.viewmodel.combatLevelFrom
 import com.fantasyidler.ui.viewmodel.totalLevelFrom
 import com.fantasyidler.util.GameStrings
 import com.fantasyidler.util.formatCoins
+import com.fantasyidler.util.formatMultiplier
 import com.fantasyidler.util.formatXp
 import com.fantasyidler.simulator.XpTable
 import com.fantasyidler.util.formatDurationMs
@@ -126,7 +127,7 @@ internal fun xpBreakdownText(total: Long, bonus: Long, boostFactor: Long): Strin
     val blessMult = total.toDouble() / afterBoost
     val factors = buildList {
         if (boostFactor > 1L) add("$boostFactor")
-        if (bonus > 0L) add("%.2f".format(blessMult).trimEnd('0').trimEnd('.'))
+        if (bonus > 0L) add(blessMult.formatMultiplier())
     }
     if (factors.isEmpty()) return null
     return "(${base.formatXp()} × ${factors.joinToString(" × ")})"

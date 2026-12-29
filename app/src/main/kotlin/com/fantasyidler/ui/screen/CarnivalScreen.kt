@@ -1,6 +1,6 @@
 package com.fantasyidler.ui.screen
 
-import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
+import com.fantasyidler.ui.theme.TabPager
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
@@ -198,10 +197,9 @@ fun CarnivalScreen(
                 )
             }
 
-            HorizontalPager(
-                state             = pagerState,
-                modifier          = Modifier.fillMaxSize(),
-                userScrollEnabled = LocalTabSwipeEnabled.current,
+            TabPager(
+                state    = pagerState,
+                modifier = Modifier.fillMaxSize(),
             ) { page ->
                 when (page) {
                     0 -> IdleGamesTab(state.skillLevels, state.tierBonus, state.capeMultiplier, state.queueSize, state.maxQueueSize, viewModel)

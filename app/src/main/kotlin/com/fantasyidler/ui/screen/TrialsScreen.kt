@@ -55,10 +55,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
 import kotlinx.coroutines.launch
-import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
+import com.fantasyidler.ui.theme.TabPager
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.pager.HorizontalPager
 import com.fantasyidler.data.json.BossData
 import com.fantasyidler.data.model.AwakenedBoss
 import com.fantasyidler.data.model.HardMode
@@ -117,7 +116,7 @@ fun TrialsScreen(
             Tab(selected = pagerState.currentPage == 1, onClick = { scope.launch { pagerState.animateScrollToPage(1) } }, text = { Text(stringResource(R.string.trials_tab_tempering)) })
             Tab(selected = pagerState.currentPage == 2, onClick = { scope.launch { pagerState.animateScrollToPage(2) } }, text = { Text(stringResource(R.string.trials_tab_awakened)) })
         }
-        HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+        TabPager(state = pagerState, modifier = Modifier.weight(1f)) { page ->
         when (page) {
         1 -> TemperingTab(state = state, onOpen = viewModel::openTemper)
         2 -> AwakenedTab(state = state, onFight = { combatVm.selectBoss(it) }, onAwaken = viewModel::awaken)

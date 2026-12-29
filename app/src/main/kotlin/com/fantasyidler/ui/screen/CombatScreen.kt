@@ -2,7 +2,7 @@ package com.fantasyidler.ui.screen
 
 import com.fantasyidler.data.model.EnchantLine
 import com.fantasyidler.data.model.GearPreset
-import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
+import com.fantasyidler.ui.theme.TabPager
 import android.R as AndroidR
 import android.content.Context
 import androidx.compose.foundation.Image
@@ -59,7 +59,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -234,7 +233,7 @@ fun CombatScreen(
                             text     = { Text(skillsTabLabel) },
                         )
                     }
-                    HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+                    TabPager(state = pagerState, modifier = Modifier.weight(1f)) { page ->
                         when (page) {
                             0 -> CombatSessionBanner(
                                 session        = combatSession,
@@ -365,7 +364,7 @@ fun CombatScreen(
                             text     = { Text(skillsTabLabel) },
                         )
                     }
-                    HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+                    TabPager(state = pagerState, modifier = Modifier.weight(1f)) { page ->
                         when (page) {
                             0 -> CombatSelectionList(
                                 dungeons            = visibleDungeons,

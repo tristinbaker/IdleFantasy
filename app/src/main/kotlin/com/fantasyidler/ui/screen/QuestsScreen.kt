@@ -1,6 +1,6 @@
 package com.fantasyidler.ui.screen
 
-import com.fantasyidler.ui.theme.LocalTabSwipeEnabled
+import com.fantasyidler.ui.theme.TabPager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.clickable
@@ -36,7 +36,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -211,11 +210,11 @@ fun QuestsScreen(
                 }
             }
 
-            HorizontalPager(state = pagerState, modifier = Modifier.weight(1f), userScrollEnabled = LocalTabSwipeEnabled.current) { page ->
+            TabPager(state = pagerState, modifier = Modifier.weight(1f)) { page ->
                 // Issue #2109: transient frame where the pager still points past the
                 // shrunken list (the LaunchedEffect above corrects it right after).
                 // Skip the frame instead of throwing IndexOutOfBoundsException.
-                val currentGroup = tabGroups.getOrNull(page) ?: return@HorizontalPager
+                val currentGroup = tabGroups.getOrNull(page) ?: return@TabPager
                 if (currentGroup == "Daily") {
                     DailyQuestsContent(
                         quests         = state.dailyQuests,

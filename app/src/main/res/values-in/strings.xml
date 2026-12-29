@@ -928,6 +928,7 @@
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (memiliki %2$d)</string>
     <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
+    <string name="crafting_craft_count_batch">Makes %1$d (%2$d crafts of %3$d)</string> <!-- untranslated -->
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">Di Inventaris: ×%1$d</string>
     <string name="crafting_quest_targets">Target tugas</string>
@@ -1220,7 +1221,7 @@
     <!-- Golden Goose pet coin share, split from the blessing line (issue #1941). Pending Weblate translation. -->
     <string name="pet_coin_bonus">+%1$s from pet</string> <!-- untranslated -->
     <string name="church_blessing_suffix">dari berkat</string>
-    <string name="church_effect_xp">×%1$.2f XP selama %2$d jam</string>
+    <string name="church_effect_xp">×%1$s XP selama %2$d jam</string>
     <string name="church_effect_def">+%1$d Pertahanan selama %2$d jam</string>
     <string name="church_effect_coins">+%1$d%% coin drops for %2$d hours</string> <!-- untranslated -->
     <string name="church_cost_bones">Biaya %1$d tulang</string>

@@ -580,7 +580,7 @@ internal fun CraftQuantityContent(
         QuestFillRow(state.questFills, items, maxItems, onSet = { setQuantity(it) })
         if (perCraft > 1) {
             Text(
-                text     = stringResource(R.string.crafting_craft_count, qty),
+                text     = stringResource(R.string.crafting_craft_count_batch, qty * perCraft, qty, perCraft),
                 style    = MaterialTheme.typography.bodySmall,
                 color    = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp),

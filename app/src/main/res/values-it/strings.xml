@@ -936,6 +936,7 @@
     <!-- Translator note: %1$d = needed, %2$d = have -->
     <string name="crafting_needed_have">%1$d (ne hai %2$d)</string>
     <string name="crafting_craft_count">Crafts: %1$d</string> <!-- untranslated -->
+    <string name="crafting_craft_count_batch">Makes %1$d (%2$d crafts of %3$d)</string> <!-- untranslated -->
     <!-- Translator note: %1$d = quantity in inventory -->
     <string name="crafting_in_inventory">Ne hai: ×%1$d</string>
     <string name="crafting_quest_targets">Obiettivi missione</string>
@@ -1228,7 +1229,7 @@
     <!-- Golden Goose pet coin share, split from the blessing line (issue #1941). Pending Weblate translation. -->
     <string name="pet_coin_bonus">+%1$s da compagno</string>
     <string name="church_blessing_suffix">da benedizione</string>
-    <string name="church_effect_xp">×%1$.2f XP per %2$d ore</string>
+    <string name="church_effect_xp">×%1$s XP per %2$d ore</string>
     <string name="church_effect_def">+%1$d Difesa per %2$d ore</string>
     <string name="church_effect_coins">+%1$d%% monete raccolte per %2$d ore</string>
     <string name="church_cost_bones">Richiede %1$d ossa</string>
