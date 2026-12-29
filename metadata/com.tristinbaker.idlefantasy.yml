@@ -1301,9 +1301,16 @@ Builds:
     gradle:
       - yes
 
+  - versionName: '2.4.4'
+    versionCode: 244000
+    commit: bfb10d31feec264d0a8b47a695db1e16c6e05387
+    subdir: app
+    gradle:
+      - yes
+
 AllowedAPKSigningKeys: 99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 2.4.3
-CurrentVersionCode: 243000
+CurrentVersion: 2.4.4
+CurrentVersionCode: 244000
