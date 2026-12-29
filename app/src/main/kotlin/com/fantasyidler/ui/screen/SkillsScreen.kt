@@ -38,7 +38,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
+import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -248,7 +248,7 @@ fun SkillsScreen(
         val scope = rememberCoroutineScope()
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
             run {
-                TabRow(selectedTabIndex = pagerState.currentPage) {
+                ScrollableTabRow(selectedTabIndex = pagerState.currentPage) {
                     val prestigeReadyCount = if (!state.showPrestigeNotifications) 0
                         else NON_COMBAT_PRESTIGE_SKILLS.count { it in state.prestigeReadySkills }
                     Tab(
