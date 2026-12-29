@@ -14,7 +14,7 @@
       }
     },
     "address": "https://idlefantasy.tristinbaker.xyz/fdroid/repo",
-    "timestamp": 1798332391001,
+    "timestamp": 1798503264473,
     "categories": {
       "Games": {
         "name": {
@@ -31,7 +31,7 @@
           "Games"
         ],
         "issueTracker": "https://github.com/tristinbaker/IdleFantasy/issues",
-        "lastUpdated": 1798332346896,
+        "lastUpdated": 1798503217077,
         "license": "GPL-3.0-only",
         "sourceCode": "https://github.com/tristinbaker/IdleFantasy",
         "screenshots": {
@@ -140,12 +140,12 @@
         "preferredSigner": "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
       },
       "versions": {
-        "73447bd17d824862cb70a8d5fdf90df16f1a9f5d562bd03700feed5f1e086969": {
-          "added": 1798332346896,
+        "ba375f89611174e1ea73aacf2b205d175b6db41058597c501dd676092b3b2d5c": {
+          "added": 1798503217077,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_243000.apk",
-            "sha256": "73447bd17d824862cb70a8d5fdf90df16f1a9f5d562bd03700feed5f1e086969",
-            "size": 14508910
+            "name": "/com.tristinbaker.idlefantasy_244000.apk",
+            "sha256": "ba375f89611174e1ea73aacf2b205d175b6db41058597c501dd676092b3b2d5c",
+            "size": 14536266
           },
           "manifest": {
             "nativecode": [
@@ -154,8 +154,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.4.3",
-            "versionCode": 243000,
+            "versionName": "2.4.4",
+            "versionCode": 244000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -190,7 +190,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Blueprints: Runecrafting and Herblore steps can now use an ash\n• Blueprints: the run plan shows a time estimate for each step\n• Blueprints: clearer explanations of how runs and the stock toggle work\n• Blueprints: Mining steps now keep going until enough gems drop for later steps\n• Blueprints: copy a blueprint to a new one, and share or import blueprints as a code\n• Gender choices and the Lore Master's lore fragments can now be translated\n• Siege garrison and battle now show an evolved guard pe"
+            "en-US": "• Pet Arena pet cards no longer squeeze the pet name into a thin column in languages with long button labels\n• XP blessing multipliers now show 3 decimals so the Church and session summary agree (e.g. ×1.575)\n• Batch crafts like arrows now show how many items a craft makes, e.g. \"Makes 900 (60 crafts of 15)\"\n• Slayer Foretell button now sits above the foretold tasks so it no longer moves after each tap\n• The Enchant tab now explains that the Ancient Signet can't be enchanted (thanks dsribalaji)\n"
           }
         },
         "df60f1f69dd5a3a1d2fff1cedbcd74ee8f43705dc76cf676f7ee9a8cceaa7a33": {

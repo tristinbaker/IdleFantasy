@@ -1,23 +1,23 @@
 {
   "repo": {
-    "timestamp": 1798332391001
+    "timestamp": 1798503264473
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1798332346896,
+        "lastUpdated": 1798503217077,
         "description": {
           "en-US": "Idle Fantasy is a free and open source offline idle RPG inspired by classic MMORPGs. Train skills, fight in dungeons, craft gear, and complete quests. No internet connection, account, or ads required.\n\n<b>Features</b>\n\n• <b>23 trainable skills</b>: Mining, Fishing, Woodcutting, Farming, Thieving, Smithing, Cooking, Fletching, Crafting, Firemaking, Runecrafting, Herblore, Construction, Prayer, Mercantile, Agility, Slayer, Attack, Strength, Defense, Ranged, Magic, and Hitpoints\n\n• <b>Session-based training</b>: Start a session and close the app. Come back up to an hour later to collect your loot and XP. Agility reduces session time.\n\n• <b>37 dungeons</b>: Fight solo bosses and enemies to earn combat XP, coins, and rare drops. Equip weapons and armour to deal more damage.\n\n• <b>Crafting system</b>: Smelt bars, cook fish, fletch bows and arrows, craft jewellery. Consume gathered materials and earn XP and items.\n\n• <b>Prayer</b>: Bury bones collected from combat to earn Prayer XP.\n\n• <b>Equipment system</b>: Equip weapons, armour, tools, and jewellery to boost stats and skill efficiency.\n\n• <b>Quest system</b>: 195 quests spanning all skills. Earn XP rewards on completion.\n\n• <b>Pet system</b>: Rare pets can drop while training skills. Each pet provides a permanent XP boost to their linked skill.\n\n• <b>Achievements</b>: Track milestones across levelling, combat, quests, and collections.\n\n• <b>NPC Shop</b>: Buy supplies and sell your gathered resources for coins.\n\n• <b>No ads. No accounts. No internet required.</b> Your save data stays on your device.\n\n• <b>Translations</b>: Partial and full translations available for 24 languages.\n\nIdle Fantasy is free software released under the GPL-3.0 licence. Source code is available on the project repository.\n\n<b>Get updates faster</b>\n\nAdd the official Idle Fantasy repository to F-Droid to receive updates as soon as they are released, instead of waiting for the main F-Droid index to catch up.\n\n1. Open F-Droid and go to Settings → Repositories\n2. Tap + and paste: https://idlefantasy.tristinbaker.xyz/fdroid/repo\n3. Search for Idle Fantasy, open the app page, and under Repositories set Idle Fantasy as the preferred source.\n"
         }
       },
       "versions": {
         "15657b910cf43230a523734cb75bf524e459361620b362710bd69bfa640eb42a": null,
-        "73447bd17d824862cb70a8d5fdf90df16f1a9f5d562bd03700feed5f1e086969": {
-          "added": 1798332346896,
+        "ba375f89611174e1ea73aacf2b205d175b6db41058597c501dd676092b3b2d5c": {
+          "added": 1798503217077,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_243000.apk",
-            "sha256": "73447bd17d824862cb70a8d5fdf90df16f1a9f5d562bd03700feed5f1e086969",
-            "size": 14508910
+            "name": "/com.tristinbaker.idlefantasy_244000.apk",
+            "sha256": "ba375f89611174e1ea73aacf2b205d175b6db41058597c501dd676092b3b2d5c",
+            "size": 14536266
           },
           "manifest": {
             "nativecode": [
@@ -26,8 +26,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.4.3",
-            "versionCode": 243000,
+            "versionName": "2.4.4",
+            "versionCode": 244000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -62,7 +62,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Blueprints: Runecrafting and Herblore steps can now use an ash\n• Blueprints: the run plan shows a time estimate for each step\n• Blueprints: clearer explanations of how runs and the stock toggle work\n• Blueprints: Mining steps now keep going until enough gems drop for later steps\n• Blueprints: copy a blueprint to a new one, and share or import blueprints as a code\n• Gender choices and the Lore Master's lore fragments can now be translated\n• Siege garrison and battle now show an evolved guard pe"
+            "en-US": "• Pet Arena pet cards no longer squeeze the pet name into a thin column in languages with long button labels\n• XP blessing multipliers now show 3 decimals so the Church and session summary agree (e.g. ×1.575)\n• Batch crafts like arrows now show how many items a craft makes, e.g. \"Makes 900 (60 crafts of 15)\"\n• Slayer Foretell button now sits above the foretold tasks so it no longer moves after each tap\n• The Enchant tab now explains that the Ancient Signet can't be enchanted (thanks dsribalaji)\n"
           }
         }
       }
