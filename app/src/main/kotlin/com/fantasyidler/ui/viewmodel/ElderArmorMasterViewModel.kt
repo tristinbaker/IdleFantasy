@@ -4,8 +4,10 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fantasyidler.R
+import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.repository.PlayerRepository
+import com.fantasyidler.util.GameStrings
 import com.fantasyidler.util.withAppLocale
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -61,50 +63,44 @@ class ElderArmorMasterViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val recipes = listOf(
-        Recipe("elder_helm",        "Elder Helm",      "Head",
+        Recipe("elder_helm", EquipSlot.HEAD,
             listOf("starforged_bar" to 5, "starwood_log" to 3, "ancient_sigil" to 5)),
-        Recipe("elder_platebody",   "Elder Platebody", "Body",
+        Recipe("elder_platebody", EquipSlot.BODY,
             listOf("starforged_bar" to 8, "starwood_log" to 4, "ancient_sigil" to 5)),
-        Recipe("elder_platelegs",   "Elder Platelegs", "Legs",
+        Recipe("elder_platelegs", EquipSlot.LEGS,
             listOf("starforged_bar" to 7, "starwood_log" to 4, "ancient_sigil" to 5)),
-        Recipe("elder_boots",       "Elder Boots",     "Boots",
+        Recipe("elder_boots", EquipSlot.BOOTS,
             listOf("starforged_bar" to 4, "starwood_log" to 2, "ancient_sigil" to 5)),
-        Recipe("elder_cape",        "Elder Cape",      "Cape",
+        Recipe("elder_cape", EquipSlot.CAPE,
             listOf("abyssal_log"    to 20, "starforged_bar" to 2, "ancient_sigil" to 5)),
-        Recipe("elder_shield",      "Elder Shield",    "Shield",
+        Recipe("elder_shield", EquipSlot.SHIELD,
             listOf("starforged_bar" to 6, "abyssal_log" to 4, "ancient_sigil" to 5)),
-        Recipe("elder_signet_ring", "Elder Ring",      "Ring",
+        Recipe("elder_signet_ring", EquipSlot.RING,
             listOf("starforged_bar" to 3, "elder_ruby"  to 1, "ancient_sigil" to 5)),
-        Recipe("elder_amulet",      "Elder Amulet",    "Necklace",
+        Recipe("elder_amulet", EquipSlot.NECKLACE,
             listOf("starforged_bar" to 3, "elder_sapphire" to 1, "ancient_sigil" to 5)),
     )
 
-    private data class Recipe(val key: String, val displayName: String, val slot: String, val materials: List<Pair<String, Int>>)
+    private data class Recipe(val key: String, val slot: String, val materials: List<Pair<String, Int>>)
 
     private val recipeByKey = recipes.associateBy { it.key }
 
-    private val itemDisplayNames = mapOf(
-        "starforged_bar" to "Starforged Bar",
-        "starwood_log"   to "Starwood Log",
-        "abyssal_log"    to "Abyssal Log",
-        "ancient_sigil"  to "Ancient Sigil",
-        "elder_ruby"     to "Elder Ruby",
-        "elder_sapphire" to "Elder Sapphire",
-    )
-
     /** Sigil stones the player can embed. Reuses the existing Elder gem items as stones. */
-    private val sigilStones = listOf(
-        SigilStone("elder_ruby",     "Ruby Sigil Stone",     "+5% coin drops"),
-        SigilStone("elder_sapphire", "Sapphire Sigil Stone", "+5% XP gain"),
-        SigilStone("elder_emerald",  "Emerald Sigil Stone",  "+5% loot chance"),
-        SigilStone("elder_topaz",    "Topaz Sigil Stone",    "+5% Ancient Sigil drops"),
-        SigilStone("elder_amethyst", "Amethyst Sigil Stone", "+5% Elder Essence gain"),
-        SigilStone("elder_diamond",  "Diamond Sigil Stone",  "+5% Elder Bone drops"),
+    private val sigilStoneEffects = listOf(
+        "elder_ruby"     to R.string.elder_sigil_effect_ruby,
+        "elder_sapphire" to R.string.elder_sigil_effect_sapphire,
+        "elder_emerald"  to R.string.elder_sigil_effect_emerald,
+        "elder_topaz"    to R.string.elder_sigil_effect_topaz,
+        "elder_amethyst" to R.string.elder_sigil_effect_amethyst,
+        "elder_diamond"  to R.string.elder_sigil_effect_diamond,
     )
-    private val sigilStoneByKey = sigilStones.associateBy { it.itemKey }
+    private val sigilEffectByKey = sigilStoneEffects.toMap()
 
-    fun sigilStoneDisplayName(key: String): String = sigilStoneByKey[key]?.displayName ?: key
-    fun sigilStoneEffect(key: String): String = sigilStoneByKey[key]?.effect ?: ""
+    private fun itemName(key: String): String = GameStrings.itemName(context.withAppLocale(), key)
+
+    fun sigilStoneDisplayName(key: String): String = itemName(key)
+    fun sigilStoneEffect(key: String): String =
+        sigilEffectByKey[key]?.let { context.withAppLocale().getString(it) } ?: ""
 
     private val _snack = MutableStateFlow<String?>(null)
 
@@ -122,7 +118,7 @@ class ElderArmorMasterViewModel @Inject constructor(
             val mats = r.materials.map { (key, req) ->
                 ElderPieceRow.MaterialSlot(
                     itemKey     = key,
-                    displayName = itemDisplayNames[key] ?: key,
+                    displayName = itemName(key),
                     required    = req,
                     owned       = inv[key] ?: 0,
                 )
@@ -131,7 +127,7 @@ class ElderArmorMasterViewModel @Inject constructor(
             val totalOwned = mats.sumOf { minOf(it.owned, it.required) }
             ElderPieceRow(
                 key           = r.key,
-                displayName   = r.displayName,
+                displayName   = itemName(r.key),
                 slot          = r.slot,
                 materials     = mats,
                 crafted       = (inv[r.key] ?: 0) >= 1,
@@ -140,7 +136,9 @@ class ElderArmorMasterViewModel @Inject constructor(
                 embeddedSigil = embedded[r.key],
             )
         }
-        val stoneRows = sigilStones.map { s -> SigilStoneRow(s, inv[s.itemKey] ?: 0) }
+        val stoneRows = sigilStoneEffects.map { (key, _) ->
+            SigilStoneRow(SigilStone(key, sigilStoneDisplayName(key), sigilStoneEffect(key)), inv[key] ?: 0)
+        }
         ElderArmorMasterState(rows = rows, sigilStones = stoneRows, snackbarMessage = snack)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ElderArmorMasterState())
 
@@ -155,7 +153,7 @@ class ElderArmorMasterViewModel @Inject constructor(
                 return@launch
             }
             playerRepo.addItems(mapOf(pieceKey to 1))
-            _snack.value = context.withAppLocale().getString(R.string.elder_armor_crafted, r.displayName)
+            _snack.value = context.withAppLocale().getString(R.string.elder_armor_crafted, itemName(r.key))
         }
     }
 
@@ -166,7 +164,7 @@ class ElderArmorMasterViewModel @Inject constructor(
     fun embedSigil(pieceKey: String, stoneKey: String) {
         viewModelScope.launch {
             if (recipeByKey[pieceKey] == null) return@launch
-            if (sigilStoneByKey[stoneKey] == null) return@launch
+            if (stoneKey !in sigilEffectByKey) return@launch
             val flags = playerRepo.getFlags()
             val consumed = playerRepo.consumeItems(mapOf(stoneKey to 1))
             if (!consumed) {
@@ -182,8 +180,8 @@ class ElderArmorMasterViewModel @Inject constructor(
             playerRepo.updateFlags(flags.copy(embeddedSigils = next))
             _snack.value = context.withAppLocale().getString(
                 R.string.elder_armor_stone_embedded,
-                sigilStoneByKey[stoneKey]?.displayName ?: stoneKey,
-                recipeByKey[pieceKey]?.displayName ?: pieceKey,
+                itemName(stoneKey),
+                itemName(pieceKey),
             )
         }
     }

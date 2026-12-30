@@ -1,11 +1,16 @@
 package com.fantasyidler.ui.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fantasyidler.R
 import com.fantasyidler.data.model.ElderQuests
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.repository.PlayerRepository
+import com.fantasyidler.util.GameStrings
+import com.fantasyidler.util.withAppLocale
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -40,6 +45,7 @@ data class ElderQuestsState(
 class ElderQuestsViewModel @Inject constructor(
     private val playerRepo: PlayerRepository,
     private val json: Json,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
     private val _snack = MutableStateFlow<String?>(null)
@@ -93,8 +99,11 @@ class ElderQuestsViewModel @Inject constructor(
                         elderQuestsCompleted = completedAfter,
                         unlockedTitles       = titles,
                     ))
-                    val questTitle = ElderQuests.CHAIN.firstOrNull { it.id in newly }?.title
-                    if (questTitle != null) _snack.value = "Isle quest complete: $questTitle"
+                    val questId = ElderQuests.CHAIN.firstOrNull { it.id in newly }?.id
+                    if (questId != null) {
+                        val loc = context.withAppLocale()
+                        _snack.value = loc.getString(R.string.elder_quests_completed_snack, GameStrings.elderQuestText(loc, questId, "title"))
+                    }
                 }
             }
         }

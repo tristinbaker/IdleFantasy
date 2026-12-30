@@ -1848,6 +1848,25 @@
     <string name="elder_isle_shop_insufficient">Not enough Elder Essence.</string>
     <string name="elder_isle_shop_purchased">Purchased %1$s.</string>
     <string name="elder_isle_shop_button">Visit Isle Shop</string>
+    <string name="elder_isle_shop_elder_bone_name">Elder Bones bundle</string>
+    <string name="elder_isle_shop_elder_bone_desc">20 Elder Bones. Fuel for isle rituals and prayer.</string>
+    <string name="elder_isle_shop_sacred_wood_name">Sacred Wood bundle</string>
+    <string name="elder_isle_shop_sacred_wood_desc">5 Sacred Wood. Rare crafting input.</string>
+    <string name="elder_isle_shop_ancient_sigil_name">Ancient Sigil (single, premium)</string>
+    <string name="elder_isle_shop_ancient_sigil_desc">1 Ancient Sigil. Direct-buy at a heavy premium for the final push toward a full Elder set.</string>
+    <string name="elder_isle_shop_elder_ruby_name">Ruby Sigil Stone</string>
+    <string name="elder_isle_shop_elder_ruby_desc" formatted="false">One Ruby Sigil Stone. Embed for +5% coin drops.</string>
+    <string name="elder_isle_shop_elder_sapphire_name">Sapphire Sigil Stone</string>
+    <string name="elder_isle_shop_elder_sapphire_desc" formatted="false">One Sapphire Sigil Stone. Embed for +5% XP gain.</string>
+    <string name="elder_isle_shop_elder_emerald_name">Emerald Sigil Stone</string>
+    <string name="elder_isle_shop_elder_emerald_desc" formatted="false">One Emerald Sigil Stone. Embed for +5% loot chance.</string>
+    <string name="elder_isle_shop_elder_topaz_name">Topaz Sigil Stone</string>
+    <string name="elder_isle_shop_elder_topaz_desc" formatted="false">One Topaz Sigil Stone. Embed for +5% Ancient Sigil drops.</string>
+    <string name="elder_isle_shop_elder_amethyst_name">Amethyst Sigil Stone</string>
+    <string name="elder_isle_shop_elder_amethyst_desc" formatted="false">One Amethyst Sigil Stone. Embed for +5% Elder Essence gain.</string>
+    <string name="elder_isle_shop_elder_diamond_name">Diamond Sigil Stone</string>
+    <string name="elder_isle_shop_elder_diamond_desc" formatted="false">One Diamond Sigil Stone. Embed for +5% Elder Bone drops.</string>
+    <string name="elder_isle_shop_cost">%1$d essence</string>
     <string name="elder_isle_armor_master_title">Elder Armor Master</string>
     <string name="elder_isle_lore_master_title">Lore Master</string>
     <string name="lore_fragment_prologue_title">Prologue: Rowan\'s Note</string>
@@ -1903,6 +1922,69 @@
     <string name="elder_armor_sigil_embed">Embed</string>
     <string name="elder_armor_sigil_remove">Remove</string>
     <string name="elder_armor_pick_stone">Pick a sigil stone</string>
+    <string name="elder_armor_set_progress">Elder Set Progress</string>
+    <string name="elder_armor_help">Craft Elder armor via the Smithing skill. This screen embeds sigil stones into the pieces you own.</string>
+    <string name="elder_armor_none_title">No Elder pieces yet</string>
+    <string name="elder_armor_none_body">Craft your first Elder piece via Smithing to unlock the Sigil Embedder.</string>
+    <string name="elder_armor_owned">Owned: %1$d</string>
+    <plurals name="elder_armor_slot_count">
+        <item quantity="one">%1$d slot</item>
+        <item quantity="other">%1$d slots</item>
+    </plurals>
+    <string name="elder_armor_embed_help">Embed sigil stones into your Elder armor for permanent bonuses. Swapping a stone returns the previous one to your inventory.</string>
+    <string name="elder_sigil_effect_ruby" formatted="false">+5% coin drops</string>
+    <string name="elder_sigil_effect_sapphire" formatted="false">+5% XP gain</string>
+    <string name="elder_sigil_effect_emerald" formatted="false">+5% loot chance</string>
+    <string name="elder_sigil_effect_topaz" formatted="false">+5% Ancient Sigil drops</string>
+    <string name="elder_sigil_effect_amethyst" formatted="false">+5% Elder Essence gain</string>
+    <string name="elder_sigil_effect_diamond" formatted="false">+5% Elder Bone drops</string>
+    <string name="elder_quests_title">Isle Quests</string>
+    <string name="elder_quests_main_chain">Main Quest Chain</string>
+    <string name="elder_quests_help">Quests auto-complete when their objectives are met. Each act\'s completion unlocks new lore fragments in the Lore Master.</string>
+    <string name="elder_quests_complete">Complete</string>
+    <string name="elder_quests_reward">Reward: %1$s</string>
+    <string name="elder_quests_locked_hint">Complete the previous quest to unlock.</string>
+    <string name="elder_quests_completed_snack">Isle quest complete: %1$s</string>
+    <string name="elder_quest_act_1">Act I: The Landing</string>
+    <string name="elder_quest_act_2">Act II: The Buried Library</string>
+    <string name="elder_quest_act_3">Act III: The Sealing Site</string>
+    <string name="elder_quest_act_4">Act IV: The Last Elder</string>
+    <string name="elder_quest_act1_first_steps_title">First Steps</string>
+    <string name="elder_quest_act1_first_steps_objective">Clear Beach &amp; Cliffs 8 times so Rowan can safely walk the shore.</string>
+    <string name="elder_quest_act1_first_steps_reward">Reveals the isle\'s inhabited past.</string>
+    <string name="elder_quest_act1_rowans_cache_title">Rowan\'s Cache</string>
+    <string name="elder_quest_act1_rowans_cache_objective">Deliver 500 Mythrite Ore. Rowan needs it for her workshop repairs.</string>
+    <string name="elder_quest_act1_rowans_cache_reward">Unlocks notes about the isle\'s unnatural geology.</string>
+    <string name="elder_quest_act1_first_cooking_title">Rations for the Voyage</string>
+    <string name="elder_quest_act1_first_cooking_objective">Cook 250 Tidepool Crab. Fresh food for the long trip inland.</string>
+    <string name="elder_quest_act1_first_cooking_reward">Unlocks Act II. Reveals a fragment of the Elders\' history.</string>
+    <string name="elder_quest_act2_cutting_vines_title">Cutting the Vines</string>
+    <string name="elder_quest_act2_cutting_vines_objective">Clear the Ancient Forest 15 times to reach the library ruins.</string>
+    <string name="elder_quest_act2_cutting_vines_reward">First glimpse of the Grand Ritual.</string>
+    <string name="elder_quest_act2_library_salvage_title">Library Salvage</string>
+    <string name="elder_quest_act2_library_salvage_objective">Gather 800 Abyssal Ore to shore up the collapsing shelves.</string>
+    <string name="elder_quest_act2_library_salvage_reward">Rowan can now translate the Elders\' script.</string>
+    <string name="elder_quest_act2_first_armor_title">Match the Elders</string>
+    <string name="elder_quest_act2_first_armor_objective">Craft 4 Coastal armor pieces. The Elders wore something eerily similar.</string>
+    <string name="elder_quest_act2_first_armor_reward">Unlocks Act III. Rowan compares the pieces to what she\'s read.</string>
+    <string name="elder_quest_act3_ascent_title">Volcano Ascent</string>
+    <string name="elder_quest_act3_ascent_objective">Clear Volcano Peak 20 times to reach the ancient sealing altar.</string>
+    <string name="elder_quest_act3_ascent_reward">The seal\'s location and shape.</string>
+    <string name="elder_quest_act3_voidsteel_study_title">Voidsteel Study</string>
+    <string name="elder_quest_act3_voidsteel_study_objective">Gather 1200 Voidsteel Ore. Its structure matches the seal\'s alloy.</string>
+    <string name="elder_quest_act3_voidsteel_study_reward">Rowan identifies how the seal is weakening.</string>
+    <string name="elder_quest_act3_grove_gear_title">Grove Gear</string>
+    <string name="elder_quest_act3_grove_gear_objective">Craft all 4 Grove armor pieces. The seal\'s proximity demands stronger plate.</string>
+    <string name="elder_quest_act3_grove_gear_reward">Unlocks Act IV. Rowan tells you what remains inside.</string>
+    <string name="elder_quest_act4_descent_title">Descent</string>
+    <string name="elder_quest_act4_descent_objective">Clear the Abyssal Depths 25 times to open the sealed chamber.</string>
+    <string name="elder_quest_act4_descent_reward">The Last Elder\'s voice, faint at first, then clearer.</string>
+    <string name="elder_quest_act4_full_set_title">Assemble the Full Elder Set</string>
+    <string name="elder_quest_act4_full_set_objective">Craft all 8 Elder BIS armor pieces. Only a full set can survive the seal.</string>
+    <string name="elder_quest_act4_full_set_reward">The final revelation about the Ritual\'s true cost.</string>
+    <string name="elder_quest_act4_face_last_elder_title">Face the Last Elder</string>
+    <string name="elder_quest_act4_face_last_elder_objective">Defeat the Last Elder at the bottom of the Abyssal Depths.</string>
+    <string name="elder_quest_act4_face_last_elder_reward">The Ancient Signet, the Isle Champion title, and Rowan\'s truth.</string>
     <string name="item_mythrite_ore_name">Mythrite Ore</string>
     <string name="item_abyssal_ore_name">Abyssal Ore</string>
     <string name="item_voidsteel_ore_name">Voidsteel Ore</string>
@@ -2559,7 +2641,7 @@
     <string name="achievement_hidden_seen_it_all_desc">Discover every piece in the Armory</string>
     <string name="achievement_hidden_title_collector_name">Title Collector</string>
     <string name="achievement_hidden_title_collector_desc">Unlock every title</string>
-    <string name="achievement_hidden_veteran_name">Veteran</string>
+    <string name="achievement_hidden_veteran_name">Committed</string>
     <string name="achievement_hidden_veteran_desc">Play the same character for 365 days</string>
     <string name="achievement_hidden_ossuary_name">Ossuary</string>
     <string name="achievement_hidden_ossuary_desc">Bury 1,000,000 bones</string>

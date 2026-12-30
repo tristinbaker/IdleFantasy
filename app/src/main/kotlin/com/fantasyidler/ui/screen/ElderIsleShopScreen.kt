@@ -26,21 +26,24 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.fantasyidler.R
+import com.fantasyidler.util.GameStrings
 import com.fantasyidler.ui.viewmodel.ElderIsleShopViewModel
 
 private data class ShopEntry(
-    val name: String,
-    val body: String,
+    @StringRes val name: Int,
+    @StringRes val body: Int,
     val cost: Int,
     val reward: Map<String, Int>,
 )
@@ -58,58 +61,58 @@ fun ElderIsleShopScreen(
     val catalog = listOf(
         // Bulk material bundles for players who prefer buying over farming.
         ShopEntry(
-            name   = "Elder Bones bundle",
-            body   = "20 Elder Bones. Fuel for isle rituals and prayer.",
+            name   = R.string.elder_isle_shop_elder_bone_name,
+            body   = R.string.elder_isle_shop_elder_bone_desc,
             cost   = 50,
             reward = mapOf("elder_bone" to 20),
         ),
         ShopEntry(
-            name   = "Sacred Wood bundle",
-            body   = "5 Sacred Wood. Rare crafting input.",
+            name   = R.string.elder_isle_shop_sacred_wood_name,
+            body   = R.string.elder_isle_shop_sacred_wood_desc,
             cost   = 100,
             reward = mapOf("sacred_wood" to 5),
         ),
         ShopEntry(
-            name   = "Ancient Sigil (single, premium)",
-            body   = "1 Ancient Sigil. Direct-buy at a heavy premium for the final push toward a full Elder set.",
+            name   = R.string.elder_isle_shop_ancient_sigil_name,
+            body   = R.string.elder_isle_shop_ancient_sigil_desc,
             cost   = 500,
             reward = mapOf("ancient_sigil" to 1),
         ),
         // Sigil stones for the Embedder. These otherwise only come from rare enemy drops,
         // so the shop is where you go to fill a specific colour you want.
         ShopEntry(
-            name   = "Ruby Sigil Stone",
-            body   = "One Ruby Sigil Stone. Embed for +5% coin drops.",
+            name   = R.string.elder_isle_shop_elder_ruby_name,
+            body   = R.string.elder_isle_shop_elder_ruby_desc,
             cost   = 300,
             reward = mapOf("elder_ruby" to 1),
         ),
         ShopEntry(
-            name   = "Sapphire Sigil Stone",
-            body   = "One Sapphire Sigil Stone. Embed for +5% XP gain.",
+            name   = R.string.elder_isle_shop_elder_sapphire_name,
+            body   = R.string.elder_isle_shop_elder_sapphire_desc,
             cost   = 300,
             reward = mapOf("elder_sapphire" to 1),
         ),
         ShopEntry(
-            name   = "Emerald Sigil Stone",
-            body   = "One Emerald Sigil Stone. Embed for +5% loot chance.",
+            name   = R.string.elder_isle_shop_elder_emerald_name,
+            body   = R.string.elder_isle_shop_elder_emerald_desc,
             cost   = 300,
             reward = mapOf("elder_emerald" to 1),
         ),
         ShopEntry(
-            name   = "Topaz Sigil Stone",
-            body   = "One Topaz Sigil Stone. Embed for +5% Ancient Sigil drops.",
+            name   = R.string.elder_isle_shop_elder_topaz_name,
+            body   = R.string.elder_isle_shop_elder_topaz_desc,
             cost   = 300,
             reward = mapOf("elder_topaz" to 1),
         ),
         ShopEntry(
-            name   = "Amethyst Sigil Stone",
-            body   = "One Amethyst Sigil Stone. Embed for +5% Elder Essence gain.",
+            name   = R.string.elder_isle_shop_elder_amethyst_name,
+            body   = R.string.elder_isle_shop_elder_amethyst_desc,
             cost   = 300,
             reward = mapOf("elder_amethyst" to 1),
         ),
         ShopEntry(
-            name   = "Diamond Sigil Stone",
-            body   = "One Diamond Sigil Stone. Embed for +5% Elder Bone drops.",
+            name   = R.string.elder_isle_shop_elder_diamond_name,
+            body   = R.string.elder_isle_shop_elder_diamond_desc,
             cost   = 500,
             reward = mapOf("elder_diamond" to 1),
         ),
@@ -144,7 +147,7 @@ fun ElderIsleShopScreen(
                         verticalAlignment     = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text  = "Elder Essence",
+                            text  = GameStrings.itemName(LocalContext.current, "elder_essence"),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f),
@@ -159,24 +162,25 @@ fun ElderIsleShopScreen(
                 }
             }
             items(catalog) { entry ->
+                val entryName = stringResource(entry.name)
                 ElevatedCard(modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text       = entry.name,
+                                text       = entryName,
                                 style      = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 modifier   = Modifier.weight(1f),
                             )
                             Text(
-                                text  = "${entry.cost} essence",
+                                text  = stringResource(R.string.elder_isle_shop_cost, entry.cost),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary,
                             )
                         }
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            text  = entry.body,
+                            text  = stringResource(entry.body),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -184,7 +188,7 @@ fun ElderIsleShopScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Spacer(Modifier.weight(1f))
                             Button(
-                                onClick = { vm.buyBundle(entry.cost, entry.reward, entry.name) },
+                                onClick = { vm.buyBundle(entry.cost, entry.reward, entryName) },
                                 enabled = state.essence >= entry.cost,
                             ) { Text(stringResource(R.string.elder_isle_shop_buy)) }
                         }

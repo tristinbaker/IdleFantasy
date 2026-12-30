@@ -168,6 +168,13 @@ object GameStrings {
         else          -> itemName(context, activityKey)
     }
 
+    /** Isle quest text by quest id; [part] is "title", "objective" or "reward". */
+    fun elderQuestText(context: Context, id: String, part: String): String =
+        context.stringByName("elder_quest_${id}_$part") ?: id.toTitleCase()
+
+    fun elderQuestAct(context: Context, act: Int): String =
+        context.stringByName("elder_quest_act_$act") ?: ""
+
     fun agilityCourse(context: Context, key: String): String =
         context.stringByName("agility_${key}_name") ?: key.toTitleCase()
 

@@ -1,0 +1,5 @@
+• Bonuses page now shows Nullwing's session time cut and Golden Goose's coin boost correctly
+• The hidden 365-day achievement is now called Committed so it no longer shares a name with Veteran
+• Elder Isle Shop, Isle Quests and Elder Armor Master text can now be translated, and worker cards show translated Agility course names (thanks fulmeek)
+• Skills tabs now scroll sideways so long translated labels no longer wrap (thanks fulmeek)
+• French translations expanded (thanks widowild1)

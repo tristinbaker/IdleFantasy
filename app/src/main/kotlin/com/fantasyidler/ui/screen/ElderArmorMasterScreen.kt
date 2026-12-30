@@ -40,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -95,7 +96,7 @@ fun ElderArmorMasterScreen(
                     Column(Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text       = "Elder Set Progress",
+                                text       = stringResource(R.string.elder_armor_set_progress),
                                 style      = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 modifier   = Modifier.weight(1f),
@@ -114,7 +115,7 @@ fun ElderArmorMasterScreen(
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            text  = "Craft Elder armor via the Smithing skill. This screen embeds sigil stones into the pieces you own.",
+                            text  = stringResource(R.string.elder_armor_help),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -134,13 +135,13 @@ fun ElderArmorMasterScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(
-                                text       = "No Elder pieces yet",
+                                text       = stringResource(R.string.elder_armor_none_title),
                                 style      = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                text      = "Craft your first Elder piece via Smithing to unlock the Sigil Embedder.",
+                                text      = stringResource(R.string.elder_armor_none_body),
                                 style     = MaterialTheme.typography.bodySmall,
                                 textAlign = TextAlign.Center,
                                 color     = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -204,7 +205,7 @@ fun ElderArmorMasterScreen(
                                 )
                             }
                             Text(
-                                text  = "Owned: ${row.owned}",
+                                text  = stringResource(R.string.elder_armor_owned, row.owned),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = FontWeight.SemiBold,
@@ -240,14 +241,14 @@ private fun SigilEmbedderCard(
                     modifier   = Modifier.weight(1f),
                 )
                 Text(
-                    text  = "${rows.size} slot" + if (rows.size == 1) "" else "s",
+                    text  = pluralStringResource(R.plurals.elder_armor_slot_count, rows.size, rows.size),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Spacer(Modifier.height(6.dp))
             Text(
-                text  = "Embed sigil stones into your Elder armor for permanent bonuses. Swapping a stone returns the previous one to your inventory.",
+                text  = stringResource(R.string.elder_armor_embed_help),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

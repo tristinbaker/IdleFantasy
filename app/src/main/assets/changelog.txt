@@ -1,3 +1,10 @@
+v2.4.5
+• Bonuses page now shows Nullwing's session time cut and Golden Goose's coin boost correctly
+• The hidden 365-day achievement is now called Committed so it no longer shares a name with Veteran
+• Elder Isle Shop, Isle Quests and Elder Armor Master text can now be translated, and worker cards show translated Agility course names (thanks fulmeek)
+• Skills tabs now scroll sideways so long translated labels no longer wrap (thanks fulmeek)
+• French translations expanded (thanks widowild1)
+
 v2.4.4
 • Pet Arena pet cards no longer squeeze the pet name into a thin column in languages with long button labels
 • XP blessing multipliers now show 3 decimals so the Church and session summary agree (e.g. ×1.575)

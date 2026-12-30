@@ -729,12 +729,8 @@ internal fun WorkerSessionCard(
                     else     -> GameStrings.skillName(context, session.skillName)
                 }
                 val skillEmoji    = GameStrings.skillEmoji(session.skillName)
-                val activityLabel = when (session.skillName) {
-                    "combat" -> GameStrings.dungeonName(context, session.activityKey)
-                    "boss"   -> GameStrings.bossName(context, session.activityKey)
-                    "carnival" -> GameStrings.carnivalGameName(context, session.activityKey)
-                    else     -> GameStrings.itemName(context, session.activityKey)
-                }.takeIf { session.activityKey.isNotEmpty() }
+                val activityLabel = GameStrings.activityName(context, session.skillName, session.activityKey)
+                    .takeIf { session.activityKey.isNotEmpty() }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val titleColor = if (isDone) MaterialTheme.colorScheme.onPrimaryContainer
                                      else MaterialTheme.colorScheme.onSecondaryContainer

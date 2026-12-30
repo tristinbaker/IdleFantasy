@@ -36,6 +36,8 @@ import com.fantasyidler.repository.resolveCapeMultiplier
 import com.fantasyidler.repository.isGuildCapeForSkill
 import com.fantasyidler.repository.resolveOwnedCapeKeysForSkill
 import com.fantasyidler.ui.screen.SlotSectionHeader
+import com.fantasyidler.ui.screen.SESSION_MINUTES_EFFECT
+import com.fantasyidler.ui.screen.sessionMinutesBoostText
 import com.fantasyidler.util.GameStrings
 import com.fantasyidler.util.formatDurationMs
 import com.fantasyidler.util.stringByName
@@ -101,8 +103,11 @@ internal fun BonusesTab(
     val isCombatCape    = cape != null && !isGatheringCape
 
     fun petPct(pet: PetData) = PetBattle.boostPercent(pet.boostPercent, state.petXp[pet.id] ?: 0L)
-    val allPetBoostPct     = bonusPets.filter { it.boostedSkill == "all" }.sumOf { petPct(it) }
-    val specificBonusPets  = bonusPets.filter { it.boostedSkill != "all" && it.boostedSkill.isNotEmpty() }
+    // Session-minute and coin pets get their own Boosts rows; only XP pets feed the skill totals.
+    val xpBonusPets        = bonusPets.filter { it.effectType == "xp_boost" }
+    val otherEffectPets    = bonusPets.filter { it.effectType != "xp_boost" }
+    val allPetBoostPct     = xpBonusPets.filter { it.boostedSkill == "all" }.sumOf { petPct(it) }
+    val specificBonusPets  = xpBonusPets.filter { it.boostedSkill != "all" && it.boostedSkill.isNotEmpty() }
 
     val activeCapeSkills = Skills.ALL.filter { skillKey ->
         val mult = resolveCapeMultiplier(
@@ -237,7 +242,7 @@ internal fun BonusesTab(
     val showCombined    = boostActive && blessingActive
 
     LazyColumn(modifier = Modifier.fillMaxSize()) {
-        if (boostActive || blessingActive || showAllPetsInBoosts || prestigeBoosts.isNotEmpty()) {
+        if (boostActive || blessingActive || showAllPetsInBoosts || otherEffectPets.isNotEmpty() || prestigeBoosts.isNotEmpty()) {
             item { SlotSectionHeader(stringResource(R.string.bonus_section_boosts)) }
             if (boostActive) {
                 item {
@@ -282,8 +287,17 @@ internal fun BonusesTab(
                     )
                 }
             }
+            items(otherEffectPets, key = { it.id }) { pet ->
+                val pct = petPct(pet)
+                BonusRow(
+                    name  = GameStrings.petName(context, pet.id),
+                    pct   = if (pet.effectType == SESSION_MINUTES_EFFECT) sessionMinutesBoostText(context, pct)
+                            else stringResource(R.string.format_coin_boost_percent, pct),
+                    scope = "",
+                )
+            }
             if (showAllPetsInBoosts) {
-                items(bonusPets.filter { it.boostedSkill == "all" }, key = { it.id }) { pet ->
+                items(xpBonusPets.filter { it.boostedSkill == "all" }, key = { it.id }) { pet ->
                     BonusRow(
                         name  = GameStrings.petName(context, pet.id),
                         pct   = "+${petPct(pet)}%",
