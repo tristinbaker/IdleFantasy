@@ -224,11 +224,11 @@
     <string name="quest_melee_warrior_2_objective">Terminer le Camp des bandits en utilisant uniquement le combat au corps à corps</string>
     <string name="quest_melee_warrior_3_name">Guerrier au corps à corps III</string>
     <string name="quest_melee_warrior_3_objective">Terminer les Ruines de la forteresse en utilisant uniquement le combat au corps à corps</string>
-    <string name="quest_ranger_elite_1_name">Ranger d\'élite I</string>
+    <string name="quest_ranger_elite_1_name">Chasseur d’Élite I</string>
     <string name="quest_ranger_elite_1_objective">Terminer la Grotte des gobelins en utilisant uniquement l\'arc</string>
-    <string name="quest_ranger_elite_2_name">Ranger d\'élite II</string>
+    <string name="quest_ranger_elite_2_name">Chasseur d’Élite II</string>
     <string name="quest_ranger_elite_2_objective">Terminer le Camp des bandits en utilisant uniquement l\'arc</string>
-    <string name="quest_ranger_elite_3_name">Ranger d\'élite III</string>
+    <string name="quest_ranger_elite_3_name">Chasseur d’Élite III</string>
     <string name="quest_ranger_elite_3_objective">Terminer les Ruines de la forteresse en utilisant uniquement l\'arc</string>
     <string name="quest_mage_master_1_name">Maître magicien I</string>
     <string name="quest_mage_master_1_objective">Terminer la Caverne des gobelins en utilisant uniquement la magie</string>
