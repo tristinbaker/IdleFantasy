@@ -1866,7 +1866,7 @@
     <string name="elder_isle_shop_elder_amethyst_desc" formatted="false">Ein Amethyst-Siegelstein. Einbetten für +5 % Essenz der Ältesten.</string>
     <string name="elder_isle_shop_elder_diamond_name">Diamant-Siegelstein</string>
     <string name="elder_isle_shop_elder_diamond_desc" formatted="false">Ein Diamant-Siegelstein. Einbetten für +5 % Ältestenknochen-Beute.</string>
-    <string name="elder_isle_shop_cost">%1$d Essenz</string>
+    <string name="elder_isle_shop_cost">%1$d Essenz der Ältesten</string>
     <string name="elder_isle_armor_master_title">Ältesten Rüstungsmeister</string>
     <string name="elder_isle_lore_master_title">Meister der Überlieferungen</string>
     <string name="lore_fragment_prologue_title">Prolog: Rowans Notiz</string>
@@ -1925,7 +1925,7 @@
     <string name="elder_armor_set_progress">Fortschritt beim Ältesten-Set</string>
     <string name="elder_armor_help">Stelle Ältestenrüstung mit der Schmiedekunst her. Auf diesem Bildschirm kannst du Siegelsteine in deine Rüstungsteile einsetzen.</string>
     <string name="elder_armor_none_title">Noch keine Ältestenrüstung</string>
-    <string name="elder_armor_none_body">Stelle mit der Schmiedekunst dein erstes Teil der Ältestenrüstung her, um den Siegelstein-Einbetter freizuschalten.</string>
+    <string name="elder_armor_none_body">Stelle mit der Schmiedekunst dein erstes Teil der Ältestenrüstung her, um den Siegel Einbetter freizuschalten.</string>
     <string name="elder_armor_owned">Im Besitz: %1$d</string>
     <plurals name="elder_armor_slot_count">
         <item quantity="one">%1$d slot</item>
@@ -1950,7 +1950,7 @@
     <string name="elder_quest_act_3">Akt III: Die Siegelstätte</string>
     <string name="elder_quest_act_4">Akt IV: Der letzte Älteste</string>
     <string name="elder_quest_act1_first_steps_title">Die ersten Schritte</string>
-    <string name="elder_quest_act1_first_steps_objective">Schließe Strand & Klippen 8-mal ab, damit Rowan sicher am Ufer entlanggehen kann.</string>
+    <string name="elder_quest_act1_first_steps_objective">Schließe Strand &amp; Klippen 8-mal ab, damit Rowan sicher am Ufer entlanggehen kann.</string>
     <string name="elder_quest_act1_first_steps_reward">Enthüllt die bewohnte Vergangenheit der Insel.</string>
     <string name="elder_quest_act1_rowans_cache_title">Rowans Vorrat</string>
     <string name="elder_quest_act1_rowans_cache_objective">Liefere 500 Mythriterz. Rowan benötigt es für die Reparatur ihrer Werkstatt.</string>
@@ -1962,7 +1962,7 @@
     <string name="elder_quest_act2_cutting_vines_objective">Schließe den Alten Wald 15-mal ab, um die Ruinen der Bibliothek zu erreichen.</string>
     <string name="elder_quest_act2_cutting_vines_reward">Ein erster Einblick in das Große Ritual.</string>
     <string name="elder_quest_act2_library_salvage_title">Die Bibliothek sichern</string>
-    <string name="elder_quest_act2_library_salvage_objective">Sammle 800 Abgrund-Erz, um die einstürzenden Regale abzustützen.</string>
+    <string name="elder_quest_act2_library_salvage_objective">Sammle 800 Erz der Tiefe, um die einstürzenden Regale abzustützen.</string>
     <string name="elder_quest_act2_library_salvage_reward">Rowan kann nun die Schrift der Ältesten entziffern.</string>
     <string name="elder_quest_act2_first_armor_title">Wie die Ältesten</string>
     <string name="elder_quest_act2_first_armor_objective">Stelle 4 Teile Küstenrüstung her. Die Ältesten trugen etwas, das dieser Rüstung unheimlich ähnlich sah.</string>
