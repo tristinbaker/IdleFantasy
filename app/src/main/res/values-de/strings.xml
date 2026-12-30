@@ -1916,7 +1916,7 @@
     <string name="elder_armor_queue_full">Herstellungskosten Warteschlange ist voll (3).</string>
     <string name="elder_armor_missing_stone">Du besitzt diesen Siegelstein nicht.</string>
     <string name="elder_armor_stone_embedded">Bette %1$s in %2$s ein.</string>
-    <string name="elder_armor_sigil_embedder">Siegel Einbetter</string>
+    <string name="elder_armor_sigil_embedder">Siegelstein-Einsetzer</string>
     <string name="elder_armor_sigil_empty">Leerer Sockel</string>
     <string name="elder_armor_sigil_change">Verändere</string>
     <string name="elder_armor_sigil_embed">Bette ein</string>
@@ -1928,9 +1928,9 @@
     <string name="elder_armor_none_body">Stelle mit der Schmiedekunst dein erstes Teil der Ältestenrüstung her, um den Siegel Einbetter freizuschalten.</string>
     <string name="elder_armor_owned">Im Besitz: %1$d</string>
     <plurals name="elder_armor_slot_count">
-        <item quantity="one">%1$d slot</item>
-        <item quantity="other">%1$d slots</item>
-    </plurals> <!-- untranslated -->
+        <item quantity="one">%1$d Sockel</item>
+        <item quantity="other">%1$d Sockel</item>
+    </plurals>
     <string name="elder_armor_embed_help">Setze Siegelsteine in deine Ältestenrüstung ein, um dauerhafte Boni zu erhalten. Beim Austausch eines Steins wird der vorherige in dein Inventar zurückgelegt.</string>
     <string name="elder_sigil_effect_ruby" formatted="false">+5 % Münzbeute</string>
     <string name="elder_sigil_effect_sapphire" formatted="false">+5 % EP-Gewinn</string>
