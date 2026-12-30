@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1798650582300
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1798650517540
+      },
+      "versions": {
+        "ba375f89611174e1ea73aacf2b205d175b6db41058597c501dd676092b3b2d5c": null,
+        "19ee16c6ad69876a7755527a5af743425b34c070fd427dfa2c30c1735c52aa4b": {
+          "added": 1798650517540,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_245000.apk",
+            "sha256": "19ee16c6ad69876a7755527a5af743425b34c070fd427dfa2c30c1735c52aa4b",
+            "size": 14610206
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.4.5",
+            "versionCode": 245000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Bonuses page now shows Nullwing's session time cut and Golden Goose's coin boost correctly\n• The hidden 365-day achievement is now called Committed so it no longer shares a name with Veteran\n• Elder Isle Shop, Isle Quests and Elder Armor Master text can now be translated, and worker cards show translated Agility course names (thanks fulmeek)\n• Skills tabs now scroll sideways so long translated labels no longer wrap (thanks fulmeek)\n• French translations expanded (thanks widowild1)\n"
+          }
+        }
+      }
+    }
+  }
+}

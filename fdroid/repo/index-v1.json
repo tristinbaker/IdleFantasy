@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798503264473,
+    "timestamp": 1798650582300,
     "version": 30000,
     "name": "Idle Fantasy",
     "icon": "icon.png",
@@ -20,15 +20,15 @@
       "categories": [
         "Games"
       ],
-      "suggestedVersionName": "2.4.4",
-      "suggestedVersionCode": "244000",
+      "suggestedVersionName": "2.4.5",
+      "suggestedVersionCode": "245000",
       "issueTracker": "https://github.com/tristinbaker/IdleFantasy/issues",
       "liberapay": "tristinbaker_",
       "license": "GPL-3.0-only",
       "sourceCode": "https://github.com/tristinbaker/IdleFantasy",
       "added": 1781744235667,
       "packageName": "com.tristinbaker.idlefantasy",
-      "lastUpdated": 1798503217077,
+      "lastUpdated": 1798650517540,
       "localized": {
         "en-US": {
           "description": "Idle Fantasy is a free and open source offline idle RPG inspired by classic MMORPGs. Train skills, fight in dungeons, craft gear, and complete quests. No internet connection, account, or ads required.\n\n<b>Features</b>\n\n\u2022 <b>23 trainable skills</b>: Mining, Fishing, Woodcutting, Farming, Thieving, Smithing, Cooking, Fletching, Crafting, Firemaking, Runecrafting, Herblore, Construction, Prayer, Mercantile, Agility, Slayer, Attack, Strength, Defense, Ranged, Magic, and Hitpoints\n\n\u2022 <b>Session-based training</b>: Start a session and close the app. Come back up to an hour later to collect your loot and XP. Agility reduces session time.\n\n\u2022 <b>37 dungeons</b>: Fight solo bosses and enemies to earn combat XP, coins, and rare drops. Equip weapons and armour to deal more damage.\n\n\u2022 <b>Crafting system</b>: Smelt bars, cook fish, fletch bows and arrows, craft jewellery. Consume gathered materials and earn XP and items.\n\n\u2022 <b>Prayer</b>: Bury bones collected from combat to earn Prayer XP.\n\n\u2022 <b>Equipment system</b>: Equip weapons, armour, tools, and jewellery to boost stats and skill efficiency.\n\n\u2022 <b>Quest system</b>: 195 quests spanning all skills. Earn XP rewards on completion.\n\n\u2022 <b>Pet system</b>: Rare pets can drop while training skills. Each pet provides a permanent XP boost to their linked skill.\n\n\u2022 <b>Achievements</b>: Track milestones across levelling, combat, quests, and collections.\n\n\u2022 <b>NPC Shop</b>: Buy supplies and sell your gathered resources for coins.\n\n\u2022 <b>No ads. No accounts. No internet required.</b> Your save data stays on your device.\n\n\u2022 <b>Translations</b>: Partial and full translations available for 24 languages.\n\nIdle Fantasy is free software released under the GPL-3.0 licence. Source code is available on the project repository.\n\n<b>Get updates faster</b>\n\nAdd the official Idle Fantasy repository to F-Droid to receive updates as soon as they are released, instead of waiting for the main F-Droid index to catch up.\n\n1. Open F-Droid and go to Settings \u2192 Repositories\n2. Tap + and paste: https://idlefantasy.tristinbaker.xyz/fdroid/repo\n3. Search for Idle Fantasy, open the app page, and under Repositories set Idle Fantasy as the preferred source.\n",
@@ -53,7 +53,7 @@
             "9.png"
           ],
           "summary": "Idle RPG: train skills, fight dungeons, craft gear. No ads, no accounts.",
-          "whatsNew": "\u2022 Pet Arena pet cards no longer squeeze the pet name into a thin column in languages with long button labels\n\u2022 XP blessing multipliers now show 3 decimals so the Church and session summary agree (e.g. \u00d71.575)\n\u2022 Batch crafts like arrows now show how many items a craft makes, e.g. \"Makes 900 (60 crafts of 15)\"\n\u2022 Slayer Foretell button now sits above the foretold tasks so it no longer moves after each tap\n\u2022 The Enchant tab now explains that the Ancient Signet can't be enchanted (thanks dsribalaji)\n"
+          "whatsNew": "\u2022 Bonuses page now shows Nullwing's session time cut and Golden Goose's coin boost correctly\n\u2022 The hidden 365-day achievement is now called Committed so it no longer shares a name with Veteran\n\u2022 Elder Isle Shop, Isle Quests and Elder Armor Master text can now be translated, and worker cards show translated Agility course names (thanks fulmeek)\n\u2022 Skills tabs now scroll sideways so long translated labels no longer wrap (thanks fulmeek)\n\u2022 French translations expanded (thanks widowild1)\n"
         }
       }
     }
@@ -61,9 +61,9 @@
   "packages": {
     "com.tristinbaker.idlefantasy": [
       {
-        "added": 1798503217077,
-        "apkName": "com.tristinbaker.idlefantasy_244000.apk",
-        "hash": "ba375f89611174e1ea73aacf2b205d175b6db41058597c501dd676092b3b2d5c",
+        "added": 1798650517540,
+        "apkName": "com.tristinbaker.idlefantasy_245000.apk",
+        "hash": "19ee16c6ad69876a7755527a5af743425b34c070fd427dfa2c30c1735c52aa4b",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -75,7 +75,7 @@
         "packageName": "com.tristinbaker.idlefantasy",
         "sig": "e83cc5b410f2aca2b487e5af7883d581",
         "signer": "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010",
-        "size": 14536266,
+        "size": 14610206,
         "targetSdkVersion": 35,
         "uses-permission": [
           [
@@ -107,8 +107,8 @@
             null
           ]
         ],
-        "versionCode": 244000,
-        "versionName": "2.4.4"
+        "versionCode": 245000,
+        "versionName": "2.4.5"
       },
       {
         "added": 1790270939945,
