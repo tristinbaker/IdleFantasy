@@ -133,6 +133,7 @@ def add_static_pages():
             ("quests", PageInfo("Quests", "Quests.md", gen_quests)),
             ("main_story", PageInfo("Main Story", "MainStory.md", gen_main_story)),
             ("titles", PageInfo("Titles", "Titles.md", gen_titles)),
+            ("hats", PageInfo("Hats", "Hats.md", gen_hats)),
             ("achievements", PageInfo("Achievements", "Achievements.md", gen_achievements)),
             ("seasonal_events", PageInfo("Seasonal Events", "SeasonalEvents.md", gen_seasonal_events)),
         ]],
@@ -2544,6 +2545,59 @@ def gen_titles() -> str:
         skill_table=skill_table,
         guild_table=guild_table,
         other_table=other_table,
+    )
+
+
+# Mirrored from data/model/Hats.kt (BOSS_CROWN_CHANCE, AWAKENED_CROWN_CHANCE), as 1-in-N odds
+HAT_BOSS_CROWN_ODDS = 5_000
+HAT_AWAKENED_CROWN_ODDS = 10_000
+HAT_SPRITES = SPRITES / "characters" / "generic"
+
+
+def gen_hats() -> str:
+    def hat_image(path: Path, name: str) -> str:
+        return html_image(path, name, width=60)
+
+    def odds(n: int) -> str:
+        return f"1 in {n:,}"
+
+    def crown_name(boss: str) -> str:
+        return STRINGS.get_string("hat_crown_name", boss)
+
+    santa = HAT_SPRITES / "crown" / "santa_hat.png"
+    santa_table = table(["Hat", "Name", "How to get it"],
+                        [[hat_image(santa, "Santa Hat"), STRINGS.get_string("hat_santa_hat"), "Every player owns it"]])
+
+    tower = HAT_SPRITES / "crown" / "crown.png"
+    tower_table = table(["Hat", "Name", "How to get it"],
+                        [[hat_image(tower, "Tower Crown"), STRINGS.get_string("hat_tower_crown"),
+                          f"Reach floor 1,000 of the Infinite Tower (see {link('guide_the_infinite_tower')})"]])
+
+    # Crowns are listed from their sprites, so a new boss crown shows up here once its art ships.
+    bosses = load("raid_bosses.json")
+    assert isinstance(bosses, dict)
+    crown_dir = HAT_SPRITES / "hats"
+    boss_rows, awakened_rows = [], []
+    for boss_id in bosses:
+        sprite = crown_dir / f"crown_{boss_id}.png"
+        if sprite.is_file():
+            name = crown_name(boss_name(boss_id))
+            boss_rows.append([hat_image(sprite, name), name, link(boss_id), odds(HAT_BOSS_CROWN_ODDS)])
+        awakened = crown_dir / f"crown_awakened_{boss_id}.png"
+        if awakened.is_file():
+            awakened_boss = STRINGS.get_string(f"boss_awakened_{boss_id}_name")
+            name = crown_name(awakened_boss)
+            awakened_rows.append([hat_image(awakened, name), name, awakened_boss, odds(HAT_AWAKENED_CROWN_ODDS)])
+
+    return get_template("miscellaneous/hats").format(
+        santa_table=santa_table,
+        tower_table=tower_table,
+        bosses_link=link("bosses"),
+        trials_link=link("trials"),
+        boss_chance=odds(HAT_BOSS_CROWN_ODDS),
+        awakened_chance=odds(HAT_AWAKENED_CROWN_ODDS),
+        boss_table=table(["Hat", "Name", "Boss", "Drop chance"], boss_rows),
+        awakened_table=table(["Hat", "Name", "Boss", "Drop chance"], awakened_rows),
     )
 
 
