@@ -20,7 +20,7 @@
     <string name="item_platinum_ore_name">Platinum Ore</string> <!-- untranslated -->
     <string name="item_platinum_ore_desc">A rare platinum ore used for platinum bars.</string> <!-- untranslated -->
     <string name="item_runite_ore_name">Runiet erts</string>
-    <string name="item_runite_ore_desc">Het zeldzaamste mijnbare erts, gebruikt voor de sterkste uitrusting.</string>
+    <string name="item_runite_ore_desc">Het zeldzaamste delfbare erts, gebruikt voor de sterkste uitrusting.</string>
     <string name="item_rune_essence_name">Runen essentie</string>
     <string name="item_rune_essence_desc">Ruwe magische steen gebruikt om alle soorten runen te maken.</string>
 
