@@ -238,7 +238,7 @@ private fun DrawScope.drawResident(context: Context, state: HouseUiState, cell: 
     drawPath(layers.head, shifted = true)
     drawPath(layers.beard, shifted = true)
     drawPath(layers.action, shifted = false)
-    val headwear = headwearFor(state.characterCrowned) ?: return
+    val headwear = headwearFor(state.characterHat) ?: return
     loadLayer(context, headwear.path)?.let { hat ->
         drawImage(hat, srcOffset = IntOffset(0, 0), srcSize = IntSize(headwear.w, headwear.h),
             dstOffset = dstOff + IntOffset((headwear.x * w / CharacterLayerPaths.FRAME_W).toInt(), (headwear.y(layers.smallRace) * h / CharacterLayerPaths.FRAME_H).toInt()),
@@ -983,7 +983,7 @@ private fun ResidentOverlay(state: HouseUiState, viewModel: HouseViewModel, cell
         eyeStyle   = state.characterEyeStyle,
         beardStyle = state.characterBeardStyle,
         beardColor = state.characterBeardColor,
-        crowned    = state.characterCrowned,
+        hat        = state.characterHat,
         modifier   = Modifier
             // offset, not padding: the sprite is wider than a cell, so a spot in the two
             // leftmost columns puts this x below zero (negative padding crashes, issue on 1.14.4).

@@ -30,6 +30,7 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import com.fantasyidler.data.model.Hats
 import com.fantasyidler.ui.components.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -37,7 +38,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Switch
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -49,7 +49,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -219,6 +221,42 @@ private fun ColorSwatch(color: Color, selected: Boolean, onClick: () -> Unit) {
     }
 }
 
+/** One hat in the picker: its sprite, a black silhouette with "???" when not yet found, or "None". */
+@Composable
+private fun HatThumbnail(def: Hats.Def?, owned: Boolean, selected: Boolean, onClick: () -> Unit) {
+    val context = LocalContext.current
+    val bmp     = remember(def?.sprite) { def?.let { loadAsset(context, it.sprite) } }
+    val border  = if (selected) MaterialTheme.colorScheme.primary
+                  else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+    Box(
+        modifier = Modifier
+            .size(STYLE_THUMB_W, STYLE_THUMB_H)
+            .clip(RoundedCornerShape(4.dp))
+            .border(if (selected) 2.dp else 1.dp, border, RoundedCornerShape(4.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .clickable(enabled = owned, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (bmp == null) {
+            Text(stringResource(R.string.appearance_hat_none), style = MaterialTheme.typography.labelSmall)
+        } else {
+            Canvas(modifier = Modifier.fillMaxSize().padding(6.dp)) {
+                val scale = minOf(size.width / bmp.width, size.height / bmp.height).toInt().coerceAtLeast(1)
+                val w = bmp.width * scale
+                val h = bmp.height * scale
+                drawImage(
+                    bmp,
+                    dstOffset     = IntOffset(((size.width - w) / 2).toInt(), ((size.height - h) / 2).toInt()),
+                    dstSize       = IntSize(w, h),
+                    filterQuality = FilterQuality.None,
+                    colorFilter   = if (owned) null else ColorFilter.tint(Color.Black.copy(alpha = 0.85f), BlendMode.SrcIn),
+                )
+            }
+            if (!owned) Text(stringResource(R.string.appearance_hat_locked), style = MaterialTheme.typography.labelSmall, color = Color.White)
+        }
+    }
+}
+
 // ── Section label helper ─────────────────────────────────────────────────────
 
 @Composable
@@ -248,10 +286,10 @@ fun CharacterCustomizationSheet(
     initialEye:       Int,
     initialBeard:     Int,
     initialBeardColor: String,
-    /** Tower summit crown earned: shows the Show crown switch. */
-    crownUnlocked:    Boolean = false,
-    initialShowCrown: Boolean = true,
-    onSave:   (skin: Int, hair: Int, hairColor: String, eye: Int, beard: Int, beardColor: String, race: String, useToken: Boolean, showCrown: Boolean) -> Unit,
+    /** Every hat with whether it's owned; unowned ones show as silhouettes. */
+    hatOptions:       List<Pair<Hats.Def, Boolean>> = emptyList(),
+    initialHat:       String? = null,
+    onSave:   (skin: Int, hair: Int, hairColor: String, eye: Int, beard: Int, beardColor: String, race: String, useToken: Boolean, hat: String?) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -262,7 +300,7 @@ fun CharacterCustomizationSheet(
     var showRaceConfirm by remember { mutableStateOf(false) }
     var skin           by remember { mutableIntStateOf(initialSkin) }
     var hair           by remember { mutableIntStateOf(initialHair) }
-    var showCrown      by remember { mutableStateOf(initialShowCrown) }
+    var hat            by remember { mutableStateOf(initialHat) }
     var hairColor      by remember { mutableStateOf(initialHairColor) }
     var eye            by remember { mutableIntStateOf(initialEye) }
     var beard          by remember { mutableIntStateOf(initialBeard) }
@@ -329,7 +367,8 @@ fun CharacterCustomizationSheet(
                     beardStyle = beard,
                     beardColor = beardColor,
                     modifier   = Modifier.matchParentSize(),
-                    crowned    = crownUnlocked && showCrown,
+                    hat        = hat,
+                    seasonalHat = false,
                 )
             }
 
@@ -514,23 +553,24 @@ fun CharacterCustomizationSheet(
                 }
             }
 
-            // ── Crown (only once the Tower summit is reached) ────────────────
-            if (crownUnlocked) {
-                Spacer(Modifier.height(8.dp))
-                Row(
-                    modifier          = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable { showCrown = !showCrown }
-                        .padding(horizontal = 4.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
+            // ── Hat ──────────────────────────────────────────────────────────
+            if (hatOptions.isNotEmpty()) {
+                AppearanceSection(stringResource(R.string.appearance_hat)) {
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        contentPadding        = PaddingValues(horizontal = 4.dp),
+                    ) {
+                        item { HatThumbnail(def = null, owned = true, selected = hat == null, onClick = { hat = null }) }
+                        items(hatOptions) { (def, owned) ->
+                            HatThumbnail(def = def, owned = owned, selected = hat == def.id, onClick = { if (owned) hat = def.id })
+                        }
+                    }
                     Text(
-                        text     = stringResource(R.string.appearance_show_crown),
-                        style    = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.weight(1f),
+                        text     = hat?.let { GameStrings.hatName(context, it) } ?: stringResource(R.string.appearance_hat_none),
+                        style    = MaterialTheme.typography.bodySmall,
+                        color    = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 4.dp, top = 6.dp),
                     )
-                    Switch(checked = showCrown, onCheckedChange = { showCrown = it })
                 }
             }
 
@@ -539,7 +579,7 @@ fun CharacterCustomizationSheet(
             Button(
                 onClick  = {
                     if (selectedRace != originalRace && !raceLocked) showRaceConfirm = true
-                    else onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, showCrown)
+                    else onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, hat)
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -583,25 +623,25 @@ fun CharacterCustomizationSheet(
                         when {
                             ironman -> TextButton(onClick = {
                                 showRaceConfirm = false
-                                onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, showCrown)
+                                onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, hat)
                             }) { Text(stringResource(R.string.appearance_save)) }
                             else -> Column(horizontalAlignment = Alignment.End) {
                                 if (canToken) {
                                     TextButton(onClick = {
                                         showRaceConfirm = false
-                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, true, showCrown)
+                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, true, hat)
                                     }) { Text(stringResource(R.string.race_change_pay_token, raceChangeTokens)) }
                                 }
                                 if (canCoins) {
                                     TextButton(onClick = {
                                         showRaceConfirm = false
-                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, showCrown)
+                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, hat)
                                     }) { Text(stringResource(R.string.race_change_pay_coins)) }
                                 }
                                 if (BuildConfig.DEBUG) {
                                     TextButton(onClick = {
                                         showRaceConfirm = false
-                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, showCrown)
+                                        onSave(skin, hair, hairColor, eye, beard, beardColor, selectedRace, false, hat)
                                     }) { Text("[Debug] Change (Free)") }
                                 }
                             }

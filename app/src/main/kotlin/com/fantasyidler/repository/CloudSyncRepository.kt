@@ -242,8 +242,8 @@ class CloudSyncRepository @Inject constructor(
                         if (cloud != null && hasProgress(decode(cloud.data))) raiseConflict(st, bundle, cloud)
                         else push(st, bundle, hash, remote?.revision ?: 0L, trigger)
                     }
-                    Action.PULL     -> pull(st)
-                    Action.CONFLICT -> raiseConflict(st, bundle, api.download(serverUrl(st.server), st.key) ?: return@withLock false)
+                    Action.PULL     -> pull(st, bundle, hash, trigger)
+                    Action.CONFLICT -> conflictOrReplace(st, bundle, hash, api.download(serverUrl(st.server), st.key) ?: return@withLock false, trigger)
                 }
                 true
             } catch (e: IOException) {
@@ -266,18 +266,34 @@ class CloudSyncRepository @Inject constructor(
             ))
             // Another device uploaded since the check: decide again against what it stored.
             is CloudSyncApi.UploadResult.Conflict ->
-                if (st.unpushed && hash != st.hash) raiseConflict(st, bundle, api.download(serverUrl(st.server), st.key) ?: return)
-                else pull(st)
+                if (st.unpushed && hash != st.hash) conflictOrReplace(st, bundle, hash, api.download(serverUrl(st.server), st.key) ?: return, trigger)
+                else pull(st, bundle, hash, trigger)
         }
     }
 
-    private suspend fun pull(st: CloudSyncState) {
+    private suspend fun pull(st: CloudSyncState, bundle: SyncBundle, hash: String, trigger: Trigger) {
         val remote = api.download(serverUrl(st.server), st.key) ?: return
-        applyRemote(st, remote)
+        val cloud = decodeOrNull(remote.data) ?: return replaceUnreadable(st, bundle, hash, remote, trigger)
+        applyRemote(st, remote, cloud)
     }
 
-    private suspend fun applyRemote(st: CloudSyncState, remote: CloudSyncApi.RemoteSave) {
-        saveSlots.applyBundle(decode(remote.data))
+    private suspend fun conflictOrReplace(st: CloudSyncState, bundle: SyncBundle, hash: String, remote: CloudSyncApi.RemoteSave, trigger: Trigger) {
+        if (decodeOrNull(remote.data) == null) replaceUnreadable(st, bundle, hash, remote, trigger)
+        else raiseConflict(st, bundle, remote)
+    }
+
+    /**
+     * A cloud copy that won't decode (an upload cut off before the server checked) holds nothing
+     * to keep, so saves with progress go up over it. A wiped device leaves it alone: picked apart
+     * by hand, it is still the only copy of someone's progress.
+     */
+    private suspend fun replaceUnreadable(st: CloudSyncState, bundle: SyncBundle, hash: String, remote: CloudSyncApi.RemoteSave, trigger: Trigger) {
+        if (saveSlots.isFreshDevice()) throw UnreadableBundleException(null)
+        push(st, bundle, hash, remote.meta.revision, trigger)
+    }
+
+    private suspend fun applyRemote(st: CloudSyncState, remote: CloudSyncApi.RemoteSave, cloud: SyncBundle = decode(remote.data)) {
+        saveSlots.applyBundle(cloud)
         // Hash what the import left behind, which is what the next check exports.
         val applied = hashOf(saveSlots.exportBundle())
         save(st.copy(
@@ -311,7 +327,11 @@ class CloudSyncRepository @Inject constructor(
             save(CloudSyncState(server = st.server))
             _events.tryEmit(Event.Unlinked)
         } else {
-            save(st.copy(lastError = if (e is CloudSyncApi.HttpException) ERROR_SERVER else ERROR_OFFLINE))
+            save(st.copy(lastError = when (e) {
+                is CloudSyncApi.HttpException -> ERROR_SERVER
+                is UnreadableBundleException  -> ERROR_CORRUPT
+                else                          -> ERROR_OFFLINE
+            }))
         }
     }
 
@@ -339,8 +359,11 @@ class CloudSyncRepository @Inject constructor(
         try {
             json.decodeFromString(SyncBundle.serializer(), GZIPInputStream(ByteArrayInputStream(data)).use { it.readBytes() }.decodeToString())
         } catch (e: Exception) {
-            throw IOException("unreadable bundle", e)
+            throw UnreadableBundleException(e)
         }
+
+    private fun decodeOrNull(data: ByteArray): SyncBundle? =
+        try { decode(data) } catch (_: UnreadableBundleException) { null }
 
     /** Content hash ignoring each slot's export timestamp, which changes on every export. */
     internal fun hashOf(bundle: SyncBundle): String {
@@ -384,12 +407,20 @@ class CloudSyncRepository @Inject constructor(
         (try { Settings.Global.getString(context.contentResolver, "device_name") } catch (_: Exception) { null })
             ?.takeIf { it.isNotBlank() } ?: Build.MODEL ?: "Device"
 
+    /** The cloud copy isn't a readable save, as opposed to the server being out of reach. */
+    class UnreadableBundleException(cause: Throwable?) : IOException("unreadable bundle", cause)
+
     companion object {
         const val PERIODIC_MS = 5 * 60_000L
         const val PAIR_CODE_LENGTH = 8
         const val KEY_LENGTH = 20
         const val ERROR_OFFLINE = "offline"
         const val ERROR_SERVER = "server"
+        const val ERROR_CORRUPT = "corrupt"
+
+        /** Errors that won't clear by reconnecting, worth a badge outside Settings. */
+        fun needsAttention(state: CloudSyncState): Boolean =
+            state.enabled && state.lastError in setOf(ERROR_SERVER, ERROR_CORRUPT)
 
         /**
          * What a sync does, given this device's link, the server's revision (null: nothing

@@ -1,3 +1,14 @@
+v2.5.0
+• Cloud sync no longer keeps a save that was cut off mid-upload, and a device with progress replaces an unreadable cloud copy
+• Cloud sync now says when the cloud save can't be read or the server had a problem, instead of always saying it couldn't connect
+• The Settings gear on the Home screen shows a dot when cloud sync needs attention
+• The collect summary now says how many repeat dungeon runs or boss fights were cancelled after a death or loss
+• Trials death note now says "you died" instead of "you fell"
+• Awakened bosses no longer kill you with a crushing blow or an enraged hit when you still had food to eat
+• Hats: wear the Santa Hat all year, show off the Tower Crown, and hunt ultra-rare crowns from every boss
+• German translations for Elder Isle content (thanks fulmeek)
+• Dutch translations expanded
+
 v2.4.5
 • Bonuses page now shows Nullwing's session time cut and Golden Goose's coin boost correctly
 • The hidden 365-day achievement is now called Committed so it no longer shares a name with Veteran

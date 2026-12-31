@@ -31,6 +31,7 @@ import secrets
 import sqlite3
 import threading
 import time
+import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
@@ -60,6 +61,22 @@ def normalize(code):
     """Uppercase, without dashes or spaces; None unless every character is in the alphabet."""
     cleaned = re.sub(r"[\s-]", "", code or "").upper()
     return cleaned if cleaned and all(c in ALPHABET for c in cleaned) else None
+
+
+def is_whole_gzip(data):
+    """True when data is a complete gzip stream with a matching checksum, read in pieces so a
+    small upload can't expand into a huge one in memory."""
+    d = zlib.decompressobj(zlib.MAX_WBITS | 16)
+    tail = data
+    try:
+        while not d.eof:
+            out = d.decompress(tail, 1 << 20)
+            tail = d.unconsumed_tail
+            if not tail and not out:
+                break
+    except zlib.error:
+        return False
+    return d.eof
 
 
 def key_hash(key):
@@ -217,7 +234,12 @@ def make_handler(store, limiter, trust_proxy):
                 else:
                     self.close_connection = True
                 return None
-            return self.rfile.read(length) if length > 0 else b""
+            data = self.rfile.read(length) if length > 0 else b""
+            # A connection that drops mid-upload ends the read early; keeping that would store a cut-off save.
+            if len(data) < length:
+                self.close_connection = True
+                return b""
+            return data
 
         def bearer_key(self):
             auth = self.headers.get("Authorization", "")
@@ -271,6 +293,8 @@ def make_handler(store, limiter, trust_proxy):
                     return self.reply(413, {"error": "too_large"})
                 if not data:
                     return self.reply(400, {"error": "empty"})
+                if not is_whole_gzip(data):
+                    return self.reply(400, {"error": "corrupt"})
                 ok, result = store.store(key, base, device, data)
                 if ok:
                     return self.reply(200, {"revision": result[0], "updated_at": result[1]})

@@ -182,12 +182,6 @@ class TowerViewModel @Inject constructor(
 
         /** Titles for reaching these floors; granted from the best floor like the siege titles. */
         val TITLES = listOf(500 to "tower_skybound", TowerScaling.SUMMIT_FLOOR to "tower_sovereign")
-
-        /** The crown on the character sprite is earned by reaching the top of the climb. */
-        fun crownUnlocked(bestFloor: Int): Boolean = bestFloor >= TowerScaling.SUMMIT_FLOOR
-
-        /** Earned and not switched off in the character editor. */
-        fun crownShown(flags: PlayerFlags): Boolean = crownUnlocked(flags.towerBestFloor) && flags.showCrown
     }
 
     private val _extra = MutableStateFlow(TowerUiState())

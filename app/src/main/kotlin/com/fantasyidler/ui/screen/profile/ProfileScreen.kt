@@ -307,10 +307,10 @@ fun ProfileScreen(
             initialEye        = state.characterEyeStyle,
             initialBeard      = state.characterBeardStyle,
             initialBeardColor = state.characterBeardColor,
-            crownUnlocked     = state.characterCrownUnlocked,
-            initialShowCrown  = state.characterShowCrown,
-            onSave            = { skin, hair, hairColor, eye, beard, beardColor, race, useToken, showCrown ->
-                viewModel.saveAppearance(skin, hair, hairColor, eye, beard, beardColor, race, useToken, showCrown)
+            hatOptions        = state.hatOptions,
+            initialHat        = state.characterHat,
+            onSave            = { skin, hair, hairColor, eye, beard, beardColor, race, useToken, hat ->
+                viewModel.saveAppearance(skin, hair, hairColor, eye, beard, beardColor, race, useToken, hat)
                 showAppearanceSheet = false
             },
             onDismiss         = { showAppearanceSheet = false },

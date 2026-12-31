@@ -2,6 +2,7 @@
 import gzip
 import json
 import os
+import socket
 import tempfile
 import threading
 import unittest
@@ -70,21 +71,45 @@ class SyncServerTest(unittest.TestCase):
 
     def test_an_upload_on_a_stale_revision_is_refused(self):
         key = self.new_key()
-        self.put(key, 0, b"first")
-        self.put(key, 1, b"second", device="PC")
+        self.put(key, 0, gzip.compress(b"first"))
+        self.put(key, 1, gzip.compress(b"second"), device="PC")
 
-        status, body, _ = self.put(key, 1, b"stale")
+        status, body, _ = self.put(key, 1, gzip.compress(b"stale"))
         self.assertEqual(409, status)
         current = json.loads(body)
         self.assertEqual(2, current["revision"])
         self.assertEqual("PC", current["device"])
-        self.assertEqual(b"second", self.call("GET", "/v1/save", key)[1])
+        self.assertEqual(b"second", gzip.decompress(self.call("GET", "/v1/save", key)[1]))
 
     def test_unknown_keys_and_oversized_bundles_are_rejected(self):
         self.assertEqual(401, self.call("GET", "/v1/save/meta", "A" * server.KEY_LEN)[0])
         key = self.new_key()
         status, _, _ = self.put(key, 0, b"x" * (server.MAX_BUNDLE_BYTES + 1))
         self.assertEqual(413, status)
+
+    def test_a_cut_off_or_corrupt_upload_keeps_the_stored_save(self):
+        key = self.new_key()
+        good = gzip.compress(os.urandom(50000))
+        self.put(key, 0, good)
+        self.assertEqual(400, self.put(key, 1, good[:16384])[0])
+        self.assertEqual(400, self.put(key, 1, b"not gzip")[0])
+        flipped = bytearray(good)
+        flipped[-5] ^= 0xFF
+        self.assertEqual(400, self.put(key, 1, bytes(flipped))[0])
+        status, body, headers = self.call("GET", "/v1/save", key)
+        self.assertEqual(good, body)
+        self.assertEqual("1", headers["X-Revision"])
+
+    def test_a_dropped_connection_mid_upload_stores_nothing(self):
+        key = self.new_key()
+        body = gzip.compress(os.urandom(50000))
+        port = self.httpd.server_address[1]
+        with socket.create_connection(("127.0.0.1", port)) as s:
+            s.sendall((f"PUT /v1/save HTTP/1.1\r\nHost: x\r\nAuthorization: Bearer {key}\r\n"
+                       f"X-Base-Revision: 0\r\nContent-Length: {len(body)}\r\n\r\n").encode() + body[:16384])
+            s.shutdown(socket.SHUT_WR)
+            s.recv(4096)
+        self.assertEqual(404, self.call("GET", "/v1/save/meta", key)[0])
 
     def test_a_pairing_code_hands_over_the_key_once(self):
         key = self.new_key()
@@ -100,14 +125,14 @@ class SyncServerTest(unittest.TestCase):
 
     def test_keys_are_stored_hashed(self):
         key = self.new_key()
-        self.put(key, 0, b"bundle")
+        self.put(key, 0, gzip.compress(b"bundle"))
         db_path = os.path.join(self.tmp.name, "sync.db")
         raw = open(db_path, "rb").read() + (open(db_path + "-wal", "rb").read() if os.path.exists(db_path + "-wal") else b"")
         self.assertNotIn(key.encode(), raw)
 
     def test_delete_forgets_the_key(self):
         key = self.new_key()
-        self.put(key, 0, b"bundle")
+        self.put(key, 0, gzip.compress(b"bundle"))
         self.assertEqual(204, self.call("DELETE", "/v1/save", key)[0])
         self.assertEqual(401, self.call("GET", "/v1/save/meta", key)[0])
 

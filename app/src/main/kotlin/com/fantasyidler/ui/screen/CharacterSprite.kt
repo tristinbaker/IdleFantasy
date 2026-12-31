@@ -1,5 +1,6 @@
 package com.fantasyidler.ui.screen
 
+import com.fantasyidler.data.model.Hats
 import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
@@ -26,34 +27,18 @@ private val SMALL_RACES = setOf("halfling", "gnome", "dwarf")
 private val HGD_RACES   = setOf("halfling", "gnome", "dwarf")
 private val ELF_GNOME   = setOf("elf", "gnome")
 
-/**
- * The Tower summit crown (13x7). It sits on the head itself, not the hair, so every style
- * shares one spot: head top is row 12 for most races and 14 for the small ones.
- */
-internal object CrownLayer {
-    const val PATH = "sprites/characters/generic/crown/crown.png"
-    const val W = 13
-    const val H = 7
-    const val X = 23
-    fun y(smallRace: Boolean): Int = if (smallRace) 9 else 7
-}
-
 /** One hat drawn over the head: [y] is for most races, small races sit 2 rows lower. */
 internal data class Headwear(val path: String, val w: Int, val h: Int, val x: Int, private val y: Int) {
     fun y(smallRace: Boolean): Int = if (smallRace) y + 2 else y
 }
 
-private val CROWN      = Headwear(CrownLayer.PATH, CrownLayer.W, CrownLayer.H, CrownLayer.X, CrownLayer.y(false))
-private val SANTA_HAT  = Headwear("sprites/characters/generic/crown/santa_hat.png", 25, 14, 20, 1)
+private fun Hats.Def.headwear() = Headwear(sprite, w, h, x, y)
 
-/** The Santa hat replaces the crown (or bare head) on December 25, by the device's local date. */
-internal fun headwearFor(crowned: Boolean): Headwear? {
+/** The worn hat, except that everyone wears the Santa Hat on December 25 (device local date). */
+internal fun headwearFor(hatId: String?, seasonal: Boolean = true): Headwear? {
     val today = LocalDate.now()
-    return when {
-        today.monthValue == 12 && today.dayOfMonth == 25 -> SANTA_HAT
-        crowned -> CROWN
-        else    -> null
-    }
+    val id = if (seasonal && today.monthValue == 12 && today.dayOfMonth == 25) Hats.SANTA else hatId
+    return Hats.def(id)?.headwear()
 }
 
 internal fun loadLayer(context: Context, path: String): ImageBitmap? =
@@ -127,8 +112,10 @@ fun CharacterSprite(
     beardStyle:  Int,
     beardColor:  String,
     modifier:    Modifier = Modifier,
-    /** Draws the Tower summit crown on top (floor 1,000 reached). */
-    crowned:     Boolean = false,
+    /** Worn hat id ([Hats]); null is bare-headed. */
+    hat:         String? = null,
+    /** False in the character editor, so its preview shows the picked hat even on December 25. */
+    seasonalHat: Boolean = true,
 ) {
     val context    = LocalContext.current
     val raceKey    = race.lowercase()
@@ -165,7 +152,7 @@ fun CharacterSprite(
     val headBmp   = remember(headPath)   { headPath?.let  { loadLayer(context, it) } }
     val beardBmp  = remember(beardPath)  { beardPath?.let { loadLayer(context, it) } }
     val actionBmp = remember(actionPath) { loadLayer(context, actionPath) }
-    val headwear  = headwearFor(crowned)
+    val headwear  = headwearFor(hat, seasonalHat)
     val hatBmp    = remember(headwear)   { headwear?.let { loadLayer(context, it.path) } }
 
     var eyeFrame by remember { mutableIntStateOf(0) }

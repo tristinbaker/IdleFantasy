@@ -372,6 +372,28 @@ class PlayerRepository @Inject constructor(
         return result
     }
 
+    fun readHats(player: Player): HatsState = readFeature(player, FeatureKeys.HATS, HatsState.serializer(), HatsState())
+
+    /** The hat [player]'s character wears (before the December 25 Santa Hat display rule). */
+    fun wornHat(player: Player, flags: PlayerFlags): String? = Hats.worn(readHats(player), flags)
+
+    suspend fun getHats(): HatsState = getFeature(FeatureKeys.HATS, HatsState.serializer(), HatsState())
+
+    /** Rolls [bossKey]'s crown for one won fight; the hat when it's newly found, else null. */
+    suspend fun rollBossCrown(bossKey: String, random: kotlin.random.Random = kotlin.random.Random.Default): Hats.Def? {
+        val (def, chance) = Hats.crownDrop(bossKey) ?: return null
+        if (random.nextDouble() >= chance) return null
+        var found = false
+        updateFeature(FeatureKeys.HATS, HatsState.serializer(), HatsState()) { state ->
+            if (def.id in state.owned) state else state.copy(owned = state.owned + def.id).also { found = true }
+        }
+        return def.takeIf { found }
+    }
+
+    /** The character editor's hat pick; from here on it replaces the old Show crown switch. */
+    suspend fun equipHat(id: String?) =
+        updateFeature(FeatureKeys.HATS, HatsState.serializer(), HatsState()) { it.copy(equipped = id, chosen = true) }
+
     /** One feature's state from [Player.featureState]; [default] when absent or unreadable. */
     fun <T> readFeature(player: Player, key: String, serializer: KSerializer<T>, default: T): T =
         FeatureState.read(json, player.featureState, key, serializer, default)
@@ -921,6 +943,29 @@ class PlayerRepository @Inject constructor(
         if (flags.activeBossRepeatTotal > 0) {
             updateFlagsUnlocked(flags.copy(activeBossRepeatIndex = 0, activeBossRepeatTotal = 0, activeBossRepeatSnapshot = null))
         }
+    }
+
+    /** Ends a boss repeat run the last fight lost, keeping the fights it cancelled for the collect summary. */
+    internal suspend fun stopBossRepeatOnLossUnlocked() {
+        val flags = getFlagsUnlocked()
+        val left = flags.activeBossRepeatTotal - flags.activeBossRepeatIndex
+        if (left > 0) updateFeatureUnlocked(FeatureKeys.REPEAT_STOPPED, RepeatStopped.serializer(), RepeatStopped()) { it.copy(bossFights = left) }
+        clearActiveBossRepeatUnlocked()
+    }
+
+    /** Ends a dungeon repeat run the last run died in, keeping the runs it cancelled for the collect summary. */
+    internal suspend fun stopDungeonRepeatOnDeathUnlocked() {
+        val flags = getFlagsUnlocked()
+        val left = flags.activeDungeonRepeatTotal - flags.activeDungeonRepeatIndex
+        if (left > 0) updateFeatureUnlocked(FeatureKeys.REPEAT_STOPPED, RepeatStopped.serializer(), RepeatStopped()) { it.copy(dungeonRuns = left) }
+        clearActiveDungeonRepeatUnlocked()
+    }
+
+    /** The repeat runs cancelled since the last collect, reset so each summary reports them once. */
+    suspend fun takeRepeatStopped(): RepeatStopped = playerMutex.withLock {
+        val stopped = readFeature(getOrCreatePlayer(), FeatureKeys.REPEAT_STOPPED, RepeatStopped.serializer(), RepeatStopped())
+        if (stopped != RepeatStopped()) updateFeatureUnlocked(FeatureKeys.REPEAT_STOPPED, RepeatStopped.serializer(), RepeatStopped()) { RepeatStopped() }
+        stopped
     }
 
     /** Stops an in-progress dungeon repeat run (e.g. on abandon) so it doesn't leave stale "N/M" progress behind. */

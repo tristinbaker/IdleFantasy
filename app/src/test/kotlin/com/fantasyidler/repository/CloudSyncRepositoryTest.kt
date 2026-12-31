@@ -303,4 +303,53 @@ class CloudSyncRepositoryTest {
         sync.resolveConflict(keepCloud = true)
         assertEquals(500L, playerRepo.getOrCreatePlayer().coins)
     }
+
+    /** What a server that kept a cut-off upload hands back. */
+    private fun cloudCopyCutOff() {
+        server.data = server.data!!.copyOf(server.data!!.size / 2)
+        server.revision++
+    }
+
+    @Test
+    fun `a cut-off cloud copy is replaced by a device with progress`() = runBlocking {
+        setCoins(500L)
+        sync.turnOn()
+        sync.sync(CloudSyncRepository.Trigger.BACKGROUND)
+        cloudCopyCutOff()
+
+        assertTrue(sync.sync(CloudSyncRepository.Trigger.FOREGROUND))
+
+        assertEquals(3L, server.revision)
+        assertEquals(500L, json.decodeFromString<PlayerExport>(uploaded().slots.getValue(1)).coins)
+        assertEquals("", sync.state.value.lastError)
+    }
+
+    @Test
+    fun `a cut-off cloud copy doesn't ask even with play on this device`() = runBlocking {
+        setCoins(500L)
+        sync.turnOn()
+        cloudCopyCutOff()
+        setCoins(800L)
+
+        assertTrue(sync.sync(CloudSyncRepository.Trigger.PERIODIC))
+
+        assertNull(sync.conflict.value)
+        assertEquals(800L, json.decodeFromString<PlayerExport>(uploaded().slots.getValue(1)).coins)
+    }
+
+    @Test
+    fun `a wiped device leaves a cut-off cloud copy alone and reports it`() = runBlocking {
+        setCoins(500L)
+        sync.turnOn()
+        cloudCopyCutOff()
+        val cutOff = server.data
+        db.playerDao().upsert(playerRepo.getOrCreatePlayer().copy(coins = 0L, skillLevels = "{}", skillXp = "{}"))
+
+        assertFalse(sync.sync(CloudSyncRepository.Trigger.FOREGROUND))
+
+        assertEquals(2L, server.revision)
+        assertTrue(cutOff.contentEquals(server.data))
+        assertEquals(CloudSyncRepository.ERROR_CORRUPT, sync.state.value.lastError)
+        assertTrue(CloudSyncRepository.needsAttention(sync.state.value))
+    }
 }

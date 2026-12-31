@@ -97,6 +97,8 @@ internal fun CloudSyncSettings(viewModel: CloudSyncViewModel = hiltViewModel()) 
         )
     } else {
         val status = when {
+            state.lastError == CloudSyncRepository.ERROR_CORRUPT -> stringResource(R.string.cloud_sync_error_corrupt)
+            state.lastError == CloudSyncRepository.ERROR_SERVER  -> stringResource(R.string.cloud_sync_error_server)
             state.lastError.isNotEmpty() -> stringResource(R.string.cloud_sync_offline)
             state.lastSyncAt == 0L       -> stringResource(R.string.cloud_sync_never)
             else                         -> stringResource(

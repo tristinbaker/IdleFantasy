@@ -15,6 +15,10 @@ object FeatureKeys {
     const val HARD_MODE = "hard_mode"
     /** Saved Blueprints and their runs. */
     const val BLUEPRINTS = "blueprints"
+    /** Repeat runs a death or loss cancelled, until the collect summary reports them. */
+    const val REPEAT_STOPPED = "repeat_stopped"
+    /** Cosmetic hats: crowns found and the one worn. */
+    const val HATS = "hats"
 }
 
 /**

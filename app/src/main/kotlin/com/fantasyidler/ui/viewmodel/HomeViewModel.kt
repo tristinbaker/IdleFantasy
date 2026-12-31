@@ -16,6 +16,7 @@ import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.model.BlueprintStep
 import com.fantasyidler.data.model.BlueprintRun
 import com.fantasyidler.data.model.Blueprints
+import com.fantasyidler.data.model.RepeatStopped
 import com.fantasyidler.data.model.HardMode
 import com.fantasyidler.data.model.DungeonRunStats
 import com.fantasyidler.data.model.ElderContent
@@ -254,7 +255,7 @@ data class HomeUiState(
     val characterBeardStyle: Int = 0,
     val characterBeardColor: String = "a",
     /** Tower summit reached: the character sprite wears the crown. */
-    val characterCrowned: Boolean = false,
+    val characterHat: String? = null,
     val showCharacterViewer: Boolean = true,
     val showStatsBar: Boolean = true,
     val showSessionEndTime: Boolean = true,
@@ -670,7 +671,7 @@ class HomeViewModel @Inject constructor(
                 characterEyeStyle   = flags.characterEyeStyle,
                 characterBeardStyle = flags.characterBeardStyle,
                 characterBeardColor = flags.characterBeardColor,
-                characterCrowned    = TowerViewModel.crownShown(flags),
+                characterHat        = playerRepo.wornHat(player, flags),
                 showCharacterViewer = flags.showCharacterViewer,
                 showStatsBar        = flags.showStatsBar,
                 showSessionEndTime  = flags.showSessionEndTime,
@@ -776,6 +777,7 @@ class HomeViewModel @Inject constructor(
         var combinedCoins           = 0L
         var anyDied                 = false
         var petFoundName: String?   = null
+        val hatsFound               = mutableListOf<String>()
         val hardRuns                = mutableListOf<HardMode.RunResult>()
         var bossWon: Boolean?       = null  // set when a session is a boss fight
         var bossCoinsReduced        = false
@@ -838,7 +840,12 @@ class HomeViewModel @Inject constructor(
                 if (!grantXp) acc.voidedSessionIds += session.sessionId
                 when (session.skillName) {
                     "tower"  -> collectTowerSession(session, frames, grantXp, ctx, acc)
-                    "boss"   -> collectBossSession(session, frames, grantXp, ctx, acc)
+                    "boss"   -> {
+                        collectBossSession(session, frames, grantXp, ctx, acc)
+                        if (frames.any { it.kills > 0 || it.killsByEnemy.isNotEmpty() }) {
+                            playerRepo.rollBossCrown(session.activityKey)?.let { acc.hatsFound += it.id }
+                        }
+                    }
                     "combat" -> collectDungeonSession(session, frames, grantXp, ctx, acc)
                     "expedition" -> {
                         val result = collectExpeditionSession(
@@ -865,6 +872,7 @@ class HomeViewModel @Inject constructor(
             acc.combinedItems.dropCounts(blueprintSettled.usedItems)
             queuedSessionStarter.startNextQueued()
             reconcileTowerQueue()
+            val repeatStopped = playerRepo.takeRepeatStopped()
             if (acc.dailyKills.isNotEmpty()) playerRepo.recordDailyKills(acc.dailyKills)
 
             val rareItemsDisplayNames = mutableSetOf<String>()
@@ -1014,7 +1022,9 @@ class HomeViewModel @Inject constructor(
                 noteLines        = acc.expeditionNoteLines +
                                      acc.bossLosses.map { (key, count) -> context.withAppLocale().getString(R.string.session_note_boss_defeated_by, GameStrings.bossName(context, key), count) } +
                                      (if (acc.bossCoinsReduced) listOf(context.withAppLocale().getString(R.string.session_note_boss_coin_cap)) else emptyList()) +
-                                     acc.hardRuns.map { hardRunNote(it) },
+                                     acc.hardRuns.map { hardRunNote(it) } +
+                                     repeatStoppedNotes(repeatStopped) +
+                                     acc.hatsFound.map { context.withAppLocale().getString(R.string.hat_found_note, GameStrings.hatName(context, it)) },
                 unlockMessage    = acc.expeditionUnlockMessage,
                 rareItems        = rareItemsDisplayNames,
             )
@@ -1023,15 +1033,24 @@ class HomeViewModel @Inject constructor(
                 val names = acc.awardedCapes.joinToString(", ") { GameStrings.itemName(context,it) }
                 context.withAppLocale().getString(R.string.home_congratulations_received, names)
             } else null
+            val hatMessage = acc.hatsFound.firstOrNull()?.let { context.withAppLocale().getString(R.string.hat_found_banner, GameStrings.hatName(context, it)) }
             _extra.update { it.copy(
                 sessionSummary  = summary,
-                snackbarMessage = capeMessage,
+                snackbarMessage = capeMessage ?: hatMessage,
                 petFoundName    = acc.petFoundName,
             ) }
           } finally {
             _extra.update { it.copy(isCollecting = false) }
           }
         }
+    }
+
+    private fun repeatStoppedNotes(stopped: RepeatStopped): List<String> {
+        val res = context.withAppLocale().resources
+        return listOfNotNull(
+            stopped.dungeonRuns.takeIf { it > 0 }?.let { res.getQuantityString(R.plurals.session_note_repeat_runs_cancelled, it, it) },
+            stopped.bossFights.takeIf { it > 0 }?.let { res.getQuantityString(R.plurals.session_note_repeat_fights_cancelled, it, it) },
+        )
     }
 
     /** One collect-summary line for a Hard Mode run: Mark earned, clear progress, or why it didn't count. */

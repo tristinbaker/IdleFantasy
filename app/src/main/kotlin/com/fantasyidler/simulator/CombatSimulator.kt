@@ -645,6 +645,10 @@ object CombatSimulator {
         val mech = boss.awakened
         val playerFamily = DungeonAffix.styleFamily(combatStyle)
         var curBossMax = bossMax
+        fun enragedMax(minute: Int): Int =
+            if (mech != null && mech.enrageMinute > 0 && minute >= mech.enrageMinute)
+                (bossMax * (1.0 + mech.enrageStep * (minute - mech.enrageMinute + 1))).roundToInt()
+            else bossMax
         var addHpLeft = 0
         var bossAttackCount = 0
         var phaseMult = 1.0
@@ -671,10 +675,7 @@ object CombatSimulator {
             val fAddHits   = mutableListOf<Int>()
             val fBossHeals = mutableListOf<Int>()
             if (mech != null) {
-                val minute = frames.size + 1
-                if (mech.enrageMinute > 0 && minute >= mech.enrageMinute) {
-                    curBossMax = (bossMax * (1.0 + mech.enrageStep * (minute - mech.enrageMinute + 1))).roundToInt()
-                }
+                curBossMax = enragedMax(frames.size + 1)
                 if (mech.addEveryMinutes > 0 && frames.isNotEmpty() && frames.size % mech.addEveryMinutes == 0 && addHpLeft <= 0) {
                     addHpLeft = mech.addHp
                 }
@@ -824,6 +825,13 @@ object CombatSimulator {
 
                 // Eats food based on the selected order, and move to next in list
                 // when the current selected one runs out, up to 300 items total.
+                // Guard against the next tick's hit, not this one's (issue #2322): speed is capped
+                // at the boss's cadence, so that tick holds at most one boss attack, which may be a
+                // crushing blow or, past a minute boundary, already enraged further.
+                val nextBossMax = if (tick == ticksPerFrame - 1) enragedMax(frames.size + 2) else curBossMax
+                val nextIsBurst = mercenaries.isEmpty() && mech != null && mech.burstEveryAttacks > 0 &&
+                    bossClock + speed >= BASE_ATTACK_SPEED_SEC - 1e-9 && (bossAttackCount + 1) % mech.burstEveryAttacks == 0
+                val nextMaxHit = if (nextIsBurst) (nextBossMax * mech!!.burstMult).roundToInt() else nextBossMax
                 val hpBeforeEating = currentHp
                 var ate = true
                 while (ate && totalFoodEaten < 300) {
@@ -831,7 +839,7 @@ object CombatSimulator {
                     val foodKey = foodOrder.firstOrNull { (foodSupply[it] ?: 0) > 0 } ?: break
                     val heal = foodHealValues[foodKey] ?: break
                     // See simulateDungeon: never eat at full HP (issue #2198).
-                    if (currentHp < maxHp && (currentHp <= curBossMax || currentHp <= maxHp * eatThresholdFraction)) {
+                    if (currentHp < maxHp && (currentHp <= nextMaxHit || currentHp <= maxHp * eatThresholdFraction)) {
                         currentHp            = minOf(maxHp, currentHp + heal)
                         foodSupply[foodKey]  = (foodSupply[foodKey] ?: 0) - 1
                         frameFood[foodKey]   = (frameFood[foodKey] ?: 0) + 1

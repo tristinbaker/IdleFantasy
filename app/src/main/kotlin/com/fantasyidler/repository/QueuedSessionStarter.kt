@@ -263,6 +263,8 @@ class QueuedSessionStarter @Inject constructor(
                                 // fall through to clear repeat state below; fight 1's own reward
                                 // is still collected normally, this only stops the chain.
                             }
+                        } else {
+                            playerRepo.stopBossRepeatOnLossUnlocked()
                         }
                     }
                     if (snapshot != null) playerRepo.clearActiveBossRepeatUnlocked()
@@ -285,6 +287,8 @@ class QueuedSessionStarter @Inject constructor(
                                 // fall through to clear repeat state below; this run's own reward
                                 // is still collected normally, this only stops the chain.
                             }
+                        } else {
+                            playerRepo.stopDungeonRepeatOnDeathUnlocked()
                         }
                     }
                     if (snapshot != null) playerRepo.clearActiveDungeonRepeatUnlocked()
@@ -423,7 +427,7 @@ class QueuedSessionStarter @Inject constructor(
                     val bossLastFrame = json.decodeFromString<List<SessionFrame>>(current.frames).lastOrNull()
                     val won = bossLastFrame != null && (bossLastFrame.kills > 0 || bossLastFrame.killsByEnemy.isNotEmpty())
                     if (!won) {
-                        playerRepo.clearActiveBossRepeatUnlocked()
+                        playerRepo.stopBossRepeatOnLossUnlocked()
                         return@withLock 0L
                     }
                     val snapshot = flags.activeBossRepeatSnapshot!!
@@ -444,7 +448,7 @@ class QueuedSessionStarter @Inject constructor(
                     if (current == null || !current.completed || current.skillName != "combat") return@withLock 0L
                     val survived = json.decodeFromString<List<SessionFrame>>(current.frames).lastOrNull()?.died != true
                     if (!survived) {
-                        playerRepo.clearActiveDungeonRepeatUnlocked()
+                        playerRepo.stopDungeonRepeatOnDeathUnlocked()
                         return@withLock 0L
                     }
                     val snapshot = flags.activeDungeonRepeatSnapshot!!

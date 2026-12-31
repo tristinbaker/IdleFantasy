@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatDelegate
 import com.fantasyidler.R
+import com.fantasyidler.data.model.Hats
 import com.fantasyidler.repository.SeasonalCalendar
 import com.fantasyidler.simulator.PrestigeBoosts
 
@@ -62,6 +63,12 @@ object GameStrings {
 
     fun bossName(context: Context, key: String): String =
         context.stringByName("boss_${key}_name") ?: key.toTitleCase()
+
+    fun hatName(context: Context, id: String): String = when (id) {
+        Hats.SANTA -> context.withAppLocale().getString(R.string.hat_santa_hat)
+        Hats.TOWER -> context.withAppLocale().getString(R.string.hat_tower_crown)
+        else       -> Hats.def(id)?.bossKey?.let { context.withAppLocale().getString(R.string.hat_crown_name, bossName(context, it)) } ?: id.toTitleCase()
+    }
 
     fun houseItemName(context: Context, key: String): String =
         context.stringByName("house_item_$key") ?: key.toTitleCase()

@@ -34,4 +34,22 @@ class AwakenedBossSanityTest {
         }
         assertTrue("Awakened bosses out of tune:\n$report", ok)
     }
+
+    @Test fun `a survivable crushing blow never kills a player who still had food to eat`() {
+        val deaths = StringBuilder()
+        for ((key, boss) in bosses.filterValues { it.awakened!!.burstEveryAttacks > 0 }) {
+            for (style in MaxedReference.STYLES) {
+                val c = MaxedReference.character(style, 3, awakened = true)
+                for (seed in 0 until 40) {
+                    val frames = MaxedReference.runBoss(c, boss, seed, eatThresholdPct = 0)
+                    val eaten = frames.sumOf { it.foodConsumed.values.sum() }
+                    val last = frames.last()
+                    // Late enrage can push a crushing blow past max HP; no amount of eating survives that.
+                    val survivable = (last.enemyHits.lastOrNull() ?: 0) < frames.first().maxHp
+                    if (last.died && survivable && eaten < MaxedReference.FOOD.values.sum()) deaths.append("$key $style seed $seed ate $eaten\n")
+                }
+            }
+        }
+        assertTrue("Died with food left:\n$deaths", deaths.isEmpty())
+    }
 }

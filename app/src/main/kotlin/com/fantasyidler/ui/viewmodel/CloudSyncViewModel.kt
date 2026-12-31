@@ -7,8 +7,11 @@ import com.fantasyidler.repository.CloudSyncApi
 import com.fantasyidler.repository.CloudSyncRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -22,6 +25,9 @@ class CloudSyncViewModel @Inject constructor(
     val conflict: StateFlow<CloudSyncRepository.Conflict?> = repo.conflict
     val busy: StateFlow<Boolean> = repo.busy
     val events: SharedFlow<CloudSyncRepository.Event> = repo.events
+    val needsAttention: StateFlow<Boolean> = repo.state
+        .map(CloudSyncRepository::needsAttention)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     private val _hasBackup = MutableStateFlow(false)
     val hasBackup: StateFlow<Boolean> = _hasBackup

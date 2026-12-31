@@ -616,6 +616,8 @@
     <string name="cloud_sync_last_at">Last synced: %1$s</string> <!-- untranslated -->
     <string name="cloud_sync_never">Not synced yet</string> <!-- untranslated -->
     <string name="cloud_sync_offline">Couldn\'t reach the sync server last time. It tries again when you next open the game.</string> <!-- untranslated -->
+    <string name="cloud_sync_error_server">The sync server ran into a problem last time. It tries again when you next open the game.</string> <!-- untranslated -->
+    <string name="cloud_sync_error_corrupt">The cloud save couldn\'t be read. Syncing from a device that has your progress uploads a fresh copy.</string> <!-- untranslated -->
     <string name="cloud_sync_btn_now">Sync now</string> <!-- untranslated -->
     <string name="cloud_sync_synced">Synced</string> <!-- untranslated -->
     <string name="cloud_sync_add_device">Link another device</string> <!-- untranslated -->
@@ -996,7 +998,17 @@
     <string name="appearance_hair_color">Hair Colour</string> <!-- untranslated -->
     <string name="appearance_beard">Beard</string> <!-- untranslated -->
     <string name="appearance_beard_color">Beard Colour</string> <!-- untranslated -->
-    <string name="appearance_show_crown">Show crown</string> <!-- untranslated -->
+    <string name="appearance_hat">Hat</string> <!-- untranslated -->
+    <string name="appearance_hat_none">None</string> <!-- untranslated -->
+    <string name="appearance_hat_locked">\???</string> <!-- untranslated -->
+    <string name="hat_santa_hat">Santa Hat</string> <!-- untranslated -->
+    <string name="hat_tower_crown">Tower Crown</string> <!-- untranslated -->
+    <!-- Translator note: %1$s = boss name, e.g. "Balrog Crown" -->
+    <string name="hat_crown_name">%1$s Crown</string> <!-- untranslated -->
+    <!-- Translator note: %1$s = hat name, e.g. "Balrog Crown" -->
+    <string name="hat_found_note">Found the %1$s! Wear it from the character editor.</string> <!-- untranslated -->
+    <!-- Translator note: %1$s = hat name, e.g. "Balrog Crown" -->
+    <string name="hat_found_banner">You found the %1$s!</string> <!-- untranslated -->
     <string name="appearance_save">Save Appearance</string> <!-- untranslated -->
 
     <!-- ===== OnboardingScreen ===== -->
@@ -4094,7 +4106,15 @@
     <string name="trials_marks_progress">%1$d / %2$d Marks</string> <!-- untranslated -->
     <string name="session_note_hard_mark">%1$s: Conqueror\'s Mark earned! The next rung is open.</string> <!-- untranslated -->
     <string name="session_note_hard_clear">%1$s: clear %2$d of %3$d toward the Conqueror\'s Mark</string> <!-- untranslated -->
-    <string name="session_note_hard_died">%1$s: you fell, so this run doesn\'t count as a clear</string> <!-- untranslated -->
+    <string name="session_note_hard_died">%1$s: you died, so this run doesn\'t count as a clear</string> <!-- untranslated -->
+    <plurals name="session_note_repeat_runs_cancelled">
+        <item quantity="one">%1$d remaining run was cancelled because you died</item>
+        <item quantity="other">%1$d remaining runs were cancelled because you died</item>
+    </plurals> <!-- untranslated -->
+    <plurals name="session_note_repeat_fights_cancelled">
+        <item quantity="one">%1$d remaining fight was cancelled because you lost</item>
+        <item quantity="other">%1$d remaining fights were cancelled because you lost</item>
+    </plurals> <!-- untranslated -->
     <string name="session_note_hard_short">%1$s: %2$d of %3$d kills, not enough for a clear</string> <!-- untranslated -->
     <string name="trials_tab_ladder">Ladder</string> <!-- untranslated -->
     <string name="trials_tab_tempering">Tempering</string> <!-- untranslated -->

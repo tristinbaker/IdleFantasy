@@ -95,7 +95,7 @@ object MaxedReference {
         equippedFood = food, foodHealValues = HEAL, random = kotlin.random.Random(seed),
     ).frames
 
-    fun runBoss(c: Character, boss: com.fantasyidler.data.json.BossData, seed: Int) = CombatSimulator.simulateBoss(
+    fun runBoss(c: Character, boss: com.fantasyidler.data.json.BossData, seed: Int, eatThresholdPct: Int = 50) = CombatSimulator.simulateBoss(
         boss = boss, bossKey = boss.id,
         playerAttack = LEVEL, playerStrength = LEVEL, playerDefence = LEVEL + c.def, playerHp = 99,
         weaponAttackBonus = c.atk, weaponStrBonus = if (c.style == "strength") c.str else 0,
@@ -105,6 +105,6 @@ object MaxedReference {
         availableArrows = if (c.style == "ranged") mapOf("runite_arrow" to 5000) else emptyMap(),
         arrowStrengthBonuses = ArrowStats.STRENGTH_BONUS, attackSpeedSec = c.speed,
         doubleHitChance = if (c.style == "strength") DOUBLE_HIT else 0.0, secondChance = c.style == "strength",
-        equippedFood = FOOD, foodHealValues = HEAL, random = kotlin.random.Random(seed),
+        equippedFood = FOOD, foodHealValues = HEAL, eatThresholdPct = eatThresholdPct, random = kotlin.random.Random(seed),
     )
 }

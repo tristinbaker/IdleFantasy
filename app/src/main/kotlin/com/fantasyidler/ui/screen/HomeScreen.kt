@@ -92,6 +92,7 @@ import com.fantasyidler.BuildConfig
 import com.fantasyidler.R
 import com.fantasyidler.ui.components.PlayerStatsBar
 import com.fantasyidler.ui.theme.ScaledSheetContent
+import com.fantasyidler.ui.viewmodel.CloudSyncViewModel
 import com.fantasyidler.ui.viewmodel.HomeViewModel
 import com.fantasyidler.ui.viewmodel.StoryViewModel
 import com.fantasyidler.ui.viewmodel.combatLevelFrom
@@ -151,6 +152,7 @@ fun HomeScreen(
     // Story notes wait while Home has a dialog of its own up, so a dungeon's completion
     // note follows the session summary instead of stacking on top of it.
     val storyVm: StoryViewModel = hiltViewModel()
+    val syncNeedsAttention by hiltViewModel<CloudSyncViewModel>().needsAttention.collectAsState()
     val homeDialogOpen = state.showIsleWelcome || state.petFoundName != null ||
         state.sessionSummary != null || state.workerSummary != null ||
         (!state.isLoading && (state.showWhatsNew || !state.characterSetupDone))
@@ -604,7 +606,13 @@ fun HomeScreen(
                         }
                     }
                     IconButton(onClick = dropUnlessResumed { onNavigateToSettings() }) {
-                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
+                        if (syncNeedsAttention) {
+                            BadgedBox(badge = { Badge() }) {
+                                Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
+                            }
+                        } else {
+                            Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
+                        }
                     }
                 },
             )
@@ -681,7 +689,7 @@ fun HomeScreen(
                         beardStyle = state.characterBeardStyle,
                         beardColor = state.characterBeardColor,
                         modifier   = Modifier.height(100.dp).aspectRatio(64f / 36f),
-                        crowned    = state.characterCrowned,
+                        hat        = state.characterHat,
                     )
                 }
             }

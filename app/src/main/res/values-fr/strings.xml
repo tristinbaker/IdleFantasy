@@ -613,6 +613,8 @@
     <string name="cloud_sync_last_at">Dernière synchronisation : %1$s</string>
     <string name="cloud_sync_never">Pas encore synchronisé</string>
     <string name="cloud_sync_offline">Impossible de joindre le serveur de synchronisation lors de la dernière tentative. Une nouvelle tentative sera effectuée à la prochaine ouverture du jeu.</string>
+    <string name="cloud_sync_error_server">The sync server ran into a problem last time. It tries again when you next open the game.</string> <!-- untranslated -->
+    <string name="cloud_sync_error_corrupt">The cloud save couldn\'t be read. Syncing from a device that has your progress uploads a fresh copy.</string> <!-- untranslated -->
     <string name="cloud_sync_btn_now">Synchronisation en cours</string>
     <string name="cloud_sync_synced">Synchronisé</string>
     <string name="cloud_sync_add_device">Associez un autre appareil</string>
@@ -994,7 +996,17 @@
     <string name="appearance_hair_color">Couleur de cheveux</string>
     <string name="appearance_beard">Barbe</string>
     <string name="appearance_beard_color">Couleur de barbe</string>
-    <string name="appearance_show_crown">Afficher la couronne</string>
+    <string name="appearance_hat">Hat</string> <!-- untranslated -->
+    <string name="appearance_hat_none">None</string> <!-- untranslated -->
+    <string name="appearance_hat_locked">\???</string> <!-- untranslated -->
+    <string name="hat_santa_hat">Santa Hat</string> <!-- untranslated -->
+    <string name="hat_tower_crown">Tower Crown</string> <!-- untranslated -->
+    <!-- Translator note: %1$s = boss name, e.g. "Balrog Crown" -->
+    <string name="hat_crown_name">%1$s Crown</string> <!-- untranslated -->
+    <!-- Translator note: %1$s = hat name, e.g. "Balrog Crown" -->
+    <string name="hat_found_note">Found the %1$s! Wear it from the character editor.</string> <!-- untranslated -->
+    <!-- Translator note: %1$s = hat name, e.g. "Balrog Crown" -->
+    <string name="hat_found_banner">You found the %1$s!</string> <!-- untranslated -->
     <string name="appearance_save">Enregistrer l\'apparence</string>
 
     <!-- ===== OnboardingScreen ===== -->
@@ -4097,6 +4109,14 @@ Commencez par l\'onglet Aptitudes. Dirigez-vous vers Extraction ou Bûcheronnage
     <string name="session_note_hard_mark">%1$s : Marque du Conquérant obtenue ! L’échelon suivant est ouvert.</string>
     <string name="session_note_hard_clear">%1$s : %2$d réussites sur %3$d vers la Marque du Conquérant</string>
     <string name="session_note_hard_died">%1$s : vous êtes tombé, cette exécution ne compte donc pas comme une réussite</string>
+    <plurals name="session_note_repeat_runs_cancelled">
+        <item quantity="one">%1$d remaining run was cancelled because you died</item>
+        <item quantity="other">%1$d remaining runs were cancelled because you died</item>
+    </plurals> <!-- untranslated -->
+    <plurals name="session_note_repeat_fights_cancelled">
+        <item quantity="one">%1$d remaining fight was cancelled because you lost</item>
+        <item quantity="other">%1$d remaining fights were cancelled because you lost</item>
+    </plurals> <!-- untranslated -->
     <string name="session_note_hard_short">%1$s : %2$d éliminations sur %3$d, insuffisant pour une réussite</string>
     <string name="trials_tab_ladder">Échelle</string>
     <string name="trials_tab_tempering">Trempage</string>

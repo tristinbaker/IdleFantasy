@@ -247,7 +247,7 @@ private fun SaveSlotCard(
                     beardStyle = flags.characterBeardStyle,
                     beardColor = flags.characterBeardColor,
                     modifier   = Modifier.height(56.dp).aspectRatio(64f / 36f),
-                    crowned    = TowerViewModel.crownShown(flags),
+                    hat        = slot.hat,
                 )
                 Text(
                     text  = stringResource(R.string.save_slot_label, slot.slot),

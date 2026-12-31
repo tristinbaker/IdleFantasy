@@ -6,6 +6,10 @@ import android.os.SystemClock
 import android.util.Log
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.FarmingPatch
+import com.fantasyidler.data.model.FeatureKeys
+import com.fantasyidler.data.model.FeatureState
+import com.fantasyidler.data.model.Hats
+import com.fantasyidler.data.model.HatsState
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerExport
 import com.fantasyidler.data.model.PlayerFlags
@@ -40,6 +44,8 @@ data class SaveSlotMeta(
     @SerialName("skill_levels") val skillLevels: String,
     @SerialName("coins") val coins: Long,
     @SerialName("last_played_at") val lastPlayedAt: Long,
+    /** Hats feature state; absent in metas written before hats existed. */
+    @SerialName("hats") val hats: HatsState? = null,
 )
 
 /** Picker-facing view of one save slot. */
@@ -51,6 +57,8 @@ data class SlotInfo(
     val skillLevels: Map<String, Int> = emptyMap(),
     val coins: Long = 0L,
     val lastPlayedAt: Long = 0L,
+    /** Worn hat id for the slot's preview sprite. */
+    val hat: String? = null,
 )
 
 /**
@@ -307,6 +315,7 @@ class SaveSlotRepository @Inject constructor(
                     skillLevels  = decodeLevels(player.skillLevels),
                     coins        = player.coins,
                     lastPlayedAt = System.currentTimeMillis(),
+                    hat          = decodeFlags(player.flags)?.let { playerRepo.wornHat(player, it) },
                 )
             } else {
                 readInactiveSlot(slot)
@@ -536,6 +545,7 @@ class SaveSlotRepository @Inject constructor(
             skillLevels  = player.skillLevels,
             coins        = player.coins,
             lastPlayedAt = System.currentTimeMillis(),
+            hats         = playerRepo.readHats(player),
         )
         writeAtomic(metaFile(slot), json.encodeToString(json.serializersModule.serializer<SaveSlotMeta>(), meta))
     }
@@ -744,6 +754,7 @@ class SaveSlotRepository @Inject constructor(
                     skillLevels  = decodeLevels(parsed.skillLevels),
                     coins        = parsed.coins,
                     lastPlayedAt = parsed.lastPlayedAt,
+                    hat          = decodeFlags(parsed.flags)?.let { Hats.worn(parsed.hats ?: HatsState(), it) },
                 )
             } catch (_: Exception) {
                 // Fall through to the full save file below.
@@ -761,6 +772,9 @@ class SaveSlotRepository @Inject constructor(
                     skillLevels  = decodeLevels(export.skillLevels),
                     coins        = export.coins,
                     lastPlayedAt = export.exportedAt,
+                    hat          = decodeFlags(export.flags)?.let {
+                        Hats.worn(FeatureState.read(json, export.featureState, FeatureKeys.HATS, HatsState.serializer(), HatsState()), it)
+                    },
                 )
             } catch (_: Exception) {
                 // Corrupt slot file: surface it as empty rather than crashing the picker.

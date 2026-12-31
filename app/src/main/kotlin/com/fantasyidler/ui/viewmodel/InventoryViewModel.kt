@@ -27,6 +27,7 @@ import android.content.Context
 import com.fantasyidler.BuildConfig
 import com.fantasyidler.data.json.BlessingData
 import com.fantasyidler.data.json.BlessingType
+import com.fantasyidler.data.model.Hats
 import com.fantasyidler.data.model.EquipSlot
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.Skills
@@ -111,8 +112,9 @@ class InventoryViewModel @Inject constructor(
         val characterEyeStyle: Int = 1,
         val characterBeardStyle: Int = 0,
         val characterBeardColor: String = "a",
-        val characterCrownUnlocked: Boolean = false,
-        val characterShowCrown: Boolean = true,
+        val characterHat: String? = null,
+        /** Every hat for the editor's picker, with whether it's owned. */
+        val hatOptions: List<Pair<Hats.Def, Boolean>> = emptyList(),
         val snackbarMessage: String? = null,
         val skillingDungeonNotes: Map<String, Int> = emptyMap(),
         val unlockedDungeons: List<String> = emptyList(),
@@ -245,8 +247,8 @@ class InventoryViewModel @Inject constructor(
                 characterEyeStyle     = flags.characterEyeStyle,
                 characterBeardStyle   = flags.characterBeardStyle,
                 characterBeardColor   = flags.characterBeardColor,
-                characterCrownUnlocked = TowerViewModel.crownUnlocked(flags.towerBestFloor),
-                characterShowCrown    = flags.showCrown,
+                characterHat          = playerRepo.wornHat(player, flags),
+                hatOptions            = Hats.pickerOptions(playerRepo.readHats(player), flags.towerBestFloor),
                 skillingDungeonNotes  = flags.skillingDungeonNotes,
                 unlockedDungeons      = flags.unlockedDungeons,
                 xpBoostExpiresAt        = flags.xpBoostExpiresAt,
@@ -616,12 +618,12 @@ class InventoryViewModel @Inject constructor(
         beardColor: String,
         race: String,
         useToken: Boolean = false,
-        showCrown: Boolean = true,
+        hat: String? = null,
     ) {
         viewModelScope.launch {
             val flags = playerRepo.getFlags()
+            playerRepo.equipHat(hat)
             playerRepo.updateFlags(flags.copy(
-                showCrown           = showCrown,
                 characterSkinTone   = skinTone,
                 characterHairStyle  = hairStyle,
                 characterHairColor  = hairColor,
