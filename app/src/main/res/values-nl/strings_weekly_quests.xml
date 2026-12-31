@@ -2,13 +2,13 @@
 <resources>
     <!-- Weekly quest names and descriptions -->
     <string name="quest_weekly_iron_miner_name">IJzerprospector</string>
-    <string name="quest_weekly_iron_miner_desc">Delf deze week 750 IJzererts.</string>
+    <string name="quest_weekly_iron_miner_desc">Delf 750 IJzererts deze week.</string>
     <string name="quest_weekly_coal_miner_name">Kolenbaron</string>
-    <string name="quest_weekly_coal_miner_desc">Delf deze week 450 Kolen.</string>
+    <string name="quest_weekly_coal_miner_desc">Delf 450 Kolen deze week.</string>
     <string name="quest_weekly_mithril_miner_name">Mithrilzoeker</string>
-    <string name="quest_weekly_mithril_miner_desc">Delf deze week 300 Mithril erts.</string>
+    <string name="quest_weekly_mithril_miner_desc">Delf 300 Mithril erts deze week.</string>
     <string name="quest_weekly_runite_miner_name">Diepe Kernmijnwerker</string>
-    <string name="quest_weekly_runite_miner_desc">Delf deze week 150 Runiet erts.</string>
+    <string name="quest_weekly_runite_miner_desc">Delf 150 Runiet erts deze week.</string>
     <string name="quest_weekly_oak_logger_name">Eikenhouthakker</string>
     <string name="quest_weekly_oak_logger_desc">Kap deze week 600 Eikenhoutblokken.</string>
     <string name="quest_weekly_yew_logger_name">Taxushouthakker</string>
@@ -59,7 +59,7 @@
     <string name="quest_weekly_devout_desc">Begraaf deze week 450 botten.</string>
     <string name="quest_weekly_farmer_name">Seizoensoogst</string>
     <string name="quest_weekly_farmer_desc">Oogst deze week 30 gewassen.</string>
-    <string name="quest_weekly_guild_supporter_name">Gildeondersteuner</string>
+    <string name="quest_weekly_guild_supporter_name">Gilde Ondersteuner</string>
     <string name="quest_weekly_guild_supporter_desc">Voltooi deze week 20 dagelijkse gildeverzoeken.</string>
     <string name="quest_weekly_scribe_minor_name">Ink and Ink Again</string> <!-- untranslated -->
     <string name="quest_weekly_scribe_minor_desc">Scribe 100 Minor Enchantment Scrolls this week.</string> <!-- untranslated -->

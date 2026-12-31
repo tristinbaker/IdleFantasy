@@ -4,18 +4,18 @@
     <!-- Translator note: quest names are short titles; objectives are action sentences. -->
 
     <!-- Mining -->
-    <string name="quest_mining_1_name">Mijnen I</string>
-    <string name="quest_mining_1_objective">Mijn 500 Kopererts</string>
-    <string name="quest_mining_2_name">Mijnen II</string>
-    <string name="quest_mining_2_objective">Mijn 750 IJzererts</string>
-    <string name="quest_mining_3_name">Mijnen III</string>
-    <string name="quest_mining_3_objective">Mijn 1100 Kolen</string>
-    <string name="quest_mining_4_name">Mijnen IV</string>
-    <string name="quest_mining_4_objective">Mijn 1650 Mithrilerts</string>
-    <string name="quest_mining_5_name">Mijnen V</string>
-    <string name="quest_mining_5_objective">Mijn 2450 Adamantieterts</string>
-    <string name="quest_mining_6_name">Mijnen VI</string>
-    <string name="quest_mining_6_objective">Mijn 3650 Runiteerts</string>
+    <string name="quest_mining_1_name">Delven I</string>
+    <string name="quest_mining_1_objective">Delf 500 Kopererts</string>
+    <string name="quest_mining_2_name">Delven II</string>
+    <string name="quest_mining_2_objective">Delf 750 IJzererts</string>
+    <string name="quest_mining_3_name">Delven III</string>
+    <string name="quest_mining_3_objective">Delf 1100 Kolen</string>
+    <string name="quest_mining_4_name">Delven IV</string>
+    <string name="quest_mining_4_objective">Delf 1650 Mithrilerts</string>
+    <string name="quest_mining_5_name">Delven V</string>
+    <string name="quest_mining_5_objective">Delf 2450 Adamantieterts</string>
+    <string name="quest_mining_6_name">Delven VI</string>
+    <string name="quest_mining_6_objective">Delf 3650 Runieterts</string>
 
     <!-- Woodcutting -->
     <string name="quest_woodcutting_1_name">Houthakken I</string>
@@ -385,13 +385,13 @@
     <string name="quest_kbd_slayer_4_objective">Versla de Koning der Zwarte Draken 50 keer</string>
     <string name="quest_demon_slayer_4_name">Demonenheer Slachter IV</string>
     <string name="quest_demon_slayer_4_objective">Versla de Demonenheer 50 keer</string>
-    <string name="quest_kraken_killer_1_name">Kraken Slachter I</string>
+    <string name="quest_kraken_killer_1_name">Kraken Doder I</string>
     <string name="quest_kraken_killer_1_objective">Versla de Kraken</string>
-    <string name="quest_kraken_killer_2_name">Kraken Slachter II</string>
+    <string name="quest_kraken_killer_2_name">Kraken Doder II</string>
     <string name="quest_kraken_killer_2_objective">Versla de Kraken 5 keer</string>
-    <string name="quest_kraken_killer_3_name">Kraken Slachter III</string>
+    <string name="quest_kraken_killer_3_name">Kraken Doder III</string>
     <string name="quest_kraken_killer_3_objective">Versla de Kraken 25 keer</string>
-    <string name="quest_kraken_killer_4_name">Kraken Slachter IV</string>
+    <string name="quest_kraken_killer_4_name">Kraken Doder IV</string>
     <string name="quest_kraken_killer_4_objective">Versla de Kraken 50 keer</string>
     <string name="quest_balrog_bane_1_name">Gothic Ember Bane I</string> <!-- untranslated -->
     <string name="quest_balrog_bane_1_objective">Defeat the Gothic Ember</string> <!-- untranslated -->
@@ -437,24 +437,24 @@
     <string name="quest_treasure_hunter_6_objective">Verzamel 15 Trollenbotten uit gevechten</string>
 
     <!-- Daily quest verbs -->
-    <string name="daily_verb_mining">Mijn</string>
+    <string name="daily_verb_mining">Delf</string>
     <string name="daily_verb_fishing">Vangen</string>
-    <string name="daily_verb_woodcutting">Hakken</string>
-    <string name="daily_verb_smithing">Smeden</string>
-    <string name="daily_verb_cooking">Koken</string>
-    <string name="daily_verb_combat">Verslaan</string>
+    <string name="daily_verb_woodcutting">Hak</string>
+    <string name="daily_verb_smithing">Smeed</string>
+    <string name="daily_verb_cooking">Kook</string>
+    <string name="daily_verb_combat">Versla</string>
 
     <!-- Daily quest names -->
     <string name="quest_daily_mine_iron_name">IJzermijnwerker</string>
     <string name="quest_daily_mine_coal_name">Kolendrager</string>
     <string name="quest_daily_mine_mithril_name">Mithril Prospector</string> <!-- untranslated -->
-    <string name="quest_daily_mine_runite_name">Runite Haast</string>
-    <string name="quest_daily_fish_salmon_name">Zalm Ren</string>
+    <string name="quest_daily_mine_runite_name">Runiet Haast</string>
+    <string name="quest_daily_fish_salmon_name">Zalm Loop</string>
     <string name="quest_daily_fish_lobster_name">Kreeftenvangst</string>
     <string name="quest_daily_fish_swordfish_name">Zwaardvisjager</string>
     <string name="quest_daily_fish_shark_name">Haaientemmer</string>
     <string name="quest_daily_wc_oak_name">Eikenhakker</string>
-    <string name="quest_daily_wc_willow_name">Wilgenwerker</string>
+    <string name="quest_daily_wc_willow_name">Wilgenbewerker</string>
     <string name="quest_daily_wc_yew_name">Taxuslogger</string>
     <string name="quest_daily_wc_magic_name">Magische Houthakker</string>
     <string name="quest_daily_smith_iron_name">IJzersmid</string>
@@ -472,22 +472,22 @@
 
     <!-- Daily quest objectives — override the generated verb+item text, whose item names
          read wrong for cooking/fishing (issue #1383: "Cook 20 Cooked Swordfish") -->
-    <string name="quest_daily_mine_iron_objective">Mine 150 iron ore.</string> <!-- untranslated -->
-    <string name="quest_daily_mine_coal_objective">Mine 300 coal.</string> <!-- untranslated -->
-    <string name="quest_daily_mine_mithril_objective">Mine 50 mithril ore.</string> <!-- untranslated -->
-    <string name="quest_daily_mine_runite_objective">Mine 20 runite ore.</string> <!-- untranslated -->
-    <string name="quest_daily_fish_salmon_objective">Catch 120 salmon.</string> <!-- untranslated -->
+    <string name="quest_daily_mine_iron_objective">Delf 150 ijzererts.</string>
+    <string name="quest_daily_mine_coal_objective">Delf 300 kolen.</string>
+    <string name="quest_daily_mine_mithril_objective">Delf 50 mithril erts.</string>
+    <string name="quest_daily_mine_runite_objective">Delf 20 runiet erts.</string>
+    <string name="quest_daily_fish_salmon_objective">Vang 120 zalmen.</string>
     <string name="quest_daily_fish_lobster_objective">Catch 60 lobsters.</string> <!-- untranslated -->
-    <string name="quest_daily_fish_swordfish_objective">Catch 30 swordfish.</string> <!-- untranslated -->
-    <string name="quest_daily_fish_shark_objective">Catch 15 sharks.</string> <!-- untranslated -->
-    <string name="quest_daily_wc_oak_objective">Chop 100 oak logs.</string> <!-- untranslated -->
-    <string name="quest_daily_wc_willow_objective">Chop 70 willow logs.</string> <!-- untranslated -->
-    <string name="quest_daily_wc_yew_objective">Chop 25 yew logs.</string> <!-- untranslated -->
-    <string name="quest_daily_wc_magic_objective">Chop 10 magic logs.</string> <!-- untranslated -->
-    <string name="quest_daily_smith_iron_objective">Smith 40 iron bars.</string> <!-- untranslated -->
-    <string name="quest_daily_smith_mithril_objective">Smith 15 mithril bars.</string> <!-- untranslated -->
-    <string name="quest_daily_smith_adamantite_objective">Smith 10 adamantite bars.</string> <!-- untranslated -->
-    <string name="quest_daily_smith_runite_objective">Smith 5 runite bars.</string> <!-- untranslated -->
+    <string name="quest_daily_fish_swordfish_objective">Vang 30 zwaardvissen.</string>
+    <string name="quest_daily_fish_shark_objective">Vang 15 haaien.</string>
+    <string name="quest_daily_wc_oak_objective">Hak 100 eikenblokken.</string>
+    <string name="quest_daily_wc_willow_objective">Hak 70 wilgenblokken.</string>
+    <string name="quest_daily_wc_yew_objective">Hak 25 taxusblokken.</string>
+    <string name="quest_daily_wc_magic_objective">Hak 10 magische houtblokken.</string>
+    <string name="quest_daily_smith_iron_objective">Smeed 40 ijzerstaven.</string>
+    <string name="quest_daily_smith_mithril_objective">Smeed 15 mithrilstaven.</string>
+    <string name="quest_daily_smith_adamantite_objective">Smeed 10 adamantiet staven.</string>
+    <string name="quest_daily_smith_runite_objective">Smeed 5 runiet staven.</string>
     <string name="quest_daily_cook_trout_objective">Cook 100 trout.</string> <!-- untranslated -->
     <string name="quest_daily_cook_salmon_objective">Cook 80 salmon.</string> <!-- untranslated -->
     <string name="quest_daily_cook_lobster_objective">Cook 40 lobsters.</string> <!-- untranslated -->
@@ -498,11 +498,11 @@
     <string name="quest_daily_kill_dragon_objective">Defeat 10 dragons.</string> <!-- untranslated -->
 
     <!-- Quest objective verb strings for craft skills -->
-    <string name="daily_verb_crafting">Vervaardigen</string>
-    <string name="daily_verb_firemaking">Verbranden</string>
-    <string name="daily_verb_fletching">Bevederd</string>
+    <string name="daily_verb_crafting">Vervaardig</string>
+    <string name="daily_verb_firemaking">Verbrand</string>
+    <string name="daily_verb_fletching">Beveder</string>
     <string name="daily_verb_herblore">Brouwen</string>
-    <string name="daily_verb_runecrafting">Runewerk</string>
+    <string name="daily_verb_runecrafting">Runenwerk</string>
     <string name="daily_verb_prayer">Begraven</string>
     <string name="daily_verb_construction">Bouwen</string>
     <string name="daily_verb_farming">Oogsten</string>
@@ -518,7 +518,7 @@
     <string name="quest_obj_boss">Versla %1$s %2$d keer</string>
     <string name="quest_obj_boss_once">Versla %1$s</string>
     <string name="quest_obj_dungeon_melee_only">Voltooi %1$s met alleen melee</string>
-    <string name="quest_obj_dungeon_ranged_only">Voltooi %1$s met alleen afstand</string>
+    <string name="quest_obj_dungeon_ranged_only">Voltooi %1$s met alleen afstandsgevechten</string>
     <string name="quest_obj_dungeon_magic_only">Voltooi %1$s met alleen magie</string>
     <string name="quest_obj_dungeon_no_food">Voltooi %1$s zonder voedsel</string>
     <string name="quest_obj_collect">Verzamel %1$d %2$s in gevecht</string>
