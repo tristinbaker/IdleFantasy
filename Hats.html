@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hats — Idle Fantasy Wiki</title>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+  <script data-goatcounter="https://idlefantasy.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (function() {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <button id="nav-toggle" class="nav-toggle" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+    <a class="site-title" href="index.html">
+      <span class="site-icon">&#9876;&#65039;</span>
+      Idle Fantasy Wiki
+    </a>
+    <span class="site-tagline">Community reference for all skills, combat, and crafting</span>
+    <div id="search" class="search">
+      <input id="search-input" class="search-input" type="search" placeholder="Search…"
+             autocomplete="off" spellcheck="false" aria-label="Search the wiki">
+      <ul id="search-results" class="search-results" hidden></ul>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+  </header>
+
+  <div id="nav-backdrop" class="nav-backdrop"></div>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Wiki navigation">
+      <ul>
+<li><a href="Home.html">Home</a></li>
+<li class="nav-section"><span class="nav-label">Contributing</span><ul>
+<li><a href="getting_started_game.html">Getting Started - Game Contributions</a></li>
+<li><a href="getting_started_wiki.html">Getting Started - Wiki Contributions</a></li>
+<li><a href="wiki_page_types.html">Types of Wiki Pages</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Skills</span><ul>
+<li><a href="Skills.html">Skills</a></li>
+<li><a href="QuestIcons.html">Quest Icons</a></li>
+<li class="nav-section"><span class="nav-label">Gathering</span><ul>
+<li><a href="Mining.html">Mining</a></li>
+<li><a href="Fishing.html">Fishing</a></li>
+<li><a href="Woodcutting.html">Woodcutting</a></li>
+<li><a href="Farming.html">Farming</a></li>
+<li><a href="Thieving.html">Thieving</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Crafting</span><ul>
+<li><a href="Smithing.html">Smithing</a></li>
+<li><a href="Cooking.html">Cooking</a></li>
+<li><a href="Fletching.html">Fletching</a></li>
+<li><a href="Crafting.html">Crafting</a></li>
+<li><a href="Firemaking.html">Firemaking</a></li>
+<li><a href="Runecrafting.html">Runecrafting</a></li>
+<li><a href="Herblore.html">Herblore</a></li>
+<li><a href="Construction.html">Construction</a></li>
+<li><a href="Enchanting.html">Enchanting</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Support</span><ul>
+<li><a href="Prayer.html">Prayer</a></li>
+<li><a href="Mercantile.html">Mercantile</a></li>
+<li><a href="Agility.html">Agility</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="Slayer.html">Slayer</a></li>
+</ul></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Inventory</span><ul>
+<li><a href="Equipment.html">Equipment</a></li>
+<li><a href="Heirlooms.html">Heirlooms</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Combat</span><ul>
+<li><a href="CombatBasics.html">Combat Basics</a></li>
+<li><a href="Combat.html">Combat</a></li>
+<li><a href="Bosses.html">Bosses</a></li>
+<li><a href="Dungeons.html">Dungeons</a></li>
+<li><a href="Enemies.html">Enemies</a></li>
+<li><a href="Spells.html">Spells</a></li>
+<li><a href="Mercenaries.html">Mercenary Camp</a></li>
+<li><a href="Trials.html">Trials (Hard Mode)</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Town</span><ul>
+<li><a href="Shop.html">Shop</a></li>
+<li><a href="Workers.html">Workers</a></li>
+<li><a href="Guilds.html">Guilds</a></li>
+<li><a href="Buildings.html">Buildings</a></li>
+<li><a href="Carnival.html">Carnival</a></li>
+<li><a href="Sieges.html">Town Sieges</a></li>
+<li><a href="Housing.html">Housing</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Elder Isle</span><ul>
+<li><a href="ElderIsleOverview.html">Overview</a></li>
+<li><a href="ElderSkills.html">Elder Skills</a></li>
+<li><a href="SigilStones.html">Sigil Stones</a></li>
+<li><a href="ElderArmor.html">Elder Armor Set</a></li>
+<li><a href="ElderStory.html">Story & Lore</a></li>
+<li><a href="ElderDungeons.html">Isle Dungeons & Bosses</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Miscellaneous</span><ul>
+<li><a href="Expeditions.html">Expeditions</a></li>
+<li><a href="Pets.html">Pets</a></li>
+<li><a href="PetArena.html">Pet Arena</a></li>
+<li><a href="Quests.html">Quests</a></li>
+<li><a href="MainStory.html">Main Story</a></li>
+<li><a href="Titles.html">Titles</a></li>
+<li><a href="Hats.html" class="active">Hats</a></li>
+<li><a href="Achievements.html">Achievements</a></li>
+<li><a href="SeasonalEvents.html">Seasonal Events</a></li>
+</ul></li>
+<li class="nav-section"><span class="nav-label">Guides</span><ul>
+<li><a href="how_to_make_guides.html">How to add strategy guides to the wiki</a></li>
+<li><a href="guide_the_infinite_tower.html">The Infinite Tower</a></li>
+<li><a href="guide_tower_odds_sim.html">Tower Odds Simulator</a></li>
+</ul></li>
+</ul>
+    </nav>
+
+    <main class="content">
+      <h1 id="hats">Hats</h1>
+<p>Hats are purely cosmetic: they change how your character looks and nothing else. Pick one from the character edit sheet on the <strong>Profile</strong> screen (tap the pencil icon next to your name), in the <strong>Hat</strong> row. Hats you haven't found yet show as a dark silhouette marked "???".</p>
+<p>On December 25 every character wears the Santa Hat. Your chosen hat comes back the next day.</p>
+<h2 id="santa-hat">Santa Hat</h2>
+<table>
+<thead>
+<tr>
+<th>Hat</th>
+<th>Name</th>
+<th>How to get it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src='assets/images/image_39.png' alt='Santa Hat' width='60'></td>
+<td>Santa Hat</td>
+<td>Every player owns it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tower-crown">Tower Crown</h2>
+<p>The Tower Crown only appears in the Hat row once you've earned it.</p>
+<table>
+<thead>
+<tr>
+<th>Hat</th>
+<th>Name</th>
+<th>How to get it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src='assets/images/image_40.png' alt='Tower Crown' width='60'></td>
+<td>Tower Crown</td>
+<td>Reach floor 1,000 of the Infinite Tower (see <a href="guide_the_infinite_tower.html#">The Infinite Tower</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="boss-crowns">Boss Crowns</h2>
+<p>Every boss except Last Elder has its own crown (see <a href="Bosses.html#">Bosses</a>). Each win you collect rolls once for that boss's crown at a flat 1 in 5,000. Nothing boosts this chance, and a crown you already own can't drop again.</p>
+<table>
+<thead>
+<tr>
+<th>Hat</th>
+<th>Name</th>
+<th>Boss</th>
+<th>Drop chance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src='assets/images/image_41.png' alt='King Black Dragon Crown' width='60'></td>
+<td>King Black Dragon Crown</td>
+<td><a href="king_black_dragon.html#">King Black Dragon</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_42.png' alt='Demon Lord Crown' width='60'></td>
+<td>Demon Lord Crown</td>
+<td><a href="demon_lord.html#">Demon Lord</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_43.png' alt='Kraken Crown' width='60'></td>
+<td>Kraken Crown</td>
+<td><a href="kraken.html#">Kraken</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_44.png' alt='Gothic Ember Crown' width='60'></td>
+<td>Gothic Ember Crown</td>
+<td><a href="balrog.html#">Gothic Ember</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_45.png' alt='The Void Sovereign Crown' width='60'></td>
+<td>The Void Sovereign Crown</td>
+<td><a href="void_sovereign.html#">The Void Sovereign</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_46.png' alt='Sol Invictus, the Sundered Flame Crown' width='60'></td>
+<td>Sol Invictus, the Sundered Flame Crown</td>
+<td><a href="sol_invictus.html#">Sol Invictus, the Sundered Flame</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_47.png' alt='The Hollow King Crown' width='60'></td>
+<td>The Hollow King Crown</td>
+<td><a href="the_hollow_king.html#">The Hollow King</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_48.png' alt='The Vault Guardian Crown' width='60'></td>
+<td>The Vault Guardian Crown</td>
+<td><a href="the_vault_guardian.html#">The Vault Guardian</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_49.png' alt='Obsidian Colossus Crown' width='60'></td>
+<td>Obsidian Colossus Crown</td>
+<td><a href="obsidian_colossus.html#">Obsidian Colossus</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_50.png' alt='Brood Empress Crown' width='60'></td>
+<td>Brood Empress Crown</td>
+<td><a href="brood_empress.html#">Brood Empress</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_51.png' alt='The World Ender Crown' width='60'></td>
+<td>The World Ender Crown</td>
+<td><a href="the_world_ender.html#">The World Ender</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_52.png' alt='Sea Serpent Crown' width='60'></td>
+<td>Sea Serpent Crown</td>
+<td><a href="sea_serpent.html#">Sea Serpent</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_53.png' alt='The Rime Wyrm Crown' width='60'></td>
+<td>The Rime Wyrm Crown</td>
+<td><a href="the_rime_wyrm.html#">The Rime Wyrm</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_54.png' alt='The Thorn Queen Crown' width='60'></td>
+<td>The Thorn Queen Crown</td>
+<td><a href="the_thorn_queen.html#">The Thorn Queen</a></td>
+<td>1 in 5,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_55.png' alt='Kur’zul Crown' width='60'></td>
+<td>Kur’zul Crown</td>
+<td><a href="kurzul.html#">Kur’zul</a></td>
+<td>1 in 5,000</td>
+</tr>
+</tbody>
+</table>
+<h2 id="awakened-crowns">Awakened Crowns</h2>
+<p>Each Awakened boss from <a href="Trials.html#">Trials (Hard Mode)</a> drops its own crown with a gold outline, at a flat 1 in 10,000 per win.</p>
+<table>
+<thead>
+<tr>
+<th>Hat</th>
+<th>Name</th>
+<th>Boss</th>
+<th>Drop chance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src='assets/images/image_56.png' alt='Awakened King Black Dragon Crown' width='60'></td>
+<td>Awakened King Black Dragon Crown</td>
+<td>Awakened King Black Dragon</td>
+<td>1 in 10,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_57.png' alt='Awakened Demon Lord Crown' width='60'></td>
+<td>Awakened Demon Lord Crown</td>
+<td>Awakened Demon Lord</td>
+<td>1 in 10,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_58.png' alt='Awakened Kraken Crown' width='60'></td>
+<td>Awakened Kraken Crown</td>
+<td>Awakened Kraken</td>
+<td>1 in 10,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_59.png' alt='Awakened Gothic Ember Crown' width='60'></td>
+<td>Awakened Gothic Ember Crown</td>
+<td>Awakened Gothic Ember</td>
+<td>1 in 10,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_60.png' alt='Awakened Void Sovereign Crown' width='60'></td>
+<td>Awakened Void Sovereign Crown</td>
+<td>Awakened Void Sovereign</td>
+<td>1 in 10,000</td>
+</tr>
+<tr>
+<td><img src='assets/images/image_61.png' alt='Awakened Vault Guardian Crown' width='60'></td>
+<td>Awakened Vault Guardian Crown</td>
+<td>Awakened Vault Guardian</td>
+<td>1 in 10,000</td>
+</tr>
+</tbody>
+</table>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>All data is auto-generated from game files and stays up to date with the latest release.</span>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy/issues" target="_blank" rel="noopener">Report an issue</a>
+    <span>·</span>
+    <a href="https://github.com/tristinbaker/IdleFantasy" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="assets/search-index.js"></script>
+  <script>
+    (function() {
+      // ---- Dark mode ----
+      var themeBtn = document.getElementById('theme-toggle');
+      function updateThemeIcon() {
+        themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      }
+      updateThemeIcon();
+      themeBtn.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateThemeIcon();
+      });
+
+      // ---- Hamburger nav ----
+      var navToggle = document.getElementById('nav-toggle');
+      var sidebar   = document.getElementById('sidebar');
+      var backdrop  = document.getElementById('nav-backdrop');
+      function openNav() {
+        sidebar.classList.add('open');
+        backdrop.classList.add('visible');
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+      function closeNav() {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('visible');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      navToggle.addEventListener('click', function() {
+        sidebar.classList.contains('open') ? closeNav() : openNav();
+      });
+      backdrop.addEventListener('click', closeNav);
+      sidebar.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A') closeNav();
+      });
+
+      // ---- Search ----
+      var searchBox     = document.getElementById('search');
+      var searchInput   = document.getElementById('search-input');
+      var searchResults = document.getElementById('search-results');
+      var searchIndex   = window.WIKI_SEARCH_INDEX || [];
+      var MAX_RESULTS   = 10;
+      var selected      = -1;
+
+      function hideResults() {
+        searchResults.hidden = true;
+        searchResults.innerHTML = '';
+        selected = -1;
+      }
+
+      // Lower score = better match. -1 = no match.
+      function scoreEntry(entry, query) {
+        var name = entry.n.toLowerCase();
+        if (name === query) return 0;
+        if (name.lastIndexOf(query, 0) === 0) return 1;
+        if (name.indexOf(' ' + query) !== -1) return 2;
+        if (name.indexOf(query) !== -1) return 3;
+        return -1;
+      }
+
+      function updateSelection() {
+        var items = searchResults.children;
+        for (var i = 0; i < items.length; i++)
+          items[i].classList.toggle('selected', i === selected);
+        if (selected >= 0 && items[selected])
+          items[selected].scrollIntoView({ block: 'nearest' });
+      }
+
+      function runSearch() {
+        var query = searchInput.value.trim().toLowerCase();
+        if (query.length < 2) { hideResults(); return; }
+        var matches = [];
+        for (var i = 0; i < searchIndex.length; i++) {
+          var s = scoreEntry(searchIndex[i], query);
+          if (s >= 0) matches.push([s, searchIndex[i]]);
+        }
+        matches.sort(function(a, b) {
+          return (a[0] - b[0])                       // better score first
+              || ((b[1].t || 0) - (a[1].t || 0))     // pages before item rows
+              || (a[1].n.length - b[1].n.length)     // shorter names first
+              || a[1].n.localeCompare(b[1].n);
+        });
+        searchResults.innerHTML = '';
+        if (!matches.length) {
+          var empty = document.createElement('li');
+          empty.className = 'search-empty';
+          empty.textContent = 'No results';
+          searchResults.appendChild(empty);
+        }
+        for (var j = 0; j < matches.length && j < MAX_RESULTS; j++) {
+          var entry = matches[j][1];
+          var li = document.createElement('li');
+          var a  = document.createElement('a');
+          a.href = entry.u;
+          var name = document.createElement('span');
+          name.textContent = entry.n;
+          a.appendChild(name);
+          if (entry.p) {
+            var context = document.createElement('span');
+            context.className = 'search-context';
+            context.textContent = entry.p;
+            a.appendChild(context);
+          }
+          li.appendChild(a);
+          searchResults.appendChild(li);
+        }
+        selected = -1;
+        searchResults.hidden = false;
+      }
+
+      searchInput.addEventListener('input', runSearch);
+      searchInput.addEventListener('focus', function() {
+        if (searchInput.value.trim().length >= 2) runSearch();
+      });
+
+      searchInput.addEventListener('keydown', function(e) {
+        var links = searchResults.querySelectorAll('li > a');
+        if (e.key === 'ArrowDown' && links.length) {
+          e.preventDefault();
+          selected = (selected + 1) % links.length;
+          updateSelection();
+        } else if (e.key === 'ArrowUp' && links.length) {
+          e.preventDefault();
+          selected = (selected - 1 + links.length) % links.length;
+          updateSelection();
+        } else if (e.key === 'Enter' && links.length) {
+          e.preventDefault();
+          links[selected >= 0 ? selected : 0].click();
+        } else if (e.key === 'Escape') {
+          hideResults();
+          searchInput.blur();
+        }
+      });
+
+      // Navigating to a row on the current page: hash change alone won't rerun
+      // :target styling reliably in every browser, so just close the dropdown.
+      searchResults.addEventListener('click', function(e) {
+        if (e.target.closest('a')) hideResults();
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!searchBox.contains(e.target)) hideResults();
+      });
+
+      // Press "/" anywhere to focus search
+      document.addEventListener('keydown', function(e) {
+        if (e.key === '/' && document.activeElement !== searchInput &&
+            !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
