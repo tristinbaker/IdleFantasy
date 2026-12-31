@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1798755869517
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1798755804569
+      },
+      "versions": {
+        "19ee16c6ad69876a7755527a5af743425b34c070fd427dfa2c30c1735c52aa4b": null,
+        "71def2c389c0cbea1870ae5282393bb7af43b15c6f4c632e14aead068677216f": {
+          "added": 1798755804569,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_250000.apk",
+            "sha256": "71def2c389c0cbea1870ae5282393bb7af43b15c6f4c632e14aead068677216f",
+            "size": 14634214
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.5.0",
+            "versionCode": 250000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Cloud sync no longer keeps a save that was cut off mid-upload, and a device with progress replaces an unreadable cloud copy\n• Cloud sync now says when the cloud save can't be read or the server had a problem, instead of always saying it couldn't connect\n• The Settings gear on the Home screen shows a dot when cloud sync needs attention\n• The collect summary now says how many repeat dungeon runs or boss fights were cancelled after a death or loss\n• Trials death note now says \"you died\" instead o"
+          }
+        }
+      }
+    }
+  }
+}
