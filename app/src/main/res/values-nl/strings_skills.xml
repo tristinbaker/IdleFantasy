@@ -3,7 +3,7 @@
     <!-- ===== Skill names and descriptions ===== -->
 
     <!-- Gathering skills -->
-    <string name="skill_mining_name">Mijnen</string>
+    <string name="skill_mining_name">Delven</string>
     <string name="skill_mining_desc">Win waardevolle ertsen en edelstenen uit de aarde.</string>
     <string name="skill_fishing_name">Vissen</string>
     <string name="skill_fishing_desc">Vang vissen en aquatische schatten uit het water.</string>
@@ -21,9 +21,9 @@
     <string name="skill_smithing_desc">Smelt ertsen tot staven en smeed krachtige metalen uitrusting.</string>
     <string name="skill_cooking_name">Koken</string>
     <string name="skill_cooking_desc">Kook rauwe ingrediënten tot voedsel dat HP herstelt in gevechten.</string>
-    <string name="skill_fletching_name">Pijlen</string>
+    <string name="skill_fletching_name">Pijlmaken</string>
     <string name="skill_fletching_desc">Maak bogen en pijlen van houtblokken en metalen onderdelen.</string>
-    <string name="skill_crafting_name">Juwerlier</string>
+    <string name="skill_crafting_name">Juwelier</string>
     <string name="skill_crafting_desc">Maak sieraden en andere ambachtelijke voorwerpen van waardevolle materialen.</string>
     <string name="skill_runecrafting_name">Runen</string>
     <string name="skill_runecrafting_desc">Maak magische runen van runenessentie voor gebruik in spreuken.</string>
