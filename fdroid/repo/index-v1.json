@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798755869517,
+    "timestamp": 1798892241680,
     "version": 30000,
     "name": "Idle Fantasy",
     "icon": "icon.png",
@@ -20,15 +20,15 @@
       "categories": [
         "Games"
       ],
-      "suggestedVersionName": "2.5.0",
-      "suggestedVersionCode": "250000",
+      "suggestedVersionName": "2.5.1",
+      "suggestedVersionCode": "251000",
       "issueTracker": "https://github.com/tristinbaker/IdleFantasy/issues",
       "liberapay": "tristinbaker_",
       "license": "GPL-3.0-only",
       "sourceCode": "https://github.com/tristinbaker/IdleFantasy",
       "added": 1781744235667,
       "packageName": "com.tristinbaker.idlefantasy",
-      "lastUpdated": 1798755804569,
+      "lastUpdated": 1798892193449,
       "localized": {
         "en-US": {
           "description": "Idle Fantasy is a free and open source offline idle RPG inspired by classic MMORPGs. Train skills, fight in dungeons, craft gear, and complete quests. No internet connection, account, or ads required.\n\n<b>Features</b>\n\n\u2022 <b>23 trainable skills</b>: Mining, Fishing, Woodcutting, Farming, Thieving, Smithing, Cooking, Fletching, Crafting, Firemaking, Runecrafting, Herblore, Construction, Prayer, Mercantile, Agility, Slayer, Attack, Strength, Defense, Ranged, Magic, and Hitpoints\n\n\u2022 <b>Session-based training</b>: Start a session and close the app. Come back up to an hour later to collect your loot and XP. Agility reduces session time.\n\n\u2022 <b>37 dungeons</b>: Fight solo bosses and enemies to earn combat XP, coins, and rare drops. Equip weapons and armour to deal more damage.\n\n\u2022 <b>Crafting system</b>: Smelt bars, cook fish, fletch bows and arrows, craft jewellery. Consume gathered materials and earn XP and items.\n\n\u2022 <b>Prayer</b>: Bury bones collected from combat to earn Prayer XP.\n\n\u2022 <b>Equipment system</b>: Equip weapons, armour, tools, and jewellery to boost stats and skill efficiency.\n\n\u2022 <b>Quest system</b>: 195 quests spanning all skills. Earn XP rewards on completion.\n\n\u2022 <b>Pet system</b>: Rare pets can drop while training skills. Each pet provides a permanent XP boost to their linked skill.\n\n\u2022 <b>Achievements</b>: Track milestones across levelling, combat, quests, and collections.\n\n\u2022 <b>NPC Shop</b>: Buy supplies and sell your gathered resources for coins.\n\n\u2022 <b>No ads. No accounts. No internet required.</b> Your save data stays on your device.\n\n\u2022 <b>Translations</b>: Partial and full translations available for 24 languages.\n\nIdle Fantasy is free software released under the GPL-3.0 licence. Source code is available on the project repository.\n\n<b>Get updates faster</b>\n\nAdd the official Idle Fantasy repository to F-Droid to receive updates as soon as they are released, instead of waiting for the main F-Droid index to catch up.\n\n1. Open F-Droid and go to Settings \u2192 Repositories\n2. Tap + and paste: https://idlefantasy.tristinbaker.xyz/fdroid/repo\n3. Search for Idle Fantasy, open the app page, and under Repositories set Idle Fantasy as the preferred source.\n",
@@ -53,7 +53,7 @@
             "9.png"
           ],
           "summary": "Idle RPG: train skills, fight dungeons, craft gear. No ads, no accounts.",
-          "whatsNew": "\u2022 Cloud sync no longer keeps a save that was cut off mid-upload, and a device with progress replaces an unreadable cloud copy\n\u2022 Cloud sync now says when the cloud save can't be read or the server had a problem, instead of always saying it couldn't connect\n\u2022 The Settings gear on the Home screen shows a dot when cloud sync needs attention\n\u2022 The collect summary now says how many repeat dungeon runs or boss fights were cancelled after a death or loss\n\u2022 Trials death note now says \"you died\" instead o"
+          "whatsNew": "\u2022 Switching characters now waits until rewards finish collecting, so one character can no longer overwrite another\n\u2022 The Bonuses page now lists your embedded Sigil Stones, including for ironmen\n\u2022 Collecting many Hard Mode runs now shows one progress line per dungeon instead of one per run\n\u2022 Siege Best available now picks the same supply the list shows last when two are equally strong\n\u2022 Holding a siege no longer skips past a warlord's threat level, so the Warhound stays within reach\n"
         }
       }
     }
@@ -61,9 +61,9 @@
   "packages": {
     "com.tristinbaker.idlefantasy": [
       {
-        "added": 1798755804569,
-        "apkName": "com.tristinbaker.idlefantasy_250000.apk",
-        "hash": "71def2c389c0cbea1870ae5282393bb7af43b15c6f4c632e14aead068677216f",
+        "added": 1798892193449,
+        "apkName": "com.tristinbaker.idlefantasy_251000.apk",
+        "hash": "ccc108eaf5b0bc4b904cde7a44cc46d38ce4a5da2b865429592d81991b3d0e69",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -75,7 +75,7 @@
         "packageName": "com.tristinbaker.idlefantasy",
         "sig": "e83cc5b410f2aca2b487e5af7883d581",
         "signer": "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010",
-        "size": 14634214,
+        "size": 14664446,
         "targetSdkVersion": 35,
         "uses-permission": [
           [
@@ -107,8 +107,8 @@
             null
           ]
         ],
-        "versionCode": 250000,
-        "versionName": "2.5.0"
+        "versionCode": 251000,
+        "versionName": "2.5.1"
       },
       {
         "added": 1790270939945,

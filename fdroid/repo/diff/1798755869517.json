@@ -1,0 +1,68 @@
+{
+  "repo": {
+    "timestamp": 1798892241680
+  },
+  "packages": {
+    "com.tristinbaker.idlefantasy": {
+      "metadata": {
+        "lastUpdated": 1798892193449
+      },
+      "versions": {
+        "71def2c389c0cbea1870ae5282393bb7af43b15c6f4c632e14aead068677216f": null,
+        "ccc108eaf5b0bc4b904cde7a44cc46d38ce4a5da2b865429592d81991b3d0e69": {
+          "added": 1798892193449,
+          "file": {
+            "name": "/com.tristinbaker.idlefantasy_251000.apk",
+            "sha256": "ccc108eaf5b0bc4b904cde7a44cc46d38ce4a5da2b865429592d81991b3d0e69",
+            "size": 14664446
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "2.5.1",
+            "versionCode": 251000,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.USE_EXACT_ALARM"
+              },
+              {
+                "name": "android.permission.SCHEDULE_EXACT_ALARM"
+              },
+              {
+                "name": "com.tristinbaker.idlefantasy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          },
+          "whatsNew": {
+            "en-US": "• Switching characters now waits until rewards finish collecting, so one character can no longer overwrite another\n• The Bonuses page now lists your embedded Sigil Stones, including for ironmen\n• Collecting many Hard Mode runs now shows one progress line per dungeon instead of one per run\n• Siege Best available now picks the same supply the list shows last when two are equally strong\n• Holding a siege no longer skips past a warlord's threat level, so the Warhound stays within reach\n"
+          }
+        }
+      }
+    }
+  }
+}

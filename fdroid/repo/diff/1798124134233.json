@@ -1,20 +1,20 @@
 {
   "repo": {
-    "timestamp": 1798755869517
+    "timestamp": 1798892241680
   },
   "packages": {
     "com.tristinbaker.idlefantasy": {
       "metadata": {
-        "lastUpdated": 1798755804569
+        "lastUpdated": 1798892193449
       },
       "versions": {
         "fd9a20d4fd5577202dfa8e95ac8ac60b80c38570cb2622e018601cee3cfcda70": null,
-        "71def2c389c0cbea1870ae5282393bb7af43b15c6f4c632e14aead068677216f": {
-          "added": 1798755804569,
+        "ccc108eaf5b0bc4b904cde7a44cc46d38ce4a5da2b865429592d81991b3d0e69": {
+          "added": 1798892193449,
           "file": {
-            "name": "/com.tristinbaker.idlefantasy_250000.apk",
-            "sha256": "71def2c389c0cbea1870ae5282393bb7af43b15c6f4c632e14aead068677216f",
-            "size": 14634214
+            "name": "/com.tristinbaker.idlefantasy_251000.apk",
+            "sha256": "ccc108eaf5b0bc4b904cde7a44cc46d38ce4a5da2b865429592d81991b3d0e69",
+            "size": 14664446
           },
           "manifest": {
             "nativecode": [
@@ -23,8 +23,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "2.5.0",
-            "versionCode": 250000,
+            "versionName": "2.5.1",
+            "versionCode": 251000,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -59,7 +59,7 @@
             ]
           },
           "whatsNew": {
-            "en-US": "• Cloud sync no longer keeps a save that was cut off mid-upload, and a device with progress replaces an unreadable cloud copy\n• Cloud sync now says when the cloud save can't be read or the server had a problem, instead of always saying it couldn't connect\n• The Settings gear on the Home screen shows a dot when cloud sync needs attention\n• The collect summary now says how many repeat dungeon runs or boss fights were cancelled after a death or loss\n• Trials death note now says \"you died\" instead o"
+            "en-US": "• Switching characters now waits until rewards finish collecting, so one character can no longer overwrite another\n• The Bonuses page now lists your embedded Sigil Stones, including for ironmen\n• Collecting many Hard Mode runs now shows one progress line per dungeon instead of one per run\n• Siege Best available now picks the same supply the list shows last when two are equally strong\n• Holding a siege no longer skips past a warlord's threat level, so the Warhound stays within reach\n"
           }
         }
       }
