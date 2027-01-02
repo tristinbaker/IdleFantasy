@@ -613,8 +613,8 @@
     <string name="cloud_sync_last_at">Zuletzt synchronisiert: %1$s</string>
     <string name="cloud_sync_never">Noch nie synchronisiert</string>
     <string name="cloud_sync_offline">Der Synchronisierungsserver war zuletzt nicht erreichbar. Beim nächsten Öffnen des Spiels wird es erneut versucht.</string>
-    <string name="cloud_sync_error_server">The sync server ran into a problem last time. It tries again when you next open the game.</string> <!-- untranslated -->
-    <string name="cloud_sync_error_corrupt">The cloud save couldn\'t be read. Syncing from a device that has your progress uploads a fresh copy.</string> <!-- untranslated -->
+    <string name="cloud_sync_error_server">Beim letzten Mal ist auf dem Synchronisierungsserver ein Problem aufgetreten. Beim nächsten Öffnen des Spiels wird es erneut versucht.</string>
+    <string name="cloud_sync_error_corrupt">Der Cloud-Spielstand konnte nicht gelesen werden. Wenn du die Synchronisierung auf einem Gerät mit deinem Spielstand startest, wird eine neue Kopie hochgeladen.</string>
     <string name="cloud_sync_btn_now">Jetzt synchronisieren</string>
     <string name="cloud_sync_synced">Synchronisiert</string>
     <string name="cloud_sync_add_device">Weiteres Gerät verknüpfen</string>
@@ -995,17 +995,17 @@
     <string name="appearance_hair_color">Haarfarbe</string>
     <string name="appearance_beard">Bart</string>
     <string name="appearance_beard_color">Bartfarbe</string>
-    <string name="appearance_hat">Hat</string> <!-- untranslated -->
-    <string name="appearance_hat_none">None</string> <!-- untranslated -->
-    <string name="appearance_hat_locked">\???</string> <!-- untranslated -->
-    <string name="hat_santa_hat">Santa Hat</string> <!-- untranslated -->
-    <string name="hat_tower_crown">Tower Crown</string> <!-- untranslated -->
+    <string name="appearance_hat">Hut</string>
+    <string name="appearance_hat_none">Keiner</string>
+    <string name="appearance_hat_locked">\???</string>
+    <string name="hat_santa_hat">Weihnachtsmannmütze</string>
+    <string name="hat_tower_crown">Turmkrone</string>
     <!-- Translator note: %1$s = boss name, e.g. "Balrog Crown" -->
-    <string name="hat_crown_name">%1$s Crown</string> <!-- untranslated -->
+    <string name="hat_crown_name">%1$s-Krone</string>
     <!-- Translator note: %1$s = hat name, e.g. "Balrog Crown" -->
-    <string name="hat_found_note">Found the %1$s! Wear it from the character editor.</string> <!-- untranslated -->
+    <string name="hat_found_note">Du hast die %1$s gefunden! Setze sie im Charaktereditor auf.</string>
     <!-- Translator note: %1$s = hat name, e.g. "Balrog Crown" -->
-    <string name="hat_found_banner">You found the %1$s!</string> <!-- untranslated -->
+    <string name="hat_found_banner">Du hast die %1$s gefunden!</string>
     <string name="appearance_save">Aussehen speichern</string>
 
     <!-- ===== OnboardingScreen ===== -->
@@ -4105,13 +4105,13 @@
     <string name="session_note_hard_clear">%1$s: %2$d von %3$d erfolgreichen Durchläufen bis zum Eroberermal</string>
     <string name="session_note_hard_died">%1$s: Du bist gefallen. Dieser Durchlauf zählt daher nicht als erfolgreich.</string>
     <plurals name="session_note_repeat_runs_cancelled">
-        <item quantity="one">%1$d remaining run was cancelled because you died</item>
-        <item quantity="other">%1$d remaining runs were cancelled because you died</item>
-    </plurals> <!-- untranslated -->
+        <item quantity="one">%1$d verbleibender Durchlauf wurde wegen deines Todes abgebrochen.</item>
+        <item quantity="other">%1$d verbleibende Durchläufe wurden wegen deines Todes abgebrochen.</item>
+    </plurals>
     <plurals name="session_note_repeat_fights_cancelled">
-        <item quantity="one">%1$d remaining fight was cancelled because you lost</item>
-        <item quantity="other">%1$d remaining fights were cancelled because you lost</item>
-    </plurals> <!-- untranslated -->
+        <item quantity="one">%1$d verbleibender Kampf wurde abgebrochen, weil du den Kampf verloren hast.</item>
+        <item quantity="other">%1$d verbleibende Kämpfe wurden abgebrochen, weil du den Kampf verloren hast.</item>
+    </plurals>
     <string name="session_note_hard_short">%1$s: %2$d von %3$d besiegten Gegnern – nicht genug für einen erfolgreichen Durchlauf.</string>
     <string name="trials_tab_ladder">Prüfungsstufen</string>
     <string name="trials_tab_tempering">Härten</string>
