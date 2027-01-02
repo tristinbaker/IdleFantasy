@@ -155,7 +155,7 @@
     <string name="quest_dungeon_farm_1_name">Verlies-Erforscher I</string>
     <string name="quest_dungeon_farm_1_objective">Schließe den Bauernhof fünfmal ab</string>
     <string name="quest_dungeon_goblin_1_name">Verlies-Erforscher II</string>
-    <string name="quest_dungeon_goblin_1_objective">Schließe die Koboldhöhle fünfmal ab</string>
+    <string name="quest_dungeon_goblin_1_objective">Schließe die Goblinhöhle fünfmal ab</string>
     <string name="quest_dungeon_spider_1_name">Verlies-Erforscher III</string>
     <string name="quest_dungeon_spider_1_objective">Schließe die Spinnenhöhle fünfmal ab</string>
     <string name="quest_dungeon_bandit_1_name">Verlies-Erforscher IV</string>
@@ -371,7 +371,7 @@
 
     <!-- Dungeon exploration extended -->
     <string name="quest_dungeon_imp_1_name">Verlies-Erforscher VII</string>
-    <string name="quest_dungeon_imp_1_objective">Schließe die Wichtelhöhle 5 Mal ab</string>
+    <string name="quest_dungeon_imp_1_objective">Schließe die Koboldhöhle 5 Mal ab</string>
     <string name="quest_dungeon_infernal_1_name">Verlies-Meister IV</string>
     <string name="quest_dungeon_infernal_1_objective">Schließe die Höllenfestung 5 Mal ab</string>
     <string name="quest_dungeon_ancient_1_name">Verlies-Meister V</string>
