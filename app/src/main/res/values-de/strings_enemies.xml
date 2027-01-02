@@ -17,7 +17,7 @@
     <string name="enemy_troll_name">Bergtroll</string>
     <string name="enemy_demon_name">Kleiner Dämon</string>
     <string name="enemy_dragon_name">Grüner Drache</string>
-    <string name="enemy_imp_name">Imp</string>
+    <string name="enemy_imp_name">Kobold</string>
     <string name="enemy_chicken_name">Huhn</string>
     <string name="enemy_sheep_name">Schaf</string>
     <string name="enemy_cow_name">Kuh</string>
@@ -76,8 +76,8 @@
     <string name="enemy_guild_master_name">Gildenmeister</string>
 
     <!-- ===== Dungeon names and descriptions ===== -->
-    <string name="dungeon_imp_cavern_name">Imp-Höhle</string>
-    <string name="dungeon_imp_cavern_desc">Eine flache Höhle voller schelmischer Imps. Ideal für absolute Anfänger!</string>
+    <string name="dungeon_imp_cavern_name">Kobold-Höhle</string>
+    <string name="dungeon_imp_cavern_desc">Eine flache Höhle voller schelmischer Kobolde. Ideal für absolute Anfänger!</string>
     <string name="dungeon_goblin_cave_name">Goblinhöhle</string>
     <string name="dungeon_goblin_cave_desc">Eine dunkle Höhle, in der es von Goblins und Riesenratten wimmelt. Ein guter Ort für angehende Abenteurer, um zu trainieren.</string>
     <string name="dungeon_spider_den_name">Spinnenhöhle</string>
@@ -222,8 +222,8 @@
     <!-- Hard Mode dungeons and enemies -->
     <string name="dungeon_hard_farm_name">Bauernhof (Schwer)</string>
     <string name="dungeon_hard_farm_desc">Der Bauernhof ist verwildert. Bullen und Wildschweine greifen paarweise an.</string>
-    <string name="dungeon_hard_imp_cavern_name">Imp-Höhle (Schwer)</string>
-    <string name="dungeon_hard_imp_cavern_desc">Imps, die sich außer Reichweite teleportieren. Nur Zauber können sie treffen.</string>
+    <string name="dungeon_hard_imp_cavern_name">Kobold-Höhle (Schwer)</string>
+    <string name="dungeon_hard_imp_cavern_desc">Kobolde, die sich außer Reichweite teleportieren. Nur Zauber können sie treffen.</string>
     <string name="dungeon_hard_goblin_cave_name">Goblinhöhle (Schwer)</string>
     <string name="dungeon_hard_goblin_cave_desc">Jeder Goblin hier schlägt zuerst zu – und zwar hart.</string>
     <string name="dungeon_hard_spider_den_name">Spinnenbau (Schwer)</string>
@@ -246,8 +246,8 @@
     <string name="dungeon_hard_ancient_temple_desc">Schutzsiegel, die jeden Fehlschlag bestrafen.</string>
     <string name="enemy_hard_rampaging_bull_name">Tobender Bulle</string>
     <string name="enemy_hard_feral_boar_name">Wilder Eber</string>
-    <string name="enemy_hard_blink_imp_name">Flimmer-Imp</string>
-    <string name="enemy_hard_hexcaller_imp_name">Fluchrufer-Imp</string>
+    <string name="enemy_hard_blink_imp_name">Flimmer-Kobold</string>
+    <string name="enemy_hard_hexcaller_imp_name">Fluchrufer-Kobold</string>
     <string name="enemy_hard_goblin_cutthroat_name">Goblin-Meuchelmörder</string>
     <string name="enemy_hard_goblin_ambusher_name">Goblin-Hinterhaltkämpfer</string>
     <string name="enemy_hard_venomweaver_name">Giftweber</string>
