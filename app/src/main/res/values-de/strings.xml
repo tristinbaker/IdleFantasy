@@ -419,8 +419,8 @@
     <string name="settings_character_viewer_desc">Zeigt deinen Charakter auf dem Startbildschirm.</string>
     <string name="settings_stats_bar">Statistikleiste</string>
     <string name="settings_stats_bar_desc">Zeigt Kampflevel, Gesamtlevel und Münzen auf der Startseite</string>
-    <string name="settings_session_end_time">Sitzungsendzeit</string>
-    <string name="settings_session_end_time_desc">Zeigt die voraussichtliche Uhrzeit des Abschlusses neben Sitzungs- und Warteschlangen-Countdowns</string>
+    <string name="settings_session_end_time">Aktivitätsendzeit</string>
+    <string name="settings_session_end_time_desc">Zeigt die voraussichtliche Uhrzeit des Abschlusses neben Aktivitäts- und Warteschlangen-Countdowns</string>
     <string name="label_no_sessions_yet">Noch keine Aktivitäten abgeschlossen.</string>
 
     <!-- ===== CombatScreen ===== -->
@@ -463,7 +463,7 @@
     <!-- ===== Settings ===== -->
     <string name="settings_notifications_header">Benachrichtigungen</string>
     <string name="settings_notify_mode">Benachrichtigen bei</string>
-    <string name="settings_notify_every_session">Nach jeder Sitzung</string>
+    <string name="settings_notify_every_session">Nach jeder Aktivität</string>
     <string name="settings_notify_queue_empty">Wenn die Warteschlange leer ist</string>
     <string name="settings_notify_skills">Fähigkeiten und Kampf</string>
     <string name="settings_notify_workers">Arbeiter</string>
@@ -493,7 +493,7 @@
     <string name="reset_confirm2_btn">Ja, alles zurücksetzen</string>
 
     <!-- ===== Battery prompt dialog ===== -->
-    <string name="battery_prompt_title">Sitzungen aufrechterhalten</string>
+    <string name="battery_prompt_title">Aktivitäten aufrechterhalten</string>
     <string name="battery_prompt_body">Lass Idle Fantasy im Hintergrund laufen, damit du rechtzeitig Benachrichtigungen erhältst.</string>
     <string name="battery_prompt_open_settings">Einstellungen öffnen</string>
     <string name="battery_prompt_dismiss">Nicht jetzt</string>
@@ -603,7 +603,7 @@
     <string name="cloud_sync_link_desc">Verwende einen Kopplungscode von einem Gerät, auf dem die Synchronisierung bereits aktiv ist</string>
     <string name="cloud_sync_btn_link">Verknüpfen</string>
     <string name="cloud_sync_link_title">Mit synchronisiertem Gerät verknüpfen</string>
-    <string name="cloud_sync_link_hint">Öffne auf einem Gerät, das bereits synchronisiert wird, die Einstellungen und wähle „Cloud-Spielstand-Synchronisierung“ > „Weiteres Gerät verknüpfen“. Gib dort den angezeigten Code ein. Du kannst hier auch deinen Wiederherstellungsschlüssel verwenden.</string>
+    <string name="cloud_sync_link_hint">Öffne auf einem Gerät, das bereits synchronisiert wird, die Einstellungen und wähle „Cloud-Spielstand-Synchronisierung“ &gt; „Weiteres Gerät verknüpfen“. Gib dort den angezeigten Code ein. Du kannst hier auch deinen Wiederherstellungsschlüssel verwenden.</string>
     <string name="cloud_sync_code_label">Kopplungscode oder Wiederherstellungsschlüssel</string>
     <string name="cloud_sync_link_invalid">Der Code ist ungültig. Kopplungscodes können nur einmal verwendet werden und laufen nach 10 Minuten ab.</string>
     <string name="cloud_sync_failed">Der Synchronisierungsserver ist nicht erreichbar. Überprüfe deine Verbindung und ob Idle Fantasy auf das Netzwerk zugreifen darf.</string>
@@ -621,7 +621,7 @@
     <string name="cloud_sync_add_device_desc">Zeigt einen Code an, den du auf deinem anderen Gerät eingibst</string>
     <string name="cloud_sync_btn_show">Anzeigen</string>
     <string name="cloud_sync_pair_title">Kopplungscode</string>
-    <string name="cloud_sync_pair_body">Öffne auf deinem anderen Gerät die Einstellungen und wähle „Cloud-Spielstand-Synchronisierung“ > „Mit synchronisiertem Gerät verknüpfen“. Gib dort diesen Code ein. Er kann nur einmal verwendet werden und läuft nach 10 Minuten ab.</string>
+    <string name="cloud_sync_pair_body">Öffne auf deinem anderen Gerät die Einstellungen und wähle „Cloud-Spielstand-Synchronisierung“ &gt; „Mit synchronisiertem Gerät verknüpfen“. Gib dort diesen Code ein. Er kann nur einmal verwendet werden und läuft nach 10 Minuten ab.</string>
     <string name="cloud_sync_pair_failed">Ein Kopplungscode konnte nicht abgerufen werden. Überprüfe deine Verbindung und versuche es erneut.</string>
     <string name="cloud_sync_key">Wiederherstellungsschlüssel</string>
     <string name="cloud_sync_key_desc">Verknüpft jedes Gerät mit diesen Spielständen, selbst wenn deine anderen Geräte verloren gehen</string>
@@ -640,7 +640,7 @@
     <string name="cloud_sync_downloaded">Spielstände von %1$s geladen, zuletzt gespielt vor %2$s</string>
     <string name="cloud_sync_unlinked">Die Synchronisierung wurde auf einem anderen Gerät deaktiviert. Dieses Gerät synchronisiert daher nicht mehr.</string>
     <string name="cloud_sync_conflict_title">Welche Spielstände möchtest du behalten?</string>
-    <string name="cloud_sync_conflict_body">Dieses Gerät und die Cloud enthalten jeweils Fortschritte, die auf der anderen Seite fehlen. Die nicht ausgewählten Spielstände bleiben als Sicherungskopie auf diesem Gerät erhalten. Du findest sie unter Einstellungen > Cloud-Spielstand-Synchronisierung > Letzten Download rückgängig machen.</string>
+    <string name="cloud_sync_conflict_body">Dieses Gerät und die Cloud enthalten jeweils Fortschritte, die auf der anderen Seite fehlen. Die nicht ausgewählten Spielstände bleiben als Sicherungskopie auf diesem Gerät erhalten. Du findest sie unter Einstellungen &gt; Cloud-Spielstand-Synchronisierung &gt; Letzten Download rückgängig machen.</string>
     <string name="cloud_sync_conflict_cloud">Cloud: %1$s, zuletzt gespielt vor %2$s</string>
     <string name="cloud_sync_conflict_local">Dieses Gerät</string>
     <string name="cloud_sync_conflict_slot">Speicherplatz %1$d: %2$s, Gesamtlevel %3$s, %4$s Münzen</string>
@@ -840,7 +840,7 @@
     <!-- Translator note: %1$d = session duration in minutes -->
     <string name="skills_session_duration">Dauer: %1$dm</string>
     <!-- Translator note: %1$d = estimated number of ores mined in one session -->
-    <string name="skill_mining_qty_estimate">~%1$d Erze/Sitzung</string>
+    <string name="skill_mining_qty_estimate">~%1$d Erze/Aktivität</string>
     <string name="skills_only_craftable">Nur herstellbare</string>
     <string name="skills_filter_all">Alle</string>
     <string name="skills_add_to_queue">Aktivität einreihen</string>
@@ -1708,7 +1708,7 @@
     <string name="bone_altar_change_bone">Ändern</string>
     <string name="bone_altar_combo_count" formatted="false">Kombo ×%d</string>
     <string name="bone_altar_bonus_active" formatted="false">+50% EP-Bonus!</string>
-    <string name="bone_altar_session_xp" formatted="false">+%s EP diese Sitzung</string>
+    <string name="bone_altar_session_xp" formatted="false">+%s EP diese Aktivität</string>
     <string name="bone_altar_buried_count" formatted="false">%d vergraben</string>
     <string name="bone_altar_no_bones">Keine Knochen im Inventar</string>
     <string name="bone_altar_cape_awarded">Gebetsumhang erhalten!</string>
@@ -1768,7 +1768,7 @@
     <string name="town_upgrade_fail_level">Bauen-Level %1$d erforderlich</string>
     <string name="town_upgrade_fail_coins">Nicht genug Münzen</string>
     <string name="town_upgrade_fail_mats">Zu wenig Materialien</string>
-    <string name="town_inn_active_bonus">+%1$d%% Arbeiter-EP pro Session</string>
+    <string name="town_inn_active_bonus">+%1$d%% Arbeiter-EP pro Aktivität</string>
     <string name="town_inn_no_bonus">Verbessern für Arbeiter-EP-Bonus</string>
     <string name="town_guild_active_bonus">-%1$d%% Gilden-Aufgabenanforderungen</string>
     <string name="town_guild_no_bonus">Verbessern für niedrigere Aufgabenziele</string>
@@ -2171,7 +2171,7 @@
     <string name="title_tower_skybound_requirement">Erreiche Etage 500 des Unendlichen Turms.</string>
     <string name="title_tower_sovereign_name">Herrscher des Turms</string>
     <string name="title_tower_sovereign_requirement">Erreiche Etage 1.000 des Unendlichen Turms.</string>
-    <string name="pet_arena_rest_note">Verletzungen bleiben zwischen den Sessions bestehen. Deine Haustiere erholen sich innerhalb von 2 Stunden vollständig. Oder gib ihnen ein gekochtes Haustier-Leckerli: Es heilt sie sofort und verleiht ihnen für den nächsten Kampf den Effekt „Gut genährt“ (Bonus auf Angriff und Verteidigung).</string>
+    <string name="pet_arena_rest_note">Verletzungen bleiben zwischen den Aktivitäten bestehen. Deine Haustiere erholen sich innerhalb von 2 Stunden vollständig. Oder gib ihnen ein gekochtes Haustier-Leckerli: Es heilt sie sofort und verleiht ihnen für den nächsten Kampf den Effekt „Gut genährt“ (Bonus auf Angriff und Verteidigung).</string>
     <string name="pet_arena_resting">Vollständig erholt in %1$s</string>
     <string name="pet_arena_knocked_out">K.o.: %1$s lang ausruhen lassen oder ihm ein Leckerli geben</string>
     <string name="pet_arena_well_fed">Gut genährt: +%1$d%% Angriff und Verteidigung im nächsten Kampf</string>
@@ -2628,7 +2628,7 @@
     <string name="achievement_hidden_divine_denied_name">Göttliche Intervention vereitelt</string>
     <string name="achievement_hidden_divine_denied_desc">Verfehle den wöchentlichen göttlichen Wurf so lange, bis ein Drop garantiert ist</string>
     <string name="achievement_hidden_pet_hater_name">Haustierhasser</string>
-    <string name="achievement_hidden_pet_hater_desc">Absolviere 100 Sitzungen mit einer Fähigkeit, ohne dass ihr Haustier droppt</string>
+    <string name="achievement_hidden_pet_hater_desc">Absolviere 100 Aktivitäten mit einer Fähigkeit, ohne dass ihr Haustier droppt</string>
     <string name="achievement_hidden_bone_dry_name">Völlig ausgetrocknet</string>
     <string name="achievement_hidden_bone_dry_desc">Gewinne 500 Kämpfe in Folge gegen denselben Boss, ohne dass sein Haustier droppt</string>
     <string name="achievement_hidden_void_stares_back_name">Die Leere starrt zurück</string>
@@ -2662,7 +2662,7 @@
     <string name="achievement_hidden_scrooge_name">Dagobert</string>
     <string name="achievement_hidden_scrooge_desc">Besitze gleichzeitig 1.000.000.000 Münzen</string>
     <string name="achievement_hidden_naked_and_afraid_name">Nackt und verängstigt</string>
-    <string name="achievement_hidden_naked_and_afraid_desc">Überlebe eine vollständige Sitzung in einem Dungeon ab Level 60, ohne Ausrüstung anzulegen</string>
+    <string name="achievement_hidden_naked_and_afraid_desc">Überlebe eine vollständige Aktivität in einem Dungeon ab Level 60, ohne Ausrüstung anzulegen</string>
     <string name="achievement_hidden_bronze_age_name">Bronzezeit</string>
     <string name="achievement_hidden_bronze_age_desc">Besiege Kur’zul nur mit Bronzeausrüstung und ohne Söldner</string>
     <string name="achievement_hidden_iron_will_name">Eiserner Wille</string>
@@ -2695,7 +2695,7 @@
     <string name="carnival_idle_tab">Warteschlangen-Spiele</string>
     <string name="carnival_active_tab">Aktive Spiele</string>
     <string name="carnival_shop_tab">Preisladen</string>
-    <string name="carnival_idle_hint">Reiht eine Sitzung ein, um Lose zu verdienen. Ein höheres Fertigkeitslevel bedeutet mehr Lose.</string>
+    <string name="carnival_idle_hint">Reiht eine Aktivität ein, um Lose zu verdienen. Ein höheres Fertigkeitslevel bedeutet mehr Lose.</string>
     <string name="carnival_archery_range">Schießstand</string>
     <string name="carnival_idle_desc_archery">Schieße auf bewegliche Ziele. Dein Fernkampf-Level erhöht die Ausbeute.</string>
     <string name="carnival_strongman_competition">Starker-Mann-Wettbewerb</string>
@@ -2705,8 +2705,8 @@
     <string name="carnival_fishing_derby">Angelturnier</string>
     <string name="carnival_idle_desc_fishing">Fange den größten Fisch im Jahrmarktsteich. Dein Angeln-Level erhöht die Ausbeute.</string>
     <string name="carnival_skill_level">%1$s Lv.%2$d</string>
-    <string name="carnival_ticket_yield">~%1$d Lose/Sitzung</string>
-    <string name="carnival_queue">Sitzung einreihen</string>
+    <string name="carnival_ticket_yield">~%1$d Lose/Aktivität</string>
+    <string name="carnival_queue">Aktivität einreihen</string>
     <string name="carnival_ring_toss">Ringewerfen</string>
     <string name="carnival_active_ring_desc">Wirf, sobald der Zeiger auf die goldene Zielzone zeigt.</string>
     <string name="carnival_ring_target_hint" formatted="false">Zielt auf die Mitte (45%–55%)</string>
@@ -2850,7 +2850,7 @@
     <string name="skill_not_enough_rune_essence">Nicht genug Runenessenz</string>
     <string name="skill_not_enough_item">Nicht genug %1$s</string>
     <string name="skill_not_enough_materials">Nicht genug Material</string>
-    <string name="skill_session_start_failed">Sitzung konnte nicht gestartet werden: %1$s</string>
+    <string name="skill_session_start_failed">Aktivität konnte nicht gestartet werden: %1$s</string>
     <string name="skill_added_to_queue_activity">Zur Warteschlange hinzugefügt: %1$s — %2$s.</string>
     <string name="worker_already_busy">Der Arbeiter ist bereits beschäftigt.</string>
     <string name="worker_not_enough_logs">Nicht genug Holzscheite.</string>
@@ -2907,7 +2907,7 @@
     <string name="bonus_combined_xp">EP gesamt</string>
     <string name="bonus_yield">+%1$d%% Ausbeute</string>
     <string name="bonus_boost">+%1$d%% Verstärkung</string>
-    <string name="bonus_agility_prestige_detail">Wegen Prestige: %1$dm Sitzungen mit Level %2$d werden %3$dm</string>
+    <string name="bonus_agility_prestige_detail">Wegen Prestige: %1$dm Aktivitäten mit Level %2$d werden %3$dm</string>
     <string name="bonus_coin_return">+%1$d%% Münzrückgabe</string>
     <string name="bonus_tower">Turm</string>
     <string name="bonus_builder_discount_detail" formatted="false">0,5 % Rabatt auf die Kosten für Gebäude-Upgrades pro Level</string>
@@ -2917,19 +2917,19 @@
     <string name="bonus_tower_attack">+%1$d Angriff</string>
     <string name="bonus_tower_defense">+%1$d Verteidigung</string>
     <string name="bonus_tower_only">Nur im Turm</string>
-    <string name="bonus_section_sigils">Sigil Stones</string> <!-- untranslated -->
-    <string name="bonus_sigil_embedded">Embedded: %1$d</string> <!-- untranslated -->
-    <string name="bonus_sigil_scope_sapphire">XP gain</string> <!-- untranslated -->
-    <string name="bonus_sigil_scope_ruby">Coin drops</string> <!-- untranslated -->
-    <string name="bonus_sigil_scope_emerald">Loot chance</string> <!-- untranslated -->
-    <string name="bonus_sigil_scope_amethyst">Elder Essence gain</string> <!-- untranslated -->
-    <string name="bonus_sigil_scope_topaz">Ancient Sigil drops</string> <!-- untranslated -->
-    <string name="bonus_sigil_scope_diamond">Elder Bone drops</string> <!-- untranslated -->
+    <string name="bonus_section_sigils">Siegelsteine</string>
+    <string name="bonus_sigil_embedded">Eingebettet: %1$d</string>
+    <string name="bonus_sigil_scope_sapphire">EP-Gewinn</string>
+    <string name="bonus_sigil_scope_ruby">Münzbeute</string>
+    <string name="bonus_sigil_scope_emerald">Beutechance</string>
+    <string name="bonus_sigil_scope_amethyst">mehr Essenz der Ältesten</string>
+    <string name="bonus_sigil_scope_topaz">"mehr Uralte Siegel "</string>
+    <string name="bonus_sigil_scope_diamond">mehr Ältestenknochen</string>
     <string name="snackbar_added_to_queue">Zur Warteschlange hinzugefügt: %1$s.</string>
     <string name="snackbar_queue_full">Warteschlange ist voll.</string>
     <string name="combat_start_failed">Konnte nicht gestartet werden: %1$s</string>
-    <string name="skill_session_voided_prestige">Dein %1$s-Level erfüllt die Anforderungen dieser Session nicht mehr (wahrscheinlich aufgrund von Prestige). Die Belohnungen wurden verworfen und verwendete Materialien zurückerstattet.</string>
-    <string name="combat_session_voided_prestige">Dein Level ist durch das Prestige gesunken, daher sind die EP dieser Sitzung verfallen. Alle anderen Belohnungen wurden gewährt.</string>
+    <string name="skill_session_voided_prestige">Dein %1$s-Level erfüllt die Anforderungen dieser Aktivität nicht mehr (wahrscheinlich aufgrund von Prestige). Die Belohnungen wurden verworfen und verwendete Materialien zurückerstattet.</string>
+    <string name="combat_session_voided_prestige">Dein Level ist durch das Prestige gesunken, daher sind die EP dieser Aktivität verfallen. Alle anderen Belohnungen wurden gewährt.</string>
     <string name="combat_select_spell">Wähle vor dem Betreten einen Zauber aus.</string>
     <string name="combat_spell_level_required">Benötigt Magie %1$d für %2$s.</string>
     <string name="guild_daily_reward_claimed">Tägliche Belohnung eingefordert!</string>
@@ -3268,8 +3268,8 @@
     <!-- Pet names and descriptions -->
     <string name="pet_dragon_whelp_name">Drachenjunges</string>
     <string name="pet_dragon_whelp_desc">Ein junger Drache, der deine Kampferfahrung erhöht.</string>
-    <string name="pet_imp_pet_name">Wichtel</string>
-    <string name="pet_imp_pet_desc">Ein schelmischer Wichtel, der dein Gebetstraining verbessert.</string>
+    <string name="pet_imp_pet_name">Kobold</string>
+    <string name="pet_imp_pet_desc">Ein schelmischer Kobold, der dein Gebetstraining verbessert.</string>
     <string name="pet_baby_kraken_name">Baby-Kraken</string>
     <string name="pet_baby_kraken_desc">Ein winziger Kraken, der deine Koch-EP erhöht.</string>
     <string name="pet_rock_golem_name">Steingolem</string>
@@ -3485,22 +3485,22 @@
     <string name="pet_dragon_whelp_source">Raid gegen den Schwarzen Königsdrachen (1/100 pro Kill)</string>
     <string name="pet_imp_pet_source">Dämonenfürst-Raid (1/100 pro Kill)</string>
     <string name="pet_baby_kraken_source">Kraken-Raid (1/100 pro Kill)</string>
-    <string name="pet_rock_golem_source" formatted="false">Bergbau (6 % Chance pro Sitzung)</string>
-    <string name="pet_ent_source" formatted="false">Holzfällen (6 % Chance pro Sitzung)</string>
-    <string name="pet_tiny_templar_source" formatted="false">Angeln (6 % Chance pro Sitzung)</string>
+    <string name="pet_rock_golem_source" formatted="false">Bergbau (6 % Chance pro Aktivität)</string>
+    <string name="pet_ent_source" formatted="false">Holzfällen (6 % Chance pro Aktivität)</string>
+    <string name="pet_tiny_templar_source" formatted="false">Angeln (6 % Chance pro Aktivität)</string>
     <string name="pet_tangleroot_source">Landwirtschaftliche Ernte (1/1.000 pro Ernte)</string>
     <string name="pet_baby_balrog_source">Gothic-Ember-Raid (1/200 pro Kill)</string>
     <string name="pet_void_wisp_source">Raid gegen den Leerenherrscher (1/333 pro Kill)</string>
-    <string name="pet_graceling_sprite_source" formatted="false">Beweglichkeit (6 % Chance pro Sitzung)</string>
-    <string name="pet_shadow_fox_source" formatted="false">Diebstahl (6 % Chance pro Sitzung)</string>
-    <string name="pet_ember_moth_source" formatted="false">Feuermachen (6 % Chance pro Sitzung)</string>
-    <string name="pet_herb_wisp_source" formatted="false">Kräuterkunde (6 % Chance pro Sitzung)</string>
-    <string name="pet_rune_sprite_source" formatted="false">Runenfertigung (6 % Chance pro Sitzung)</string>
-    <string name="pet_gem_golem_source" formatted="false">Handwerk (6 % Chance pro Sitzung)</string>
-    <string name="pet_feather_drake_source" formatted="false">Pfeilherstellung (6 % Chance pro Sitzung)</string>
-    <string name="pet_forge_imp_source" formatted="false">Schmieden (6 % Chance pro Sitzung)</string>
-    <string name="pet_coin_drake_source" formatted="false">Handel (6 % Chance pro Sitzung)</string>
-    <string name="pet_timber_sprite_source" formatted="false">Baukunst (6 % Chance pro Sitzung)</string>
+    <string name="pet_graceling_sprite_source" formatted="false">Beweglichkeit (6 % Chance pro Aktivität)</string>
+    <string name="pet_shadow_fox_source" formatted="false">Diebstahl (6 % Chance pro Aktivität)</string>
+    <string name="pet_ember_moth_source" formatted="false">Feuermachen (6 % Chance pro Aktivität)</string>
+    <string name="pet_herb_wisp_source" formatted="false">Kräuterkunde (6 % Chance pro Aktivität)</string>
+    <string name="pet_rune_sprite_source" formatted="false">Runenfertigung (6 % Chance pro Aktivität)</string>
+    <string name="pet_gem_golem_source" formatted="false">Handwerk (6 % Chance pro Aktivität)</string>
+    <string name="pet_feather_drake_source" formatted="false">Pfeilherstellung (6 % Chance pro Aktivität)</string>
+    <string name="pet_forge_imp_source" formatted="false">Schmieden (6 % Chance pro Aktivität)</string>
+    <string name="pet_coin_drake_source" formatted="false">Handel (6 % Chance pro Aktivität)</string>
+    <string name="pet_timber_sprite_source" formatted="false">Baukunst (6 % Chance pro Aktivität)</string>
     <string name="pet_juggling_imp_source">Jahrmarkt-Preisladen (4.000 Tickets)</string>
     <string name="pet_tower_pet_source">Meilenstein im Unendlichen Turm: Etage 100</string>
     <string name="pet_solstice_sprite_source">Sol-Invictus-Raid während des Sonnenwenden-Events (1/100 pro Kill)</string>
@@ -3586,7 +3586,7 @@
     <string name="save_slot_delete_body">%1$s endgültig löschen? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="save_slot_delete_btn">Löschen</string>
     <string name="save_slot_switch_failed">Charakterwechsel fehlgeschlagen.</string>
-    <string name="save_slot_switch_blocked_collecting">Rewards are still being collected. Switch characters once they finish.</string> <!-- untranslated -->
+    <string name="save_slot_switch_blocked_collecting">Belohnungen werden noch gesammelt. Wechsle die Charaktere, sobald sie damit fertig sind.</string>
     <string name="collect_blocked_switching">Der Charakterwechsel läuft gerade. Warte bitte und versuche es noch einmal.</string>
 
     <!-- Ironman mode -->
@@ -3678,7 +3678,7 @@
     <string name="prestige_effect_xp_pct">+%1$d%% EP für diese Fähigkeit.</string>
     <string name="prestige_effect_yield_pct">+%1$d%% Gegenstände bei Sessions mit dieser Fähigkeit.</string>
     <!-- Translator note: %1$s = yield percent per interval (may be fractional) -->
-    <string name="prestige_effect_flow_rate">Flow-Zustand: +%1$s%% Gegenstände (keine EP) je 60 Minuten Flow-Zeit, maximal +100%%. Die Flow-Zeit berechnet sich aus der Session-Dauer × (1 + der Anzahl der unmittelbar davor in „Letzte Aktivitäten“ aufgeführten Sessions dieser Fähigkeit).</string>
+    <string name="prestige_effect_flow_rate">Flow-Zustand: +%1$s%% Gegenstände (keine EP) je 60 Minuten Flow-Zeit, maximal +100%%. Die Flow-Zeit berechnet sich aus der Aktivitäts-Dauer × (1 + der Anzahl der unmittelbar davor in „Letzte Aktivitäten“ aufgeführten Aktivitäten dieser Fähigkeit).</string>
     <!-- Translator note: %1$d = minutes removed from the flow interval -->
     <string name="prestige_effect_flow_interval_reduction">Die Bonusstufen des Flow-Zustands werden jeweils %1$d Minuten früher erreicht (normalerweise alle 60 Minuten).</string>
     <string name="prestige_effect_combat_stat_flat">+%1$d effektive Stufen im Kampf.</string>
@@ -3695,7 +3695,7 @@
     <string name="prestige_effect_reclaim_pct">+%1$d%% Chance, verbrauchte Pfeile und Runen nach dem Kampf zurückzubekommen.</string>
     <string name="prestige_effect_heal_pct">Nahrung heilt im Kampf um +%1$d%% mehr.</string>
     <string name="prestige_effect_death_keep_pct">Behalte bei einer Niederlage zusätzlich %1$d%% an EP und Beute.</string>
-    <string name="prestige_effect_queue_slot">Zusätzliche Plätze in der Session-Warteschlange: %1$d.</string>
+    <string name="prestige_effect_queue_slot">Zusätzliche Plätze in der Aktivität-Warteschlange: %1$d.</string>
     <string name="prestige_effect_pet_boost_pct">Boni durch Haustiere für diese Fähigkeit sind %1$d%% stärker.</string>
     <string name="prestige_effect_blessing_duration_pct">Kirchliche Segen halten %1$d%% länger an.</string>
     <string name="prestige_effect_blessing_cost_pct">Kirchliche Segen kosten %1$d%% weniger Knochen.</string>
@@ -3995,8 +3995,8 @@
     <string name="story_chapter_locked">\?\?\?</string>
     <string name="story_progress">%1$d von %2$d Kapiteln abgeschlossen</string>
     <string name="story_complete">Die Geschichte ist abgeschlossen. Danke fürs Durchspielen.</string>
-    <string name="story_obj_gather">Schließe eine Bergbau-, Angel- oder Holzfällersitzung ab</string>
-    <string name="story_obj_cook_shrimp">Koche Shrimps</string>
+    <string name="story_obj_gather">Schließe eine Bergbau-, Angel- oder Holzfälleraktivität ab</string>
+    <string name="story_obj_cook_shrimp">Koche Garnelen</string>
     <string name="story_obj_smelt_bronze">Schmelze einen Bronzebarren</string>
     <string name="story_obj_clear">Schließe %1$s ab, ohne zu sterben</string>
     <string name="story_obj_requires">Benötigt %1$s in deinem Inventar</string>
@@ -4033,7 +4033,7 @@
     <string name="daily_verb_enchanting">Schriftrollen verfassen</string>
     <string name="pet_spellbound_owlet_name">Verzaubertes Käuzchen</string>
     <string name="pet_spellbound_owlet_desc">Eine winzige Eule, die in alten Schriftrollen nistet. Verbessert deine Verzauberungsfähigkeit.</string>
-    <string name="pet_spellbound_owlet_source" formatted="false">Verzauberung (6 % Chance pro Sitzung)</string>
+    <string name="pet_spellbound_owlet_source" formatted="false">Verzauberung (6 % Chance pro Aktivität)</string>
     <string name="pet_spellbound_owlet_lore">Es ruft in perfekten Reimen und nur Runen an, die ihm gefallen. Tinte trocknet schneller, wo es sich niederlässt.</string>
     <string name="pet_spellbound_owlet_stage2_name">Verzauberte Eule</string>
     <string name="pet_spellbound_owlet_stage3_name">Arkane Eule</string>
@@ -4122,8 +4122,8 @@
         <item quantity="other">%1$d verbleibende Kämpfe wurden abgebrochen, weil du den Kampf verloren hast.</item>
     </plurals>
     <string name="session_note_hard_short">%1$s: %2$d von %3$d besiegten Gegnern – nicht genug für einen erfolgreichen Durchlauf.</string>
-    <string name="session_note_hard_died_many">%1$s: you died in %2$d runs, so they don\'t count as clears</string> <!-- untranslated -->
-    <string name="session_note_hard_short_many">%1$s: %2$d runs fell short of %3$d kills</string> <!-- untranslated -->
+    <string name="session_note_hard_died_many">%1$s: Du bist in %2$d Durchläufen gestorben, diese zählen daher nicht als erfolgreiche Abschlüsse.</string>
+    <string name="session_note_hard_short_many">%1$s: %2$d Durchläufe fehlten bis auf %3$d besiegte Gegner</string>
     <string name="trials_tab_ladder">Prüfungsstufen</string>
     <string name="trials_tab_tempering">Härten</string>
     <string name="temper_badge">⚒ Gehärtet: %1$s</string>
