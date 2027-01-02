@@ -516,8 +516,8 @@
     <string name="item_coins_desc">Die Währung des Königreichs. Beim Krämer einlösbar.</string>
     <string name="item_goblin_mail_name">Goblinrüstung</string>
     <string name="item_goblin_mail_desc">Von Goblins zurückgelassene, ramponierte Rüstung. Lässt sich gut verkaufen.</string>
-    <string name="item_imp_hide_name">Imp-Haut</string>
-    <string name="item_imp_hide_desc">Lederartige Haut eines Imps.</string>
+    <string name="item_imp_hide_name">Kobold-Haut</string>
+    <string name="item_imp_hide_desc">Lederartige Haut eines Kobolds.</string>
     <string name="item_spider_silk_name">Spinnenseide</string>
     <string name="item_spider_silk_desc">Feine Seide, gesponnen von Riesenspinnen. Für Handwerker sehr wertvoll.</string>
     <string name="item_spider_fang_name">Spinnenzahn</string>
@@ -867,7 +867,7 @@
     <string name="item_hellfire_staff_name">Höllenfeuerstab</string>
     <string name="item_herblore_guild_cape_name">Kräuterkundegildenumhang</string>
     <string name="item_hp_cape_name">LP-Umhang</string>
-    <string name="item_imp_pet_name">Imp-Haustier</string>
+    <string name="item_imp_pet_name">Kobold-Haustier</string>
     <string name="item_iron_arrow_tip_name">Eisenpfeilspitzen</string>
     <string name="item_iron_boots_name">Eisenstiefel</string>
     <string name="item_iron_chainbody_name">Eisen-Kettenhemd</string>
