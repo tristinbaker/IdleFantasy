@@ -1322,9 +1322,16 @@ Builds:
     gradle:
       - yes
 
+  - versionName: '2.5.1'
+    versionCode: 251000
+    commit: e4ade66ad47e2533b1a8cd22f2141c0eae8aef08
+    subdir: app
+    gradle:
+      - yes
+
 AllowedAPKSigningKeys: 99a980a934cb0149bfbdd5f4358471ffe69302e0467bae4d8574d4feeda34010
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 2.5.0
-CurrentVersionCode: 250000
+CurrentVersion: 2.5.1
+CurrentVersionCode: 251000
