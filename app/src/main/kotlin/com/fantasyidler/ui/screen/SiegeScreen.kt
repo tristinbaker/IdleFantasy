@@ -430,7 +430,7 @@ fun SiegeResultDialog(result: SiegeCollectResult, onDismiss: () -> Unit) {
                     Text(o.used.entries.joinToString(", ") { (k, q) -> "${"%,d".format(q)} ${GameStrings.itemName(context, k)}" }, style = MaterialTheme.typography.bodySmall)
                 }
                 if (result.held) Text(
-                    text  = stringResource(R.string.siege_result_climb, o.wallLeft * 100 / o.wallMax.coerceAtLeast(1), SiegeRepository.threatGain(o)),
+                    text  = stringResource(R.string.siege_result_climb, o.wallLeft * 100 / o.wallMax.coerceAtLeast(1), result.newThreat - result.threat),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                 )

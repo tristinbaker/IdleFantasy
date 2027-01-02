@@ -195,7 +195,9 @@ class CloudSyncRepository @Inject constructor(
     /** Puts back the saves from before the last cloud download; the next sync uploads them. */
     suspend fun undoLastDownload(): Boolean = withContext(Dispatchers.IO) {
         val restored = mutex.withLock {
-            saveSlots.restoreSyncBackup().also { if (it && load().enabled) save(load().copy(unpushed = true)) }
+            // Mid-collect the undo is refused; the backup stays for another try.
+            try { saveSlots.restoreSyncBackup() } catch (_: CollectInProgressException) { false }
+                .also { if (it && load().enabled) save(load().copy(unpushed = true)) }
         }
         if (restored) sync(Trigger.MANUAL)
         restored
@@ -216,6 +218,9 @@ class CloudSyncRepository @Inject constructor(
                 }
             } catch (e: IOException) {
                 fail(st, e)
+            } catch (_: CollectInProgressException) {
+                // Nothing was loaded: keep the choice open until the collect finishes.
+                raiseConflict(st, saveSlots.exportBundle(), remote)
             }
         }
     }
@@ -248,6 +253,9 @@ class CloudSyncRepository @Inject constructor(
                 true
             } catch (e: IOException) {
                 fail(st, e)
+                false
+            } catch (_: CollectInProgressException) {
+                // A download waits for the collect to finish; the next sync applies it.
                 false
             } finally {
                 _busy.value = false

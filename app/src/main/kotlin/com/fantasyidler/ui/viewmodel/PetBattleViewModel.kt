@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.data.model.SkillSession
+import com.fantasyidler.repository.SaveSlotRepository
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PetArenaCollectResult
 import com.fantasyidler.repository.PetArenaRepository
@@ -51,6 +52,7 @@ class PetBattleViewModel @Inject constructor(
     private val arenaRepo: PetArenaRepository,
     private val gameData: GameDataRepository,
     private val json: Json,
+    private val saveSlotRepo: SaveSlotRepository,
 ) : ViewModel() {
 
     private val result = MutableStateFlow<PetArenaCollectResult?>(null)
@@ -114,7 +116,7 @@ class PetBattleViewModel @Inject constructor(
     }
 
     fun collect() {
-        viewModelScope.launch { result.value = arenaRepo.collect() }
+        viewModelScope.launch { result.value = saveSlotRepo.collectOrNull { arenaRepo.collect() } }
     }
 
     fun resultConsumed() { result.value = null }

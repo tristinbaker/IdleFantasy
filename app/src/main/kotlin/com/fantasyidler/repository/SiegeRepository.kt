@@ -48,6 +48,14 @@ data class SiegeCollectResult(
 }
 
 /**
+ * Best available supply: highest power, ties to the stack owned most (issue #2325). The supply
+ * pickers list options in the same (power, owned) order, so the pick is the last one shown.
+ */
+internal fun bestSiegeSupply(options: Map<String, Int>, inventory: Map<String, Int>, minOwned: Int = 1): String? =
+    options.filterKeys { (inventory[it] ?: 0) >= minOwned }
+        .maxWithOrNull(compareBy<Map.Entry<String, Int>> { it.value }.thenBy { inventory[it.key] ?: 0 })?.key
+
+/**
  * Town Sieges (2.2.0). Once the Palisade stands, a warband is sighted each daily-reset day and
  * reaches the walls [SiegeData.arrivalHours] later (or whenever the player meets it early). The
  * siege then runs in its own session slot ([SIEGE_SLOT]) through the worker-slot plumbing the Pet
@@ -120,6 +128,17 @@ class SiegeRepository @Inject constructor(
             outcome.wallLeft * 4 >= outcome.wallMax * 3 -> 3
             outcome.wallLeft * 5 >= outcome.wallMax * 2 -> 2
             else                                        -> 1
+        }
+
+        /**
+         * Threat after a siege at [threat]: a hold climbs by [threatGain] but stops at the next
+         * warlord level, so a strong town can't hop past one and never meet its warlord.
+         */
+        fun nextThreat(threat: Int, outcome: SiegeSimulator.Outcome): Int {
+            val gain = threatGain(outcome)
+            if (gain < 0) return (threat + gain).coerceAtLeast(1)
+            val nextWarlord = (threat / SiegeSimulator.WARLORD_EVERY + 1) * SiegeSimulator.WARLORD_EVERY
+            return minOf(threat + gain, nextWarlord)
         }
 
         /** A breach keeps half of every stack (rounded down). */
@@ -261,7 +280,7 @@ class SiegeRepository @Inject constructor(
     /** Strongest owned option of [options] (power by key) when [choice] is BEST; [choice] itself when owned; else none. */
     private fun pick(choice: String?, options: Map<String, Int>, inventory: Map<String, Int>, minOwned: Int = 1): String? = when (choice) {
         null -> null
-        SiegeLoadout.BEST -> options.filterKeys { (inventory[it] ?: 0) >= minOwned }.maxByOrNull { it.value }?.key
+        SiegeLoadout.BEST -> bestSiegeSupply(options, inventory, minOwned)
         else -> choice.takeIf { it in options && (inventory[it] ?: 0) >= minOwned }
     }
 
@@ -415,7 +434,7 @@ class SiegeRepository @Inject constructor(
             val owned = playerRepo.getInventory()
             GUARDIAN_SET.filter { (owned[it] ?: 0) <= 0 }.also { missing -> if (missing.isNotEmpty()) playerRepo.addItems(missing.associateWith { 1 }) }
         } else emptyList()
-        val newThreat = (setup.threat + threatGain(outcome)).coerceAtLeast(1)
+        val newThreat = nextThreat(setup.threat, outcome)
         playerRepo.updateFlagsAtomically { f ->
             f.copy(
                 siegeThreat         = newThreat,

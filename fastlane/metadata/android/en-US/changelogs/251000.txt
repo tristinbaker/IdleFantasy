@@ -1,0 +1,5 @@
+• Switching characters now waits until rewards finish collecting, so one character can no longer overwrite another
+• The Bonuses page now lists your embedded Sigil Stones, including for ironmen
+• Collecting many Hard Mode runs now shows one progress line per dungeon instead of one per run
+• Siege Best available now picks the same supply the list shows last when two are equally strong
+• Holding a siege no longer skips past a warlord's threat level, so the Warhound stays within reach

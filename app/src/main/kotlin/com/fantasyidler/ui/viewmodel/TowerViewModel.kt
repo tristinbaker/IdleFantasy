@@ -495,7 +495,7 @@ class TowerViewModel @Inject constructor(
     }
 
     fun collectFloor() {
-        viewModelScope.launch {
+        viewModelScope.launch { saveSlotRepo.collectOrNull {
             val latest = sessionRepo.getActiveSession()
             if (latest != null && !latest.completed && System.currentTimeMillis() >= latest.endsAt && sessionRepo.hasTrustedClock(latest)) {
                 sessionRepo.markCompleted(latest.sessionId)
@@ -612,7 +612,7 @@ class TowerViewModel @Inject constructor(
             session = sessionRepo.getAllCompletedSessions().firstOrNull { it.skillName == "tower" }
             }
             queuedSessionStarter.startNextQueued()
-        }
+        } }
     }
 
     fun debugAdvanceTower() {

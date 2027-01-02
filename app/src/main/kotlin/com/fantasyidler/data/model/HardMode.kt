@@ -132,7 +132,41 @@ object HardMode {
         val quota: Int,
         val clears: Int,
         val markEarned: Boolean,
+        /** The dungeon held its Mark before this run, so its clears count toward nothing. */
+        val alreadyMarked: Boolean = false,
     )
+
+    /**
+     * One collect's Hard Mode runs for a single dungeon, folded into at most one line each:
+     * [markEarned], else the latest [clears] toward the Mark (null once it is held), plus how
+     * many runs [deaths] and [shortRuns] cost. [shortKills]/[quota] describe a lone short run.
+     */
+    data class RunSummary(
+        val dungeonKey: String,
+        val markEarned: Boolean,
+        val clears: Int?,
+        val deaths: Int,
+        val shortRuns: Int,
+        val shortKills: Int,
+        val quota: Int,
+    )
+
+    /** Folds [results] per dungeon, first-seen order, so a repeat batch writes one line per dungeon. */
+    fun summarize(results: List<RunResult>): List<RunSummary> =
+        results.groupBy { it.dungeonKey }.map { (key, runs) ->
+            val markEarned = runs.any { it.markEarned }
+            val progress = runs.filter { it.cleared && !it.alreadyMarked && !it.markEarned }
+            val short = runs.filter { !it.cleared && !it.died }
+            RunSummary(
+                dungeonKey = key,
+                markEarned = markEarned,
+                clears     = if (markEarned) null else progress.maxOfOrNull { it.clears },
+                deaths     = runs.count { !it.cleared && it.died },
+                shortRuns  = short.size,
+                shortKills = short.lastOrNull()?.kills ?: 0,
+                quota      = runs.last().quota,
+            )
+        }
 
     /** Pure state update for one collected run; [RunResult] says what changed. */
     fun record(state: HardModeState, dungeon: DungeonData, died: Boolean, kills: Int): Pair<HardModeState, RunResult> {
@@ -146,6 +180,6 @@ object HardMode {
             marks = if (markEarned) state.marks + key else state.marks,
             bestKills = if (kills > (state.bestKills[key] ?: 0)) state.bestKills + (key to kills) else state.bestKills,
         )
-        return updated to RunResult(key, died, cleared, kills, dungeon.clearKills, clears, markEarned)
+        return updated to RunResult(key, died, cleared, kills, dungeon.clearKills, clears, markEarned, alreadyMarked = key in state.marks)
     }
 }

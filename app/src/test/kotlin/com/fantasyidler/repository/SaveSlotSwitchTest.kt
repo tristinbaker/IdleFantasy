@@ -959,4 +959,78 @@ class SaveSlotSwitchTest {
         assertTrue(sessionRepo.getAllCompletedSessions().isEmpty())
         assertFalse(saveSlotRepo.recoverInterruptedSwitch())
     }
+
+    @Test
+    fun `switchTo is refused while a collect runs and leaves both characters untouched`() = runBlocking {
+        globalStateRepo.setActiveSaveSlot(1)
+        seedCharacterA(System.currentTimeMillis())
+
+        assertTrue(saveSlotRepo.tryBeginCollect())
+        var refused = false
+        try {
+            saveSlotRepo.switchTo(2)
+        } catch (_: CollectInProgressException) {
+            refused = true
+        }
+
+        assertTrue(refused)
+        assertFalse(saveSlotRepo.switchInProgress)
+        assertEquals(1, saveSlotRepo.activeSlot())
+        assertEquals(111_111L, playerRepo.getOrCreatePlayer().coins)
+        assertFalse(File(slotsDir(), "slot_1.json").exists())
+        assertFalse(File(slotsDir(), "pending_switch.marker").exists())
+
+        saveSlotRepo.endCollect()
+        saveSlotRepo.switchTo(2)
+        assertEquals(2, saveSlotRepo.activeSlot())
+    }
+
+    @Test
+    fun `collect is refused while a switch holds the slot`() = runBlocking {
+        globalStateRepo.setActiveSaveSlot(1)
+        seedCharacterA(System.currentTimeMillis())
+        val field = SaveSlotRepository::class.java.getDeclaredField("switchInProgress").apply { isAccessible = true }
+        field.setBoolean(saveSlotRepo, true)
+
+        assertFalse(saveSlotRepo.tryBeginCollect())
+        assertNull(saveSlotRepo.collectOrNull { 1 })
+        assertEquals(0, saveSlotRepo.activeCollects.value)
+
+        field.setBoolean(saveSlotRepo, false)
+        assertEquals(1, saveSlotRepo.collectOrNull { 1 })
+    }
+
+    @Test
+    fun `a throwing collect still releases the switch`() = runBlocking {
+        globalStateRepo.setActiveSaveSlot(1)
+        seedCharacterA(System.currentTimeMillis())
+
+        try {
+            saveSlotRepo.collectOrNull<Unit> { throw IllegalStateException("boom") }
+        } catch (_: IllegalStateException) {
+        }
+
+        assertEquals(0, saveSlotRepo.activeCollects.value)
+        saveSlotRepo.switchTo(2)
+        assertEquals(2, saveSlotRepo.activeSlot())
+    }
+
+    @Test
+    fun `applyBundle is refused while a collect runs`() = runBlocking {
+        globalStateRepo.setActiveSaveSlot(1)
+        seedCharacterA(System.currentTimeMillis())
+        val bundle = saveSlotRepo.exportBundle()
+
+        assertTrue(saveSlotRepo.tryBeginCollect())
+        var refused = false
+        try {
+            saveSlotRepo.applyBundle(bundle)
+        } catch (_: CollectInProgressException) {
+            refused = true
+        }
+        saveSlotRepo.endCollect()
+
+        assertTrue(refused)
+        assertFalse(saveSlotRepo.hasSyncBackup())
+    }
 }

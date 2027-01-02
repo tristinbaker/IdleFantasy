@@ -13,6 +13,7 @@ import com.fantasyidler.data.json.ArenaZone
 import com.fantasyidler.data.model.OwnedPet
 import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.SessionFrame
+import com.fantasyidler.repository.SaveSlotRepository
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PetArenaCollectResult
 import com.fantasyidler.repository.PetArenaRepository
@@ -187,6 +188,7 @@ class PetArenaViewModel @Inject constructor(
     private val arenaRepo: PetArenaRepository,
     private val gameData: GameDataRepository,
     private val json: Json,
+    private val saveSlotRepo: SaveSlotRepository,
 ) : ViewModel() {
 
     private val _extra = MutableStateFlow(PetArenaUiState())
@@ -424,7 +426,7 @@ class PetArenaViewModel @Inject constructor(
 
     fun collect() {
         viewModelScope.launch {
-            val result = arenaRepo.collect() ?: return@launch
+            val result = saveSlotRepo.collectOrNull { arenaRepo.collect() } ?: return@launch
             _extra.update { it.copy(result = result) }
         }
     }

@@ -26,6 +26,7 @@ import com.fantasyidler.data.model.PlayerFlags
 import com.fantasyidler.data.model.QueuedAction
 import com.fantasyidler.data.model.SessionFrame
 import com.fantasyidler.data.model.SkillSession
+import com.fantasyidler.data.model.SigilStones
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.repository.BlueprintRepository
 import com.fantasyidler.repository.PetArenaCollectResult
@@ -468,7 +469,7 @@ class HomeViewModel @Inject constructor(
 
     fun collectPetArena() {
         viewModelScope.launch {
-            petArenaResult.value = arenaRepo.collect() ?: return@launch
+            petArenaResult.value = saveSlotRepo.collectOrNull { arenaRepo.collect() } ?: return@launch
         }
     }
 
@@ -501,7 +502,7 @@ class HomeViewModel @Inject constructor(
     /** A collected siege waiting on its results dialog. */
     val siegeResult = MutableStateFlow<SiegeCollectResult?>(null)
     fun siegeResultConsumed() { siegeResult.value = null }
-    fun collectSiege() { viewModelScope.launch { siegeResult.value = siegeRepo.collect() } }
+    fun collectSiege() { viewModelScope.launch { siegeResult.value = saveSlotRepo.collectOrNull { siegeRepo.collect() } } }
     /** The Home siege card's countdown ran out: start or finish the siege even if its alarm was late. */
     fun onSiegeDue() { viewModelScope.launch { siegeRepo.tick() } }
 
@@ -790,12 +791,13 @@ class HomeViewModel @Inject constructor(
 
     fun collectSession() {
         if (_extra.value.isCollecting) return
-        if (saveSlotRepo.switchInProgress) {
-            _extra.update { it.copy(snackbarMessage = context.withAppLocale().getString(R.string.collect_blocked_switching)) }
-            return
-        }
         _extra.update { it.copy(isCollecting = true) }
         viewModelScope.launch(Dispatchers.Default) {
+          // Registered inside the coroutine so a launch cancelled before it runs cannot leak it.
+          if (!saveSlotRepo.tryBeginCollect()) {
+              _extra.update { it.copy(isCollecting = false, snackbarMessage = context.withAppLocale().getString(R.string.collect_blocked_switching)) }
+              return@launch
+          }
           try {
             // If the latest session is overdue but its alarm hasn't fired yet, finish it the
             // watchdog's way so the queue catches up from the real end (issue #2263).
@@ -1022,7 +1024,7 @@ class HomeViewModel @Inject constructor(
                 noteLines        = acc.expeditionNoteLines +
                                      acc.bossLosses.map { (key, count) -> context.withAppLocale().getString(R.string.session_note_boss_defeated_by, GameStrings.bossName(context, key), count) } +
                                      (if (acc.bossCoinsReduced) listOf(context.withAppLocale().getString(R.string.session_note_boss_coin_cap)) else emptyList()) +
-                                     acc.hardRuns.map { hardRunNote(it) } +
+                                     HardMode.summarize(acc.hardRuns).flatMap { hardRunNotes(it) } +
                                      repeatStoppedNotes(repeatStopped) +
                                      acc.hatsFound.map { context.withAppLocale().getString(R.string.hat_found_note, GameStrings.hatName(context, it)) },
                 unlockMessage    = acc.expeditionUnlockMessage,
@@ -1040,6 +1042,7 @@ class HomeViewModel @Inject constructor(
                 petFoundName    = acc.petFoundName,
             ) }
           } finally {
+            saveSlotRepo.endCollect()
             _extra.update { it.copy(isCollecting = false) }
           }
         }
@@ -1054,15 +1057,23 @@ class HomeViewModel @Inject constructor(
     }
 
     /** One collect-summary line for a Hard Mode run: Mark earned, clear progress, or why it didn't count. */
-    private fun hardRunNote(r: HardMode.RunResult): String {
+    private fun hardRunNotes(r: HardMode.RunSummary): List<String> {
         val res = context.withAppLocale()
         val name = GameStrings.dungeonName(context, r.dungeonKey)
-        return when {
-            r.markEarned -> res.getString(R.string.session_note_hard_mark, name)
-            r.cleared    -> res.getString(R.string.session_note_hard_clear, name, minOf(r.clears, HardMode.MARK_CLEARS), HardMode.MARK_CLEARS)
-            r.died       -> res.getString(R.string.session_note_hard_died, name)
-            else         -> res.getString(R.string.session_note_hard_short, name, r.kills, r.quota)
-        }
+        return listOfNotNull(
+            if (r.markEarned) res.getString(R.string.session_note_hard_mark, name)
+            else r.clears?.let { res.getString(R.string.session_note_hard_clear, name, minOf(it, HardMode.MARK_CLEARS), HardMode.MARK_CLEARS) },
+            when {
+                r.deaths == 1 -> res.getString(R.string.session_note_hard_died, name)
+                r.deaths > 1  -> res.getString(R.string.session_note_hard_died_many, name, r.deaths)
+                else          -> null
+            },
+            when {
+                r.shortRuns == 1 -> res.getString(R.string.session_note_hard_short, name, r.shortKills, r.quota)
+                r.shortRuns > 1  -> res.getString(R.string.session_note_hard_short_many, name, r.shortRuns, r.quota)
+                else             -> null
+            },
+        )
     }
 
     private suspend fun collectTowerSession(session: SkillSession, frames: List<SessionFrame>, grantXp: Boolean, ctx: CollectContext, acc: CollectAcc) {
@@ -1808,7 +1819,7 @@ class HomeViewModel @Inject constructor(
     }
 
     fun collectWorkerSession() {
-        viewModelScope.launch {
+        viewModelScope.launch { saveSlotRepo.collectOrNull {
             sessionRepo.markAllExpiredWorkerSessions()
             for (slot in 1..2) {
                 val latest = sessionRepo.getActiveWorkerSession(slot)
@@ -2070,7 +2081,7 @@ class HomeViewModel @Inject constructor(
                 snackbarMessage = capeMessage,
                 petFoundName    = petFoundName,
             ) }
-        }
+        } }
     }
 
     fun dismissWorker(slot: Int = 1) {
@@ -2465,7 +2476,7 @@ fun isSkillSessionStillEligible(
  * Isle bypasses every mainland multiplier and stores raw base XP.
  */
 internal fun sigilXpMult(embeddedSigils: Map<String, String>): Double =
-    1.0 + embeddedSigils.values.count { it == "elder_sapphire" } * 0.05
+    SigilStones.mult(embeddedSigils, SigilStones.SAPPHIRE)
 
 internal fun displayStoredXp(
     baseXp: Long,

@@ -22,7 +22,9 @@ import com.fantasyidler.simulator.XpTable
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -47,6 +49,9 @@ data class SaveSlotMeta(
     /** Hats feature state; absent in metas written before hats existed. */
     @SerialName("hats") val hats: HatsState? = null,
 )
+
+/** A switch or cloud download was refused because rewards were still being collected. */
+class CollectInProgressException : IllegalStateException("Rewards are still being collected")
 
 /** Picker-facing view of one save slot. */
 data class SlotInfo(
@@ -115,6 +120,48 @@ class SaveSlotRepository @Inject constructor(
     private val switchMutex = Mutex()
     @Volatile var switchInProgress: Boolean = false
         private set
+
+    // Collects read the live player, then write it back much later: a switch in between would
+    // let the outgoing character's rows land on the incoming one (two copies of one character,
+    // the other gone). Each side raises its own flag before checking the other's, so at most
+    // one of a collect and a switch can get past its check.
+    private val _activeCollects = MutableStateFlow(0)
+    /** Number of reward collections running; switching is refused while it is above zero. */
+    val activeCollects: StateFlow<Int> = _activeCollects
+
+    /** Registers a collection; false (nothing registered) while a switch is running. */
+    fun tryBeginCollect(): Boolean {
+        synchronized(_activeCollects) { _activeCollects.value += 1 }
+        if (switchInProgress) {
+            endCollect()
+            return false
+        }
+        return true
+    }
+
+    /** Ends a collection registered by [tryBeginCollect]. */
+    fun endCollect() {
+        synchronized(_activeCollects) { _activeCollects.value = (_activeCollects.value - 1).coerceAtLeast(0) }
+    }
+
+    /** Runs [block] as a registered collection; null, without running it, while a switch is running. */
+    inline fun <T> collectOrNull(block: () -> T): T? {
+        if (!tryBeginCollect()) return null
+        try {
+            return block()
+        } finally {
+            endCollect()
+        }
+    }
+
+    /** Raises [switchInProgress], or throws [CollectInProgressException] when a collect is running. */
+    private fun beginSwitchOrThrow() {
+        switchInProgress = true
+        if (_activeCollects.value > 0) {
+            switchInProgress = false
+            throw CollectInProgressException()
+        }
+    }
 
     // ------------------------------------------------------------------
     // Full-save export/import — shared with SettingsViewModel
@@ -206,12 +253,13 @@ class SaveSlotRepository @Inject constructor(
      * Replaces every slot with [bundle] (a cloud download) and loads its active character,
      * keeping what was here in [syncBackupFile] for an undo. Crash-safe like a switch: the slot
      * files are written first, then a marker, then the live import, so recovery can finish it.
+     * Throws [CollectInProgressException] while rewards are being collected.
      */
     suspend fun applyBundle(bundle: SyncBundle) = withContext(Dispatchers.IO) {
         require(bundle.activeSlot in 1..MAX_SLOTS && bundle.slots.containsKey(bundle.activeSlot)) { "Bundle has no active slot" }
         require(bundle.slots.keys.all { it in 1..MAX_SLOTS }) { "Bundle slot out of range" }
         switchMutex.withLock {
-            switchInProgress = true
+            beginSwitchOrThrow()
             try {
                 slotsDir.mkdirs()
                 writeAtomic(syncBackupFile(), json.encodeToString(SyncBundle.serializer(), exportBundleUnlocked()))
@@ -328,6 +376,7 @@ class SaveSlotRepository @Inject constructor(
      * An empty target slot becomes a brand-new character ([createIronman] decides its mode);
      * the fresh flags have characterSetupDone=false, so the Home screen shows the setup sheet.
      * Returns true if the loaded slot held an edited ironman save that was demoted.
+     * Throws [CollectInProgressException] while rewards are being collected.
      */
     /**
      * Fires after every successful character switch. ViewModels caching per-character UI
@@ -344,13 +393,13 @@ class SaveSlotRepository @Inject constructor(
             val current = globalStateRepo.getActiveSaveSlot()
             if (targetSlot == current) return@withLock false
 
-            // Back up the outgoing character to its own external file while it is still live,
-            // so an inactive character always has a fresh backup to restore from (issue #1640:
-            // a cleared app storage lost the character whose backup never fired while active).
-            backupScheduler.performBackup(playerRepo)
-
-            switchInProgress = true
+            beginSwitchOrThrow()
             try {
+                // Back up the outgoing character to its own external file while it is still live,
+                // so an inactive character always has a fresh backup to restore from (issue #1640:
+                // a cleared app storage lost the character whose backup never fired while active).
+                backupScheduler.performBackup(playerRepo)
+
                 slotsDir.mkdirs()
                 // Phase 1: a crash from here until a phase-2 marker below leaves the outgoing
                 // character live in Room; recovery disambiguates by identity and must not import

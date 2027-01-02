@@ -195,4 +195,59 @@ class HardModeTest {
         assertEquals(plate, HardMode.withGem(plate, "opal"))
         assertEquals(plate, HardMode.withGem(plate, null))
     }
+
+    /** Runs [outcomes] (true = clear, false = death) through [HardMode.record] from [start]. */
+    private fun batch(start: HardModeState, outcomes: List<Boolean>, d: DungeonData = dungeon()): List<HardMode.RunResult> {
+        var state = start
+        return outcomes.map { clear ->
+            val (s, r) = HardMode.record(state, d, died = !clear, kills = if (clear) 150 else 10)
+            state = s
+            r
+        }
+    }
+
+    @Test fun `a batch crossing the Mark writes only the Mark line`() {
+        val runs = batch(HardModeState(clears = mapOf("hard_farm" to 25)), List(10) { true })
+        val summary = HardMode.summarize(runs).single()
+        assertTrue(summary.markEarned)
+        assertNull(summary.clears)
+        assertEquals(0, summary.deaths)
+        assertEquals(0, summary.shortRuns)
+    }
+
+    @Test fun `clears on an already marked dungeon write nothing`() {
+        val marked = HardModeState(clears = mapOf("hard_farm" to 30), marks = setOf("hard_farm"))
+        val summary = HardMode.summarize(batch(marked, List(10) { true })).single()
+        assertFalse(summary.markEarned)
+        assertNull(summary.clears)
+        assertEquals(0, summary.deaths)
+    }
+
+    @Test fun `mixed clears and deaths fold into one progress and one death count`() {
+        val runs = batch(HardModeState(clears = mapOf("hard_farm" to 3)), listOf(true, false, true, false, false))
+        val summary = HardMode.summarize(runs).single()
+        assertEquals(5, summary.clears)
+        assertEquals(3, summary.deaths)
+        assertEquals(0, summary.shortRuns)
+    }
+
+    @Test fun `short runs count separately from deaths and keep the lone run's kills`() {
+        val d = dungeon()
+        val (s1, short) = HardMode.record(HardModeState(), d, died = false, kills = 40)
+        val one = HardMode.summarize(listOf(short)).single()
+        assertEquals(1, one.shortRuns)
+        assertEquals(40, one.shortKills)
+        assertEquals(100, one.quota)
+        val (_, short2) = HardMode.record(s1, d, died = false, kills = 60)
+        assertEquals(2, HardMode.summarize(listOf(short, short2)).single().shortRuns)
+    }
+
+    @Test fun `two dungeons in one batch stay separate in first-seen order`() {
+        val other = DungeonData("hard_imp_cavern", "x", "", 85, 0.5, listOf(EnemySpawn("e", 1)), clearKills = 100)
+        val a = batch(HardModeState(), listOf(true))
+        val b = batch(HardModeState(), listOf(true, true), other)
+        val summary = HardMode.summarize(b + a)
+        assertEquals(listOf("hard_imp_cavern", "hard_farm"), summary.map { it.dungeonKey })
+        assertEquals(listOf(2, 1), summary.map { it.clears })
+    }
 }

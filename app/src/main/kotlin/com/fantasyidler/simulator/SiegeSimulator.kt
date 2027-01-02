@@ -44,8 +44,9 @@ object SiegeSimulator {
 
     fun waveCount(threat: Int): Int = (3 + (threat + 2) / 4).coerceAtMost(12)
     fun waveSize(threat: Int): Int = (2 + (threat + 3) / 5).coerceAtMost(10)
-    /** Every 5th threat level a warlord leads the last wave. */
-    fun hasWarlord(threat: Int): Boolean = threat > 0 && threat % 5 == 0
+    /** Every [WARLORD_EVERY]th threat level a warlord leads the last wave. */
+    const val WARLORD_EVERY = 5
+    fun hasWarlord(threat: Int): Boolean = threat > 0 && threat % WARLORD_EVERY == 0
 
     fun factionFor(data: SiegeData, threat: Int): SiegeFaction =
         data.factions.lastOrNull { it.threatMin <= threat } ?: data.factions.first()

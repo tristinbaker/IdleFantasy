@@ -57,12 +57,37 @@ internal fun elderLevelXpMult(elderLevel: Int): Double =
     1.0 + (elderLevel.coerceAtLeast(1) - 1) * 0.05
 
 /**
+ * Bonuses aggregated from Sigil Stones embedded across all Elder pieces. Each stone
+ * of a colour contributes its full bonus; equipping multiple of the same colour stacks
+ * linearly. Applied on top of elder-XP level scaling at collection time.
+ */
+internal data class SigilBonuses(
+    val xpMult: Double,
+    val coinMult: Double,
+    val lootMult: Double,
+    val essenceMult: Double,
+    /** Topaz stack — scales `ancient_sigil` drops specifically. */
+    val sigilMult: Double,
+    /** Diamond stack — scales `elder_bone` drops specifically. */
+    val boneMult: Double,
+)
+
+internal fun sigilBonusesOf(stones: Map<String, String>): SigilBonuses = SigilBonuses(
+    xpMult      = SigilStones.mult(stones, SigilStones.SAPPHIRE),
+    coinMult    = SigilStones.mult(stones, SigilStones.RUBY),
+    lootMult    = SigilStones.mult(stones, SigilStones.EMERALD),
+    essenceMult = SigilStones.mult(stones, SigilStones.AMETHYST),
+    sigilMult   = SigilStones.mult(stones, SigilStones.TOPAZ),
+    boneMult    = SigilStones.mult(stones, SigilStones.DIAMOND),
+)
+
+/**
  * Everything an Elder Isle payout multiplies raw frame XP by: elder level scaling times the
  * embedded Sapphire stack. Payout, previews and the Collect summary all go through this so
  * isle XP numbers match what is granted.
  */
 internal fun isleXpMult(elderLevel: Int, embeddedSigils: Map<String, String>): Double =
-    elderLevelXpMult(elderLevel) * (1.0 + embeddedSigils.values.count { it == "elder_sapphire" } * 0.05)
+    elderLevelXpMult(elderLevel) * SigilStones.mult(embeddedSigils, SigilStones.SAPPHIRE)
 
 /**
  * Isle payout XP for a batch of pre-simulated frames. Combat frames scale per skill (each
@@ -549,32 +574,7 @@ class PlayerRepository @Inject constructor(
         return awardedCapes
     }
 
-    /**
-     * Bonuses aggregated from Sigil Stones embedded across all Elder pieces. Each stone
-     * of a colour contributes its full bonus; equipping multiple of the same colour stacks
-     * linearly. Applied on top of elder-XP level scaling at collection time.
-     */
-    private data class SigilBonuses(
-        val xpMult: Double,
-        val coinMult: Double,
-        val lootMult: Double,
-        val essenceMult: Double,
-        /** Topaz stack — scales `ancient_sigil` drops specifically. */
-        val sigilMult: Double,
-        /** Diamond stack — scales `elder_bone` drops specifically. */
-        val boneMult: Double,
-    )
-    private fun sigilBonusesFrom(flags: PlayerFlags): SigilBonuses {
-        val stones = flags.embeddedSigils.values
-        return SigilBonuses(
-            xpMult      = 1.0 + stones.count { it == "elder_sapphire" } * 0.05,
-            coinMult    = 1.0 + stones.count { it == "elder_ruby" }     * 0.05,
-            lootMult    = 1.0 + stones.count { it == "elder_emerald" }  * 0.05,
-            essenceMult = 1.0 + stones.count { it == "elder_amethyst" } * 0.05,
-            sigilMult   = 1.0 + stones.count { it == "elder_topaz" }    * 0.05,
-            boneMult    = 1.0 + stones.count { it == "elder_diamond" }  * 0.05,
-        )
-    }
+    private fun sigilBonusesFrom(flags: PlayerFlags): SigilBonuses = sigilBonusesOf(flags.embeddedSigils)
 
     /**
      * Applies per-item sigil multipliers at collection time. Specific items get their targeted

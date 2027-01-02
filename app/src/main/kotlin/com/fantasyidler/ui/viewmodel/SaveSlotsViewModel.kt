@@ -2,11 +2,15 @@ package com.fantasyidler.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.fantasyidler.repository.CollectInProgressException
 import com.fantasyidler.repository.SaveSlotRepository
 import com.fantasyidler.repository.SlotInfo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -26,10 +30,17 @@ class SaveSlotsViewModel @Inject constructor(
         val switchFailed: Boolean = false,
         /** One-shot alongside switchCompleted: the loaded slot was an edited ironman save. */
         val ironmanDemoted: Boolean = false,
+        /** One-shot: the switch was refused because rewards were still being collected. */
+        val switchBlockedCollecting: Boolean = false,
     )
 
     private val _state = MutableStateFlow(UiState())
     val state: StateFlow<UiState> = _state
+
+    /** True while rewards are being collected; switching waits until it is false. */
+    val collecting: StateFlow<Boolean> = saveSlotRepo.activeCollects
+        .map { it > 0 }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), saveSlotRepo.activeCollects.value > 0)
 
     init { refresh() }
 
@@ -46,6 +57,8 @@ class SaveSlotsViewModel @Inject constructor(
             try {
                 val ironmanDemoted = saveSlotRepo.switchTo(slot)
                 _state.update { it.copy(isSwitching = false, switchCompleted = true, ironmanDemoted = ironmanDemoted) }
+            } catch (_: CollectInProgressException) {
+                _state.update { it.copy(isSwitching = false, switchBlockedCollecting = true) }
             } catch (_: Exception) {
                 _state.update { it.copy(isSwitching = false, switchFailed = true) }
                 refresh()
@@ -62,4 +75,5 @@ class SaveSlotsViewModel @Inject constructor(
 
     fun switchCompletedConsumed() = _state.update { it.copy(switchCompleted = false, ironmanDemoted = false) }
     fun switchFailedConsumed()    = _state.update { it.copy(switchFailed = false) }
+    fun switchBlockedConsumed()   = _state.update { it.copy(switchBlockedCollecting = false) }
 }

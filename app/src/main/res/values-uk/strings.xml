@@ -2933,6 +2933,14 @@
     <string name="bonus_tower_attack">+%1$d attack</string> <!-- untranslated -->
     <string name="bonus_tower_defense">+%1$d defense</string> <!-- untranslated -->
     <string name="bonus_tower_only">Tower only</string> <!-- untranslated -->
+    <string name="bonus_section_sigils">Sigil Stones</string> <!-- untranslated -->
+    <string name="bonus_sigil_embedded">Embedded: %1$d</string> <!-- untranslated -->
+    <string name="bonus_sigil_scope_sapphire">XP gain</string> <!-- untranslated -->
+    <string name="bonus_sigil_scope_ruby">Coin drops</string> <!-- untranslated -->
+    <string name="bonus_sigil_scope_emerald">Loot chance</string> <!-- untranslated -->
+    <string name="bonus_sigil_scope_amethyst">Elder Essence gain</string> <!-- untranslated -->
+    <string name="bonus_sigil_scope_topaz">Ancient Sigil drops</string> <!-- untranslated -->
+    <string name="bonus_sigil_scope_diamond">Elder Bone drops</string> <!-- untranslated -->
     <string name="snackbar_added_to_queue">Added to queue: %1$s.</string> <!-- untranslated -->
     <string name="snackbar_queue_full">Черга заповнена.</string>
     <string name="combat_start_failed">Could not start: %1$s</string> <!-- untranslated -->
@@ -3594,6 +3602,7 @@
     <string name="save_slot_delete_body">Permanently delete %1$s? This cannot be undone.</string> <!-- untranslated -->
     <string name="save_slot_delete_btn">Видалити</string>
     <string name="save_slot_switch_failed">Could not switch characters.</string> <!-- untranslated -->
+    <string name="save_slot_switch_blocked_collecting">Rewards are still being collected. Switch characters once they finish.</string> <!-- untranslated -->
     <string name="collect_blocked_switching">Character switch in progress. Please wait and try again.</string> <!-- untranslated -->
 
     <!-- Ironman mode -->
@@ -4129,6 +4138,8 @@
         <item quantity="other">%1$d remaining fights were cancelled because you lost</item>
     </plurals> <!-- untranslated -->
     <string name="session_note_hard_short">%1$s: %2$d of %3$d kills, not enough for a clear</string> <!-- untranslated -->
+    <string name="session_note_hard_died_many">%1$s: you died in %2$d runs, so they don\'t count as clears</string> <!-- untranslated -->
+    <string name="session_note_hard_short_many">%1$s: %2$d runs fell short of %3$d kills</string> <!-- untranslated -->
     <string name="trials_tab_ladder">Ladder</string> <!-- untranslated -->
     <string name="trials_tab_tempering">Tempering</string> <!-- untranslated -->
     <string name="temper_badge">⚒ Tempered %1$s</string> <!-- untranslated -->

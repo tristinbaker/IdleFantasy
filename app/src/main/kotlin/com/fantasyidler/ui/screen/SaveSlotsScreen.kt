@@ -73,6 +73,7 @@ fun SaveSlotsScreen(
 ) {
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val collecting by viewModel.collecting.collectAsStateWithLifecycle()
 
     var createSlot by remember { mutableStateOf<SlotInfo?>(null) }
     var deleteSlot by remember { mutableStateOf<SlotInfo?>(null) }
@@ -90,6 +91,12 @@ fun SaveSlotsScreen(
         if (state.switchFailed) {
             viewModel.switchFailedConsumed()
             AppBannerCenter.enqueue(context.getString(R.string.save_slot_switch_failed))
+        }
+    }
+    LaunchedEffect(state.switchBlockedCollecting) {
+        if (state.switchBlockedCollecting) {
+            viewModel.switchBlockedConsumed()
+            AppBannerCenter.enqueue(context.getString(R.string.save_slot_switch_blocked_collecting))
         }
     }
 
@@ -160,10 +167,17 @@ fun SaveSlotsScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (collecting) {
+                    Text(
+                        text  = stringResource(R.string.save_slot_switch_blocked_collecting),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
                 state.slots.forEach { slot ->
                     SaveSlotCard(
                         slot     = slot,
-                        enabled  = !state.isSwitching,
+                        enabled  = !state.isSwitching && !collecting,
                         onClick  = {
                             when {
                                 slot.isActive -> {}

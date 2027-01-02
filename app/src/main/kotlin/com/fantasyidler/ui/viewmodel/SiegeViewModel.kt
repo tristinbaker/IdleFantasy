@@ -14,6 +14,7 @@ import com.fantasyidler.data.model.SiegeRecord
 import com.fantasyidler.data.model.SiegeWarband
 import com.fantasyidler.data.model.SkillSession
 import com.fantasyidler.data.model.Skills
+import com.fantasyidler.repository.SaveSlotRepository
 import com.fantasyidler.repository.BoostRepository
 import com.fantasyidler.repository.GameDataRepository
 import com.fantasyidler.repository.PlayerRepository
@@ -55,6 +56,9 @@ enum class SiegeSupplyKind(val building: String?) {
 }
 
 /** One pickable supply: [power] is its strength for that kind; [usable] is false when a level is too low. */
+/** Matches [com.fantasyidler.repository.bestSiegeSupply]'s tie-break, so Best available is the last listed. */
+private val SUPPLY_ORDER = compareBy<SiegeSupplyOption> { it.power }.thenBy { it.owned }
+
 data class SiegeSupplyOption(val key: String, val owned: Int, val power: Int, val usable: Boolean = true, val label: String? = null)
 
 data class SiegeSupplyUi(
@@ -135,6 +139,7 @@ class SiegeViewModel @Inject constructor(
     private val boostRepo: BoostRepository,
     val gameData: GameDataRepository,
     private val json: Json,
+    private val saveSlotRepo: SaveSlotRepository,
 ) : ViewModel() {
 
     private val _extra = MutableStateFlow(SiegeUiState())
@@ -217,16 +222,16 @@ class SiegeViewModel @Inject constructor(
                 ArrowStats.STRENGTH_BONUS.map { (k, p) -> SiegeSupplyOption(k, inventory[k] ?: 0, p) }),
             ui(SiegeSupplyKind.RUNES, loadout.runes, preview.runes,
                 spells.map { (rune, s) -> SiegeSupplyOption(rune, inventory[rune] ?: 0, s.second, label = GameStrings.spellName(context.withAppLocale(), s.first)) }
-                    .sortedBy { it.power }),
+                    .sortedWith(SUPPLY_ORDER)),
             ui(SiegeSupplyKind.LOGS, loadout.logs, preview.logs,
                 data.cauldronLogs.map { (k, p) -> SiegeSupplyOption(k, inventory[k] ?: 0, p, usable = (gameData.logs[k]?.levelRequired ?: 1) <= firemaking) }),
             ui(SiegeSupplyKind.SPIKES, loadout.spikes, preview.spikes,
                 data.spikes.map { (k, p) -> SiegeSupplyOption(k, inventory[k] ?: 0, p) }),
             ui(SiegeSupplyKind.FOOD, loadout.food, preview.food,
                 gameData.foodHealValues.filterKeys { (inventory[it] ?: 0) > 0 || it == loadout.food }
-                    .map { (k, p) -> SiegeSupplyOption(k, inventory[k] ?: 0, p) }.sortedBy { it.power }),
+                    .map { (k, p) -> SiegeSupplyOption(k, inventory[k] ?: 0, p) }.sortedWith(SUPPLY_ORDER)),
             ui(SiegeSupplyKind.REPAIR, loadout.repair, preview.repair,
-                data.repairs.keys.map { k -> SiegeSupplyOption(k, inventory[k] ?: 0, siegeRepo.repairPower(k, construction)) }.sortedBy { it.power }),
+                data.repairs.keys.map { k -> SiegeSupplyOption(k, inventory[k] ?: 0, siegeRepo.repairPower(k, construction)) }.sortedWith(SUPPLY_ORDER)),
         )
     }
 
@@ -271,7 +276,7 @@ class SiegeViewModel @Inject constructor(
 
     fun collect() {
         viewModelScope.launch {
-            val r = siegeRepo.collect() ?: return@launch
+            val r = saveSlotRepo.collectOrNull { siegeRepo.collect() } ?: return@launch
             _extra.update { it.copy(result = r) }
         }
     }
@@ -313,6 +318,7 @@ class SiegeBattleViewModel @Inject constructor(
     private val siegeRepo: SiegeRepository,
     val gameData: GameDataRepository,
     private val json: Json,
+    private val saveSlotRepo: SaveSlotRepository,
 ) : ViewModel() {
 
     private var cachedRewatch: Pair<SiegeSimulator.Setup, SiegeReplay>? = null
@@ -361,7 +367,7 @@ class SiegeBattleViewModel @Inject constructor(
 
     fun refreshCompletion() { viewModelScope.launch { siegeRepo.tick() } }
 
-    fun collect() { viewModelScope.launch { result.value = siegeRepo.collect() } }
+    fun collect() { viewModelScope.launch { result.value = saveSlotRepo.collectOrNull { siegeRepo.collect() } } }
 
     fun resultConsumed() { result.value = null }
 }

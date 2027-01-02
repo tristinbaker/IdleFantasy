@@ -27,6 +27,7 @@ import com.fantasyidler.R
 import com.fantasyidler.data.json.EquipmentData
 import com.fantasyidler.data.json.PetData
 import com.fantasyidler.data.model.EquipSlot
+import com.fantasyidler.data.model.SigilStones
 import com.fantasyidler.data.model.Skills
 import com.fantasyidler.simulator.SkillSimulator
 import com.fantasyidler.ui.viewmodel.InventoryViewModel
@@ -63,6 +64,15 @@ private data class SkillBonusEntry(
     val yieldSource: String?,
 )
 
+private val SIGIL_SCOPE_RES = mapOf(
+    SigilStones.SAPPHIRE to R.string.bonus_sigil_scope_sapphire,
+    SigilStones.RUBY     to R.string.bonus_sigil_scope_ruby,
+    SigilStones.EMERALD  to R.string.bonus_sigil_scope_emerald,
+    SigilStones.AMETHYST to R.string.bonus_sigil_scope_amethyst,
+    SigilStones.TOPAZ    to R.string.bonus_sigil_scope_topaz,
+    SigilStones.DIAMOND  to R.string.bonus_sigil_scope_diamond,
+)
+
 @Composable
 internal fun BonusesTab(
     state: InventoryViewModel.UiState,
@@ -73,10 +83,14 @@ internal fun BonusesTab(
     val now     = System.currentTimeMillis()
 
     val prestigeBoosts = state.prestigeXpBoosts.filterValues { it > now }
+    // Sigil Stones apply to everyone, ironmen included, worn or not.
+    val sigilCounts = SigilStones.ALL
+        .map { it to SigilStones.count(state.embeddedSigils, it) }
+        .filter { it.second > 0 }
 
-    // Ironman: purchased multipliers are inert, but earned prestige effects apply,
-    // so show the notice only when no prestige nodes or post-prestige boosts are active either.
-    if (state.ironman && state.prestigeEffects.isEmpty() && prestigeBoosts.isEmpty() && PetBattle.AETHER_PET !in state.ownedPetIds) {
+    // Ironman: purchased multipliers are inert, but earned prestige effects and Sigil Stones apply,
+    // so show the notice only when none of those are active either.
+    if (state.ironman && state.prestigeEffects.isEmpty() && prestigeBoosts.isEmpty() && PetBattle.AETHER_PET !in state.ownedPetIds && sigilCounts.isEmpty()) {
         Box(
             modifier         = Modifier.fillMaxSize().padding(32.dp),
             contentAlignment = Alignment.Center,
@@ -222,7 +236,10 @@ internal fun BonusesTab(
     // "all" pets with no skill-specific rows: surface them in the Boosts section
     val showAllPetsInBoosts = allPetBoostPct > 0 && specificSkillKeys.isEmpty()
 
-    if (!boostActive && !blessingActive && cape == null && bonusPets.isEmpty() && prestigeEffects.isEmpty() && prestigeBoosts.isEmpty() && builderDiscountPct <= 0) {
+    val hasTowerBonus = state.towerXpBonusPct > 0 || state.towerCoinBonusPct > 0 || state.towerHpBonus > 0 ||
+        state.towerAttackBonus > 0 || state.towerDefenseBonus > 0
+    if (!boostActive && !blessingActive && cape == null && bonusPets.isEmpty() && prestigeEffects.isEmpty() && prestigeBoosts.isEmpty() &&
+        builderDiscountPct <= 0 && sigilCounts.isEmpty() && !hasTowerBonus) {
         Box(
             modifier         = Modifier.fillMaxSize().padding(32.dp),
             contentAlignment = Alignment.Center,
@@ -320,7 +337,19 @@ internal fun BonusesTab(
             }
         }
 
-        if (skillEntries.isNotEmpty() || agilityFloorMin > 0.0 || coinPctBySkill.isNotEmpty() || builderDiscountPct > 0) {
+        if (sigilCounts.isNotEmpty()) {
+            item { SlotSectionHeader(stringResource(R.string.bonus_section_sigils)) }
+            items(sigilCounts, key = { "sigil_${it.first}" }) { (stone, count) ->
+                BonusRow(
+                    name   = GameStrings.itemName(context, stone),
+                    pct    = "+${count * SigilStones.PCT_PER_STONE}%",
+                    scope  = SIGIL_SCOPE_RES[stone]?.let { stringResource(it) } ?: "",
+                    detail = stringResource(R.string.bonus_sigil_embedded, count),
+                )
+            }
+        }
+
+        if (skillEntries.isNotEmpty() || agilityFloorMin > 0.0 || coinPctBySkill.isNotEmpty() || builderDiscountPct > 0 || hasTowerBonus) {
             item { SlotSectionHeader(stringResource(R.string.bonus_section_skills)) }
             items(skillEntries, key = { it.skillKey }) { entry ->
                 if (entry.xpPct > 0) {

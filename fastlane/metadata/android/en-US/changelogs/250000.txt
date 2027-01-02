@@ -4,6 +4,6 @@
 • The collect summary now says how many repeat dungeon runs or boss fights were cancelled after a death or loss
 • Trials death note now says "you died" instead of "you fell"
 • Awakened bosses no longer kill you with a crushing blow or an enraged hit when you still had food to eat
-• Hats: wear the Santa Hat all year, show off the Tower Crown, and hunt ultra-rare crowns from every boss
+• Hats: wear the Santa Hat all year and hunt ultra-rare crowns from every boss
 • German translations for Elder Isle content (thanks fulmeek)
 • Dutch translations expanded

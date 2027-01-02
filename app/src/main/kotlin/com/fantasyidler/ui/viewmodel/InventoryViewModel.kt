@@ -126,6 +126,8 @@ class InventoryViewModel @Inject constructor(
         val activeBlessingExpiresAt: Long = 0L,
         val activeBlessingXpPct: Int = 0,
         val prayerCapeMult: Float = 1f,
+        /** Elder armor piece key to embedded Sigil Stone key. */
+        val embeddedSigils: Map<String, String> = emptyMap(),
         val towerXpBonusPct: Int = 0,
         val towerCoinBonusPct: Int = 0,
         val towerHpBonus: Int = 0,
@@ -264,6 +266,7 @@ class InventoryViewModel @Inject constructor(
                     ((ChurchRepository.effectiveMagnitude(b, mult) - 1f) * 100 + 0.5f).toInt()
                 },
                 prayerCapeMult          = blessingPrayerCapeMult(player, flags, gameData),
+                embeddedSigils          = flags.embeddedSigils,
                 towerXpBonusPct         = flags.towerXpBonusPct,
                 towerCoinBonusPct       = flags.towerCoinBonusPct,
                 towerHpBonus            = flags.towerHpBonus,
